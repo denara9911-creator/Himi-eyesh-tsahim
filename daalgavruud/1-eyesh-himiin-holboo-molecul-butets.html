@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 1.3: Химийн холбоо ба Молекулын бүтэц — Иж бүрэн цогц хичээл</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-extrabold">1. Ерөнхий хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 9.3, 11.3.1, 11.3.2</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Химийн холбоо ба Молекулын бүтэц — Энгийнээс ЭЕШ түвшин рүү</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1 -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (9 анги): Ион, Ковалент &amp; Металл</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Льюисийн бүтэц &amp; Донор-акцептор</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. σ, π холбоо, Гибриджилт &amp; Энерги</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. VSEPR Молекулын хэлбэр &amp; Өнцөг</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Диполь, Туйлшрал &amp; Физик шинж</button>
+    </div>
+
+    <!-- 0. СУУРЬ -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">0. Суурь мэдлэг (9-р анги): Яагаад атомууд холбогддог вэ?</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">СЗ 9.3, 11.3.1.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-900">⚡ Ионы холбоо (Металл + Металл биш)</div>
+            <p>Электроныг <b>бүрэн шилжүүлнэ</b> (Δχ &gt; 1.7). Эерэг катион ба сөрөг анион электростатик хүчээр таталцана (NaCl, MgO).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-900">🤝 Ковалентын холбоо (Металл биш + Металл биш)</div>
+            <p>Электроныг <b>дундаа эзэмшинэ</b>. Ижил атом бол <b>туйлгүй</b> (Cl₂, N₂), өөр бол <b>туйлтай</b> (HCl, H₂O).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-900">🌊 Металлын холбоо (Металл)</div>
+            <p>Эерэг ионуудын дунд <b>чөлөөт электронууд («электроны далай»)</b> чөлөөтэй эргэлдэнэ (Cu, Fe, Al).</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="text-xs font-extrabold text-cyan-300">🔬 Виртуал лаб 0: Цахилгаан сөрөг чанарын зөрүүгээр (Δχ) холбооны төрөл тогтоох</div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <select id="chi-a" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-bold">
+              <option value="0.9">Na (χ=0.9)</option><option value="2.1">H (χ=2.1)</option><option value="2.5">C (χ=2.5)</option><option value="3.0">N (χ=3.0)</option>
+            </select>
+            <span>+</span>
+            <select id="chi-b" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-bold">
+              <option value="3.0">Cl (χ=3.0)</option><option value="4.0">F (χ=4.0)</option><option value="3.5">O (χ=3.5)</option><option value="2.1">H (χ=2.1)</option>
+            </select>
+            <div id="chi-res" class="px-4 py-2 rounded-xl bg-slate-800 border border-cyan-500/40 font-extrabold text-cyan-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. ЛЬЮИС & КООРДИНАЦ -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">A. «Цэг-хэрээс» (Льюис) диаграмм ба Координацын (донор-акцепторын) холбоо</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-slate-900">• Холбооны ба Чөлөөт электрон хос</div>
+            <p>Жишээ нь H₂O-д хүчилтөрөгч 2 холбооны хос + 2 чөлөөт хостой. NH₃-д N нь 3 холбооны хос + 1 чөлөөт хостой. BF₃ (6e⁻) дутуу октет, SF₆ (12e⁻) өргөтгөсөн октет.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">🎁 Донор-акцепторын холбоо (→)</div>
+            <p>Хоёр электроныг <b>зөвхөн нэг атом (донор)</b> гаргаж, нөгөө хоосон орбиталтай атомд (акцептор) өгснөөр үүснэ. Жишээ: <b>NH₄⁺, H₃O⁺, CO, Al₂Cl₆, H₃N→BF₃</b>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. СИГМА, ПИ, ГИБРИДЖИЛТ -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">B. σ ба π холбоо, Гибриджилт (sp, sp², sp³) ба Холбооны энерги</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><b>Дан холбоо (C-C):</b> 1 σ (sp³, 109.5°, урт 0.154 нм).</div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><b>Давхар холбоо (C=C):</b> 1 σ + 1 π (sp², 120°, урт 0.134 нм, эргэлдэхгүй!).</div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><b>Гурвалсан холбоо (C≡C, N≡N):</b> 1 σ + 2 π (sp, 180°, хамгийн богино, хамгийн их энергитэй).</div>
+        </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="font-extrabold text-cyan-300">🔬 Виртуал лаб 1: Молекул сонгоод σ, π ба Гибриджилт харах</span>
+          <select id="sig-mol" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-bold">
+            <option value="ch4">Метан (CH₄)</option>
+            <option value="c2h4">Этен (C₂H₄)</option>
+            <option value="c2h2">Ацетилен (C₂H₂)</option>
+            <option value="co2">Нүүрсхүчлийн хий (CO₂)</option>
+            <option value="n2">Азот (N₂)</option>
+            <option value="c6h6">Бензол (C₆H₆)</option>
+          </select>
+          <div id="sig-out" class="px-4 py-2 rounded-xl bg-slate-800 border border-emerald-500/40 font-extrabold text-emerald-300"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. VSEPR -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">C. VSEPR Онол — Молекулын хэлбэр ба Холбооны өнцөг</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 font-bold text-amber-950">
+              ⚡ Алтан дүрэм: Түлхэлцэл <b>Чөлөөт-Чөлөөт &gt; Чөлөөт-Холбоо &gt; Холбоо-Холбоо</b> тул чөлөөт хос нэмэгдэхэд өнцөг 2.5°-аар шахагдана (109.5° → 107° → 104.5°)!
+            </div>
+            <select id="vsepr-sel" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+              <option value="co2">CO₂ — Шугаман (180°, 2 бүс + 0 чөлөөт)</option>
+              <option value="bf3">BF₃ — Гурвалжин хавтгай (120°, 3 + 0)</option>
+              <option value="ch4">CH₄ — Тетраэдр (109.5°, 4 + 0)</option>
+              <option value="nh3">NH₃ — Гурвалжин пирамид (107°, 3 + 1)</option>
+              <option value="h2o">H₂O — Өнцөгт (104.5°, 2 + 2)</option>
+              <option value="sf6">SF₆ — Октаэдр (90°, 6 + 0)</option>
+            </select>
+            <div id="vsepr-desc" class="p-3 rounded-xl bg-slate-100 font-semibold text-slate-800"></div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <canvas id="canvas-vsepr" width="280" height="190" class="mx-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. ДИПОЛЬ & ФИЗИК ШИНЖ -->
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">D. Молекулын туйлшрал (Диполь) ба Талст торын физик шинж</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">🧲 Диполь ба Тэгш хэм</div>
+            <p>Холбоо нь туйлтай байсан ч молекул <b>тэгш хэмтэй</b> бол (CO₂, BF₃, CCl₄, SF₆, транс-C₂H₂Cl₂) векторууд тэглэгдэж <b>туйлгүй</b> болно. Тэгш бус (H₂O, NH₃, CHCl₃, SO₂) бол <b>туйлтай</b>!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <div class="font-extrabold text-emerald-900">💎 4 Төрлийн талст торын шинж</div>
+            <p>• <b>Ионы:</b> өндөр хайлах цэг, хайлмал/уусмалд дамжуулна.<br>• <b>Молекулын:</b> нам хайлах цэг, дамжуулахгүй.<br>• <b>Атомын ковалент (Алмаз, SiO₂):</b> хэт өндөр цэг, хатуу.<br>• <b>Металлын:</b> хатуу ба хайлмалдаа гүйдэл дамжуулна.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 ЖИШЭЭ -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишээ ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Холбооны төрөл:</b> NaOH = ионы + ковалент; NH₄Cl = ионы + ковалент + координац.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Чөлөөт хос:</b> H₂O-д 2, NH₃-д 1, HCl-д 3, CO₂-т нийт 4 чөлөөт хос.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Донор-акцептор:</b> NH₄⁺, H₃O⁺, CO, Al₂Cl₆, H₃N→BF₃.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. σ ба π:</b> Дан=1σ; Давхар=1σ+1π; Гурвалсан=1σ+2π.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Гибриджилт:</b> C-C (sp³), C=C (sp²), C≡C (sp).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. VSEPR өнцөг:</b> CO₂ (180°), BF₃ (120°), CH₄ (109.5°), NH₃ (107°), H₂O (104.5°).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Шинэ хэлбэр:</b> XeF₄ (хавтгай дөрвөлжин 90°), PCl₅ (гурвалжин бипирамид), CO₃²⁻ (120°).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Туйлт чанар:</b> CO₂, BF₃, CCl₄ = туйлгүй; H₂O, NH₃, CHCl₃, SO₂ = туйлтай.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. Холбооны урт/энерги:</b> C≡C хамгийн богино ба хамгийн их энергитэй; N₂ (945 кЖ) маш идэвхгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Талст тор:</b> SiO₂ (атомын, 1700°C) vs CO₂ (молекул, -78°C); Графит чөлөөт e⁻-ээр гүйдэл дамжуулна.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2 -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Химийн холбоо — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (14 даалгавар = 30 оноо) + 2-р хэсэг Задгай (2×4 = 8 оноо) = <b>Нийт 38 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 16</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 140 сонгох/нөхөх + 20 задгай хувилбарын сан:</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 8 оноо (2.1 ба 2.2 тус бүр 4 нүд × 1 оноо • 10 хувилбартай)</h3>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3 -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Мэдлэгийн анализ ба Сурах бичгийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Авсан оноо ба итгэлтэй байдлын үнэлгээнд суурилсан зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 38</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдлын матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">📤 Багшид дүн ба анализ илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FULL_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Дараах бодисуудаас аль нь ИОНЫ холбоотой вэ?", "opts": ["CO₂", "NaCl", "H₂O", "Cu", "CH₄"], "ans": 1, "explain": "Идэвхтэй металл (Na) ба металл биш (Cl) хооронд электрон шилжих замаар NaCl ионы холбоо үүснэ."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Аль бодисын молекулд ТУЙЛГҮЙ ковалентын холбоо байдаг вэ?", "opts": ["HCl", "H₂O", "N₂", "NH₃", "KBr"], "ans": 2, "explain": "Ижил цахилгаан сөрөг чанартай 2 азотын атом (N≡N) туйлгүй ковалентын холбоо үүсгэнэ."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Аль бодис нь МЕТАЛЛЫН холбоогоор тогтох вэ?", "opts": ["Алмаз (C)", "Хүхэр (S₈)", "Хөнгөнцагаан (Al)", "Калийн хлорид (KCl)", "Метан (CH₄)"], "ans": 2, "explain": "Металлын ион ба чөлөөт электронуудын ('электроны далай') хоорондох таталцал нь Al-д оршино."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Дараах бодисуудаас аль нь ТУЙЛТАЙ ковалентын холбоотой вэ?", "opts": ["O₂", "MgO", "HCl", "Fe", "Cl₂"], "ans": 2, "explain": "Өөр өөр металл биш элементүүд (H ба Cl) электроныг тэгш бус татаж туйлтай ковалент холбоо үүсгэнэ."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Ионы болон ковалентын холбооны аль алиныг нь агуулсан нэгдэл аль нь вэ?", "opts": ["NaCl", "CH₄", "NaOH", "CO₂", "Mg"], "ans": 2, "explain": "NaOH-д Na⁺ ба OH⁻ хооронд ионы холбоо, харин OH⁻ дотор O-H ковалент холбоо байна."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "NH₄Cl (аммонийн хлорид) талст дотор ямар төрлийн химийн холбоонууд оршдог вэ?", "opts": ["Зөвхөн ионы", "Зөвхөн ковалентын", "Ионы, ковалентын ба донор-акцепторын", "Зөвхөн металлын", "Зөвхөн устөрөгчийн"], "ans": 2, "explain": "NH₄⁺ ба Cl⁻ хооронд ионы, N-H хооронд ковалент ба 1 донор-акцепторын холбоо бий."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Ионы нэгдлийн хайлах температур өндөр, хайлмал ба усан уусмал нь цахилгаан дамжуулдаг шалтгаан юу вэ?", "opts": ["Чөлөөт молекултай", "Эсрэг цэнэгтэй ионууд хүчтэй таталцаж, хайлах үед хөдөлгөөнт ион чөлөөлөгдөнө", "Пи холбоотой", "Масс нь бага", "Туйлгүй холбоотой"], "ans": 1, "explain": "Ионы талст оронт торонд электростатик хүч их, хайлмал/уусмалд ионууд чөлөөтэй шилжинэ."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Аль нэгдэлд ионы холбоо үүсэх магадлал ХАМГИЙН ИХ вэ?", "opts": ["C ба O", "N ба H", "K ба F", "S ба O", "P ба Cl"], "ans": 2, "explain": "Кали (металл, χ=0.8) ба Фтор (металл биш, χ=4.0) хооронд Δχ=3.2 тул цэвэр ионы холбоо үүснэ."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Металлууд яагаад давтагдах, сунах чанартай ба хатуу төлөвтөө цахилгаан дамжуулдаг вэ?", "opts": ["Молекул хоорондын хүч сул", "Чөлөөт электронууд тор дотор чөлөөтэй шилждэг", "Ионууд нь хөдөлгөөнгүй", "Ковалент холбоо чиглэлтэй", "Зөвхөн хийн төлөвт оршдог"], "ans": 1, "explain": "Металлын чөлөөт электроны үүл нь давтахад ионуудын гулсалтыг эвдэлгүй барьж, гүйдэл дамжуулна."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.3 / 11.3.1.1 (ГТ I)", "q": "Al₂O₃, NaF, BaSO₄, CCl₄ нэгдлүүдээс аль нь КОВАЛЕНТЫН холбоотой молекул нэгдэл вэ?", "opts": ["Al₂O₃", "NaF", "BaSO₄", "CCl₄", "Бүгд ионы"], "ans": 3, "explain": "C ба Cl хоёулаа металл биш тул CCl₄ ковалентын холбоотой молекул үүсгэнэ."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Усны (H₂O) молекулын Льюисийн бүтцэд хүчилтөрөгчийн атом дээр хэдэн ХОЛБООНЫ хос, хэдэн ЧӨЛӨӨТ электрон хос байдаг вэ?", "opts": ["2 холбооны, 1 чөлөөт", "2 холбооны, 2 чөлөөт", "3 холбооны, 1 чөлөөт", "4 холбооны, 0 чөлөөт", "1 холбооны, 3 чөлөөт"], "ans": 1, "explain": "O нь 6 валентын e⁻-той: 2-оор нь H-тэй 2 холбоо үүсгэж, 4 e⁻ буюу 2 чөлөөт хос үлдэнэ."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Аммиакийн (NH₃) молекул дахь азотын атом дээр хэдэн чөлөөт электрон хос байх вэ?", "opts": ["0", "1", "2", "3", "4"], "ans": 1, "explain": "N нь 5 валентын e⁻-той: 3-ыг H-тэй холбоход зарцуулж, 1 чөлөөт хос (2 e⁻) үлдэнэ."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Нүүрсхүчлийн хийн (CO₂) молекулд нийт хэдэн чөлөөт электрон хос байдаг вэ?", "opts": ["2", "4", "6", "8", "0"], "ans": 1, "explain": "O=C=O бүтцэд хоёр хүчилтөрөгч тус бүр 2 чөлөөт хостой → нийт 4 чөлөөт хос."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Азотын (N₂) молекулын Льюисийн бүтцэд хоёр атомын хооронд нийт хэдэн электрон дундаа эзэмшигдэх вэ?", "opts": ["2", "4", "6", "8", "10"], "ans": 2, "explain": "N≡N гурвалсан холбоонд 3 хос буюу 6 электрон дундын байна."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "CH₄ молекулд нүүрстөрөгчийн атом дээр хэдэн чөлөөт электрон хос байх вэ?", "opts": ["0", "1", "2", "3", "4"], "ans": 0, "explain": "C нь 4 валентын электроноо бүгдийг 4 H-тэй холбоход зарцуулах тул 0 чөлөөт хос."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "HCl молекулд хлорын атом дээр хэдэн чөлөөт электрон хос байдаг вэ?", "opts": ["1", "2", "3", "4", "0"], "ans": 2, "explain": "Cl (7 валент e⁻): 1 холбооны хос, 3 чөлөөт хос (6 e⁻)."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Аль молекулд төв атом нь ОКТЕТ (8 e⁻) дүрмээс ХЭТЭРСЭН (өргөтгөсөн октет) бүтэцтэй вэ?", "opts": ["CH₄", "NH₃", "SF₆", "H₂O", "CO₂"], "ans": 2, "explain": "SF₆-д хүхэр 6 холбоо буюу 12 электрон эргэн тойрондоо агуулдаг."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "Аль молекулд төв атом нь ОКТЕТ (8 e⁻) дүрмээс ДУТУУ (6 e⁻) бүтэцтэй вэ?", "opts": ["BF₃", "CH₄", "NH₃", "H₂O", "PCl₃"], "ans": 0, "explain": "Бор (B) нь 3 валентын электроноор 3 F-тэй холбогдож 6 e⁻-той үлддэг."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "O₂ молекулын Льюисийн бүтцэд хэдэн холбооны хос ба нийт хэдэн чөлөөт хос байдаг вэ?", "opts": ["1 холбооны, 6 чөлөөт", "2 холбооны, 4 чөлөөт", "3 холбооны, 2 чөлөөт", "2 холбооны, 2 чөлөөт", "1 холбооны, 4 чөлөөт"], "ans": 1, "explain": "O=O давхар холбоонд 2 холбооны хос, хоёр O тус бүр 2 чөлөөт хос = нийт 4 чөлөөт хос."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.1а,б (ГТ I)", "q": "HCN молекулын зөв бүтэц аль нь вэ?", "opts": ["H-C=N", "H-C≡N:", "H=C=N", "H-N≡C", "H-C-N"], "ans": 1, "explain": "H-C≡N: бүтцэд C нь 4 холбоотой, N дээр 1 чөлөөт хос байна."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "NH₄⁺ ион үүсэхэд NH₃ ба H⁺ хоёрын хооронд ямар холбоо үүсдэг вэ?", "opts": ["Ионы холбоо", "Координацын (донор-акцепторын) холбоо", "Металлын холбоо", "Ван-дер-Ваальсын хүч", "Пи холбоо"], "ans": 1, "explain": "NH₃-ийн N дээрх чөлөөт хос электроныг (донор) хоосон орбиталтай H⁺ (акцептор) руу өгч координацын холбоо үүсгэнэ."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "Донор-акцепторын холбоо үүсэхэд аль жижиг хэсэг нь ДОНОР болдог вэ?", "opts": ["Хоосон орбиталтай ион (ж.нь H⁺)", "Чөлөөт хос электронтой молекул/ион (ж.нь NH₃, H₂O)", "Металл катион", "Инертийн хий", "Хослоогүй электронтой радикал"], "ans": 1, "explain": "Чөлөөт электрон хосоо нийлүүлэгчийг донор, хоосон орбиталтай хүлээн авагчийг акцептор гэнэ."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "Дараах ион ба молекулуудаас аль нь донор-акцепторын холбоо АГУУЛАХГҮЙ вэ?", "opts": ["NH₄⁺", "H₃O⁺", "CO", "CH₄", "Al₂Cl₆"], "ans": 3, "explain": "CH₄-ийн бүх 4 C-H холбоо нь энгийн 1+1 электрон нийлүүлсэн ковалент холбоо."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "Гидроксонийн ион (H₃O⁺) үүсэхэд аль нь акцептор болох вэ?", "opts": ["H₂O", "H⁺", "OH⁻", "O²⁻", "H₂"], "ans": 1, "explain": "H⁺ ион хоосон 1s орбиталтай тул акцептор болно."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "Угаарын хий (C≡O) молекулд байх 3 холбооны хэд нь донор-акцепторын аргаар үүссэн бэ?", "opts": ["0", "1", "2", "3", "Бүгд ионы"], "ans": 1, "explain": "C ба O 2 энгийн ковалент холбоо үүсгээд, O нь чөлөөт хосоо C-д өгч 1 координацын холбоо үүсгэнэ."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "NH₃ + BF₃ → H₃N→BF₃ урвалд аль нь чөлөөт электрон хосоо өгөх (донор) үүрэгтэй вэ?", "opts": ["BF₃", "NH₃", "Аль нь ч биш", "Хоёулаа донор", "Фтор"], "ans": 1, "explain": "NH₃ нь N дээрээ чөлөөт хостой (донор), харин BF₃-ийн B нь хоосон p-орбиталтай (акцептор)."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "AlCl₃ димержиж Al₂Cl₆ үүсгэхэд хоёр гүүрэн хлорын атом ба Al хооронд ямар холбоо үүсдэг вэ?", "opts": ["Металлын холбоо", "Донор-акцепторын холбоо", "Ионы холбоо", "Устөрөгчийн холбоо", "Зөвхөн пи холбоо"], "ans": 1, "explain": "Cl атомын чөлөөт хос электрон нөгөө Al-ийн хоосон орбитал руу орж координацын холбоо үүсгэнэ."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "NH₄⁺ ион дахь 4 ширхэг N-H холбооны бат бөх чанар ба урт ямар байдаг вэ?", "opts": ["1 нь урт, 3 нь богино", "Бүх 4 холбоо яг тэнцүү урттай, тэнцүү бат бөхтэй", "Зөвхөн 2 нь тэнцүү", "Ионы холбооноос сул", "Бүгд пи холбоо"], "ans": 1, "explain": "Үүссэний дараа донор-акцепторын холбоо нь энгийн ковалентын холбооноос огт ялгагдахгүй болж 4 ижил N-H холбоо үүсгэнэ."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "[Cu(NH₃)₄]²⁺ комплекс ионд Cu²⁺ ба NH₃ хооронд ямар холбоо үүсдэг вэ?", "opts": ["Ионы", "Координацын (лиганд-металл)", "Устөрөгчийн", "Ван-дер-Ваальсын", "Металлын"], "ans": 1, "explain": "Лиганд (NH₃) нь донор, төв ион (Cu²⁺) нь акцептор болж координацын холбоо үүсгэнэ."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.1б (ГТ II)", "q": "BF₄⁻ ион үүсэхэд F⁻ ион ямар үүрэг гүйцэтгэх вэ? (BF₃ + F⁻ → BF₄⁻)", "opts": ["Акцептор", "Донор", "Катализатор", "Исэлдүүлэгч", "Ангижруулагч"], "ans": 1, "explain": "F⁻ нь чөлөөт электрон хосоо B-д өгдөг тул донор."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Этен (CH₂=CH₂) молекулд нийт хэдэн σ (сигма) ба хэдэн π (пи) холбоо байдаг вэ?", "opts": ["4 σ, 2 π", "5 σ, 1 π", "6 σ, 0 π", "4 σ, 1 π", "5 σ, 2 π"], "ans": 1, "explain": "4 C-H (σ) + 1 C-C (σ) + 1 C=C (π) = 5 σ, 1 π."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Ацетилен (HC≡CH) молекулд нийт хэдэн σ ба π холбоо байх вэ?", "opts": ["2 σ, 2 π", "3 σ, 2 π", "3 σ, 1 π", "4 σ, 2 π", "2 σ, 3 π"], "ans": 1, "explain": "2 C-H (σ) + 1 C-C (σ) + 2 π = 3 σ, 2 π."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "σ ба π холбоо хэрхэн үүсдэг вэ?", "opts": ["σ нь хажуугийн давхцлаар, π нь тэнхлэгийн дагуу", "σ нь атомын тэнхлэгийн дагуу шууд давхцлаар, π нь p-орбиталын хажуугийн давхцлаар", "Хоёулаа зөвхөн s-орбиталаас", "π холбоо дан холбоонд үүсдэг", "σ холбоо π-ээс сул"], "ans": 1, "explain": "σ нь тэнхлэг дагуу бат бөх давхцал, π нь хажуугийн давхцлаар үүсэх сул холбоо."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "CO₂ (O=C=O) молекулд нийт хэдэн σ ба π холбоо байдаг вэ?", "opts": ["2 σ, 2 π", "2 σ, 1 π", "4 σ, 0 π", "1 σ, 2 π", "3 σ, 1 π"], "ans": 0, "explain": "Давхар холбоо бүр 1 σ + 1 π тул нийт 2 σ, 2 π."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Бензолын (C₆H₆) молекулд нийт хэдэн σ ба хэдэн π холбоо (эсвэл делокализацитай π) байдаг вэ?", "opts": ["6 σ, 3 π", "12 σ, 3 π", "12 σ, 6 π", "6 σ, 6 π", "9 σ, 3 π"], "ans": 1, "explain": "6 C-C (σ) + 6 C-H (σ) = 12 σ, мөн 3 π холбоотой."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "HCN (H-C≡N) молекулд хэдэн σ ба π холбоо байх вэ?", "opts": ["2 σ, 2 π", "3 σ, 1 π", "2 σ, 1 π", "1 σ, 3 π", "4 σ, 0 π"], "ans": 0, "explain": "H-C (1 σ), C≡N (1 σ + 2 π) → нийт 2 σ, 2 π."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "N₂ (N≡N) молекулд ямар холбоонууд оршдог вэ?", "opts": ["3 σ", "1 σ, 2 π", "2 σ, 1 π", "3 π", "1 σ, 1 π"], "ans": 1, "explain": "Гурвалсан холбоо нь 1 σ ба 2 π холбооноос тогтоно."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Пропин (CH₃-C≡CH) молекулд нийт хэдэн σ ба π холбоо байх вэ?", "opts": ["6 σ, 2 π", "5 σ, 2 π", "6 σ, 1 π", "7 σ, 2 π", "4 σ, 2 π"], "ans": 0, "explain": "4 C-H (σ) + 2 C-C (σ) = 6 σ; гурвалсан холбоонд 2 π."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Аль төрлийн холбоо нь эргэлдэж (чөлөөтэй эргэх) ЧАДДАГГҮЙ учраас цис-транс изомер үүсгэдэг вэ?", "opts": ["σ холбоо", "π холбоо (давхар холбоо)", "Ионы холбоо", "Металлын холбоо", "Устөрөгчийн холбоо"], "ans": 1, "explain": "π холбоо хажуугаараа давхацдаг тул тэнхлэгээ эргэхэд тасарна — тиймээс эргэлт хоригдоно."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1г (ГТ II)", "q": "Пропан (C₃H₈) молекулд нийт хэдэн σ холбоо байдаг вэ?", "opts": ["8 σ", "10 σ", "11 σ", "9 σ", "12 σ"], "ans": 1, "explain": "2 C-C + 8 C-H = 10 σ холбоо (0 π)."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Метан (CH₄) дахь нүүрстөрөгчийн атомын гибриджилт аль нь вэ?", "opts": ["sp", "sp²", "sp³", "sp³d", "Гибрид биш"], "ans": 2, "explain": "4 дан σ холбоотой тул sp³ гибриджилт."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Этен (CH₂=CH₂) ба Бензол (C₆H₆) дахь нүүрстөрөгчийн гибриджилт аль нь вэ?", "opts": ["sp", "sp²", "sp³", "sp² ба sp³", "sp ба sp²"], "ans": 1, "explain": "3 σ холбоо + 1 π холбоотой тул sp² гибриджилт."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Ацетилен (HC≡CH) ба CO₂ дахь нүүрстөрөгчийн гибриджилт аль нь вэ?", "opts": ["sp", "sp²", "sp³", "sp³d", "sp² ба sp³"], "ans": 0, "explain": "2 σ холбоо + 2 π холбоотой тул шугаман sp гибриджилт."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "C-C, C=C, C≡C холбооны УРТ болон ЭНЕРГИЙГ зөв харьцуулсан мөр аль нь вэ?", "opts": ["C≡C хамгийн урт, хамгийн сул", "C≡C хамгийн богино, хамгийн их энергитэй", "Бүгд ижил урттай", "C-C хамгийн богино", "C=C хамгийн их энергитэй"], "ans": 1, "explain": "Холбооны эрэмбэ ихсэхэд урт богиносож, таслах энерги өснө (C≡C > C=C > C-C)."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Азотын хий (N₂) өрөөний температурт яагаад химийн урвалд маш идэвхгүй байдаг вэ?", "opts": ["Атом масс бага", "N≡N гурвалсан холбооны энерги маш өндөр (945 кЖ/моль) ба туйлгүй", "Ионы холбоотой", "Усанд сайн уусдаг", "Чөлөөт хос байхгүй"], "ans": 1, "explain": "Гурвалсан холбооны өндөр энерги ба туйлгүй шинж нь идэвхгүй болгодог."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Этанол (CH₃-CH₂-OH) молекулын нүүрстөрөгч ба хүчилтөрөгчийн атомууд ямар гибриджилттэй вэ?", "opts": ["Бүгд sp²", "Бүгд sp³", "sp ба sp²", "sp² ба sp³", "Зөвхөн sp"], "ans": 1, "explain": "Бүх атомууд зөвхөн дан холбоотой (O дээр 2 холбоо + 2 чөлөөт хос = 4) тул бүгд sp³."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "sp² гибрид орбитал дахь s-шинжийн эзлэх хувь хэд вэ?", "opts": ["25%", "33.3%", "50%", "66.7%", "75%"], "ans": 1, "explain": "1 s + 2 p = 3 орбитал тул s нь 1/3 = 33.3%."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "C-Cl, C-Br, C-I холбооноос аль нь ХАМГИЙН ХЯЛБАР тасрах (урт ба сул) бөгөөд галогеналкан урвалд хурдан орох вэ?", "opts": ["C-Cl", "C-Br", "C-I", "Бүгд ижил", "C-F"], "ans": 2, "explain": "Иодын атом хамгийн том радиустай тул C-I холбоо хамгийн урт бөгөөд сул (бага энергитэй)."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "C-H ба C-F холбооны аль нь илүү бат бөх (энерги ихтэй) вэ?", "opts": ["C-H", "C-F (туйлшрал ба жижиг радиусаас болж маш бат бөх)", "Ижил", "C-F огт тогтворгүй", "Зөвхөн шингэнд бат бөх"], "ans": 1, "explain": "F жижиг радиустай, цахилгаан сөрөг чанар их тул C-F маш бат бөх."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Пропен (CH₃-CH=CH₂) молекулд хэдэн ширхэг sp² ба sp³ гибридтэй C атом байгаа вэ?", "opts": ["1 sp², 2 sp³", "2 sp², 1 sp³", "3 sp²", "3 sp³", "2 sp, 1 sp³"], "ans": 1, "explain": "CH₃ нь sp³ (1 ш), харин CH=CH₂-ийн 2 C нь sp² (2 ш)."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "Зурагт үзүүлсэн усны (H₂O) молекулын орон зайн хэлбэр ба H-O-H холбооны өнцөг (θ) хэд вэ?", "opts": ["Шугаман, 180°", "Өнцөгт (шугаман биш), 104.5°", "Гурвалжин хавтгай, 120°", "Тетраэдр, 109.5°", "Гурвалжин пирамид, 107°"], "ans": 1, "explain": "O дээр 2 холбооны хос + 2 чөлөөт хос бий. Чөлөөт хосын түлхэлцэл хүчтэй тул 109.5°-аас 104.5° болж шахагдана.", "svg": "<svg viewBox=\"0 0 320 110\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><circle cx=\"160\" cy=\"40\" r=\"14\" fill=\"#ef4444\"/><text x=\"160\" y=\"44\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">O</text><circle cx=\"110\" cy=\"82\" r=\"10\" fill=\"#38bdf8\"/><text x=\"110\" y=\"86\" fill=\"#0f172a\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">H</text><circle cx=\"210\" cy=\"82\" r=\"10\" fill=\"#38bdf8\"/><text x=\"210\" y=\"86\" fill=\"#0f172a\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">H</text><line x1=\"149\" y1=\"50\" x2=\"118\" y2=\"75\" stroke=\"#cbd5e1\" stroke-width=\"2.5\"/><line x1=\"171\" y1=\"50\" x2=\"202\" y2=\"75\" stroke=\"#cbd5e1\" stroke-width=\"2.5\"/><text x=\"160\" y=\"95\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\">θ = ?</text></svg>"}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "Яагаад NH₃-ийн холбооны өнцөг (107°) CH₄-ийнхээс (109.5°) бага байдаг вэ?", "opts": ["Азот жижиг", "Чөлөөт хос – холбооны хосын түлхэлцэл нь холбооны хос – холбооны хосын түлхэлцлээс ИХ", "NH₃ нь шугаман", "CH₄-д чөлөөт хос бий", "H атом том"], "ans": 1, "explain": "Түлхэлцлийн эрэмбэ: Чөлөөт-Чөлөөт > Чөлөөт-Холбоо > Холбоо-Холбоо."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "BF₃ (борын трифторид) молекулын хэлбэр ба F-B-F холбооны өнцөг хэд вэ?", "opts": ["Гурвалжин пирамид, 107°", "Гурвалжин хавтгай (тригонал), 120°", "Тетраэдр, 109.5°", "Шугаман, 180°", "Өнцөгт, 104.5°"], "ans": 1, "explain": "B дээр 3 холбооны хос, 0 чөлөөт хос тул гурвалжин хавтгай (120°)."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "CO₂ ба BeCl₂ молекулуудын хэлбэр ба холбооны өнцөг хэд вэ?", "opts": ["Өнцөгт, 104.5°", "Шугаман, 180°", "Гурвалжин хавтгай, 120°", "Тетраэдр, 109.5°", "Октаэдр, 90°"], "ans": 1, "explain": "Төв атом дээр 2 электроны бүс, 0 чөлөөт хос тул шугаман 180°."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "SF₆ (хүхрийн гексафторид) молекулын орон зайн хэлбэр ба өнцөг хэд вэ?", "opts": ["Тетраэдр, 109.5°", "Октаэдр, 90°", "Гурвалжин бипирамид, 90°/120°", "Хавтгай дөрвөлжин, 90°", "Пирамид, 107°"], "ans": 1, "explain": "6 холбооны хос, 0 чөлөөт хос → Октаэдр (90°)."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "NH₄⁺ (аммонийн ион) ба CH₄ молекулын хэлбэр ба өнцөг хэд вэ?", "opts": ["Пирамид, 107°", "Тетраэдр, 109.5°", "Шугаман, 180°", "Хавтгай дөрвөлжин, 90°", "Гурвалжин хавтгай, 120°"], "ans": 1, "explain": "Хоёулаа 4 холбооны хос, 0 чөлөөт хос тул тетраэдр (109.5°)."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "SO₂ молекулын орон зайн хэлбэр ба өнцөг ойролцоогоор хэд вэ?", "opts": ["Шугаман, 180°", "Өнцөгт, ~119° (3 бүс: 2 холбоо + 1 чөлөөт хос)", "Тетраэдр, 109.5°", "Октаэдр, 90°", "Пирамид, 107°"], "ans": 1, "explain": "S дээр 2 давхар холбоо + 1 чөлөөт хос (нийт 3 бүс) тул 120°-аас бага зэрэг шахагдсан өнцөгт (~119°)."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "PCl₅ (хий төлөвт) молекулын орон зайн хэлбэр ба өнцгүүд хэд вэ?", "opts": ["Октаэдр, 90°", "Гурвалжин бипирамид, 90° ба 120°", "Тетраэдр, 109.5°", "Хавтгай, 120°", "Шугаман, 180°"], "ans": 1, "explain": "5 холбооны хос, 0 чөлөөт хос → гурвалжин бипирамид (90° ба 120°)."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "H₂O, NH₃, CH₄ молекулуудыг холбооны өнцөг ИХСЭХ дарааллаар байрлуулна уу.", "opts": ["CH₄ < NH₃ < H₂O", "H₂O < NH₃ < CH₄", "NH₃ < H₂O < CH₄", "CH₄ < H₂O < NH₃", "Бүгд 109.5°"], "ans": 1, "explain": "104.5° (H₂O) < 107° (NH₃) < 109.5° (CH₄)."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.1в* (ГТ III)", "q": "PH₃ молекулын хэлбэр ба өнцөг аль молекултай төстэй вэ?", "opts": ["BF₃", "NH₃ (гурвалжин пирамид)", "CH₄", "CO₂", "SF₆"], "ans": 1, "explain": "P нь N-тэй нэг бүлэгт байдаг тул 3 холбоо + 1 чөлөөт хос = гурвалжин пирамид."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "XeF₄ молекулд ксенон (8 валент e⁻) 4 F-тэй холбогдож 2 чөлөөт хос үлдэнэ (нийт 6 электрон хос). XeF₄ ямар хэлбэртэй вэ?", "opts": ["Тетраэдр", "Хавтгай дөрвөлжин (90°)", "Пирамид", "Шугаман", "Октаэдр"], "ans": 1, "explain": "6 хосноос 2 чөлөөт хос нь эсрэг талд байрлаж 4 холбоо нь хавтгай дөрвөлжин (90°) үүсгэнэ."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "CO₃²⁻ (карбонат ион)-ийн нүүрстөрөгчийн атом дээр чөлөөт хос байхгүй, 3 холбооны бүстэй. Ионы хэлбэр ба өнцөг хэд вэ?", "opts": ["Пирамид, 107°", "Гурвалжин хавтгай, 120°", "Тетраэдр, 109.5°", "Шугаман, 180°", "Өнцөгт, 104.5°"], "ans": 1, "explain": "3 электроны бүс, 0 чөлөөт хос → гурвалжин хавтгай (120°)."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "NO₃⁻ (нитрат ион) нь ямар орон зайн хэлбэртэй вэ?", "opts": ["Шугаман", "Гурвалжин хавтгай (120°)", "Тетраэдр", "Пирамид", "Өнцөгт"], "ans": 1, "explain": "N дээр 3 холбооны бүс, 0 чөлөөт хос → гурвалжин хавтгай."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "NO₂⁺ (нитронийн ион, CO₂-тай изоэлектронт) ямар хэлбэр ба өнцөгтэй вэ?", "opts": ["Өнцөгт, 104.5°", "Шугаман, 180°", "Гурвалжин хавтгай, 120°", "Тетраэдр, 109.5°", "Пирамид, 107°"], "ans": 1, "explain": "O=N⁺=O буюу 2 бүс, 0 чөлөөт хос → шугаман 180°."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "ClF₃ (Cl: 7 валент e⁻ → 3 холбоо + 2 чөлөөт хос = 5 бүс) ямар хэлбэртэй вэ?", "opts": ["Гурвалжин хавтгай", "Т-хэлбэртэй (~90°)", "Тетраэдр", "Пирамид", "Шугаман"], "ans": 1, "explain": "5 электроны бүсээс 2 чөлөөт хос экватор дээр орж Т-хэлбэр үүсгэнэ."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "SO₄²⁻ ба ClO₄⁻ ионууд ямар орон зайн хэлбэртэй вэ?", "opts": ["Хавтгай дөрвөлжин", "Тетраэдр (109.5°)", "Гурвалжин хавтгай", "Октаэдр", "Пирамид"], "ans": 1, "explain": "Төв атом 4 холбооны бүстэй, 0 чөлөөт хос → Тетраэдр."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "H₂S ба PH₃-ийн холбооны өнцгийг (~92° ба ~93°) NH₃ ба H₂O-той харьцуулахад яагаад бага вэ?", "opts": ["3p орбиталын давхцал ба том төв атомтай тул чөлөөт хос илүү зай эзэлнэ", "Ионы холбоотой", "Масс бага", "Шугаман бүтэцтэй", "Чөлөөт хосгүй"], "ans": 0, "explain": "3-р үеийн элементүүдэд гибриджилт сул ба том радиустай тул өнцөг 90°-д ойртдог."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "CH₃⁺ карбокатион ямар хэлбэр ба өнцөгтэй вэ?", "opts": ["Тетраэдр, 109.5°", "Гурвалжин хавтгай, 120° (sp²)", "Пирамид, 107°", "Шугаман, 180°", "Өнцөгт, 104.5°"], "ans": 1, "explain": "3 холбооны хос, 0 чөлөөт хос → sp² гурвалжин хавтгай (120°)."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "CH₃⁻ карбанион (C дээр 3 холбоо + 1 чөлөөт хос) ямар хэлбэр ба өнцөгтэй вэ?", "opts": ["Гурвалжин хавтгай, 120°", "Гурвалжин пирамид (~107°, NH₃ шиг)", "Шугаман, 180°", "Тетраэдр, 109.5°", "Октаэдр, 90°"], "ans": 1, "explain": "3 холбоо + 1 чөлөөт хос → гурвалжин пирамид."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1д* (ГТ IV)", "q": "ICl₄⁻ ион (I дээр 4 холбоо + 2 чөлөөт хос = 6 бүс) ямар хэлбэртэй вэ?", "opts": ["Тетраэдр", "Хавтгай дөрвөлжин (90°)", "Пирамид", "Гурвалжин хавтгай", "Шугаман"], "ans": 1, "explain": "XeF₄-тэй ижил 4 холбоо + 2 чөлөөт хос → Хавтгай дөрвөлжин."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "CO₂ молекулд C=O холбоо туйлтай боловч МОЛЕКУЛ БҮХЭЛДЭЭ яагаад ТУЙЛГҮЙ вэ?", "opts": ["Хүчилтөрөгч туйлгүй", "Шугаман (180°) тэгш хэмтэй тул хоёр диполь харилцан тэглэгдэнэ", "Ионы холбоотой", "Чөлөөт хос байдаг", "Пи холбоогүй"], "ans": 1, "explain": "O←C→O вектор диполиуд 180° эсрэг чиглэж нийлбэр диполь = 0 болно."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Дараах молекулуудаас аль нь ТУЙЛТАЙ молекул вэ?", "opts": ["CO₂", "BF₃", "CCl₄", "NH₃", "CH₄"], "ans": 3, "explain": "CO₂, BF₃, CCl₄, CH₄ нь тэгш хэмтэй тул туйлгүй; харин NH₃ нь пирамид хэлбэртэй тул диполиуд тэглэгдэхгүй (туйлтай)."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "CCl₄ ба CHCl₃ молекулуудын туйлт чанарыг зөв харьцуулна уу.", "opts": ["Хоёулаа туйлтай", "CCl₄ тэгш хэмтэй тул туйлгүй; CHCl₃ тэгш бус хэмтэй тул туйлтай", "Хоёулаа туйлгүй", "CCl₄ туйлтай; CHCl₃ туйлгүй", "Хоёулаа ионы"], "ans": 1, "explain": "CCl₄-д 4 ижил C-Cl вектор тэглэгдэнэ; CHCl₃-д 1 H ба 3 Cl тул тэгш бус (туйлтай)."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Аль эгнээ нь ЗӨВХӨН ТУЙЛГҮЙ молекулуудаас бүтсэн бэ?", "opts": ["H₂O, NH₃, HCl", "CO₂, BF₃, CH₄, SF₆", "CHCl₃, SO₂, H₂O", "HF, CO, NH₃", "CH₃Cl, CO₂, H₂O"], "ans": 1, "explain": "CO₂ (шугаман), BF₃ (гурвалжин хавтгай), CH₄ (тетраэдр), SF₆ (октаэдр) бүгд тэгш хэмтэй туйлгүй."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Усны (H₂O) урсгалын хажууд цэнэглэсэн хуванцар саваа барихад ус саваа руу хазайдаг. Яагаад?", "opts": ["Ус металл агуулдаг", "H₂O нь өнцөгт бүтэцтэй байнгын диполь (туйлтай) молекул", "Ус ионы талст", "Ус туйлгүй", "Ван-дер-Ваальсын хүч"], "ans": 1, "explain": "Өнцөгт бүтэцтэй туйлтай H₂O молекулууд цахилгаан оронд эргэж татагдана."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Циклогексан (туйлгүй) болон ус (туйлтай) хоорондоо холилддоггүй. Учир нь:", "opts": ["Ижил төстэй нь ижил төстэйдээ уусдаг", "Ус хөлддөг", "Циклогексан ионы нэгдэл", "Ус туйлгүй", "Молийн масс ижил"], "ans": 0, "explain": "Туйлтай уусгагч туйлтай/ионы бодисыг, туйлгүй уусгагч туйлгүй бодисыг уусгана."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Хамгийн их туйлширсан ковалент холбоо аль нь вэ? (χ: H=2.1, C=2.5, N=3.0, O=3.5, F=4.0)", "opts": ["C-H", "N-H", "O-H", "H-F", "C-F"], "ans": 3, "explain": "Δχ(H-F) = 4.0 - 2.1 = 1.9 (хамгийн их)."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Цис-1,2-дихлорэтен ба Транс-1,2-дихлорэтений аль нь туйлтай вэ?", "opts": ["Хоёулаа туйлгүй", "Цис-изомер туйлтай, транс-изомер тэгш хэмтэй тул туйлгүй", "Транс нь туйлтай", "Хоёулаа адилхан туйлтай", "Аль нь ч биш"], "ans": 1, "explain": "Цис хэлбэрт хоёр Cl нэг талд байрлаж нийлбэр диполь ≠ 0; транс дээр эсрэг талд тэглэгдэнэ."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "SO₂ ба CO₂ хоёрын аль нь туйлтай молекул вэ?", "opts": ["CO₂", "SO₂ (өнцөгт тул туйлтай)", "Хоёулаа туйлгүй", "Хоёулаа туйлтай", "Хоёулаа ионы"], "ans": 1, "explain": "SO₂ нь ~119° өнцөгт тул диполь тэглэгдэхгүй."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.3.1е* (ГТ III)", "q": "Төв атом дээрээ ЧӨЛӨӨТ ЭЛЕКТРОН ХОС байх нь ихэвчлэн молекулыг ямар болгодог вэ?", "opts": ["Шугаман ба туйлгүй", "Тэгш бус хэмтэй ба туйлтай (ж.нь NH₃, H₂O)", "Октаэдр", "Металл", "Инертийн"], "ans": 1, "explain": "Чөлөөт хос (жишээ нь NH₃, H₂O, SO₂) нь хэлбэрийг гажуудуулж диполь момент үүсгэнэ."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн W, X, Y, Z бодисуудаас аль нь ИОНЫ талст оронт тортой вэ?", "opts": ["W", "X", "Y", "Z", "Аль нь ч биш"], "ans": 0, "explain": "W нь хайлах цэг өндөр (801°C), хатуудаа дамжуулахгүй боловч хайлмалд ионууд чөлөөлөгдөн гүйдэл дамжуулдаг → Ионы тор.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">Бодис</th><th class=\"p-1.5 border\">Хайлах цэг (°C)</th><th class=\"p-1.5 border\">Хатуу үед гүйдэл</th><th class=\"p-1.5 border\">Хайлмал үед гүйдэл</th></tr></thead><tbody><tr><td class=\"p-1.5 border font-bold\">W</td><td class=\"p-1.5 border\">801</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">X</td><td class=\"p-1.5 border\">-78</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr><tr><td class=\"p-1.5 border font-bold\">Y</td><td class=\"p-1.5 border\">1085</td><td class=\"p-1.5 border\">Тийм</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">Z</td><td class=\"p-1.5 border\">3550</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr></tbody></table>"}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн бодисуудаас аль нь МЕТАЛЛЫН холбоотой вэ?", "opts": ["W", "X", "Y", "Z", "W ба Z"], "ans": 2, "explain": "Y нь хатуу болон хайлмал төлөвт аль алинд нь цахилгаан дамжуулдаг → Металл.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">Бодис</th><th class=\"p-1.5 border\">Хайлах цэг (°C)</th><th class=\"p-1.5 border\">Хатуу үед гүйдэл</th><th class=\"p-1.5 border\">Хайлмал үед гүйдэл</th></tr></thead><tbody><tr><td class=\"p-1.5 border font-bold\">W</td><td class=\"p-1.5 border\">801</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">X</td><td class=\"p-1.5 border\">-78</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr><tr><td class=\"p-1.5 border font-bold\">Y</td><td class=\"p-1.5 border\">1085</td><td class=\"p-1.5 border\">Тийм</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">Z</td><td class=\"p-1.5 border\">3550</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr></tbody></table>"}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн бодисуудаас аль нь МОЛЕКУЛЫН бүтэцтэй (жишээ нь CO₂ эсвэл I₂) вэ?", "opts": ["W", "X", "Y", "Z", "Y ба Z"], "ans": 1, "explain": "X нь хайлах цэг маш бага (-78°C), огт гүйдэл дамжуулахгүй → Молекулын бүтэц.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">Бодис</th><th class=\"p-1.5 border\">Хайлах цэг (°C)</th><th class=\"p-1.5 border\">Хатуу үед гүйдэл</th><th class=\"p-1.5 border\">Хайлмал үед гүйдэл</th></tr></thead><tbody><tr><td class=\"p-1.5 border font-bold\">W</td><td class=\"p-1.5 border\">801</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">X</td><td class=\"p-1.5 border\">-78</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr><tr><td class=\"p-1.5 border font-bold\">Y</td><td class=\"p-1.5 border\">1085</td><td class=\"p-1.5 border\">Тийм</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">Z</td><td class=\"p-1.5 border\">3550</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr></tbody></table>"}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн Z бодис (3550°C, гүйдэл дамжуулахгүй) ямар бүтэцтэй байх боломжтой вэ?", "opts": ["Ионы (NaCl)", "Атомын ковалент тор (Алмаз, SiO₂)", "Металл (Cu)", "Молекулын (H₂O)", "Инертийн хий"], "ans": 1, "explain": "Хэт өндөр хайлах цэгтэй, чөлөөт цэнэггүй → Атомын ковалент талст тор (алмаз).", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">Бодис</th><th class=\"p-1.5 border\">Хайлах цэг (°C)</th><th class=\"p-1.5 border\">Хатуу үед гүйдэл</th><th class=\"p-1.5 border\">Хайлмал үед гүйдэл</th></tr></thead><tbody><tr><td class=\"p-1.5 border font-bold\">W</td><td class=\"p-1.5 border\">801</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">X</td><td class=\"p-1.5 border\">-78</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr><tr><td class=\"p-1.5 border font-bold\">Y</td><td class=\"p-1.5 border\">1085</td><td class=\"p-1.5 border\">Тийм</td><td class=\"p-1.5 border\">Тийм</td></tr><tr><td class=\"p-1.5 border font-bold\">Z</td><td class=\"p-1.5 border\">3550</td><td class=\"p-1.5 border\">Үгүй</td><td class=\"p-1.5 border\">Үгүй</td></tr></tbody></table>"}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Бал чулуу (графит) нь атомын ковалент тортой хэрнээ яагаад цахилгаан дамжуулдаг вэ?", "opts": ["Ионы холбоотой", "Давхарга бүрийн sp² нүүрстөрөгчид 1 чөлөөт (делокализацитай) π-электрон давхаргаар шилжинэ", "Ус агуулдаг", "Металл хольцтой", "Тетраэдр бүтэцтэй"], "ans": 1, "explain": "Графитын давхарга дундуур чөлөөт электрон гүйх тул гүйдэл дамжуулна (алмаз дамжуулахгүй)."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Цахиурын диоксид (SiO₂) ба Нүүрсхүчлийн хий (CO₂) нь ижил IV бүлгийн оксид хэрнээ яагаад SiO₂ хайлах цэг 1700°C, CO₂ -78°C байдаг вэ?", "opts": ["SiO₂ нь аварга атомын ковалент тор, CO₂ нь сул молекулын бүтэцтэй", "SiO₂ ионы нэгдэл", "CO₂ металлын холбоотой", "SiO₂ хөнгөн", "CO₂ устөрөгчийн холбоотой"], "ans": 0, "explain": "SiO₂-т хүчтэй ковалент холбооны тасралтгүй тор, CO₂-т сул Ван-дер-Ваальсын хүч үйлчилнэ."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Керамик материалд MgO, Al₂O₃, SiO₂ яагаад өргөн хэрэглэгддэг вэ? (11.4.3б*)", "opts": ["Хямд ба зөөлөн", "Өндөр хайлах цэгтэй, хатуу, дулаан ба цахилгаан тусгаарлагч", "Усанд амархан уусдаг", "Хурдан ууршдаг", "Цахилгаан сайн дамжуулдаг"], "ans": 1, "explain": "Хүчтэй ионы болон атомын ковалент торын улмаас галд тэсвэртэй, тусгаарлагч шинжтэй."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Иод (I₂) ба Натрийн иодид (NaI) хоёрыг хайлах цэг ба уусах чанараар нь харьцуул.", "opts": ["I₂ хайлах цэг өндөр", "NaI өндөр хайлах цэгтэй, усанд сайн уусна; I₂ бага хайлах цэгтэй, усанд муу уусна", "Хоёулаа ижил", "NaI хий", "I₂ хайлмалаараа гүйдэл дамжуулна"], "ans": 1, "explain": "NaI ионы тор, I₂ туйлгүй молекул."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Усанд уусах үед гүйдэл дамжуулдаг боловч цэвэр шингэн төлөвтөө дамжуулдаггүй ковалент молекул аль нь вэ?", "opts": ["HCl (уусгахад H⁺ + Cl⁻ ион үүсгэнэ)", "CH₄", "NaCl", "Cu", "SiO₂"], "ans": 0, "explain": "HCl хий нь ковалент боловч усанд уусаж H₃O⁺ ба Cl⁻ ион үүсгэн цахилгаан дамжуулна."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.3.1.2 (ГТ IV)", "q": "Алмаз болон цахиур (Si) яагаад маш хатуу байдаг вэ?", "opts": ["Ионы таталцал", "Бүх атомууд 4 чиглэлд бат бөх ковалентын σ холбоогоор 3D тор үүсгэдэг", "Устөрөгчийн холбоо", "Металлын холбоо", "Чөлөөт электрон"], "ans": 1, "explain": "Тетраэдр sp³ 3D ковалент тор нь маш бат бөх."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Атом электрон татах чадварыг илэрхийлдэг хэмжигдэхүүн аль нь вэ?", "opts": ["Атом масс", "Цахилгаан сөрөг чанар (χ)", "Молийн эзэлхүүн", "Нягт", "Хайлах цэг"], "ans": 1, "explain": "Химийн холбоо үүсгэхдээ дундын электроныг өөр рүүгээ татах чадварыг цахилгаан сөрөг чанар гэнэ."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Дараах элементүүдээс цахилгаан сөрөг чанар нь ХАМГИЙН ИХ элемент аль нь вэ?", "opts": ["O", "Cl", "N", "F", "Br"], "ans": 3, "explain": "Фтор (F = 4.0) үелэх хүснэгтийн хамгийн их цахилгаан сөрөг чанартай элемент."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Үелэх хүснэгтийн үеийн дагуу зүүнээс баруун тийш цахилгаан сөрөг чанар хэрхэн өөрчлөгдөх вэ?", "opts": ["Буурна", "Өснө", "Өөрчлөгдөхгүй", "Тэг болно", "Эхлээд өсөөд буурна"], "ans": 1, "explain": "Атомын радиус багасаж, цөмийн цэнэг өсөх тул электрон татах чадвар нэмэгдэнэ."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Хоёр атомын цахилгаан сөрөг чанарын зөрүү Δχ > 1.7–2.0 үед ямар холбоо давамгайлах вэ?", "opts": ["Туйлгүй ковалент", "Ионы холбоо", "Металлын холбоо", "Устөрөгчийн холбоо", "Пи холбоо"], "ans": 1, "explain": "Δχ их үед электрон бүрэн шилжиж ионы холбоо үүснэ."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "H-Cl холбоонд аль атом дээр хэсэгчилсэн сөрөг цэнэг (δ⁻) үүсэх вэ?", "opts": ["H дээр", "Cl дээр (χ_Cl > χ_H)", "Аль дээр нь ч биш", "Хоёулан дээр нь δ⁺", "Зөвхөн усанд"], "ans": 1, "explain": "Хлор илүү цахилгаан сөрөг (3.0 > 2.1) тул электрон үүлийг татаж δ⁻ болно."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Δχ = 0 байх үед ямар холбоо үүсдэг вэ?", "opts": ["Ионы", "Туйлгүй ковалент (ж.нь Cl-Cl)", "Туйлтай ковалент", "Координацын", "Металлын"], "ans": 1, "explain": "Электрон хос яг тэнцүү хуваарилагдана."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "C-O, N-O, O-F, F-F холбоонуудаас аль нь ХАМГИЙН ИХ туйлширсан бэ? (C=2.5, N=3.0, O=3.5, F=4.0)", "opts": ["F-F", "O-F", "N-O", "C-O", "Бүгд ижил"], "ans": 3, "explain": "Δχ(C-O) = 3.5-2.5 = 1.0 хамгийн их."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Бүлгийн дагуу дээрээс доошлоход (F → Cl → Br → I) цахилгаан сөрөг чанар яах вэ?", "opts": ["Өснө", "Буурна", "Ижил байна", "Хоёр дахин өснө", "Тэг болно"], "ans": 1, "explain": "Радиус томрох тул гадаад электроныг татах хүч буурна."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Дараах ион ба холбооноос аль нь хамгийн их ИОНЫ шинжтэй (Δχ их) вэ?", "opts": ["LiI", "NaCl", "CsF", "MgO", "AlCl₃"], "ans": 2, "explain": "Cs (0.7) ба F (4.0) хооронд Δχ = 3.3 хамгийн их."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.3.1е* (ГТ II)", "q": "Аммиак (NH₃) ба Ус (H₂O)-ын аль холбоо нь илүү туйлтай вэ? (H=2.1, N=3.0, O=3.5)", "opts": ["N-H", "O-H (Δχ = 1.4 > 0.9)", "Яг ижил", "Хоёулаа туйлгүй", "N-H илүү"], "ans": 1, "explain": "Δχ(O-H)=1.4 > Δχ(N-H)=0.9."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "CO₂ (O=C=O) молекулд нийт хэдэн КОВАЛЕНТ ХОЛБОО (хос электрон) байгаа вэ?", "opts": ["2", "4", "6", "8", "3"], "ans": 1, "explain": "Хоёр давхар холбоо = 4 холбооны хос."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "N₂ (N≡N) ба O₂ (O=O) молекулуудын аль нь илүү БОГИНО ба БАТ БӨХ холбоотой вэ?", "opts": ["O₂", "N₂ (гурвалсан холбоо)", "Яг ижил", "O₂ бат бөх", "Тодорхойлох боломжгүй"], "ans": 1, "explain": "Гурвалсан холбоо нь давхар холбооноос богино бөгөөд таслахад их энергитэй."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "C₂H₆, C₂H₄, C₂H₂ эгнээний дагуу нүүрстөрөгч-нүүрстөрөгчийн холбооны УРТ хэрхэн өөрчлөгдөх вэ?", "opts": ["Ихсэнэ", "Богиносоно (0.154 → 0.134 → 0.120 нм)", "Өөрчлөгдөхгүй", "Эхлээд богиносоод ихсэнэ", "C₂H₄ хамгийн урт"], "ans": 1, "explain": "Дан → давхар → гурвалсан болох тусам цөмүүд ойртож холбоо богиносоно."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Алкены (C=C) нэгдэх урвал яагаад алканы (C-C) урвалаас хялбар явагддаг вэ?", "opts": ["σ холбоо сул", "Давхар холбоон дахь π холбооны электроны нягтрал гадагш ил, сул тул амархан тасарна", "Алканд протон их", "Алкен туйлтай", "Усанд уусдаг"], "ans": 1, "explain": "π холбоо σ-ээс сул ба гадаргуу дээр байрлах тул электрофилд амархан өртөнө."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Хүчилтөрөгчийн молекул (O₂) болон Устөрөгчийн хэт исэл (H-O-O-H) дахь O-O холбооны уртыг жиш.", "opts": ["Ижил", "O₂-д богино (давхар холбоо), H₂O₂-д урт (дан холбоо)", "H₂O₂-д богино", "O₂-д пи холбоогүй", "H₂O₂-д гурвалсан"], "ans": 1, "explain": "O=O давхар холбоо O-O дан холбооноос богино."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Бензолын C-C холбооны урт (0.139 нм) яагаад C-C (0.154) ба C=C (0.134) хоёрын ДУНД оршдог вэ?", "opts": ["Зөвхөн дан холбоотой", "6 π-электрон цагираг даяар жигд тархсан (делокализаци) тул 1.5 эрэмбийн холбоотой", "Ионы холбоотой", "sp³ гибридтэй", "Устөрөгчийн холбоотой"], "ans": 1, "explain": "Бензолын бүх 6 C-C холбоо делокализацийн улмаас ижил 0.139 нм урттай."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "C-C, N-N, O-O, F-F дан холбоонуудаас F-F холбооны энерги яагаад харьцангуй БАГА (158 кЖ/моль) вэ?", "opts": ["F маш том", "F атомын 3 чөлөөт электрон хосууд ойр зайд хүчтэй түлхэлцдэг", "F нь металл", "π холбоотой", "F-F ионы"], "ans": 1, "explain": "Жижиг F атомууд дээрх чөлөөт хосын түлхэлцэл холбоог сулруулдаг."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Формалдегид (H₂C=O) молекулд нийт хэдэн σ ба π холбоо байдаг вэ?", "opts": ["2 σ, 1 π", "3 σ, 1 π", "4 σ, 0 π", "3 σ, 2 π", "2 σ, 2 π"], "ans": 1, "explain": "2 C-H (σ) + 1 C=O (1 σ + 1 π) = 3 σ, 1 π."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "Метилийн радикал (•CH₃) ба CH₄-ийн аль нь илүү тогтвортой вэ?", "opts": ["•CH₃", "CH₄ (бүрэн октет ба 4 бат бөх C-H холбоотой)", "Ижил", "•CH₃ ионы", "Аль нь ч оршихгүй"], "ans": 1, "explain": "CH₄ нь октет дүүрсэн тогтвортой молекул."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.1ж* (ГТ III)", "q": "H₂, F₂, Cl₂, Br₂, I₂ молекулууд бүгд ямар төрлийн холбоотой вэ?", "opts": ["Туйлтай ковалент", "Туйлгүй дан σ ковалент холбоо", "Давхар π холбоо", "Ионы холбоо", "Координацын"], "ans": 1, "explain": "Ижил атомуудын хоорондох дан σ ковалент холбоо."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "Дараах молекул ба ионуудаас аль нь ЯГ 120° холбооны өнцөгтэй вэ?", "opts": ["NH₃", "H₂O", "BF₃ ба CO₃²⁻", "CH₄", "CO₂"], "ans": 2, "explain": "BF₃ ба CO₃²⁻ нь 3 холбооны бүс, 0 чөлөөт хостой гурвалжин хавтгай (120°)."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "Дараах эгнээний дагуу холбооны өнцөг БАГАСАХ зөв дараалал аль нь вэ?", "opts": ["H₂O > NH₃ > CH₄", "CO₂ > BF₃ > CH₄ > NH₃ > H₂O", "CH₄ > BF₃ > CO₂", "NH₃ > H₂O > CO₂", "BF₃ > CO₂ > CH₄"], "ans": 1, "explain": "180° (CO₂) > 120° (BF₃) > 109.5° (CH₄) > 107° (NH₃) > 104.5° (H₂O)."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "NO₂⁺ (180°), NO₂ (134°), NO₂⁻ (115°) ион/молекулуудын өнцөг яагаад энэ дарааллаар багасаж байна вэ?", "opts": ["Хүчилтөрөгчийн тоо өөр", "Төв N атом дээрх чөлөөт электроны тоо нэмэгдэхэд (0 → 1 e⁻ → 2 e⁻) түлхэлцэл өснө", "Протон өөрчлөгдөнө", "Ионы цэнэг", "N-O урт ижил"], "ans": 1, "explain": "NO₂⁺ (0 чөлөөт e⁻) > NO₂ (1 ганцаар e⁻) > NO₂⁻ (1 хос e⁻)."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "C₂H₄, C₂H₂, C₂H₆ молекулуудыг H-C-C холбооны өнцөг ИХСЭХ дарааллаар байрлуул.", "opts": ["C₂H₂ < C₂H₄ < C₂H₆", "C₂H₆ < C₂H₄ < C₂H₂", "C₂H₄ < C₂H₆ < C₂H₂", "Бүгд 109.5°", "C₂H₂ < C₂H₆ < C₂H₄"], "ans": 1, "explain": "109.5° (sp³) < 120° (sp²) < 180° (sp)."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "H₃O⁺ ионы орон зайн хэлбэр ба өнцөг аль молекултай ижил вэ?", "opts": ["H₂O", "NH₃ (гурвалжин пирамид, ~107°)", "CH₄", "BF₃", "CO₂"], "ans": 1, "explain": "H₃O⁺ нь 3 холбооны хос + 1 чөлөөт хостой тул NH₃-тай ижил пирамид хэлбэртэй."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "AlCl₃ (хий) ба AlCl₄⁻ ионы хэлбэр хэрхэн өөрчлөгдөх вэ?", "opts": ["Шугаман → Пирамид", "Гурвалжин хавтгай (120°) → Тетраэдр (109.5°)", "Тетраэдр → Хавтгай", "Пирамид → Октаэдр", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "AlCl₃ (3 бүс, 120°) нь Cl⁻ авч AlCl₄⁻ (4 бүс, 109.5°) тетраэдр болно."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "NH₂⁻ (амид ион, N дээр 2 холбоо + 2 чөлөөт хос) ямар хэлбэртэй вэ?", "opts": ["Шугаман", "Өнцөгт (H₂O шиг, ~104.5°)", "Гурвалжин хавтгай", "Пирамид", "Тетраэдр"], "ans": 1, "explain": "2 холбооны хос + 2 чөлөөт хос → Өнцөгт."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "PCl₄⁺ ба PCl₆⁻ ионуудын орон зайн хэлбэр ямар байх вэ?", "opts": ["Хоёулаа тетраэдр", "PCl₄⁺ тетраэдр (109.5°), PCl₆⁻ октаэдр (90°)", "Пирамид ба Хавтгай", "Шугаман ба Октаэдр", "Хоёулаа октаэдр"], "ans": 1, "explain": "4 холбоо = тетраэдр; 6 холбоо = октаэдр."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "Метаны молекул (CH₄) яагаад хавтгай дөрвөлжин (90°) биш, тетраэдр (109.5°) хэлбэртэй байдаг вэ?", "opts": ["3D орон зайд 4 электрон хос хамгийн хол байрлаж түлхэлцлийг хамгийн бага болгох өнцөг нь 109.5°", "Устөрөгч том", "sp² гибридтэй", "Нүүрстөрөгч 2 давхраатай", "Пи холбоотой"], "ans": 0, "explain": "VSEPR онолоор 3D-д 109.5° нь 90°-аас хол тул энерги хамгийн бага."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (ГТ IV)", "q": "Бензолын цагираг дахь C-C-C өнцөг хэд вэ?", "opts": ["90°", "109.5°", "120°", "180°", "104.5°"], "ans": 2, "explain": "sp² гибрид ба зөв 6-өнцөгт тул 120°."}, {"slot": 13, "variant": 1, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "Этен (C₂H₄) молекулд нийт хэдэн σ холбоо байдаг вэ? (Тоогоор бичнэ үү)", "ans": "5", "explain": "4 C-H + 1 C-C = 5 σ."}, {"slot": 13, "variant": 2, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "Ацетилен (C₂H₂) молекулд нийт хэдэн π холбоо байдаг вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "C≡C гурвалсан холбоонд 2 π байна."}, {"slot": 13, "variant": 3, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "CO₂ молекулд нийт хэдэн чөлөөт электрон хос байдаг вэ? (Тоогоор бичнэ үү)", "ans": "4", "explain": "Хоёр хүчилтөрөгч тус бүр 2 чөлөөт хостой = 4."}, {"slot": 13, "variant": 4, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "Бензол (C₆H₆) молекулд нийт хэдэн σ холбоо байдаг вэ? (Тоогоор бичнэ үү)", "ans": "12", "explain": "6 C-C + 6 C-H = 12 σ."}, {"slot": 13, "variant": 5, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "NH₃ молекулын төв атом дээр хэдэн чөлөөт электрон хос байх вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "Азот дээр 1 чөлөөт хос."}, {"slot": 13, "variant": 6, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "H₂O молекулын төв атом дээр хэдэн чөлөөт электрон хос байх вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "Хүчилтөрөгч дээр 2 чөлөөт хос."}, {"slot": 13, "variant": 7, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "Пропен (C₃H₆) молекулд нийт хэдэн σ холбоо байдаг вэ? (Тоогоор бичнэ үү)", "ans": "8", "explain": "6 C-H + 2 C-C = 8 σ."}, {"slot": 13, "variant": 8, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "N₂ молекулд хэдэн π холбоо байдаг вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "N≡N → 1 σ, 2 π."}, {"slot": 13, "variant": 9, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "SF₆ молекулд хүхрийн эргэн тойронд хэдэн холбооны электрон байх вэ? (Тоогоор бичнэ үү)", "ans": "12", "explain": "6 ковалент холбоо × 2 = 12 e⁻."}, {"slot": 13, "variant": 10, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.3.1г (Нөхөх)", "q": "CH₄ молекул дахь холбооны өнцгийн бүхэл хэсэг нь ойролцоогоор хэдэн градус вэ? (109.5 биш бүхэлээр 109 эсвэл 109.5) (Тоогоор бичнэ үү)", "ans": "109.5", "explain": "Тетраэдр өнцөг = 109.5°."}, {"slot": 14, "variant": 1, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) CO₂", "opts": ["Шугаман (180°)", "Гурвалжин хавтгай (120°)", "Гурвалжин пирамид (107°)", "Тетраэдр (109.5°)"], "ans": 0}, {"left": "2) BF₃", "opts": ["Шугаман (180°)", "Гурвалжин хавтгай (120°)", "Гурвалжин пирамид (107°)", "Тетраэдр (109.5°)"], "ans": 1}, {"left": "3) NH₃", "opts": ["Шугаман (180°)", "Гурвалжин хавтгай (120°)", "Гурвалжин пирамид (107°)", "Тетраэдр (109.5°)"], "ans": 2}], "explain": "CO₂=180°, BF₃=120°, NH₃=107°."}, {"slot": 14, "variant": 2, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) CH₄", "opts": ["Өнцөгт (104.5°)", "Октаэдр (90°)", "Шугаман (180°)", "Тетраэдр (109.5°)"], "ans": 3}, {"left": "2) H₂O", "opts": ["Өнцөгт (104.5°)", "Октаэдр (90°)", "Шугаман (180°)", "Тетраэдр (109.5°)"], "ans": 0}, {"left": "3) SF₆", "opts": ["Өнцөгт (104.5°)", "Октаэдр (90°)", "Шугаман (180°)", "Тетраэдр (109.5°)"], "ans": 1}], "explain": "CH₄=тетраэдр, H₂O=өнцөгт, SF₆=октаэдр."}, {"slot": 14, "variant": 3, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) NaCl", "opts": ["Ионы холбоо", "Туйлтай ковалент", "Металлын холбоо", "Туйлгүй ковалент"], "ans": 0}, {"left": "2) H₂O", "opts": ["Ионы холбоо", "Туйлтай ковалент", "Металлын холбоо", "Туйлгүй ковалент"], "ans": 1}, {"left": "3) Cu", "opts": ["Ионы холбоо", "Туйлтай ковалент", "Металлын холбоо", "Туйлгүй ковалент"], "ans": 2}], "explain": "NaCl ион, H₂O туйлтай, Cu металл."}, {"slot": 14, "variant": 4, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) N₂", "opts": ["1 σ, 2 π", "2 σ, 2 π", "5 σ, 1 π", "3 σ, 2 π"], "ans": 0}, {"left": "2) CO₂", "opts": ["1 σ, 2 π", "2 σ, 2 π", "5 σ, 1 π", "3 σ, 2 π"], "ans": 1}, {"left": "3) C₂H₄", "opts": ["1 σ, 2 π", "2 σ, 2 π", "5 σ, 1 π", "3 σ, 2 π"], "ans": 2}], "explain": "N₂ (1σ,2π), CO₂ (2σ,2π), C₂H₄ (5σ,1π)."}, {"slot": 14, "variant": 5, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) CH₄-ийн C", "opts": ["sp", "sp²", "sp³", "sp³d"], "ans": 2}, {"left": "2) C₂H₄-ийн C", "opts": ["sp", "sp²", "sp³", "sp³d"], "ans": 1}, {"left": "3) C₂H₂-ийн C", "opts": ["sp", "sp²", "sp³", "sp³d"], "ans": 0}], "explain": "sp³ (дан), sp² (давхар), sp (гурвалсан)."}, {"slot": 14, "variant": 6, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) NH₄⁺", "opts": ["Координацын холбоотой", "Дутуу октет (6e⁻)", "Өргөтгөсөн октет", "Ионы талст"], "ans": 0}, {"left": "2) BF₃", "opts": ["Координацын холбоотой", "Дутуу октет (6e⁻)", "Өргөтгөсөн октет", "Ионы талст"], "ans": 1}, {"left": "3) CO", "opts": ["Координацын холбоотой", "Дутуу октет (6e⁻)", "Өргөтгөсөн октет", "Ионы талст"], "ans": 0}], "explain": "NH₄⁺ ба CO нь донор-акцепторын холбоотой; BF₃ нь 6e⁻."}, {"slot": 14, "variant": 7, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) CCl₄", "opts": ["Туйлгүй молекул", "Туйлтай молекул", "Атомын ковалент тор", "Металл"], "ans": 0}, {"left": "2) CHCl₃", "opts": ["Туйлгүй молекул", "Туйлтай молекул", "Атомын ковалент тор", "Металл"], "ans": 1}, {"left": "3) Алмаз", "opts": ["Туйлгүй молекул", "Туйлтай молекул", "Атомын ковалент тор", "Металл"], "ans": 2}], "explain": "CCl₄ тэгш хэмтэй, CHCl₃ туйлтай, алмаз 3D тор."}, {"slot": 14, "variant": 8, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) BeCl₂", "opts": ["180°", "120°", "~107°", "90°"], "ans": 0}, {"left": "2) CO₃²⁻", "opts": ["180°", "120°", "~107°", "90°"], "ans": 1}, {"left": "3) H₃O⁺", "opts": ["180°", "120°", "~107°", "90°"], "ans": 2}], "explain": "BeCl₂=180°, CO₃²⁻=120°, H₃O⁺=~107°."}, {"slot": 14, "variant": 9, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) Графит", "opts": ["Делокализацитай e⁻-ээр дамжуулна", "Хөдөлгөөнт ионоор дамжуулна", "Гүйдэл дамжуулахгүй", "Металлын тор"], "ans": 0}, {"left": "2) NaCl хайлмал", "opts": ["Делокализацитай e⁻-ээр дамжуулна", "Хөдөлгөөнт ионоор дамжуулна", "Гүйдэл дамжуулахгүй", "Металлын тор"], "ans": 1}, {"left": "3) Хүхэр (S₈)", "opts": ["Делокализацитай e⁻-ээр дамжуулна", "Хөдөлгөөнт ионоор дамжуулна", "Гүйдэл дамжуулахгүй", "Металлын тор"], "ans": 2}], "explain": "Графит чөлөөт e⁻, NaCl хайлмал ион, S₈ тусгаарлагч."}, {"slot": 14, "variant": 10, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.3.1в* (Харгалзуулах)", "q": "Зүүн талын бодис/ион бүрт тохирох шинжийг харгалзуулна уу.", "pairs": [{"left": "1) PCl₅", "opts": ["Гурвалжин бипирамид", "Хавтгай дөрвөлжин", "Тетраэдр", "Шугаман"], "ans": 0}, {"left": "2) XeF₄", "opts": ["Гурвалжин бипирамид", "Хавтгай дөрвөлжин", "Тетраэдр", "Шугаман"], "ans": 1}, {"left": "3) NH₄⁺", "opts": ["Гурвалжин бипирамид", "Хавтгай дөрвөлжин", "Тетраэдр", "Шугаман"], "ans": 2}], "explain": "PCl₅=5 бүс, XeF₄=4+2 бүс, NH₄⁺=4 бүс."}];
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "Этен (C₂H₄) молекулыг шинжил.<br>а) Нэг молекул дахь нийт σ холбооны тоо (a=___). б) π холбооны тоо (b=___). в) Нүүрстөрөгчийн H-C-H холбооны ойролцоо өнцөг, ° (c=___). г) Нийт валентын электроны тоо (d=___).", "labels": ["a (σ тоо)", "b (π тоо)", "c (өнцөг °)", "d (валент e⁻)"], "ans": ["5", "1", "120", "12"], "exp": "5 σ, 1 π, sp² тул 120°, 2×4 + 4×1 = 12 валент e⁻."}, {"v": 2, "text": "Ацетилен (C₂H₂) молекулыг шинжил.<br>а) Нийт σ холбооны тоо (a=___). б) π холбооны тоо (b=___). в) H-C-C холбооны өнцөг, ° (c=___). г) Нийт валентын электроны тоо (d=___).", "labels": ["a (σ тоо)", "b (π тоо)", "c (өнцөг °)", "d (валент e⁻)"], "ans": ["3", "2", "180", "10"], "exp": "3 σ, 2 π, sp тул 180°, 2×4 + 2×1 = 10 валент e⁻."}, {"v": 3, "text": "CO₂ (O=C=O) молекулыг шинжил.<br>а) Нийт σ холбооны тоо (a=___). б) Нийт π холбооны тоо (b=___). в) Нийт чөлөөт электрон хосын тоо (c=___). г) Холбооны өнцөг, ° (d=___).", "labels": ["a (σ)", "b (π)", "c (чөлөөт хос)", "d (өнцөг °)"], "ans": ["2", "2", "4", "180"], "exp": "2 σ, 2 π, O бүр 2 чөлөөт хостой тул 4, шугаман 180°."}, {"v": 4, "text": "NH₃ молекулыг шинжил.<br>а) Холбооны хос электроны тоо (a=___). б) Төв атом дээрх чөлөөт хосын тоо (b=___). в) Холбооны өнцөг, ° (c=___). г) 1 моль NH₃ нь 1 моль H⁺ авч NH₄⁺ үүсгэхэд хэдэн координацын холбоо шинээр үүсэх вэ? (d=___).", "labels": ["a (холбоо хос)", "b (чөлөөт хос)", "c (өнцөг °)", "d (коорд.)"], "ans": ["3", "1", "107", "1"], "exp": "3 холбооны хос, 1 чөлөөт хос, 107°, 1 координацын холбоо."}, {"v": 5, "text": "H₂O молекулыг шинжил.<br>а) Холбооны хосын тоо (a=___). б) O дээрх чөлөөт хосын тоо (b=___). в) Холбооны өнцөг, ° (c=___). г) Нийт валентын электроны тоо (d=___).", "labels": ["a (холбоо)", "b (чөлөөт)", "c (өнцөг °)", "d (валент e⁻)"], "ans": ["2", "2", "104.5", "8"], "exp": "2 холбоо, 2 чөлөөт хос, 104.5°, 6+2=8 валент e⁻."}, {"v": 6, "text": "CH₄ молекулыг шинжил.<br>а) σ холбооны тоо (a=___). б) π холбооны тоо (b=___). в) Чөлөөт электрон хосын тоо (c=___). г) H-C-H өнцөг, ° (d=___).", "labels": ["a (σ)", "b (π)", "c (чөлөөт)", "d (өнцөг °)"], "ans": ["4", "0", "0", "109.5"], "exp": "4 σ, 0 π, 0 чөлөөт хос, 109.5°."}, {"v": 7, "text": "BF₃ молекулыг шинжил.<br>а) Холбооны хосын тоо (a=___). б) Төв B атом дээрх нийт электроны тоо (b=___). в) F-B-F өнцөг, ° (c=___). г) Төв B атом дээрх чөлөөт хосын тоо (d=___).", "labels": ["a (холбоо)", "b (B эргэн e⁻)", "c (өнцөг °)", "d (чөлөөт)"], "ans": ["3", "6", "120", "0"], "exp": "3 холбоо (6 e⁻), 120°, 0 чөлөөт хос."}, {"v": 8, "text": "SF₆ молекулыг шинжил.<br>а) S-F σ холбооны тоо (a=___). б) S-ийн эргэн тойрон дахь электроны тоо (b=___). в) F-S-F өнцөг, ° (c=___). г) S дээрх чөлөөт хосын тоо (d=___).", "labels": ["a (холбоо)", "b (S эргэн e⁻)", "c (өнцөг °)", "d (чөлөөт)"], "ans": ["6", "12", "90", "0"], "exp": "6 σ холбоо (12 e⁻), октаэдр 90°, 0 чөлөөт хос."}, {"v": 9, "text": "N₂ (N≡N) молекулыг шинжил.<br>а) σ холбооны тоо (a=___). б) π холбооны тоо (b=___). в) Нийт чөлөөт хосын тоо (c=___). г) Холбоо үүсгэхэд оролцсон дундын электроны тоо (d=___).", "labels": ["a (σ)", "b (π)", "c (чөлөөт хос)", "d (дундын e⁻)"], "ans": ["1", "2", "2", "6"], "exp": "1 σ, 2 π, N бүр 1 чөлөөт хостой (2), 3×2=6 дундын e⁻."}, {"v": 10, "text": "Бензол (C₆H₆) молекулыг шинжил.<br>а) Нийт σ холбооны тоо (a=___). б) π холбооны тоо (b=___). в) C-C-C холбооны өнцөг, ° (c=___). г) sp² гибридтэй C атомын тоо (d=___).", "labels": ["a (σ)", "b (π)", "c (өнцөг °)", "d (sp² C)"], "ans": ["12", "3", "120", "6"], "exp": "12 σ, 3 π, 120°, бүх 6 C нь sp²."}],
+      "open-2-2": [{"v": 1, "text": "Өгөгдсөн цахилгаан сөрөг чанарууд: H=2.1, C=2.5, N=3.0, O=3.5, F=4.0, Na=0.9, Cl=3.0.<br>а) NaCl дахь Δχ (e=___). б) HCl дахь Δχ (f=___). в) O-H холбооны Δχ (g=___). г) Cl₂ дахь Δχ (h=___).", "labels": ["e (NaCl Δχ)", "f (HCl Δχ)", "g (O-H Δχ)", "h (Cl₂ Δχ)"], "ans": ["2.1", "0.9", "1.4", "0"], "exp": "NaCl: 3.0-0.9=2.1; HCl: 3.0-2.1=0.9; O-H: 3.5-2.1=1.4; Cl₂: 0."}, {"v": 2, "text": "H=2.1, C=2.5, N=3.0, O=3.5, F=4.0, K=0.8.<br>а) KF дахь Δχ (e=___). б) HF дахь Δχ (f=___). в) C-H дахь Δχ (g=___). г) N-H дахь Δχ (h=___).", "labels": ["e (KF)", "f (HF)", "g (C-H)", "h (N-H)"], "ans": ["3.2", "1.9", "0.4", "0.9"], "exp": "4.0-0.8=3.2; 4.0-2.1=1.9; 2.5-2.1=0.4; 3.0-2.1=0.9."}, {"v": 3, "text": "Бодис бүрийн бүтцийг тоон кодоор илэрхийл (1=Ионы, 2=Молекулын, 3=Атомын ковалент тор, 4=Металлын тор):<br>а) Алмаз (e=___). б) MgO (f=___). в) CO₂ (g=___). г) Fe (h=___).", "labels": ["e (Алмаз)", "f (MgO)", "g (CO₂)", "h (Fe)"], "ans": ["3", "1", "2", "4"], "exp": "Алмаз=3, MgO=1, CO₂=2, Fe=4."}, {"v": 4, "text": "Код (1=Ион, 2=Молекул, 3=Атом, 4=Металл):<br>а) SiO₂ (e=___). б) NaF (f=___). в) I₂ (g=___). г) Al (h=___).", "labels": ["e (SiO₂)", "f (NaF)", "g (I₂)", "h (Al)"], "ans": ["3", "1", "2", "4"], "exp": "SiO₂=3, NaF=1, I₂=2, Al=4."}, {"v": 5, "text": "Дараах бодисуудын диполийн момент: туйлтай бол 1, туйлгүй бол 0 гэж бич.<br>а) CO₂ (e=___). б) H₂O (f=___). в) CCl₄ (g=___). г) NH₃ (h=___).", "labels": ["e (CO₂)", "f (H₂O)", "g (CCl₄)", "h (NH₃)"], "ans": ["0", "1", "0", "1"], "exp": "CO₂(0), H₂O(1), CCl₄(0), NH₃(1)."}, {"v": 6, "text": "Туйлтай бол 1, туйлгүй бол 0:<br>а) BF₃ (e=___). б) CHCl₃ (f=___). в) SO₂ (g=___). г) SF₆ (h=___).", "labels": ["e (BF₃)", "f (CHCl₃)", "g (SO₂)", "h (SF₆)"], "ans": ["0", "1", "1", "0"], "exp": "BF₃(0), CHCl₃(1), SO₂(1), SF₆(0)."}, {"v": 7, "text": "Пропин (CH₃-C≡CH) молекулыг шинжил.<br>а) sp³ гибридтэй C атомын тоо (e=___). б) sp гибридтэй C атомын тоо (f=___). в) Нийт σ холбооны тоо (g=___). г) π холбооны тоо (h=___).", "labels": ["e (sp³ C)", "f (sp C)", "g (σ тоо)", "h (π тоо)"], "ans": ["1", "2", "6", "2"], "exp": "CH₃ (1 sp³), C≡CH (2 sp), 4 C-H + 2 C-C = 6 σ, 2 π."}, {"v": 8, "text": "Пропен (CH₃-CH=CH₂) молекулыг шинжил.<br>а) sp³ C атомын тоо (e=___). б) sp² C атомын тоо (f=___). в) Нийт σ холбооны тоо (g=___). г) π холбооны тоо (h=___).", "labels": ["e (sp³ C)", "f (sp² C)", "g (σ тоо)", "h (π тоо)"], "ans": ["1", "2", "8", "1"], "exp": "1 sp³, 2 sp², 6 C-H + 2 C-C = 8 σ, 1 π."}, {"v": 9, "text": "Бута-1,3-диен (CH₂=CH-CH=CH₂) молекулыг шинжил.<br>а) sp² C атомын тоо (e=___). б) Нийт σ холбооны тоо (f=___). в) π холбооны тоо (g=___). г) C-C-C өнцөг, ° (h=___).", "labels": ["e (sp² C)", "f (σ тоо)", "g (π тоо)", "h (өнцөг °)"], "ans": ["4", "9", "2", "120"], "exp": "Бүх 4 C нь sp²; 6 C-H + 3 C-C = 9 σ; 2 π; 120°."}, {"v": 10, "text": "NH₄Cl талстыг шинжил.<br>а) 1 томьёоны нэгж дэх нийт электроны тоо (N=7, H=1, Cl=17) (e=___). б) NH₄⁺ ион дахь N-H холбооны тоо (f=___). в) Координацын холбооны тоо (g=___). г) NH₄⁺-ийн H-N-H өнцөг, ° (h=___).", "labels": ["e (нийт e⁻)", "f (N-H тоо)", "g (коорд.)", "h (өнцөг °)"], "ans": ["28", "4", "1", "109.5"], "exp": "7+4+17=28 e⁻; 4 N-H холбоо (1 нь координацын); тетраэдр 109.5°."}]
+    };
+    const SUB_NAMES = {
+      "0": "0. Суурь (9 анги): Ион, Ковалент, Металл & Δχ",
+      "A": "A. Льюисийн бүтэц & Донор-акцептор",
+      "B": "B. σ, π холбоо, Гибриджилт & Энерги",
+      "C": "C. VSEPR Молекулын хэлбэр & Өнцөг",
+      "D": "D. Диполь, Туйлшрал & Физик шинж"
+    };
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими IX (III бүлэг, 3.2. Химийн холбоо — 76–89-р хуудас)", note: "Ионы, ковалентын, металлын холбоо ба цахилгаан сөрөг чанар." },
+      "A": { book: "Хими XI (Үнэлгээний нэгж 3: Цэг-хэрээс ба Координацын холбоо)", note: "Льюисийн диаграмм, чөлөөт хос, NH₄⁺, H₃O⁺, CO, Al₂Cl₆." },
+      "B": { book: "Хими XI (Орбиталын давхцал — σ, π холбоо, Гибриджилт)", note: "sp, sp², sp³, холбооны урт ба энергийн хамаарал." },
+      "C": { book: "Хими XI (VSEPR загвар — Молекулын хэлбэр ба өнцөг)", note: "180°, 120°, 109.5°, 107°, 104.5°, 90° ба чөлөөт хосын түлхэлцэл." },
+      "D": { book: "Хими XI (Туйлт чанар, Диполь ба Талст торын физик шинж)", note: "Тэгш хэм ба диполь, ион/молекул/атом/металлын торын ялгаа." }
+    };
+
+    let activeSlots = Array.from({length: 14}, (_, i) => ({ slot: i+1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return Object.assign({}, m, { id: "q" + s.slot, title: m.sudsh });
+      });
+    }
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        btn.classList.toggle("tab-main-active", t === name);
+        btn.classList.toggle("bg-slate-100", t !== name);
+        btn.classList.toggle("text-slate-700", t !== name);
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const act = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", act);
+        b.classList.toggle("bg-slate-100", !act);
+        b.classList.toggle("text-slate-700", !act);
+      });
+      if (sub === "C") drawVSEPR();
+    }
+
+    function updateChiLab() {
+      const a = Number(document.getElementById("chi-a").value);
+      const b = Number(document.getElementById("chi-b").value);
+      const d = Math.abs(a - b).toFixed(1);
+      const t = Number(d) === 0 ? "Туйлгүй ковалент" : (Number(d) < 1.7 ? "Туйлтай ковалент" : "Ионы холбоо");
+      document.getElementById("chi-res").textContent = `Δχ = ${d} → ${t}`;
+    }
+
+    function updateSigLab() {
+      const m = document.getElementById("sig-mol").value;
+      const map = {
+        ch4: "4 σ, 0 π • sp³ (109.5°)",
+        c2h4: "5 σ, 1 π • sp² (120°)",
+        c2h2: "3 σ, 2 π • sp (180°)",
+        co2: "2 σ, 2 π • sp (180°)",
+        n2: "1 σ, 2 π • sp",
+        c6h6: "12 σ, 3 π • sp² (120°)"
+      };
+      document.getElementById("sig-out").textContent = map[m];
+    }
+
+    function drawVSEPR() {
+      const v = document.getElementById("vsepr-sel").value;
+      const info = {
+        co2: { txt: "Шугаман 180°, туйлгүй молекул.", pts: [[60,95],[220,95]] },
+        bf3: { txt: "Гурвалжин хавтгай 120°, туйлгүй молекул.", pts: [[140,30],[75,140],[205,140]] },
+        ch4: { txt: "Тетраэдр 109.5°, туйлгүй молекул.", pts: [[140,28],[75,130],[205,130],[140,155]] },
+        nh3: { txt: "Гурвалжин пирамид 107°, 1 чөлөөт хостой (туйлтай).", pts: [[75,135],[140,152],[205,135]] },
+        h2o: { txt: "Өнцөгт 104.5°, 2 чөлөөт хостой (туйлтай).", pts: [[80,140],[200,140]] },
+        sf6: { txt: "Октаэдр 90°, туйлгүй молекул.", pts: [[140,25],[140,165],[60,95],[220,95],[95,55],[185,135]] }
+      }[v];
+      document.getElementById("vsepr-desc").textContent = info.txt;
+      const c = document.getElementById("canvas-vsepr");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      const cx = 140, cy = 95;
+      info.pts.forEach(([x, y]) => {
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI*2); ctx.fillStyle = "#38bdf8"; ctx.fill();
+      });
+      ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI*2); ctx.fillStyle = "#ef4444"; ctx.fill();
+    }
+
+    function updateTestCounter() {
+      const p1 = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const p2 = Object.values(testState.open).filter(o => o.submitted && o.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1 + p2} / 16`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ?</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => onSelect(btn.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">${item.sudsh} • ${item.pts} оноо</span>
+              <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          ${item.table ? `<div class="py-1 overflow-x-auto">${item.table}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim().replace(",", ".");
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, k) => Number(s.value) === item.pairs[k].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — Орбитал, σ/π ба VSEPR, Бүлэг B & C)", sub: "C", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — Туйлшрал, Δχ ба Талст тор, Бүлэг D)", sub: "D", prefix: ["e", "f", "g", "h"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 38;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Химийн холбоо ба Молекулын бүтэц сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-1-3-holboo", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+      document.getElementById("chi-a").addEventListener("change", updateChiLab);
+      document.getElementById("chi-b").addEventListener("change", updateChiLab);
+      document.getElementById("sig-mol").addEventListener("change", updateSigLab);
+      document.getElementById("vsepr-sel").addEventListener("change", drawVSEPR);
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants = { "open-2-1": v, "open-2-2": v };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants = { "open-2-1": Math.floor(Math.random()*10)+1, "open-2-2": Math.floor(Math.random()*10)+1 };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 160 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateChiLab(); updateSigLab(); drawVSEPR(); renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

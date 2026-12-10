@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 1.4: Молекул хоорондын хүч, Талст тор ба Хийн төлөв</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-extrabold">1. Ерөнхий хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 9.1, 11.3.2, 11.3.3, 12.1.1</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Молекул хоорондын хүч, Талст оронт тор ба Хийн төлөв</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1 -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (9 анги): Төлөв, Шилжилт &amp; Диффузи</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Ван-дер-Ваальс &amp; Устөрөгчийн холбоо</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Талст оронт тор &amp; Торын энерги</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Идеал хийн хууль (pV = nRT) &amp; Даралт</button>
+    </div>
+
+    <!-- 0. СУУРЬ -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">0. Бодисын төлөв, төлөвийн шилжилт ба диффузи</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><b>🧊 Хатуу, Шингэн, Хий:</b> Халаахад (хайлах, уурших, сублимац) дулаан шингээж (эндотерм), хөргөхөд (конденсац, хөлдөх) дулаан ялгаруулна (экзотерм).</div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200"><b>💨 Диффузи:</b> Хөнгөн молекул (NH₃, M=17) хүнд молекулаас (HCl, M=36.5) илүү хурдан тархана.</div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200"><b>🌡️ Халалтын муруй:</b> Хайлах (0°C) ба буцлах (100°C) хэвтээ хэсэгт температур өсөхгүй — энерги нь холбоо суллахад орно.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. МОЛЕКУЛ ХООРОНДЫН ХҮЧ -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">A. Молекул хоорондын хүч (Ван-дер-Ваальс ба Устөрөгчийн холбоо)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><b>1. Дисперсийн хүч:</b> Бүх молекулд бий. Электроны тоо (Mᵣ) ба гадаргуу ихсэхэд өснө (F₂ → Cl₂ → Br₂ → I₂).</div>
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200"><b>2. Диполь-диполь:</b> Туйлтай молекулуудын (HCl, CHCl₃, ICl) δ⁺ ба δ⁻ таталцал.</div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200"><b>3. Устөрөгчийн холбоо:</b> Зөвхөн <b>H-F, H-O, H-N</b> бүлэгтэй үед үүснэ! H₂O, HF, NH₃-ийн буцлах цэгийг огцом өсгөнө.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. ТАЛСТ ТОР & ЭНЕРГИ -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">B. Талст оронт торын энерги ба Катионы туйлшруулах чадвар</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200"><b>⚡ Торын энерги (ΔH_тор):</b> Ионы цэнэг (q₁·q₂) ихсэх, ионы радиус багасахад эрс өснө: <b>MgO (+2/-2) ≫ NaCl (+1/-1)</b>.</div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><b>🧲 Туйлшруулах чадвар:</b> Жижиг, өндөр цэнэгтэй катион (Be²⁺, Mg²⁺, Al³⁺) том анионыг (Cl⁻, CO₃²⁻) туйлшруулж ковалент шинж болон задралыг хурдасгана.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. ИДЕАЛ ХИЙ -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">C. Идеал хийн тэгшитгэл (pV = nRT) ба Парциаль даралт</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><b>Томьёо:</b> p·V = n·R·T (T = °C + 273, R = 8.31 кПа·л/моль·К)</div>
+            <div><label class="font-bold">Моль (n): <b id="gas-n-lbl">1.0</b></label><input id="gas-n" type="range" min="0.5" max="3" step="0.5" value="1" class="w-full accent-indigo-600" /></div>
+            <div><label class="font-bold">Температур (T): <b id="gas-t-lbl">300</b> K</label><input id="gas-t" type="range" min="200" max="600" step="50" value="300" class="w-full accent-rose-600" /></div>
+            <div><label class="font-bold">Эзэлхүүн (V): <b id="gas-v-lbl">24.9</b> л</label><input id="gas-v" type="range" min="10" max="50" step="5" value="25" class="w-full accent-sky-600" /></div>
+            <div class="p-3 rounded-xl bg-white border border-indigo-200 font-extrabold text-indigo-900" id="gas-p-out"></div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold text-slate-300 mb-1">Хийн поршень симулятор</div>
+            <canvas id="canvas-gas" width="280" height="170" class="mx-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 ЖИШЭЭ -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишээ ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Сублимац:</b> Хуурай мөс (CO₂) ба I₂ хатуугаас шууд хий болно.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Буцлах цэг:</b> H₂O (100°C) &gt; H₂Te &gt; H₂Se &gt; H₂S (H₂O устөрөгчийн холбоотой).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Мөсний нягт:</b> 3D тетраэдр устөрөгчийн холбооны нээлттэй тор → нягт бага.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Дисперсийн хүч:</b> F₂→I₂ болон He→Xe руу электрон ихсэж буцлах цэг өснө.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Изомерийн буцлах цэг:</b> Шулуун бутан &gt; салбарласан изобутан (гадаргуу их).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Торын энерги:</b> MgO &gt; NaCl (цэнэг +2/-2); LiF &gt; RbF (радиус жижиг).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Карбонатын задрал:</b> MgCO₃ &lt; CaCO₃ &lt; BaCO₃ (жижиг катион амархан задална).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Бойль-Мариотт:</b> p₁V₁ = p₂V₂ (T тогтмол).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. Идеал хий:</b> pV = nRT (T заавал Кельвин K = °C + 273).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Парциаль даралт:</b> pᵢ = (nᵢ / n_нийт) × P_нийт.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2 -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Молекул хоорондын хүч, Тор &amp; Хий — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (12 даалгавар = 25 оноо) + 2-р хэсэг Задгай (2×4 = 8 оноо) = <b>Нийт 33 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 14</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 120 сонгох/нөхөх + 20 задгай хувилбарын сан:</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 8 оноо (2.1 ба 2.2 тус бүр 4 нүд × 1 оноо • 10 хувилбартай)</h3>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3 -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Мэдлэгийн анализ ба Сурах бичгийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Авсан оноо ба итгэлтэй байдлын үнэлгээнд суурилсан зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 33</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдлын матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">📤 Багшид дүн ба анализ илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FULL_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Хатуу бодис шингэн төлөвт шилжилгүйгээр шууд хий болох үзэгдлийг юу гэдэг вэ? (Жишээ: хуурай мөс CO₂, иод I₂)", "opts": ["Уурших", "Хайлах", "Сублимац (хуурай ууршилт)", "Конденсац", "Талсжих"], "ans": 2, "explain": "Хатуу → Хий шууд шилжих нь сублимац."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Халалтын муруй дээр мөс хайлж байх (0°C) хэвтээ хэсэгт өгөгдсөн дулаан юунд зарцуулагддаг вэ?", "opts": ["Молекулын кинетик энергийг өсгөхөд", "Молекул хоорондын таталцлын хүчийг таслахад (потенциал энерги)", "Атомын цөмийг задлахад", "Химийн урвал явуулахад", "Даралт бууруулахад"], "ans": 1, "explain": "Төлөв шилжих үед температур өөрчлөгдөхгүй, дулаан нь молекул хоорондын холбоог суллахад зарцуулагдана."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Яагаад хийн диффузи шингэний диффузиэс хамаагүй хурдан явагддаг вэ?", "opts": ["Хийн масс их", "Хийн молекулууд хоорондоо хол, хурд ихтэй чөлөөтэй хөдөлдөг", "Шингэн хөдөлдөггүй", "Хийд таталцал их", "Шингэнд хоосон зай их"], "ans": 1, "explain": "Хийн молекулуудын хоорондох зай том, мөргөлдөөн бага тул хурдан тархана."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Ижил температурт NH₃ (M=17) ба HCl (M=36.5) хийнүүдийн аль нь хоолойгоор илүү хурдан диффузлэгдэх вэ?", "opts": ["HCl", "NH₃ (молийн масс бага тул хурдан)", "Яг ижил", "Аль нь ч явахгүй", "Масс нөлөөлөхгүй"], "ans": 1, "explain": "Грэмийн хуулиар хөнгөн молекул (NH₃) илүү хурдан хөдөлнө."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Төлөвийн шилжилтүүдээс аль нь ЭКЗОТЕРМ (дулаан ялгаруулах) процесс вэ?", "opts": ["Хайлах", "Уурших", "Сублимац", "Конденсац (хий → шингэн) ба Хөлдөх", "Буцлах"], "ans": 3, "explain": "Хий → Шингэн → Хатуу шилжихэд молекул хоорондын хүч үүсэж дулаан ялгарна."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Бодисын 3 төлөвөөс аль нь тодорхой эзэлхүүнтэй боловч тодорхой хэлбэргүй вэ?", "opts": ["Хатуу", "Шингэн", "Хий", "Плазм", "Бүгд"], "ans": 1, "explain": "Шингэн нь савны хэлбэрийг авна, гэхдээ эзэлхүүнээ хадгална."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Температур өсөхөд Броуны хөдөлгөөн ба диффузийн хурд хэрхэн өөрчлөгдөх вэ?", "opts": ["Удааширна", "Хурдасна (жижиг хэсгийн кинетик энерги өснө)", "Өөрчлөгдөхгүй", "Зогсоно", "Эхлээд удааширна"], "ans": 1, "explain": "T өсөхөд молекулын дундаж кинетик энерги ба хурд нэмэгдэнэ."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Агаар мандлын даралт буурахад (жишээ нь өндөр ууланд) усны буцлах цэг яах вэ?", "opts": ["100°C хэвээр байна", "Өснө (>100°C)", "Буурна (<100°C)", "Ус буцлахгүй", "Хөлдөнө"], "ans": 2, "explain": "Уурын даралт гадаад бага даралттай тэнцэх температур буурна."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Төлөвийн шилжилт нь физик үзэгдэл үү, химийн үзэгдэл үү?", "opts": ["Химийн үзэгдэл (шинэ бодис үүснэ)", "Физик үзэгдэл (молекулын бүтэц өөрчлөгдөхгүй)", "Цөмийн урвал", "Исэлдэх урвал", "Хоёулаа"], "ans": 1, "explain": "H₂O(хат) → H₂O(ш) → H₂O(х) үед молекул хэвээр үлдэнэ."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.1 (ГТ I)", "q": "Уурших ба Буцлах хоёрын ялгаа юу вэ?", "opts": ["Ялгаагүй", "Уурших зөвхөн гадаргуугаас дурын температурт, буцлах бүх эзэлхүүнээр тогтмол температурт явагдана", "Уурших экзотерм", "Буцлах гадаргуугаас явагдана", "Уурших зөвхөн 100°C-д явагдана"], "ans": 1, "explain": "Буцлах үед уурын даралт гадаад даралттай тэнцэж бүх эзэлхүүнд бөмбөлөг үүснэ."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Зурагт үзүүлснээр H₂O-ийн буцлах цэг (100°C) H₂S, H₂Se, H₂Te-ээс огцом өндөр байдгийн гол шалтгаан юу вэ?", "opts": ["H₂O-ийн молийн масс хамгийн их", "H₂O молекулуудын хооронд хүчтэй УСТӨРӨГЧИЙН ХОЛБОО үүсдэг", "O-H холбоо сул", "H₂S ионы нэгдэл", "H₂O шугаман бүтэцтэй"], "ans": 1, "explain": "O нь өндөр цахилгаан сөрөг чанартай тул H₂O молекулууд хоорондоо устөрөгчийн холбоо үүсгэнэ.", "svg": "<svg viewBox=\"0 0 320 120\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"95\" x2=\"295\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 65 25 L 130 82 L 200 72 L 265 60\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><circle cx=\"65\" cy=\"25\" r=\"4\" fill=\"#fb7185\"/><text x=\"65\" y=\"18\" fill=\"#fca5a5\" font-size=\"9\" text-anchor=\"middle\">H₂O (100°C)</text><circle cx=\"130\" cy=\"82\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"130\" y=\"93\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂S</text><circle cx=\"200\" cy=\"72\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"200\" y=\"88\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂Se</text><circle cx=\"265\" cy=\"60\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"265\" y=\"75\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂Te</text></svg>"}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Дараах бодисуудын аль нь молекулууд хоорондоо УСТӨРӨГЧИЙН ХОЛБОО үүсгэж чадах вэ?", "opts": ["CH₄", "HCl", "NH₃ ба CH₃OH", "CO₂", "H₂S"], "ans": 2, "explain": "Устөрөгч нь F, O, N-тэй шууд холбогдсон (H-F, H-O, H-N) үед л устөрөгчийн холбоо үүснэ."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Яагаад H₂S → H₂Se → H₂Te эгнээний дагуу буцлах цэг өсөж байна вэ?", "opts": ["Устөрөгчийн холбоо өсдөг", "Молекул дахь электроны тоо (Mᵣ) нэмэгдэж дисперсийн хүч өсдөг", "Ионы холбоо үүсдэг", "Туйлшрал буурдаг", "Молекул жижгэрдэг"], "ans": 1, "explain": "Электроны тоо ихсэх тусам Ван-дер-Ваальсын дисперсийн хүч хүчтэй болно.", "svg": "<svg viewBox=\"0 0 320 120\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"95\" x2=\"295\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 65 25 L 130 82 L 200 72 L 265 60\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><circle cx=\"65\" cy=\"25\" r=\"4\" fill=\"#fb7185\"/><text x=\"65\" y=\"18\" fill=\"#fca5a5\" font-size=\"9\" text-anchor=\"middle\">H₂O (100°C)</text><circle cx=\"130\" cy=\"82\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"130\" y=\"93\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂S</text><circle cx=\"200\" cy=\"72\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"200\" y=\"88\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂Se</text><circle cx=\"265\" cy=\"60\" r=\"3.5\" fill=\"#38bdf8\"/><text x=\"265\" y=\"75\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">H₂Te</text></svg>"}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Мөсний нягт яагаад шингэн усны нягтаас БАГА (мөс усан дээр хөвдөг) байдаг вэ?", "opts": ["Мөсөнд агаар ордог", "Мөсний талстад устөрөгчийн холбоо 4 чиглэлд тогтмол 3D тор үүсгэж хоосон зай ихтэй нээлттэй бүтэц тогтоодог", "Усны молекул задардаг", "Мөс ионы тортой", "Электрон алддаг"], "ans": 1, "explain": "Тетраэдр устөрөгчийн холбооны тор нь молекулуудыг шингэнээс илүү сийрэг байрлуулна."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "HF, HCl, HBr, HI эгнээнээс буцлах цэг нь ХАМГИЙН ӨНДӨР (+19.5°C) устөрөгчийн галид аль нь вэ?", "opts": ["HI", "HBr", "HCl", "HF (устөрөгчийн холбоотой)", "Бүгд ижил"], "ans": 3, "explain": "HF нь F-ийн өндөр χ-ийн улмаас устөрөгчийн холбоо үүсгэдэг."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Дараах спирт ба этерийн ижил молекул томьёотой хосоос аль нь өндөр буцлах цэгтэй вэ? (C₂H₆O)", "opts": ["CH₃-O-CH₃ (диметилийн эфир)", "CH₃-CH₂-OH (этанол — O-H устөрөгчийн холбоотой)", "Хоёулаа ижил", "Аль нь ч буцлахгүй", "Зөвхөн эфир"], "ans": 1, "explain": "Этанолд O-H бүлэг байгаа тул устөрөгчийн холбоо үүсгэнэ (78°C vs -24°C)."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Устөрөгчийн холбооны бат бөх чанар ердийн ковалент холбооноос хэрхэн ялгаатай вэ?", "opts": ["Ковалент холбооноос 10 дахин хүчтэй", "Ковалент холбооноос ~10–20 дахин сул боловч бусад Ван-дер-Ваальсын хүчнээс хүчтэй", "Яг тэнцүү", "Зөвхөн хийд үүснэ", "Огт нөлөөлөхгүй"], "ans": 1, "explain": "Устөрөгчийн холбоо нь молекул хоорондын хамгийн хүчтэй хүч боловч дотоод ковалент холбооноос сул."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "H₂O ба NH₃-ийн аль нь нэг молекулд ногдох устөрөгчийн холбооны тоо их ба буцлах цэг өндөр вэ?", "opts": ["NH₃", "H₂O (2 H + 2 чөлөөт хос → дунджаар 2 устөрөгчийн холбоо)", "Ижил", "Аль нь ч үүсгэхгүй", "NH₃ өндөр"], "ans": 1, "explain": "H₂O-д 2 δ⁺ H ба O дээр 2 чөлөөт хос байдаг тул илүү олон сүлжээ үүсгэдэг (100°C vs -33°C)."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Хүчилтөрөгчтэй холбогдсон H атомгүй CH₃-CO-CH₃ (ацетон) молекулууд хоорондоо ямар хүчээр таталцах вэ?", "opts": ["Устөрөгчийн холбоо", "Байнгын диполь-диполь ба дисперсийн хүч", "Ионы холбоо", "Металлын холбоо", "Ковалент холбоо"], "ans": 1, "explain": "C=O туйлтай тул байнгын диполь-диполь хүч үйлчилнэ, харин цэвэр ацетон дотор O-H байхгүй тул устөрөгчийн холбоо үүсэхгүй."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2а (ГТ III)", "q": "Нэг молекул усанд дунджаар хамгийн ихдээ хэдэн ширхэг устөрөгчийн холбоо үүсэх боломжтой вэ?", "opts": ["1", "2", "4", "6", "8"], "ans": 2, "explain": "Мөсөнд 1 усны молекул 4 хөрштэйгөө (2 H-ээрээ + O дээрх 2 чөлөөт хосоороо) холбогдоно."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Галогенууд F₂ (хий), Cl₂ (хий), Br₂ (шингэн), I₂ (хатуу) болж төлөв нь өөрчлөгддөгийн шалтгаан юу вэ?", "opts": ["Ковалент холбоо хүчтэй болно", "Молекул дахь электроны тоо өсөж дисперсийн (Ван-дер-Ваальсын) хүч нэмэгдэнэ", "Устөрөгчийн холбоо үүснэ", "Ионы холбоо үүснэ", "Диполь үүснэ"], "ans": 1, "explain": "F₂→I₂ руу электроны тоо ба туйлшрах чадвар өсөхөд дисперсийн хүч нэмэгдэнэ."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Инертийн хийнүүд He → Ne → Ar → Kr → Xe эгнээнд буцлах цэг яагаад өсдөг вэ?", "opts": ["Устөрөгчийн холбоо", "Электроны үүл томорч түр зуурын (индукцлэгдсэн) диполь буюу дисперсийн хүч өснө", "Цахилгаан сөрөг чанар өснө", "Иончлолын энерги өснө", "Металл шинж"], "ans": 1, "explain": "Электроны тоо ихсэхэд түр зуурын диполийн таталцал өснө."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Бутан (CH₃-CH₂-CH₂-CH₃, -0.5°C) ба 2-метилпропан ((CH₃)₃CH, -11.7°C) нь ижил C₄H₁₀ изомерүүд боловч бутан яагаад өндөр буцлах цэгтэй вэ?", "opts": ["Бутаны масс их", "Бутан нь шулуун гинжтэй тул молекулуудын шүргэлцэх гадаргуугийн талбай их, дисперсийн хүч хүчтэй", "Бутанд устөрөгчийн холбоо бий", "Ионы холбоотой", "Дипольтой"], "ans": 1, "explain": "Салбарласан бөмбөрцөг хэлбэртэй изомерийн гадаргуугийн талбай бага тул дисперсийн хүч сул."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Бараг ижил молийн масстай Br₂ (M=160, буц. 59°C) ба ICl (M=162.5, буц. 97°C)-ийн аль нь яагаад өндөр буцлах цэгтэй вэ?", "opts": ["Br₂ — илүү хүнд", "ICl — туйлтай молекул тул дисперсийн хүч дээр байнгын диполь-диполь хүч нэмэгдэнэ", "Хоёулаа ижил", "Br₂ устөрөгчийн холбоотой", "ICl ионы тортой"], "ans": 1, "explain": "Электроны тоо ижил (70 e⁻) боловч ICl туйлтай тул нэмэлт диполь-диполь таталцалтай."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Туйлгүй CH₄ молекулуудын хооронд ямар хүч үйлчлэх вэ?", "opts": ["Зөвхөн түр зуурын индукцлэгдсэн диполь (дисперсийн хүч)", "Байнгын диполь-диполь", "Устөрөгчийн холбоо", "Ионы холбоо", "Металлын холбоо"], "ans": 0, "explain": "Туйлгүй тэгш хэмтэй молекулуудын хооронд зөвхөн дисперсийн хүч байна."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Хлороформ (CHCl₃) ба CCl₄ хоёрын аль нь байнгын диполь-диполь харилцан үйлчлэлтэй вэ?", "opts": ["CCl₄", "CHCl₃ (туйлтай молекул)", "Хоёулаа туйлгүй", "Хоёулаа устөрөгчийн холбоотой", "Аль нь ч биш"], "ans": 1, "explain": "CHCl₃ тэгш бус тул байнгын дипольтой."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Алкануудын эгнээнд CH₄ → C₂H₆ → C₃H₈ → C₄H₁₀ буцлах цэг яагаад тогтмол өсдөг вэ?", "opts": ["Устөрөгчийн холбоо нэмэгдэнэ", "Нүүрстөрөгчийн гинж уртасч электроны тоо ба дисперсийн хүч өснө", "C-H холбоо тасарна", "Туйлшрал өснө", "Нягт буурна"], "ans": 1, "explain": "CH₂ бүлэг нэмэгдэх бүрт электроны тоо ба гадаргуу өсөж дисперсийн хүч нэмэгдэнэ."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Яагаад N₂ нь O₂-оос (-196°C vs -183°C) арай нам температурт шингэрдэг вэ?", "opts": ["N₂ илүү цөөн электронтой (14 e⁻ < 16 e⁻) тул дисперсийн хүч арай сул", "O₂ туйлтай", "N₂ ионы", "O₂ устөрөгчийн холбоотой", "N₂ хүнд"], "ans": 0, "explain": "O₂ (M=32, 16 e⁻) нь N₂ (M=28, 14 e⁻)-оос их дисперсийн хүчтэй."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Дисперсийн хүч ямар тохиолдолд ҮҮСДЭГ вэ?", "opts": ["Зөвхөн туйлтай молекулд", "Бүх атом ба молекулд (электроны үүлний агшин зуурын тэгш бус тархалтаас)", "Зөвхөн ионд", "Зөвхөн металлд", "Зөвхөн өндөр даралтад"], "ans": 1, "explain": "Бүх жижиг хэсгүүдэд түр зуурын диполиос болж үүснэ."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.3.2б* (ГТ II)", "q": "Дараах бодисуудыг буцлах температур ӨСӨХ дарааллаар байрлуул: Ne, Ar, Kr.", "opts": ["Kr < Ar < Ne", "Ne < Ar < Kr", "Ar < Ne < Kr", "Kr < Ne < Ar", "Бүгд ижил"], "ans": 1, "explain": "Электроны тоо өсөх тусам буцлах цэг өснө: Ne (-246°C) < Ar (-186°C) < Kr (-153°C)."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "NaCl ба MgO ионы нэгдлүүдийн аль нь талст оронт торын энерги (ΔH_тор) ХАМГИЙН ИХ бэ?", "opts": ["NaCl", "MgO (ионуудын цэнэг +2/-2 их ба радиус жижиг)", "Яг ижил", "Аль нь ч тор үүсгэхгүй", "NaCl илүү их"], "ans": 1, "explain": "Торын энерги ∝ (q₁·q₂)/(r₁+r₂). Mg²⁺, O²⁻ цэнэг (±2) нь Na⁺, Cl⁻ (±1)-ээс 4 дахин их таталцал үүсгэнэ."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "Шүлтийн металлын фторидууд LiF → NaF → KF → RbF эгнээнд талст торын энерги хэрхэн өөрчлөгдөх вэ?", "opts": ["Өснө", "Буурна (катионы радиус томорч цэнэгийн нягт буурна)", "Өөрчлөгдөхгүй", "Эхлээд өсөөд буурна", "Тэг болно"], "ans": 1, "explain": "Цэнэг +1 ижил боловч r(Li⁺) < r(Rb⁺) тул зай холдож торын энерги буурна."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "Дараах ионуудаас аль нь анионы электрон үүлийг ТУЙЛШРУУЛАХ ЧАДВАР хамгийн ихтэй вэ?", "opts": ["Na⁺", "K⁺", "Mg²⁺", "Al³⁺ (цэнэг их +3, радиус маш жижиг)", "Cs⁺"], "ans": 3, "explain": "Цэнэгийн нягт (цэнэг/радиус) хамгийн их катион (Al³⁺, Be²⁺) нь анионыг хамгийн хүчтэй туйлшруулна."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "Яагаад LiCl ба BeCl₂ нь бусад шүлтийн/газрын шүлтийн хлоридуудаас ялгаатай нь ковалент шинж ихтэй байдаг вэ?", "opts": ["Cl⁻ том", "Li⁺ ба Be²⁺ катионууд маш жижиг тул Cl⁻-ийн электрон үүлийг хүчтэй туйлшруулдаг", "Be металл биш", "Li цацраг идэвхтэй", "Усанд уусдаггүй"], "ans": 1, "explain": "Фаянсын дүрмээр жижиг, өндөр цэнэгтэй катион анионы үүлийг өөр рүүгээ татаж ковалент шинж өгнө."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "Талст оронт торын энерги (экзотерм тодорхойлолтоор) гэж юу вэ?", "opts": ["1 моль хатуу давсыг уусгахад ялгарах дулаан", "Хий төлөвтэй эсрэг цэнэгтэй ионуудаас 1 моль хатуу ионы талст үүсэхэд ялгарах энтальпи", "1 моль давс хайлахад шаардагдах дулаан", "1 моль атом иончлоход шаардагдах энерги", "Шингэрүүлэлтийн дулаан"], "ans": 1, "explain": "Жишээ нь Na⁺(х) + Cl⁻(х) → NaCl(хат)."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "MgO (хайлах цэг 2852°C) ба BaO (1923°C) хоёрын ялгааны шалтгаан юу вэ?", "opts": ["Ba²⁺ жижиг", "Mg²⁺ ионы радиус Ba²⁺-аас жижиг тул MgO-ийн талст торын энерги илүү их", "BaO молекулын тортой", "MgO усанд сайн уусдаг", "Ba нь металл биш"], "ans": 1, "explain": "Mg²⁺ жижиг радиустай тул O²⁻-тэй ойр байрлаж хүчтэй таталцана."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "AlF₃ (ионы, хайлах 1290°C) ба AlCl₃ (ковалент димер, 192°C)-ийн ялгааг тайлбарлана уу.", "opts": ["F⁻ жижиг тул туйлширдаггүй, харин том Cl⁻ ионыг Al³⁺ хүчтэй туйлшруулж ковалент болгодог", "AlCl₃ ионы", "AlF₃ хий", "F⁻ том радиустай", "Cl⁻ цэнэггүй"], "ans": 0, "explain": "Том анион (Cl⁻, Br⁻, I⁻) амархан туйлширдаг."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "NaF, NaCl, NaBr, NaI эгнээнд талст торын энерги хамгийн ИХ нь аль вэ?", "opts": ["NaI", "NaBr", "NaCl", "NaF (F⁻ хамгийн жижиг)", "Бүгд ижил"], "ans": 3, "explain": "F⁻ ионы радиус хамгийн бага тул Na⁺ ба F⁻ хоорондын зай богино, таталцал хамгийн их."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "Ионы нэгдэл усанд уусах эсэх нь ямар хоёр энергийн зөрүүнээс хамаардаг вэ?", "opts": ["Иончлолын энерги ба Хайлах цэг", "Талст оронт торын энерги ба Гидратжихын энтальпи", "Кинетик энерги ба Даралт", "Атом масс ба Нягт", "Холбооны өнцөг"], "ans": 1, "explain": "ΔH_уусах = -ΔH_тор + ΔH_гидр."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1 (ГТ IV)", "q": "II бүлгийн карбонатууд (MgCO₃ → BaCO₃) доошлох тусам дулаанд тогтвортой чанар нь яагаад ИХЭСДЭГ вэ? (12.5а)", "opts": ["Карбонат томрох тул", "Катионы радиус томроход туйлшруулах чадвар буурч, CO₃²⁻ ионыг гажуудуулж задлах нь багасна", "Молекул тор үүснэ", "Атом масс багасна", "Нягт буурна"], "ans": 1, "explain": "Mg²⁺ жижиг тул CO₃²⁻-ийг хүчтэй туйлшруулж бага температурт задалдаг; Ba²⁺ муу туйлшруулна."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Иодын (I₂) талст ямар талст оронт тортой бөгөөд зангилаа дээр нь ямар жижиг хэсэг орших вэ?", "opts": ["Ионы тор, I⁻ ион", "Молекулын тор, I₂ молекул", "Атомын тор, I атом", "Металлын тор", "Инертийн тор"], "ans": 1, "explain": "I₂ нь молекулын талст тортой тул амархан сублимацлагддаг."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Кварц (SiO₂) ба Алмаз (C)-ын талст оронт торын зангилаанд ямар жижиг хэсгүүд ямар холбоогоор холбогдсон бэ?", "opts": ["Молекул, Ван-дер-Ваальс", "Атомууд, хүчтэй ковалентын холбоогоор", "Ионууд, ионы холбоогоор", "Атомууд, металлын холбоогоор", "Устөрөгчийн холбоогоор"], "ans": 1, "explain": "Атомын ковалент талст тор."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Хуурай мөс (хатуу CO₂) яагаад -78°C-д шууд хий болж ууршдаг (сублимац) вэ?", "opts": ["Ковалент C=O холбоо тасарна", "Молекулын тор дахь сул Ван-дер-Ваальсын хүчийг таслахад маш бага энерги хангалттай", "Ионы тор сул", "Устөрөгчийн холбоотой", "Металлын тор"], "ans": 1, "explain": "CO₂ молекулын талст тортой."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Бал чулуу (графит) ба Алмазыг яагаад аллотроп дүрс хувирлууд гэдэг вэ?", "opts": ["Өөр элементүүд", "Нэг л нүүрстөрөгч (C) элементийн өөр өөр талст бүтэцтэй энгийн бодисууд", "Изотопууд", "Изомерүүд", "Ионы нэгдлүүд"], "ans": 1, "explain": "Алмаз (sp³ 3D тор) ба Графит (sp² давхарласан тор) нь нүүрстөрөгчийн аллотроп."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Хуурай мөс, ус, мөс хайлах үед дотоод ковалент холбоо тасрах уу?", "opts": ["Тийм, атомууд сална", "Үгүй, зөвхөн молекул хоорондын хүч тасарна", "Зөвхөн усанд тасарна", "Зөвхөн мөсөнд тасарна", "Ионы холбоо тасарна"], "ans": 1, "explain": "Физик шилжилтийн үед молекул доторх ковалент холбоо хэвээр үлдэнэ."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Яагаад ионы талст (ж.нь NaCl) хатуу, хэврэг (цохиход хагардаг) байдаг вэ?", "opts": ["Молекулууд гулсдаг", "Давхарга шилжихэд ижил цэнэгтэй ионууд (+/+ эсвэл -/-) эсрэгцэн түлхэлцэж хагардаг", "Чөлөөт электронтой", "Хайлах цэг бага", "Дисперсийн хүчтэй"], "ans": 1, "explain": "Харин металлд чөлөөт электронууд ионуудыг холбож байдаг тул хагарахгүй давтагдана."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Гүйдэл дамжуулдаггүй, хайлах цэг 113°C, усанд уусдаггүй шар өнгөтэй хатуу бодис (S₈) ямар тортой вэ?", "opts": ["Ионы", "Молекулын", "Атомын", "Металлын", "Комплекс"], "ans": 1, "explain": "Бага хайлах цэг + гүйдэл дамжуулахгүй → Молекулын тор."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Металлын талст оронт торонд дулаан сайн дамждаг шалтгаан юу вэ?", "opts": ["Ион шилжинэ", "Чөлөөт электронууд кинетик энергийг маш хурдан дамжуулдаг", "Ковалент холбоотой", "Устөрөгчийн холбоо", "Масс их"], "ans": 1, "explain": "Чөлөөт электроны үүл дулаан ба цахилгааныг зөөдөг."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Дараах бодисуудыг хайлах температур ӨСӨХ дарааллаар байрлуул: CO₂, H₂O, NaCl, SiO₂.", "opts": ["SiO₂ < NaCl < H₂O < CO₂", "CO₂ < H₂O < NaCl < SiO₂", "H₂O < CO₂ < NaCl < SiO₂", "CO₂ < NaCl < H₂O < SiO₂", "NaCl < SiO₂ < H₂O < CO₂"], "ans": 1, "explain": "Молекул (-78°C) < Устөрөгч (0°C) < Ионы (801°C) < Атомын (1710°C)."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.3.2 (ГТ II)", "q": "Цеолит болон Кварц яагаад маш тогтвортой байдаг вэ?", "opts": ["Атомын ковалент тор (Si-O бат бөх σ холбоо)", "Ван-дер-Ваальс", "Металл", "Устөрөгчийн холбоо", "Молекул тор"], "ans": 0, "explain": "3D ковалент тор."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Тогтмол температурт 200 кПа даралттай 4 л хийг 2 л болтол шахахад даралт хэд болох вэ?", "opts": ["100 кПа", "400 кПа", "200 кПа", "800 кПа", "50 кПа"], "ans": 1, "explain": "p₁V₁ = p₂V₂ → 200×4 = p₂×2 → p₂ = 400 кПа."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Идеал хийн тэгшитгэл pV = nRT дэх температурыг (T) ямар нэгжээр орлуулдаг вэ?", "opts": ["Цельс (°C)", "Кельвин (K = °C + 273)", "Фаренгейт (°F)", "Жоуль (Ж)", "Паскаль (Па)"], "ans": 1, "explain": "Термодинамик температур заавал Кельвин (K) байна."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "27°C (300 K) температурт, 100 кПа даралтад 2 моль хий ямар эзэлхүүн (л) эзлэх вэ? (R = 8.31 кПа·л/моль·К)", "opts": ["24.93 л", "49.86 л", "44.8 л", "12.46 л", "60.0 л"], "ans": 1, "explain": "V = nRT/p = (2 × 8.31 × 300) / 100 = 49.86 л."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Тогтмол даралтад 300 K температурт 3 л байсан хийг 600 K хүртэл халаавал эзэлхүүн нь хэд болох вэ?", "opts": ["1.5 л", "6.0 л", "3.0 л", "9.0 л", "12.0 л"], "ans": 1, "explain": "V₁/T₁ = V₂/T₂ → 3/300 = V₂/600 → V₂ = 6.0 л."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "8.31 л саванд 300 K температурт 100 кПа даралттай хий хэдэн моль байх вэ? (R=8.31)", "opts": ["0.1 моль", "0.33 моль", "1.0 моль", "3.0 моль", "0.5 моль"], "ans": 1, "explain": "n = pV/(RT) = (100×8.31)/(8.31×300) = 1/3 ≈ 0.33 моль."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Хийн даралт ба эзэлхүүнийг тус бүр 2 дахин ихэсгэхэд (моль тогтмол) температур (K) хэрхэн өөрчлөгдөх вэ?", "opts": ["Өөрчлөгдөхгүй", "4 дахин өснө", "2 дахин өснө", "2 дахин буурна", "4 дахин буурна"], "ans": 1, "explain": "T = pV/(nR) → 2 × 2 = 4 дахин өснө."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Саванд 2 моль N₂ ба 3 моль O₂ холимог нийт 100 кПа даралттай байна. N₂-ийн парциаль даралт хэд вэ?", "opts": ["20 кПа", "40 кПа", "60 кПа", "50 кПа", "80 кПа"], "ans": 1, "explain": "p(N₂) = (2/5) × 100 = 40 кПа."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Ямар нөхцөлд БОДИТ ХИЙ идеал хийн хуулиас хамгийн их хазайдаг вэ?", "opts": ["Бага даралт, өндөр температур", "Өндөр даралт ба маш нам температур", "Хэвийн нөхцөлд", "Зөвхөн инертийн хий", "Вакуумд"], "ans": 1, "explain": "Өндөр даралт ба нам температурт молекулуудын өөрийн эзэлхүүн ба таталцлын хүч нөлөөлж эхэлнэ."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "Идеал хийн онолын гол таамаглалд аль нь ОРОХГҮЙ вэ?", "opts": ["Молекулуудын хооронд татах/түлхэх хүч байхгүй", "Мөргөлдөөн бүрэн уян хатан", "Молекулуудын өөрийн эзэлхүүн савныхтай харьцуулахад тэг", "Молекулууд зөвхөн нэг чиглэлд хөдөлдөг", "Кинетик энерги T-ээс хамаарна"], "ans": 3, "explain": "Хийн молекулууд эмх замбараагүй бүх чиглэлд хөдөлдөг."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.3.3 (ГТ III)", "q": "0.5 моль хий 300 K-д 12.465 л эзэлж байвал даралт нь хэдэн кПа вэ? (R=8.31)", "opts": ["50 кПа", "100 кПа", "200 кПа", "150 кПа", "25 кПа"], "ans": 1, "explain": "p = nRT/V = (0.5×8.31×300)/12.465 = 1246.5/12.465 = 100 кПа."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "27°C (300 K) ба 100 кПа даралтад 8.31 л эзэлхүүнтэй хийн масс 14.67 г... Хялбар тоо: 300 K, 100 кПа-д 12.465 л эзэлхүүнтэй хий 22 г жинтэй бол молийн масс нь хэд вэ?", "opts": ["28 г/моль", "32 г/моль", "44 г/моль", "16 г/моль", "64 г/моль"], "ans": 2, "explain": "n = (100×12.465)/(8.31×300) = 0.5 моль → M = 22 / 0.5 = 44 г/моль."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "300 K, 100 кПа-д 24.93 л эзэлхүүнтэй хийн масс 32 г бол уг хий аль нь вэ?", "opts": ["N₂ (28)", "O₂ (32)", "CO₂ (44)", "CH₄ (16)", "SO₂ (64)"], "ans": 1, "explain": "n = 1.0 моль → M = 32 г/моль → O₂."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "400 K, 200 кПа-д 8.31 л хий 16 г жинтэй бол молийн масс хэд вэ?", "opts": ["16 г/моль", "32 г/моль", "28 г/моль", "44 г/моль", "64 г/моль"], "ans": 1, "explain": "n = (200×8.31)/(8.31×400) = 0.5 моль → M = 16/0.5 = 32 г/моль."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "300 K, 150 кПа-д 16.62 л хий 28 г жинтэй бол хий аль нь вэ?", "opts": ["O₂", "N₂ эсвэл CO (M=28)", "CO₂", "CH₄", "Cl₂"], "ans": 1, "explain": "n = (150×16.62)/(8.31×300) = 1.0 моль → M = 28."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "Бодит хийнүүдээс аль нь ижил T, p-д ИДЕАЛ хийн тэгшитгэлд ХАМГИЙН ОЙР зан авир үзүүлэх вэ?", "opts": ["NH₃ (устөрөгчийн холбоотой)", "He (жижиг атом, туйлгүй, сул дисперсийн хүч)", "H₂O уур", "CO₂", "SO₂"], "ans": 1, "explain": "He нь хамгийн жижиг, таталцлын хүч хамгийн бага тул идеалд хамгийн ойр."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "Хоёр ижил саванд 1-т 1 моль H₂, 2-т 1 моль CO₂ (ижил T, V) байна. Аль савны ДАРАЛТ их вэ?", "opts": ["CO₂", "H₂", "Яг тэнцүү (даралт зөвхөн n, T, V-ээс хамаарна)", "CO₂ 22 дахин их", "H₂ 2 дахин их"], "ans": 2, "explain": "p = nRT/V тул молекулын төрөл, массаас хамаарахгүйгээр даралт тэнцүү!"}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "27°C-аас 327°C хүртэл тогтмол эзэлхүүнтэй битүү сав дахь хийг халаахад даралт хэд дахин өсөх вэ?", "opts": ["12 дахин", "2 дахин (300 K → 600 K)", "3 дахин", "4 дахин", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "T₁=300 K, T₂=600 K → p₂ = 2p₁."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "Нэг саванд 0.4 моль Ar ба 0.6 моль Ne нийт 200 кПа даралт үүсгэнэ. Ne-ийн парциаль даралт хэд вэ?", "opts": ["80 кПа", "120 кПа", "100 кПа", "160 кПа", "40 кПа"], "ans": 1, "explain": "0.6 × 200 = 120 кПа."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "Ижил температур даралттай 1 л O₂ ба 1 л H₂ хийнүүдийн аль нь илүү олон молекултай вэ?", "opts": ["O₂", "H₂", "Яг ижил тооны молекултай (Авогадрогийн хууль)", "O₂ 16 дахин олон", "H₂ 2 дахин олон"], "ans": 2, "explain": "Ижил T, p, V үед дурын хий ижил тооны молекул агуулна."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.3.3 (ГТ IV)", "q": "300 K, 100 кПа-д 24.93 л эзэлхүүнтэй хий 16 г жинтэй бол ямар хий вэ?", "opts": ["O₂", "CH₄ (M=16)", "N₂", "He", "CO₂"], "ans": 1, "explain": "n = 1 моль → M = 16 → CH₄."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Аль шингэн хамгийн БАГА буцлах цэгтэй вэ?", "opts": ["H₂O", "CH₃OH", "CH₄ (туйлгүй, бага масс)", "NH₃", "HF"], "ans": 2, "explain": "CH₄ зөвхөн сул дисперсийн хүчтэй тул -161°C."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "ДНК-ийн хоёр гинжийг ямар хүч хооронд нь холбодог вэ?", "opts": ["Ионы холбоо", "Устөрөгчийн холбоо", "Металлын холбоо", "Зөвхөн дисперсийн хүч", "Пи холбоо"], "ans": 1, "explain": "Азотлог сууриудын хооронд устөрөгчийн холбоо үүсдэг."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Карбон хүчлүүд (ж.нь CH₃COOH) яагаад спиртээс өндөр буцлах цэгтэй байдаг вэ?", "opts": ["Молекул жижиг", "Хоёр устөрөгчийн холбоогоор холбогдсон димер үүсгэдэг", "Ионы тортой", "Туйлгүй", "Металлын холбоо"], "ans": 1, "explain": "CH₃COOH нь хос устөрөгчийн холбоогоор тогтвортой димер үүсгэнэ."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Пентан ба Неопентаны аль нь өндөр буцлах цэгтэй вэ?", "opts": ["Неопентан", "Пентан (гадаргуугийн талбай их)", "Ижил", "Аль нь ч шингэн биш", "Неопентан устөрөгчийн холбоотой"], "ans": 1, "explain": "Шулуун хэлхээний гадаргуу их."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Шилэн хоолойд ус хүнхэр (мениск доошоо) гадаргуу үүсгэдэг шалтгаан юу вэ?", "opts": ["Ус шилийг норгодоггүй", "Ус ба шилний (SiO₂) хооронд устөрөгчийн холбоо үүсэж адгези хүч ихсэнэ", "Ус металлтай", "Дисперсийн хүч", "Даралт"], "ans": 1, "explain": "Ус-шилний устөрөгчийн холбоо нь шилийг норгодог."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Хлор (Cl₂) ба Аргон (Ar) ижил үед боловч Cl₂ (-34°C) нь Ar (-186°C)-аас өндөр буцлах цэгтэй. Яагаад?", "opts": ["Cl₂ нь 2 атомтой (34 e⁻ > 18 e⁻) тул дисперсийн хүч их", "Cl₂ туйлтай", "Ar ионы", "Cl₂ устөрөгчийн холбоотой", "Ar хүнд"], "ans": 0, "explain": "Cl₂ нь илүү их электронтой том молекул."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Ус яагаад туйлгүй тосыг уусгадаггүй вэ?", "opts": ["Усны молекулуудын хоорондох устөрөгчийн холбоог тосны сул дисперсийн хүч тасалж чаддаггүй", "Тос хүнд", "Ус ионы", "Тос металл", "Температур бага"], "ans": 0, "explain": "Энергийн хувьд ашиггүй."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Этанол (C₂H₅OH) усанд ямар ч харьцаагаар уусдагийн шалтгаан юу вэ?", "opts": ["Ижил масстай", "Этанолын -OH ба усны хооронд устөрөгчийн холбоо үүсдэг", "Этанол ионы", "Ус туйлгүй", "Хүчиллэг урвал"], "ans": 1, "explain": "O-H...O устөрөгчийн холбоо үүснэ."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "HCl, HBr, HI эгнээнд буцлах цэг хэрхэн өөрчлөгдөх вэ?", "opts": ["Буурна", "Өснө (электроны тоо ба дисперсийн хүч өснө)", "Ижил", "HBr хамгийн өндөр", "Тэг"], "ans": 1, "explain": "Cl→Br→I электрон олширно."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.3.2а (ГТ II)", "q": "Аммиак (NH₃) усанд маш сайн уусдаг (1 л усанд ~700 л) гол шалтгаан юу вэ?", "opts": ["Азот хүнд", "NH₃ ба H₂O хооронд устөрөгчийн холбоо үүсдэг", "Туйлгүй хий", "Дисперсийн хүч", "Металлын холбоо"], "ans": 1, "explain": "N-H...O ба O-H...N устөрөгчийн холбоо."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "NaCl, MgCl₂, AlCl₃ эгнээнд ионы шинж чанар (хайлах цэг) буурах шалтгаан юу вэ?", "opts": ["Cl⁻ багасна", "Катионы цэнэг (+1→+2→+3) өсөж, радиус багасан Cl⁻-ийг туйлшруулснаар ковалент шинж нэмэгдэнэ", "Na⁺ хамгийн жижиг", "AlCl₃ ионы тортой", "Масс өснө"], "ans": 1, "explain": "Цэнэгийн нягт өсөхөд туйлшруулах чадвар өснө."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Талст оронт торын энерги нь ямар нэгжээр хэмжигддэг вэ?", "opts": ["г/моль", "кЖ/моль", "моль/л", "кПа", "°C"], "ans": 1, "explain": "Энергийн нэгж кЖ/моль."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "CaO ба KF нь ижил ионы зайтай боловч CaO (3414 кЖ/моль) нь KF (821 кЖ/моль)-аас ~4 дахин их торын энергитэй. Яагаад?", "opts": ["CaO нь +2/-2 цэнэгтэй (2×2=4), KF нь +1/-1 (1×1=1)", "F⁻ хүнд", "O²⁻ хий", "KF ковалент", "Ca металл биш"], "ans": 0, "explain": "Кулоны хуулиар q₁·q₂ үржвэр 4 дахин их."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Na₂O ба K₂O-ийн аль нь илүү өндөр хайлах цэгтэй вэ?", "opts": ["K₂O", "Na₂O (Na⁺ жижиг радиустай тул торын энерги их)", "Яг ижил", "Аль нь ч хатуу биш", "K₂O ковалент"], "ans": 1, "explain": "Жижиг радиус → их торын энерги."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "AgCl ба AgI-ийн аль нь илүү ковалент шинжтэй ба усанд муу уусдаг вэ?", "opts": ["AgCl", "AgI (I⁻ ион том тул Ag⁺-аар илүү хүчтэй туйлширна)", "Ижил", "AgI сайн уусдаг", "Хоёулаа металл"], "ans": 1, "explain": "Том анион амархан туйлширна."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Ионы талст оронт тортой бодисыг нэрлэ.", "opts": ["P₄O₁₀", "SiO₂", "K₂SO₄", "S₈", "C₆H₁₂O₆"], "ans": 2, "explain": "Металл K⁺ ба SO₄²⁻ ионоос тогтсон давс."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Молекулын талст оронт тортой бодисыг нэрлэ.", "opts": ["NaBr", "Сахароз (C₁₂H₂₂O₁₁)", "Fe", "SiC", "MgO"], "ans": 1, "explain": "Органик молекулууд сул хүчээр холбогдоно."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Металлын талст тортой бодисыг нэрлэ.", "opts": ["Алмаз", "Гууль (Cu-Zn хайлш)", "Цахиур", "H₂O", "NH₄NO₃"], "ans": 1, "explain": "Металл ба хайлш."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "Атомын ковалент тортой бодисуудын эгнээ аль нь вэ?", "opts": ["CO₂, H₂O, I₂", "Алмаз, Si, SiO₂, SiC", "NaCl, MgO, CaF₂", "Cu, Fe, Al", "Ne, Ar, Kr"], "ans": 1, "explain": "Бүгд 3D ковалент тор."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1 (ГТ III)", "q": "BeCO₃, MgCO₃, CaCO₃, BaCO₃ эгнээнд аль нь ХАМГИЙН ӨНДӨР температурт задрах вэ?", "opts": ["BeCO₃", "MgCO₃", "CaCO₃", "BaCO₃ (Ba²⁺ том, сул туйлшруулна)", "Бүгд ижил"], "ans": 3, "explain": "Бүлгийн доор байх тусам карбонат дулаанд тогтвортой."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "27°C температурыг Кельвин (K) рүү шилжүүл.", "opts": ["246 K", "300 K", "273 K", "327 K", "100 K"], "ans": 1, "explain": "27 + 273 = 300 K."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "-73°C температурыг Кельвин (K) рүү шилжүүл.", "opts": ["346 K", "200 K", "73 K", "173 K", "273 K"], "ans": 1, "explain": "-73 + 273 = 200 K."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Битүү саванд даралт 100 кПа байх үед температурыг (K) 2 дахин өсгөвөл даралт хэд болох вэ?", "opts": ["50 кПа", "200 кПа", "400 кПа", "100 кПа", "150 кПа"], "ans": 1, "explain": "V тогтмол үед p ∝ T."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Бойль-Мариоттын хуулиар температур тогтмол үед p ба V ямар хамааралтай вэ?", "opts": ["Шууд хамааралтай", "Урвуу хамааралтай (p·V = const)", "Хамаарахгүй", "Квадрат", "Логарифм"], "ans": 1, "explain": "Даралт өсөхөд эзэлхүүн багасна."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Уурын даралт гадаад атмосферийн даралттай тэнцүү болоход шингэн яах вэ?", "opts": ["Хөлдөнө", "Буцална", "Конденсацлагдана", "Сублимацлагдана", "Талсжина"], "ans": 1, "explain": "Буцлах цэгийн тодорхойлолт."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Эфир, этанол, ус гурваас аль нь өрөөний температурт ХАМГИЙН ИХ уурын даралттай (хялбар ууршимтгай) вэ?", "opts": ["Ус", "Диэтилийн эфир (молекул хоорондын хүч сул)", "Этанол", "Бүгд ижил", "Ус илүү"], "ans": 1, "explain": "Устөрөгчийн холбоогүй эфир амархан ууршина."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "0.2 моль хий 27°C, 200 кПа-д ямар эзэлхүүн эзлэх вэ? (R=8.31)", "opts": ["2.493 л", "4.986 л", "24.93 л", "1.24 л", "10.0 л"], "ans": 0, "explain": "(0.2×8.31×300)/200 = 2.493 л."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Хийн нягт ρ = pM/(RT) томьёоноос температур өсөхөд (p тогтмол) хийн нягт яах вэ?", "opts": ["Өснө", "Буурна (халуун агаар дээш хөөрнө)", "Өөрчлөгдөхгүй", "Тэг болно", "Хоёр дахин өснө"], "ans": 1, "explain": "T өсөхөд V тэлж нягт буурна."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "2 л саванд 150 кПа даралттай N₂ ба 3 л саванд 100 кПа даралттай O₂ байсныг 5 л саванд нийлүүлэв (T=const). Нийт даралт хэд вэ?", "opts": ["250 кПа", "120 кПа", "150 кПа", "100 кПа", "200 кПа"], "ans": 1, "explain": "(150×2 + 100×3)/5 = 600/5 = 120 кПа."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.3.3 (ГТ II)", "q": "Тогтмол масс бүхий хийн pV / T утга ямар байх вэ?", "opts": ["Өөрчлөгдөнө", "Тогтмол (nR-тэй тэнцүү)", "Тэг", "Даралтаас хамаарна", "Эзэлхүүнээс хамаарна"], "ans": 1, "explain": "pV/T = nR = const."}, {"slot": 11, "variant": 1, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "27°C температурыг Кельвин (K)-аар бичнэ үү.", "ans": "300", "explain": "27 + 273 = 300 K."}, {"slot": 11, "variant": 2, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "127°C температурыг Кельвин (K)-аар бичнэ үү.", "ans": "400", "explain": "127 + 273 = 400 K."}, {"slot": 11, "variant": 3, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "1 моль мөсөнд 1 усны молекул хамгийн ихдээ хэдэн хөрш молекултай устөрөгчийн холбоо үүсгэх вэ?", "ans": "4", "explain": "Тетраэдр 4 холбоо."}, {"slot": 11, "variant": 4, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "100 кПа даралттай 6 л хийг тогтмол T-д 2 л болтол шахахад даралт хэдэн кПа болох вэ?", "ans": "300", "explain": "100×6/2 = 300 кПа."}, {"slot": 11, "variant": 5, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "300 K-д 5 л хийг тогтмол даралтад 600 K болтол халаахад эзэлхүүн хэдэн литр болох вэ?", "ans": "10", "explain": "5×(600/300) = 10 л."}, {"slot": 11, "variant": 6, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "Саванд 1 моль N₂ ба 3 моль H₂ нийт 400 кПа даралттай бол N₂-ийн парциаль даралт (кПа) хэд вэ?", "ans": "100", "explain": "(1/4)×400 = 100 кПа."}, {"slot": 11, "variant": 7, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "Хүчилтөрөгчийн атомтой устөрөгчийн холбоо үүсгэж чадах элементүүд хэдэн ширхэг вэ? (F, O, N дундаас нийт)", "ans": "3", "explain": "Зөвхөн F, O, N гэсэн 3 элемент."}, {"slot": 11, "variant": 8, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "Талст оронт торын үндсэн төрөл нийт хэд байдаг вэ? (Ион, Молекул, Атом, Металл)", "ans": "4", "explain": "4 үндсэн төрөл."}, {"slot": 11, "variant": 9, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "-23°C температурыг Кельвин (K)-аар илэрхийлнэ үү.", "ans": "250", "explain": "-23 + 273 = 250 K."}, {"slot": 11, "variant": 10, "type": "fill", "sub": "0", "pts": 2, "sudsh": "11.3.3 (Нөхөх)", "q": "227°C температурыг Кельвин (K)-аар илэрхийлнэ үү.", "ans": "500", "explain": "227 + 273 = 500 K."}, {"slot": 12, "variant": 1, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) H₂O", "opts": ["Устөрөгчийн холбоо", "Дисперсийн хүч", "Ионы талст тор", "Атомын тор"], "ans": 0}, {"left": "2) CH₄", "opts": ["Устөрөгчийн холбоо", "Дисперсийн хүч", "Ионы талст тор", "Атомын тор"], "ans": 1}, {"left": "3) NaCl", "opts": ["Устөрөгчийн холбоо", "Дисперсийн хүч", "Ионы талст тор", "Атомын тор"], "ans": 2}], "explain": "H₂O устөрөгчийн холбоо, CH₄ дисперсийн, NaCl ионы тор."}, {"slot": 12, "variant": 2, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) Алмаз", "opts": ["Атомын ковалент тор", "Молекулын тор", "Металлын тор", "Ионы тор"], "ans": 0}, {"left": "2) Хуурай мөс (CO₂)", "opts": ["Атомын ковалент тор", "Молекулын тор", "Металлын тор", "Ионы тор"], "ans": 1}, {"left": "3) Зэс (Cu)", "opts": ["Атомын ковалент тор", "Молекулын тор", "Металлын тор", "Ионы тор"], "ans": 2}], "explain": "Алмаз=атом, CO₂=молекул, Cu=металл."}, {"slot": 12, "variant": 3, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) Хатуу → Хий", "opts": ["Сублимац", "Конденсац", "Уурших", "Хайлах"], "ans": 0}, {"left": "2) Хий → Шингэн", "opts": ["Сублимац", "Конденсац", "Уурших", "Хайлах"], "ans": 1}, {"left": "3) Шингэн → Хий", "opts": ["Сублимац", "Конденсац", "Уурших", "Хайлах"], "ans": 2}], "explain": "Төлвийн шилжилт."}, {"slot": 12, "variant": 4, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) pV = nRT", "opts": ["Идеал хийн хууль", "Дальтоны хууль", "Бойль-Мариотт", "Шарлийн хууль"], "ans": 0}, {"left": "2) P = p₁ + p₂", "opts": ["Идеал хийн хууль", "Дальтоны хууль", "Бойль-Мариотт", "Шарлийн хууль"], "ans": 1}, {"left": "3) p₁V₁ = p₂V₂", "opts": ["Идеал хийн хууль", "Дальтоны хууль", "Бойль-Мариотт", "Шарлийн хууль"], "ans": 2}], "explain": "Хийн хуулиуд."}, {"slot": 12, "variant": 5, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) MgO vs NaCl", "opts": ["Ионы цэнэг их тул ΔH_тор их", "Устөрөгчийн холбоо тул буц. өндөр", "Электроны тоо их тул дисперсийн их", "Металлын холбоо"], "ans": 0}, {"left": "2) HF vs HCl", "opts": ["Ионы цэнэг их тул ΔH_тор их", "Устөрөгчийн холбоо тул буц. өндөр", "Электроны тоо их тул дисперсийн их", "Металлын холбоо"], "ans": 1}, {"left": "3) I₂ vs F₂", "opts": ["Ионы цэнэг их тул ΔH_тор их", "Устөрөгчийн холбоо тул буц. өндөр", "Электроны тоо их тул дисперсийн их", "Металлын холбоо"], "ans": 2}], "explain": "Шинж чанарын шалтгаан."}, {"slot": 12, "variant": 6, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) NH₃", "opts": ["Устөрөгчийн холбоо", "Байнгын диполь-диполь", "Зөвхөн дисперсийн хүч", "Ионы холбоо"], "ans": 0}, {"left": "2) CHCl₃", "opts": ["Устөрөгчийн холбоо", "Байнгын диполь-диполь", "Зөвхөн дисперсийн хүч", "Ионы холбоо"], "ans": 1}, {"left": "3) Ar", "opts": ["Устөрөгчийн холбоо", "Байнгын диполь-диполь", "Зөвхөн дисперсийн хүч", "Ионы холбоо"], "ans": 2}], "explain": "Молекул хоорондын хүч."}, {"slot": 12, "variant": 7, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) 0°C", "opts": ["273 K", "298 K", "373 K", "300 K"], "ans": 0}, {"left": "2) 25°C", "opts": ["273 K", "298 K", "373 K", "300 K"], "ans": 1}, {"left": "3) 100°C", "opts": ["273 K", "298 K", "373 K", "300 K"], "ans": 2}], "explain": "T(K) = t + 273."}, {"slot": 12, "variant": 8, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) BeCO₃ vs BaCO₃", "opts": ["Жижиг катионы туйлшрал их", "Том Cl⁻ амархан туйлширна", "Нээлттэй 3D устөрөгчийн тор", "Металл"], "ans": 0}, {"left": "2) AlCl₃ vs AlF₃", "opts": ["Жижиг катионы туйлшрал их", "Том Cl⁻ амархан туйлширна", "Нээлттэй 3D устөрөгчийн тор", "Металл"], "ans": 1}, {"left": "3) H₂O мөс vs шингэн", "opts": ["Жижиг катионы туйлшрал их", "Том Cl⁻ амархан туйлширна", "Нээлттэй 3D устөрөгчийн тор", "Металл"], "ans": 2}], "explain": "Ахисан ойлголт."}, {"slot": 12, "variant": 9, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) Бутан vs Изобутан", "opts": ["Шулуун гадаргуу их", "Байнгын диполь нэмэгдэнэ", "Атомын электрон олширно", "Устөрөгчийн холбоо"], "ans": 0}, {"left": "2) ICl vs Br₂", "opts": ["Шулуун гадаргуу их", "Байнгын диполь нэмэгдэнэ", "Атомын электрон олширно", "Устөрөгчийн холбоо"], "ans": 1}, {"left": "3) He vs Xe", "opts": ["Шулуун гадаргуу их", "Байнгын диполь нэмэгдэнэ", "Атомын электрон олширно", "Устөрөгчийн холбоо"], "ans": 2}], "explain": "Буцлах цэгийн ялгаа."}, {"slot": 12, "variant": 10, "type": "match", "sub": "B", "pts": 3, "sudsh": "11.3.2 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох тайлбарыг сонгоно уу.", "pairs": [{"left": "1) Графит", "opts": ["Чөлөөт π-электроноор дамжуулна", "Гүйдэл дамжуулахгүй", "Хөдөлгөөнт ионоор дамжуулна", "Сублимац"], "ans": 0}, {"left": "2) SiO₂", "opts": ["Чөлөөт π-электроноор дамжуулна", "Гүйдэл дамжуулахгүй", "Хөдөлгөөнт ионоор дамжуулна", "Сублимац"], "ans": 1}, {"left": "3) KBr хайлмал", "opts": ["Чөлөөт π-электроноор дамжуулна", "Гүйдэл дамжуулахгүй", "Хөдөлгөөнт ионоор дамжуулна", "Сублимац"], "ans": 2}], "explain": "Цахилгаан дамжуулалт."}];
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "27°C (300 K) температурт, 100 кПа даралтад 12.465 л саванд 14 г N₂ (M=28) хий хийжээ. (R=8.31)<br>а) N₂-ийн молийн тоо (a=___). б) Температурыг Кельвинээр бич (b=___). в) Хэрэв температур 600 K болтол өсгөвөл (V=const) даралт хэдэн кПа болох вэ? (c=___). г) Ижил саванд 0.5 моль He нэмбэл 600 K-д нийт даралт хэдэн кПа болох вэ? (d=___).", "labels": ["a (n N₂)", "b (T K)", "c (p₂ кПа)", "d (нийт кПа)"], "ans": ["0.5", "300", "200", "400"], "exp": "a=0.5; b=300; c=200 кПа; моль 2 дахин (1.0) болоход даралт 400 кПа."}, {"v": 2, "text": "200 кПа даралттай 6 л хийг тогтмол температурт 3 л болтол шахав.<br>а) Шинэ даралт, кПа (a=___). б) Анхны 300 K байсныг 150 K болтол хөргөвөл (3 л дээр) даралт хэд болох вэ? (b=___). в) p·V үржвэрийн анхны утга, кПа·л (c=___). г) 227°C-ийг Кельвинээр ол (d=___).", "labels": ["a (p₂ кПа)", "b (p₃ кПа)", "c (pV)", "d (T K)"], "ans": ["400", "200", "1200", "500"], "exp": "a=400; b=200; c=1200; d=500 K."}, {"v": 3, "text": "Битүү саванд 1 моль O₂ ба 4 моль N₂ холимог нийт 250 кПа даралттай.<br>а) Нийт молийн тоо (a=___). б) O₂-ийн молийн хувь (b=___; 0.2 гэж бич). в) O₂-ийн парциаль даралт, кПа (c=___). г) N₂-ийн парциаль даралт, кПа (d=___).", "labels": ["a (нийт n)", "b (χ O₂)", "c (p O₂)", "d (p N₂)"], "ans": ["5", "0.2", "50", "200"], "exp": "a=5; b=0.2; c=50 кПа; d=200 кПа."}, {"v": 4, "text": "27°C, 100 кПа-д 24.93 л эзэлхүүнтэй хий 44 г жинтэй. (R=8.31)<br>а) T(K) утга (a=___). б) Хийн моль (b=___). в) Хийн молийн масс, г/моль (c=___). г) Хэрэв 127°C болтол халаавал T(K) хэд болох вэ? (d=___).", "labels": ["a (T K)", "b (моль)", "c (M)", "d (T₂ K)"], "ans": ["300", "1", "44", "400"], "exp": "a=300; b=1; c=44; d=400."}, {"v": 5, "text": "50 кПа даралттай 10 л хийг тогтмол T-д 2 л болтол шахав.<br>а) Шинэ даралт, кПа (a=___). б) 0°C-ийг Кельвинээр бич (b=___). в) 100°C-ийг Кельвинээр бич (c=___). г) p₁V₁ үржвэр (d=___).", "labels": ["a (p₂ кПа)", "b (0°C K)", "c (100°C K)", "d (p₁V₁)"], "ans": ["250", "273", "373", "500"], "exp": "a=250; b=273; c=373; d=500."}, {"v": 6, "text": "300 K-д 10 л саванд 2 моль He ба 2 моль Ar нийт 997.2 кПа даралт үүсгэнэ.<br>а) Нийт моль (a=___). б) He-ийн парциаль даралт, кПа (b=___). в) Ar-ийн парциаль даралт, кПа (c=___). г) 600 K-д нийт даралт хэд болох вэ? (d=___).", "labels": ["a (нийт n)", "b (p He)", "c (p Ar)", "d (p 600K)"], "ans": ["4", "498.6", "498.6", "1994.4"], "exp": "a=4; b=498.6; c=498.6; d=1994.4."}, {"v": 7, "text": "400 K, 100 кПа-д 33.24 л саванд хий 16 г жинтэй. (R=8.31)<br>а) Хийн моль (a=___). б) Хийн молийн масс, г/моль (b=___). в) 400 K нь хэдэн °C вэ? (c=___). г) Даралтыг 200 кПа болговол (T=const) эзэлхүүн хэдэн л болох вэ? (d=___).", "labels": ["a (n)", "b (M)", "c (°C)", "d (V₂ л)"], "ans": ["1", "16", "127", "16.62"], "exp": "a=(100×33.24)/(8.31×400)=1; b=16; c=127; d=16.62 л."}, {"v": 8, "text": "Тогтмол даралтад 200 K-д 4 л байсан хийг 500 K хүртэл халаав.<br>а) Шинэ эзэлхүүн, л (a=___). б) 200 K нь хэдэн °C вэ? (b=___). в) 500 K нь хэдэн °C вэ? (c=___). г) V/T харьцаа (d=___).", "labels": ["a (V₂ л)", "b (°C₁)", "c (°C₂)", "d (V/T)"], "ans": ["10", "-73", "227", "0.02"], "exp": "a=10; b=-73; c=227; d=4/200=0.02."}, {"v": 9, "text": "300 K, 200 кПа-д 12.465 л саванд байгаа O₂ (M=32) хийн масс:<br>а) O₂-ийн моль (a=___). б) O₂-ийн масс, г (b=___). в) Савны эзэлхүүнийг 24.93 л болговол (T=const) даралт хэд болох вэ? (c=___). г) 300 K нь хэдэн °C вэ? (d=___).", "labels": ["a (n)", "b (m г)", "c (p₂ кПа)", "d (°C)"], "ans": ["1", "32", "100", "27"], "exp": "a=1; b=32; c=100; d=27."}, {"v": 10, "text": "Саванд 0.2 моль CO₂, 0.3 моль N₂, 0.5 моль O₂ нийт 100 кПа даралттай.<br>а) Нийт моль (a=___). б) CO₂ парциаль даралт, кПа (b=___). в) N₂ парциаль даралт, кПа (c=___). г) O₂ парциаль даралт, кПа (d=___).", "labels": ["a (нийт n)", "b (p CO₂)", "c (p N₂)", "d (p O₂)"], "ans": ["1", "20", "30", "50"], "exp": "a=1; b=20; c=30; d=50."}],
+      "open-2-2": [{"v": 1, "text": "Молекул хоорондын хүчний төрлийг тоон кодоор бич (1=Устөрөгчийн холбоо, 2=Байнгын диполь-диполь, 3=Зөвхөн дисперсийн хүч):<br>а) NH₃ (e=___). б) CH₄ (f=___). в) HCl (g=___). г) HF (h=___).", "labels": ["e (NH₃)", "f (CH₄)", "g (HCl)", "h (HF)"], "ans": ["1", "3", "2", "1"], "exp": "NH₃(1), CH₄(3), HCl(2), HF(1)."}, {"v": 2, "text": "Код (1=Устөрөгч, 2=Диполь-диполь, 3=Зөвхөн дисперсийн):<br>а) C₂H₅OH (e=___). б) CO₂ (f=___). в) CHCl₃ (g=___). г) Ar (h=___).", "labels": ["e (Этанол)", "f (CO₂)", "g (CHCl₃)", "h (Ar)"], "ans": ["1", "3", "2", "3"], "exp": "Этанол(1), CO₂(3), CHCl₃(2), Ar(3)."}, {"v": 3, "text": "Дараах ионуудын цэнэгийн үржвэрийг (|q₁·q₂|) бич:<br>а) NaCl (e=___). б) MgO (f=___). в) AlN (g=___). г) CaF₂ дахь Ca²⁺ ба F⁻ (h=___).", "labels": ["e (NaCl)", "f (MgO)", "g (AlN)", "h (CaF₂)"], "ans": ["1", "4", "9", "2"], "exp": "NaCl: 1×1=1; MgO: 2×2=4; AlN: 3×3=9; CaF₂: 2×1=2."}, {"v": 4, "text": "Талст оронт торыг кодло (1=Ионы, 2=Молекулын, 3=Атомын, 4=Металлын):<br>а) Мөс H₂O (e=___). б) Кварц SiO₂ (f=___). в) KCl (g=___). г) Алт Au (h=___).", "labels": ["e (Мөс)", "f (SiO₂)", "g (KCl)", "h (Au)"], "ans": ["2", "3", "1", "4"], "exp": "Мөс=2, SiO₂=3, KCl=1, Au=4."}, {"v": 5, "text": "Усны 100 г-аас -10°C-аас +110°C хүртэл халаах муруйн үе шатуудын тоог тооцоол:<br>а) 0°C дээрх мөс хайлах процесс (1=Эндотерм, 2=Экзотерм) (e=___). б) 100°C дээрх буцлах процесс (1=Эндотерм, 2=Экзотерм) (f=___). в) Ус хөлдөх үеийн процесс (1=Эндотерм, 2=Экзотерм) (g=___). г) 1 моль усанд үүсэх устөрөгчийн холбооны дээд тоо/молекул (h=___).", "labels": ["e (хайлах)", "f (буцлах)", "g (хөлдөх)", "h (H-холбоо)"], "ans": ["1", "1", "2", "4"], "exp": "Хайлах/буцлах=1(эндотерм), хөлдөх=2(экзотерм), 4 H-холбоо."}, {"v": 6, "text": "Буцлах цэгийн өсөх эрэмбээр дугаарла (1=хамгийн бага ... 4=хамгийн өндөр): Ar, CH₄, H₂O, NaCl.<br>а) Ar (-186°C) дугаар (e=___). б) CH₄ (-161°C) дугаар (f=___). в) H₂O (100°C) дугаар (g=___). г) NaCl (1413°C) дугаар (h=___).", "labels": ["e (Ar)", "f (CH₄)", "g (H₂O)", "h (NaCl)"], "ans": ["1", "2", "3", "4"], "exp": "1, 2, 3, 4."}, {"v": 7, "text": "Галогенууд F₂, Cl₂, Br₂, I₂-ийг тасалгааны (25°C) төлөвөөр кодло (1=Хий, 2=Шингэн, 3=Хатуу):<br>а) F₂ (e=___). б) Cl₂ (f=___). в) Br₂ (g=___). г) I₂ (h=___).", "labels": ["e (F₂)", "f (Cl₂)", "g (Br₂)", "h (I₂)"], "ans": ["1", "1", "2", "3"], "exp": "F₂, Cl₂ хий(1); Br₂ шингэн(2); I₂ хатуу(3)."}, {"v": 8, "text": "Хэрэв ΔH_тор(NaCl) = -787 кЖ/моль ба ΔH_гидр(Na⁺+Cl⁻) = -783 кЖ/моль бол:<br>а) Тор задлахад шаардагдах энерги, кЖ/моль (e=___). б) Гидратжихад ялгарах энерги, кЖ/моль (f=___). в) Уусахын энтальпи ΔH_уусах = +787 - 783, кЖ/моль (g=___). г) Уг процесс экзотерм(1) эсвэл эндотерм(2) аль нь вэ? (h=___).", "labels": ["e (задлах)", "f (гидр.)", "g (ΔH)", "h (төрөл)"], "ans": ["787", "-783", "4", "2"], "exp": "e=787; f=-783; g=+4; ΔH>0 тул эндотерм(2)."}, {"v": 9, "text": "Код (1=Зөв, 0=Буруу):<br>а) Ус мөс болоход нягт нь буурдаг (e=___). б) H₂S нь устөрөгчийн холбоо үүсгэдэг (f=___). в) Графит цахилгаан дамжуулдаг (g=___). г) Алмаз цахилгаан дамжуулдаг (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "0", "1", "0"], "exp": "1, 0, 1, 0."}, {"v": 10, "text": "Код (1=Өснө, 2=Буурна):<br>а) LiF → CsF талст торын энерги (e=___). б) He → Xe буцлах цэг (f=___). в) NaCl → MgO талст торын энерги (g=___). г) MgCO₃ → BaCO₃ задрах температур (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["2", "1", "1", "1"], "exp": "2, 1, 1, 1."}]
+    };
+    const SUB_NAMES = {
+      "0": "0. Суурь (9 анги): Төлөв, Шилжилт & Диффузи",
+      "A": "A. Ван-дер-Ваальс & Устөрөгчийн холбоо",
+      "B": "B. Талст оронт тор & Торын энерги",
+      "C": "C. Идеал хийн хууль (pV = nRT) & Даралт"
+    };
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими IX (I/III бүлэг: Бодисын төлөв, диффузи) ба Хими VIII", note: "Төлвийн шилжилтийн муруй, сублимац, диффузи." },
+      "A": { book: "Хими XI (Үнэлгээний нэгж 3: Молекул хоорондын хүч)", note: "Устөрөгчийн холбоо, байнгын диполь, дисперсийн хүч." },
+      "B": { book: "Хими XI & XII (Талст оронт торын энерги, 12.1.1)", note: "Ион/молекул/атом/металлын тор, цэнэг ба радиусын нөлөө." },
+      "C": { book: "Хими XI (Төлөв ба Идеал хийн тэгшитгэл, 11.3.3)", note: "pV = nRT, Бойль-Мариотт, Шарль, парциаль даралт." }
+    };
+
+    let activeSlots = Array.from({length: 12}, (_, i) => ({ slot: i+1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "B" }
+      }
+    };
+
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return Object.assign({}, m, { id: "q" + s.slot, title: m.sudsh });
+      });
+    }
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        btn.classList.toggle("tab-main-active", t === name);
+        btn.classList.toggle("bg-slate-100", t !== name);
+        btn.classList.toggle("text-slate-700", t !== name);
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const act = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", act);
+        b.classList.toggle("bg-slate-100", !act);
+        b.classList.toggle("text-slate-700", !act);
+      });
+      if (sub === "C") updateGasLab();
+    }
+
+    function updateGasLab() {
+      const n = Number(document.getElementById("gas-n").value);
+      const T = Number(document.getElementById("gas-t").value);
+      const V = Number(document.getElementById("gas-v").value);
+      document.getElementById("gas-n-lbl").textContent = n;
+      document.getElementById("gas-t-lbl").textContent = T;
+      document.getElementById("gas-v-lbl").textContent = V;
+      const p = ((n * 8.31 * T) / V).toFixed(1);
+      document.getElementById("gas-p-out").textContent = `Тооцоолсон даралт P = ${p} кПа`;
+
+      const c = document.getElementById("canvas-gas");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      const w = 80 + (V / 50) * 160;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+      ctx.strokeRect(20, 30, 240, 110);
+      ctx.fillStyle = "#334155"; ctx.fillRect(20 + w, 30, 10, 110);
+      ctx.fillStyle = "#38bdf8";
+      for (let i = 0; i < n * 6; i++) {
+        ctx.beginPath();
+        ctx.arc(32 + ((i * 37) % Math.max(20, w - 16)), 42 + ((i * 53) % 85), 4, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#fde047"; ctx.font = "bold 11px Inter";
+      ctx.fillText(`P = ${p} кПа`, 24, 158);
+    }
+
+    function updateTestCounter() {
+      const p1 = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const p2 = Object.values(testState.open).filter(o => o.submitted && o.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1 + p2} / 14`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ?</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => onSelect(btn.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">${item.sudsh} • ${item.pts} оноо</span>
+              <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim().replace(",", ".");
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, k) => Number(s.value) === item.pairs[k].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — Идеал хийн хууль & Парциаль даралт, Бүлэг C)", sub: "C", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — Молекулын хүч & Талст тор, Бүлэг A & B)", sub: "B", prefix: ["e", "f", "g", "h"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 33;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Молекул хоорондын хүч, Талст тор ба Хийн төлөв сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-1-4-tor-hii", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+      ["gas-n", "gas-t", "gas-v"].forEach(id => document.getElementById(id).addEventListener("input", updateGasLab));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants = { "open-2-1": v, "open-2-2": v };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "B" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants = { "open-2-1": Math.floor(Math.random()*10)+1, "open-2-2": Math.floor(Math.random()*10)+1 };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "B" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 140 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateGasLab(); renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

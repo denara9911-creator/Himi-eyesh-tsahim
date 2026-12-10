@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 2.3: Химийн тэнцвэр ба Ле Шательегийн зарчим</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">2. Физик хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 10.2.2, 11.4.2, 12.12в</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Химийн тэнцвэр, Ле Шателье ба Түгэлтийн коэффициент</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1 -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (10 анги): Эргэх урвал &amp; Динамик тэнцвэр</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Ле Шателье &amp; Габер/Контакт</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Тэнцвэрийн тогтмол (K_c, K_p) &amp; ICE</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Түгэлтийн коэффициент (K_pc)</button>
+    </div>
+
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">0. Эргэх урвал ба Динамик тэнцвэр</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200"><b>⚖️ Динамик тэнцвэр:</b> Битүү системд шулуун ба буцах урвалын хурд тэнцсэн (v_шул = v_буц) төлөв. Бодисуудын концентраци тогтмолжино.</div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200"><b>🚫 Катализатор:</b> Тэнцвэрийн байрлалыг шилжүүлэхгүй, K_c-г өөрчлөхгүй — зөвхөн тэнцвэр тогтох хугацааг богиносгоно!</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">A. Ле Шательегийн зарчим ба Габер/Контакт симулятор</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><b>N₂(х) + 3H₂(х) ⇌ 2NH₃(х), ΔH = −92 кЖ</b></div>
+            <div><label class="font-bold">Температур: <b id="eq-t-lbl">450</b> °C</label><input id="eq-t" type="range" min="200" max="700" step="50" value="450" class="w-full accent-rose-600" /></div>
+            <div><label class="font-bold">Даралт: <b id="eq-p-lbl">200</b> атм</label><input id="eq-p" type="range" min="50" max="400" step="50" value="200" class="w-full accent-indigo-600" /></div>
+            <div class="p-3 rounded-xl bg-white border border-indigo-200 font-extrabold text-indigo-900" id="eq-out"></div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <canvas id="canvas-eq" width="280" height="160" class="mx-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">B. Тэнцвэрийн тогтмол (K_c, K_p) ба ICE хүснэгт</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><b>📐 K_c ба K_p:</b> Хатуу ба цэвэр шингэн бодис тэгшитгэлд орохгүй! Зөвхөн <b>температур</b> л K-ийн тоон утгыг өөрчилнө.</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><b>🧮 ICE арга:</b> Анхны (I) → Өөрчлөлт (C) → Тэнцвэр (E). Q &lt; K бол баруун, Q &gt; K бол зүүн тийш шилжинэ.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">C. Түгэлтийн коэффициент (K_pc — 12.12в)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Хоёр холилддоггүй уусгагчийн (жишээ нь ус ба гексан/эфир) хооронд ууссан бодис тархахад тэнцвэрийн концентрацийн харьцаа тогтмол байна: <b>K_pc = C_органик / C_ус</b>. Нэг удаа их эзэлхүүнээр хандлахаас илүү бага эзэлхүүнээр <b>олон дахин</b> хандлах нь илүү үр дүнтэй!
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишээ ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Тэнцвэр:</b> v_шул = v_буц; концентраци тогтмол (тэнцүү байх албагүй).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Даралт↑:</b> Хийн моль цөөтэй тал руу шилжинэ (Δn=0 бол шилжихгүй).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Температур↑:</b> Эндотерм (ΔH&gt;0) чиглэлд шилжинэ.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Зөвхөн T:</b> K_c, K_p утгыг зөвхөн температур өөрчилнө.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Хатуу бодис:</b> CaCO₃(хат) нэмэхэд K_p = p(CO₂) өөрчлөгдөхгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Габер &amp; Контакт:</b> Fe (450°C, 200 атм); V₂O₅ (450°C, 2 атм).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Эсрэг ба 2× урвал:</b> K_буцах = 1/K; 2× үед K² болно.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Q vs K:</b> Q &lt; K баруун; Q &gt; K зүүн; Q = K тэнцвэр.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. Өнгөт тэнцвэр:</b> NO₂ (хүрэн) ⇌ N₂O₄ (өнгөгүй); CrO₄²⁻ (шар) ⇌ Cr₂O₇²⁻ (улбар).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. K_pc:</b> K_pc = C₁/C₂ (олон шатат хандлалт илүү үр дүнтэй).</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2 -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Химийн тэнцвэр — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (10 даалгавар = 21 оноо) + 2-р хэсэг Задгай (2×4 = 8 оноо) = <b>Нийт 29 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 12</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 100 сонгох/нөхөх + 20 задгай хувилбарын сан:</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 8 оноо (2.1 ба 2.2 тус бүр 4 нүд × 1 оноо • 10 хувилбартай)</h3>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3 -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Мэдлэгийн анализ ба Сурах бичгийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Авсан оноо ба итгэлтэй байдлын үнэлгээнд суурилсан зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 29</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдлын матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">📤 Багшид дүн ба анализ илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FULL_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Химийн динамик тэнцвэр тогтсон үед аль өгүүлбэр ЗӨВ бэ?", "opts": ["Урвал бүрэн зогсоно", "Шулуун ба буцах урвалын хурд тэнцүү (v_шул = v_буц) ба концентрациуд тогтмол байна", "Эх бодис ба бүтээгдэхүүний концентраци тэнцүү байна", "Зөвхөн шулуун урвал явагдана", "Катализатор зарцуулагдана"], "ans": 1, "explain": "Динамик тэнцвэр дээр хоёр чиглэлийн хурд тэнцэж, макро шинж (концентраци, даралт) тогтмолжино."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Аль урвал нь БИТҮҮ системд эргэх урвал байж ЧАДАХГҮЙ вэ?", "opts": ["N₂ + 3H₂ ⇌ 2NH₃", "H₂ + I₂ ⇌ 2HI", "2Mg + O₂ → 2MgO (шаталт)", "CaCO₃ ⇌ CaO + CO₂", "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O"], "ans": 2, "explain": "Магнийн шаталт практикт эргэшгүй урвал."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Нээлттэй саванд CaCO₃(хат) → CaO(хат) + CO₂↑ урвалыг халаахад яагаад тэнцвэр тогтохгүй бүрэн задардаг вэ?", "opts": ["CO₂ хий гадагш алдагдах тул буцах урвал явагдах боломжгүй", "CaO хатуу тул", "ΔH < 0 тул", "Катализаторгүй", "Температур бага"], "ans": 0, "explain": "Тэнцвэр зөвхөн битүү (хаалттай) системд тогтоно."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Тэнцвэрийн үед эх бодис ба бүтээгдэхүүний концентраци заавал тэнцүү байх албатай юу?", "opts": ["Тийм, үргэлж тэнцүү", "Үгүй, концентрациуд тогтмол (өөрчлөгдөхгүй) байх боловч өөр өөр утгатай байж болно", "Бүтээгдэхүүн үргэлж 0", "Эх бодис 0", "Зөвхөн хийд тэнцүү"], "ans": 1, "explain": "Тэнцвэрт хурд тэнцүү, харин концентраци тогтмол байна."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Цэнхэр CuSO₄·5H₂O-г халаахад цагаан усгүй CuSO₄ + 5H₂O(уур) болно. Цагаан нунтаг дээр ус дусаахад яах вэ?", "opts": ["Өөрчлөгдөхгүй", "Буцаад цэнхэр CuSO₄·5H₂O үүсэж дулаан ялгарна (эргэх урвал)", "Хар тунадас бууна", "Шар болно", "Ууршина"], "ans": 1, "explain": "Гидратжих-дегидратаци нь сонгодог эргэх урвал."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Динамик тэнцвэрт байгаа системд катализатор нэмэхэд тэнцвэрийн байрлал ба K_c хэрхэн өөрчлөгдөх вэ?", "opts": ["Баруун тийш шилжинэ", "Огт өөрчлөгдөхгүй (катализатор шулуун ба буцах урвалыг ижил дахин хурдасгана)", "Зүүн тийш шилжинэ", "K_c 2 дахин өснө", "K_c 2 дахин буурна"], "ans": 1, "explain": "Катализатор тэнцвэрт хүрэх хугацааг л хурдасгана."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Хэрэв v_шул > v_буц байвал систем аль зүгт явж байна вэ?", "opts": ["Тэнцвэрт", "Баруун тийш (бүтээгдэхүүн үүсэх чиглэлд)", "Зүүн тийш", "Зогссон", "Ууршсан"], "ans": 1, "explain": "Шулуун урвал давамгайлж байна."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Тэнцвэр тогтох хүртэл эх бодисын концентраци ба шулуун урвалын хурд яах вэ?", "opts": ["Өснө", "Буурч байгаад тогтмолжино", "Тэг болно", "Өөрчлөгдөхгүй", "Эхлээд өсөөд буурна"], "ans": 1, "explain": "Эх бодис зарцуулагдах тусам шулуун хурд буурч, буцах хурд өссөөр тэнцэнэ."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "2NO₂ (хүрэн) ⇌ N₂O₄ (өнгөгүй) систем тэнцвэрт ороход савны өнгө ямар байх вэ?", "opts": ["Тунгалаг өнгөгүй", "Тогтмол цайвар хүрэн өнгөтэй хэвээр тогтоно", "Хар болно", "Хөх болно", "Тасралтгүй анивчина"], "ans": 1, "explain": "Хоёр бодис зэрэг оршиж концентраци тогтмол тул өнгө тогтворжино."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.2.2 / 11.7.1а (ГТ I)", "q": "Аммиакийн тэнцвэр N₂ + 3H₂ ⇌ 2NH₃ дээр тэнцвэр тогтсоны дараа молекулын түвшинд урвал зогсдог уу?", "opts": ["Тийм, зогсоно", "Үгүй, шулуун ба буцах урвал ижил хурдтай тасралтгүй явагдсаар байна", "Зөвхөн N₂ задарна", "Зөвхөн NH₃ үүснэ", "Тодорхойгүй"], "ans": 1, "explain": "Иймээс 'динамик' тэнцвэр гэдэг."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "N₂(х) + 3H₂(х) ⇌ 2NH₃(х) тэнцвэртэй системд ДАРАЛТЫГ ИХЭСГЭВЭЛ тэнцвэр аль тийш шилжих вэ?", "opts": ["Зүүн тийш (4 моль хий)", "Баруун тийш (2 моль хий — хийн моль цөөтэй тал руу)", "Шилжихгүй", "Зөвхөн N₂ өснө", "Урвал зогсоно"], "ans": 1, "explain": "Зүүн талд 1+3=4 моль хий, баруун талд 2 моль хий → Даралт өсөхөд цөөн мольтой (баруун) тал руу шилжинэ."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "H₂(х) + I₂(х) ⇌ 2HI(х) тэнцвэрт системд даралтыг 2 дахин ихэсгэвэл тэнцвэр яах вэ?", "opts": ["Баруун тийш", "Зүүн тийш", "Шилжихгүй (хоёр талд 2 моль = 2 моль хий)", "HI задарна", "I₂ ууршина"], "ans": 2, "explain": "Δn_хий = 2 - 2 = 0 тул даралт нөлөөлөхгүй."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "CaCO₃(хат) ⇌ CaO(хат) + CO₂(х) системд CaCO₃ хатуу бодисоос нэмбэл тэнцвэр аль тийш шилжих вэ?", "opts": ["Баруун тийш", "Зүүн тийш", "Шилжихгүй (хатуу бодисын концентраци тогтмол)", "CO₂ буурна", "Тэг болно"], "ans": 2, "explain": "Цэвэр хатуу ба шингэн бодисын тоо хэмжээ тэнцвэрт нөлөөлөхгүй."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "2SO₂(х) + O₂(х) ⇌ 2SO₃(х) тэнцвэрт системд O₂ хийн концентрацийг нэмбэл яах вэ?", "opts": ["Зүүн тийш шилжинэ", "Баруун тийш шилжиж SO₃ үүсэлт өснө", "Шилжихгүй", "SO₂ өснө", "O₂ бүрэн дуусна"], "ans": 1, "explain": "Эх бодис нэмэхэд түүнийг зарцуулах буюу бүтээгдэхүүн (баруун) тал руу шилжинэ."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O урвалаас үүсэж буй усыг (H₂O) шингээгчээр зайлуулбал тэнцвэр яах вэ?", "opts": ["Зүүн тийш", "Баруун тийш шилжиж эфирийн гарц өснө", "Шилжихгүй", "Урвал зогсоно", "Спирт өснө"], "ans": 1, "explain": "Бүтээгдэхүүнийг (H₂O) гаргавал тэнцвэр түүнийг нөхөж баруун тийш шилжинэ."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "Fe³⁺(шар) + SCN⁻ ⇌ [Fe(SCN)]²⁺ (цусан улаан) урвалд KSCN нэмбэл уусмалын өнгө яах вэ?", "opts": ["Цайрна", "Улам гүн улаан болно (баруун тийш шилжинэ)", "Хөх болно", "Өнгөгүй болно", "Тунадас бууна"], "ans": 1, "explain": "SCN⁻ нэмэхэд баруун тийш шилжинэ."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "2NO₂(х) ⇌ N₂O₄(х) тэнцвэрт савны ЭЗЭЛХҮҮНИЙГ 2 дахин ТОМОСГОВОЛ (даралт буурвал) тэнцвэр аль тийш шилжих вэ?", "opts": ["Баруун тийш (1 моль)", "Зүүн тийш (2 моль NO₂ — хийн моль олон тал руу)", "Шилжихгүй", "N₂O₄ өснө", "Өнгөгүй болно"], "ans": 1, "explain": "Эзэлхүүн өсөхөд даралт буурна → их мольтой зүүн тал руу шилжинэ."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "CO(х) + H₂O(х) ⇌ CO₂(х) + H₂(х) системд H₂-ийн концентрацийг ихэсгэвэл CO яах вэ?", "opts": ["Буурна", "Өснө (тэнцвэр зүүн тийш шилжинэ)", "Өөрчлөгдөхгүй", "Тэг болно", "CO₂ өснө"], "ans": 1, "explain": "Баруун талын бүтээгдэхүүн нэмэхэд зүүн тийш шилжиж CO өснө."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "Битүү саванд тогтмол эзэлхүүнтэй үед (V=const) инертийн Аргон (Ar) хий нэмбэл N₂ + 3H₂ ⇌ 2NH₃ тэнцвэр яах вэ?", "opts": ["Баруун тийш", "Зүүн тийш", "Шилжихгүй (урвалжуудын парциаль даралт өөрчлөгдөөгүй)", "NH₃ задарна", "Зогсоно"], "ans": 2, "explain": "V=const үед инертийн хий нэмэхэд [N₂], [H₂], [NH₃] өөрчлөгдөхгүй."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ II)", "q": "C(хат) + H₂O(х) ⇌ CO(х) + H₂(х) урвалын гарцыг (CO, H₂) өсгөхийн тулд даралтыг яах хэрэгтэй вэ?", "opts": ["Даралтыг ихэсгэх", "Даралтыг бууруулах (зүүн 1 моль хий → баруун 2 моль хий)", "C нэмэх", "Катализатор нэмэх", "Даралт нөлөөлөхгүй"], "ans": 1, "explain": "Баруун талд хийн моль олон (2 > 1) тул бага даралт ашигтай."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "N₂ + 3H₂ ⇌ 2NH₃ (ΔH = -92 кЖ) урвалын ТЕМПЕРАТУРЫГ ӨСГӨВӨЛ тэнцвэр аль тийш шилжих ба K_c яах вэ?", "opts": ["Баруун, K_c өснө", "Зүүн тийш (эндотерм чиглэлд), K_c буурна", "Шилжихгүй", "Баруун, K_c буурна", "Зүүн, K_c өснө"], "ans": 1, "explain": "Экзотерм урвалыг халаахад эндотерм буцах тал руу шилжиж K_c багасна."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Габерын процессийн (N₂ + 3H₂ ⇌ 2NH₃, ΔH = -92 кЖ) үйлдвэрт яагаад хэт бага биш 450°C температур ашигладаг вэ?", "opts": ["Хэт нам температурт NH₃ хөлддөг", "Хэт нам температурт урвалын ХУРД хэт удаан болох тул гарц ба хурдны оновчтой 450°C + Fe катализатор авна", "450°C-д ΔH > 0 болдог", "Даралт хэрэггүй болно", "K_c 450°C-д хамгийн их"], "ans": 1, "explain": "Эдийн засгийн хувьд хурд ба гарцын тэнцвэр (compromise temperature)."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Хүхрийн хүчил үйлдвэрлэх Контакт арга: 2SO₂ + O₂ ⇌ 2SO₃, ΔH = -197 кЖ. Энд ямар катализатор ашигладаг ба даралт яагаад ~2 атм (бага) байдаг вэ?", "opts": ["Fe, бага даралтад ч 99% гарцтай тул өндөр даралтын зардал хэмнэнэ", "V₂O₅ катализатор; 1–2 атм-д аль хэдийн 99% хувирдаг тул өндөр даралт шаардлагагүй", "Pt; ΔH > 0", "NO; 1000 атм", "Al₂O₃"], "ans": 1, "explain": "V₂O₅ катализатор, 450°C, 1–2 атм."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "CaCO₃(хат) ⇌ CaO(хат) + CO₂(х), ΔH = +178 кЖ эндотерм урвалын температурыг өсгөвөл:", "opts": ["Тэнцвэр зүүн тийш шилжиж K_p буурна", "Тэнцвэр баруун тийш шилжиж K_p өснө", "Өөрчлөгдөхгүй", "CaCO₃ өснө", "CO₂ багасна"], "ans": 1, "explain": "Эндотерм урвал халаахад урагшилж K өснө."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "2NO₂ (хүрэн) ⇌ N₂O₄ (өнгөгүй), ΔH = -57 кЖ. Энэ хийтэй колбыг халуун усанд дүрвэл өнгө нь яах вэ?", "opts": ["Өнгөгүй болно", "Илүү ТОД ХҮРЭН болно (зүүн тийш NO₂ үүсэх тал руу шилжинэ)", "Хөх болно", "Өөрчлөгдөхгүй", "Цайрна"], "ans": 1, "explain": "Экзотерм тул халаахад зүүн (NO₂ хүрэн) тийш шилжинэ."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Тэнцвэрийн тогтмол (K_c, K_p)-ын тоон утгыг ЗӨВХӨН юу өөрчилж чадах вэ?", "opts": ["Концентраци", "Температур", "Даралт", "Катализатор", "Эзэлхүүн"], "ans": 1, "explain": "Зөвхөн температур л K-ийн утгыг өөрчилнө!"}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Хэрэв температур өсөхөд K_c буурч байвал шулуун урвал ямар урвал вэ?", "opts": ["Эндотерм (ΔH > 0)", "Экзотерм (ΔH < 0)", "Тэг дулаантай", "Фотохимийн", "Ионы"], "ans": 1, "explain": "Халаахад буцах урвал давамгайлж K буурсан тул шулуун нь экзотерм."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Хэрэв температур өсөхөд K_c өсөж байвал шулуун урвал ямар урвал вэ?", "opts": ["Экзотерм", "Эндотерм (ΔH > 0)", "Саармаг", "Ионы", "Каталитик"], "ans": 1, "explain": "Халаахад урагшилсан тул эндотерм."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "Аммиакийн үйлдвэрт үүссэн NH₃-ийг хөргөж шингэлээд системээс байнга салгаж авдаг нь Ле Шательегийн ямар ач холбогдолтой вэ?", "opts": ["Даралт бууруулна", "Бүтээгдэхүүнийг зайлуулснаар тэнцвэрийг баруун тийш тасралтгүй шилжүүлнэ", "Температур өсгөнө", "Катализатор сэргээнэ", "Азот цэвэрлэнэ"], "ans": 1, "explain": "Бүтээгдэхүүн хасахад тэнцвэр урагшилна."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1в (ГТ III)", "q": "N₂ + O₂ ⇌ 2NO (ΔH = +180 кЖ) урвал агаарт яагаад зөвхөн аянга цахих эсвэл машины хөдөлгүүрийн өндөр температурт явагддаг вэ?", "opts": ["N≡N бат бөх ба урвал эндотерм тул өндөр T нь хурд ба тэнцвэрийн гарцыг хоёуланг нь өсгөнө", "Экзотерм тул", "Даралт бага тул", "Озон нөлөөлнө", "Ус шаардлагатай"], "ans": 0, "explain": "Өндөр T үед эндотерм урвал урагшилна."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "N₂(х) + 3H₂(х) ⇌ 2NH₃(х) урвалын K_c илэрхийлэл ба нэгж аль нь вэ?", "opts": ["[NH₃] / ([N₂][H₂])", "[NH₃]² / ([N₂][H₂]³), нэгж: моль⁻²·л²", "[N₂][H₂]³ / [NH₃]²", "[NH₃]² / ([N₂][H₂]), нэгж: М⁻¹", "2[NH₃] / (3[H₂][N₂])"], "ans": 1, "explain": "K_c = [NH₃]² / ([N₂][H₂]³). Нэгж: М² / М⁴ = М⁻² = моль⁻²·л²."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "CaCO₃(хат) ⇌ CaO(хат) + CO₂(х) гетероген урвалын K_p илэрхийлэл аль нь вэ?", "opts": ["p(CO₂) · p(CaO) / p(CaCO₃)", "K_p = p(CO₂)", "1 / p(CO₂)", "[CaO][CO₂]/[CaCO₃]", "p(CO₂)²"], "ans": 1, "explain": "Хатуу бодисууд K_c ба K_p-д орохгүй!"}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "H₂(х) + I₂(х) ⇌ 2HI(х) урвалын K_c-ийн нэгж аль нь вэ?", "opts": ["моль/л", "л/моль", "Нэгжгүй (М² / М² = 1)", "моль²/л²", "с⁻¹"], "ans": 2, "explain": "Дээр ба доор концентрацийн зэрэг тэнцүү тул нэгжгүй."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "2SO₂(х) + O₂(х) ⇌ 2SO₃(х) урвалын K_c-г тэнцвэрийн үеийн [SO₂]=0.2, [O₂]=0.1, [SO₃]=0.4 М утгуудаар бод.", "opts": ["20", "40 (0.4² / (0.2² × 0.1))", "4", "80", "10"], "ans": 1, "explain": "0.16 / (0.04 × 0.1) = 0.16 / 0.004 = 40."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "Хэрэв A + B ⇌ C урвалын K_c = 10 бол эсрэг урвал C ⇌ A + B-ийн K'_c хэд вэ?", "opts": ["10", "-10", "0.1 (1 / 10)", "100", "1"], "ans": 2, "explain": "Эсрэг урвалын K' = 1 / K."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "Хэрэв A ⇌ B урвалын K₁ = 4 бол 2A ⇌ 2B урвалын K₂ хэд вэ?", "opts": ["8", "16 (4²)", "2", "4", "0.25"], "ans": 1, "explain": "Тэгшитгэлийг 2-оор үржүүлбэл K квадрат болно: K₂ = K₁² = 16."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "Парциаль даралтаарх тэнцвэрийн тогтмол K_p-г бичихэд квадрат хаалт [ ] ашигладаг уу?", "opts": ["Тийм, [A]", "Үгүй, парциаль даралт p(A) ашиглана", "Зөвхөн моль ашиглана", "Зөвхөн масс", "Хамаагүй"], "ans": 1, "explain": "K_p-д p(X) бичнэ."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "K_c ≫ 1 (жишээ нь 10⁸) байвал тэнцвэрийн үед аль нь давамгайлах вэ?", "opts": ["Эх бодис", "Бүтээгдэхүүн (урвал бараг бүрэн урагшилсан)", "Тэнцүү", "Юу ч үгүй", "Катализатор"], "ans": 1, "explain": "K их байх тусам бүтээгдэхүүн их."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "N₂O₄(х) ⇌ 2NO₂(х) тэнцвэрт p(N₂O₄)=0.5 атм, p(NO₂)=1.0 атм бол K_p хэд вэ?", "opts": ["0.5 атм", "2.0 атм (1.0² / 0.5)", "1.0 атм", "4.0 атм", "0.25 атм"], "ans": 1, "explain": "1.0² / 0.5 = 2.0 атм."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1д*,е* (ГТ III)", "q": "C(хат) + CO₂(х) ⇌ 2CO(х) урвалын K_c илэрхийлэл аль нь вэ?", "opts": ["[CO]² / ([C][CO₂])", "[CO]² / [CO₂]", "2[CO] / [CO₂]", "[CO₂] / [CO]²", "[CO] / [CO₂]"], "ans": 1, "explain": "Хатуу C орохгүй."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "1 л саванд 1.0 моль H₂ ба 1.0 моль I₂ хийж халаав. Тэнцвэрт 1.6 моль HI үүссэн бол K_c хэд вэ? (H₂+I₂⇌2HI)", "opts": ["16", "64 (1.6² / (0.2 × 0.2))", "4", "32", "8"], "ans": 1, "explain": "Δn(HI)=+1.6 → Δn(H₂)=Δn(I₂)=-0.8 → тэнцвэрт [H₂]=0.2, [I₂]=0.2, [HI]=1.6 → K = 2.56/0.04 = 64."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "2 л саванд 2.0 моль PCl₅ хийв: PCl₅ ⇌ PCl₃ + Cl₂. Тэнцвэрт 0.4 моль Cl₂ үүссэн бол K_c хэд вэ?", "opts": ["0.05", "0.05 М (0.2×0.2 / 0.8)", "0.1", "0.2", "0.4"], "ans": 1, "explain": "2 л тул анх [PCl₅]=1.0 М. Тэнцвэрт [Cl₂]=[PCl₃]=0.2 М, [PCl₅]=0.8 М → K = 0.04/0.8 = 0.05 М."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "1 л саванд 2 моль SO₂ ба 2 моль O₂ хийв: 2SO₂ + O₂ ⇌ 2SO₃. Тэнцвэрт 1 моль SO₃ үүссэн бол [O₂]-ийн тэнцвэрийн концентраци хэд вэ?", "opts": ["1.0 М", "1.5 М (2 - 0.5)", "0.5 М", "2.0 М", "1.25 М"], "ans": 1, "explain": "1 моль SO₃ үүсэхэд 0.5 моль O₂ зарцуулагдана → 2 - 0.5 = 1.5 М."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "1 л саванд 0.5 моль N₂O₄ хийв: N₂O₄ ⇌ 2NO₂. Тэнцвэрт 0.2 моль NO₂ байвал [N₂O₄] хэд вэ?", "opts": ["0.3 М", "0.4 М (0.5 - 0.1)", "0.2 М", "0.1 М", "0.45 М"], "ans": 1, "explain": "0.2 моль NO₂ үүсэхэд 0.1 моль N₂O₄ задарна → 0.4 М."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "A + B ⇌ 2C урвалд анх [A]=1 М, [B]=1 М. Тэнцвэрт [C]=1 М байвал K_c хэд вэ?", "opts": ["1", "4 (1² / (0.5 × 0.5))", "2", "0.25", "8"], "ans": 1, "explain": "[A]=0.5, [B]=0.5, [C]=1 → 1 / 0.25 = 4."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "1 л саванд 1.0 моль CO ба 1.0 моль H₂O хийв (CO + H₂O ⇌ CO₂ + H₂, K_c = 4). Тэнцвэрт хэдэн моль H₂ үүсэх вэ?", "opts": ["0.5 моль", "0.67 моль (x/(1-x) = 2 → x = 2/3)", "0.33 моль", "0.8 моль", "0.25 моль"], "ans": 1, "explain": "x²/(1-x)² = 4 → x/(1-x) = 2 → x = 2/3 ≈ 0.67."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "2 л саванд 4 моль NH₃ хийж халаав: 2NH₃ ⇌ N₂ + 3H₂. Тэнцвэрт 1 моль N₂ үүссэн бол [NH₃] хэд вэ?", "opts": ["2.0 М", "1.0 М (4-2 = 2 моль / 2 л)", "0.5 М", "1.5 М", "3.0 М"], "ans": 1, "explain": "1 моль N₂ үүсэхэд 2 моль NH₃ задарна → үлдэх 2 моль / 2 л = 1.0 М."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "1 л саванд 3 моль A ба 2 моль B хийв: A + 2B ⇌ C. Тэнцвэрт 0.5 моль C үүссэн бол B хэдэн моль үлдэх вэ?", "opts": ["1.5 моль", "1.0 моль (2 - 2×0.5)", "0.5 моль", "2.5 моль", "0 моль"], "ans": 1, "explain": "2 - 1 = 1.0 моль."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "Тэнцвэрийн үед 1 л саванд [N₂]=0.5, [H₂]=1.0, [NH₃]=0.5 бол анх хэдэн моль N₂ авсан бэ? (N₂+3H₂⇌2NH₃)", "opts": ["0.5 моль", "0.75 моль (0.5 + 0.25)", "1.0 моль", "0.25 моль", "1.5 моль"], "ans": 1, "explain": "0.5 моль NH₃ үүсэхэд 0.25 моль N₂ орсон → анх 0.5+0.25 = 0.75 моль."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.7.1ж* (ГТ IV)", "q": "X ⇌ 2Y урвалд K_c = 4. Хэрэв саванд [X]=0.5, [Y]=1.0 байвал систем тэнцвэрт хүрэхийн тулд аль тийш шилжих вэ? (Q = 1²/0.5 = 2 < K)", "opts": ["Зүүн тийш", "Баруун тийш (Q=2 < K=4)", "Тэнцвэрт байна", "Зогсоно", "Тодорхойгүй"], "ans": 1, "explain": "Q < K тул бүтээгдэхүүн рүү (баруун) явна."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Иодыг (I₂) 100 мл усан ба 100 мл гексаны давхаргад сэгсрэхэд тэнцвэрт гександ [I₂] = 0.40 М, усанд [I₂] = 0.005 М болов. Түгэлтийн коэффициент K_pc ([I₂]_гексан / [I₂]_ус) хэд вэ?", "opts": ["8", "80", "0.0125", "40", "200"], "ans": 1, "explain": "K_pc = 0.40 / 0.005 = 80."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Түгэлтийн коэффициент K_pc = C(органик) / C(ус) = 50. Хэрэв тэнцвэрт усан давхарга дахь концентраци 0.02 М бол органик давхаргад хэдэн М байх вэ?", "opts": ["0.1 М", "1.0 М (50 × 0.02)", "2.5 М", "0.0004 М", "10 М"], "ans": 1, "explain": "C_орг = 50 × 0.02 = 1.0 М."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Яагаад K_pc = C₁ / C₂ харьцаа нь бодисын анхны хэмжээнээс үл хамааран тогтмол (T=const үед) байдаг вэ?", "opts": ["Хэрэв бодис ижил молекул хэлбэрээр ууссан бол динамик тэнцвэрээс болж концентрацийн харьцаа тогтмол байна", "Учир нь эзэлхүүн тэнцүү", "Учир нь масс тэнцүү", "Учир нь даралт тэнцүү", "Зөвхөн хүчилд тогтмол"], "ans": 0, "explain": "Нернстийн түгэлтийн хууль."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "100 мл усанд 1.0 г X бодис ууссан байв. Түүнийг 100 мл эфиртэй сэгсрэхэд (K_pc = C_эфир/C_ус = 4) эфирт хэдэн грамм X шилжих вэ?", "opts": ["0.2 г", "0.8 г (4/5 хэсэг)", "0.5 г", "0.4 г", "0.9 г"], "ans": 1, "explain": "(x/100) / ((1-x)/100) = 4 → x = 4(1-x) → 5x = 4 → x = 0.8 г."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Хэрэв өмнөх бодлогод 100 мл эфирийг нэг дор биш 50 мл + 50 мл гэж ХОЁР ДАХИН хандлавал илүү их бодис ялгагдах уу?", "opts": ["Яг ижил (0.8 г)", "Тийм, 2 удаа бага эзэлхүүнээр хандлахад илүү их (0.89 г) ялгагдана", "Бага ялгагдана", "Огт ялгагдахгүй", "Эфир уусана"], "ans": 1, "explain": "Олон шатат хандлалт (экстракци) илүү үр дүнтэй!"}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Түгэлтийн коэффициент (K_pc) ямар хүчин зүйлээс ХАМААРДАГ вэ?", "opts": ["Уусмалын эзэлхүүнээс", "Температур ба хоёр уусгагчийн төрлөөс", "Савны хэлбэрээс", "Анхны массаас", "Сэгсрэх хурдаас"], "ans": 1, "explain": "K_pc нь зөвхөн температур ба ууссан бодис/уусгагчийн мөн чанараас хамаарна."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Ус ба хлороформын (холилддоггүй) хооронд аммиак тархахад K_pc = C_CHCl₃ / C_ус = 0.04 бол аммиак аль уусгагчид илүү уусаж байна вэ?", "opts": ["Хлороформд", "Усанд (K_pc < 1 тул C_ус 25 дахин их)", "Яг ижил", "Аль алинд нь уусахгүй", "Тодорхойгүй"], "ans": 1, "explain": "NH₃ устай устөрөгчийн холбоо үүсгэдэг тул усанд сайн уусна."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "50 мл уснаас 50 мл гексан руу бодис хандлахад усанд 0.2 г, гександ 1.8 г оржээ. K_pc = C_гексан/C_ус хэд вэ?", "opts": ["0.11", "9 (1.8 / 0.2)", "1.6", "2.0", "18"], "ans": 1, "explain": "Эзэлхүүн тэнцүү тул K_pc = 1.8 / 0.2 = 9."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "100 мл усанд 2 г бодис байсныг 50 мл органик уусгагчаар хандлахад органикт 1.5 г оров. K_pc = C_орг/C_ус хэд вэ?", "opts": ["3", "6 ((1.5/50) / (0.5/100))", "1.5", "0.75", "12"], "ans": 1, "explain": "C_орг = 1.5/50 = 0.03; C_ус = 0.5/100 = 0.005 → 0.03/0.005 = 6."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.12в (ГТ III)", "q": "Түгэлтийн коэффициент нь ямар процессын үндэс болдог вэ?", "opts": ["Электролиз", "Шингэн-шингэн хандлалт (экстракци) ба Хроматографи", "Шүүлт", "Нэрэлт", "Талсжуулалт"], "ans": 1, "explain": "Бодисыг ялгаж цэвэрлэх хандлалт ба хроматографийн үндэс."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "2SO₂(х) + O₂(х) ⇌ 2SO₃(х), ΔH = -197 кЖ. SO₃-ийн гарцыг ихэсгэх нөхцөл:", "opts": ["Өндөр T, бага P", "Нам T, өндөр P, O₂ илүү", "Өндөр T, өндөр P", "Нам T, бага P", "Катализатор нэмэх"], "ans": 1, "explain": "Экзотерм тул нам T, баруун моль цөөн тул өндөр P."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "C(хат) + CO₂(х) ⇌ 2CO(х), ΔH = +172 кЖ. CO-ийн гарцыг ихэсгэх нөхцөл:", "opts": ["Өндөр T, бага P", "Нам T, өндөр P", "Өндөр T, өндөр P", "Нам T, бага P", "C нэмэх"], "ans": 0, "explain": "Эндотерм тул өндөр T; баруун моль олон (2>1) тул бага P."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "N₂(х) + O₂(х) ⇌ 2NO(х), ΔH = +180 кЖ. NO-ийн гарцад аль нь НӨЛӨӨЛӨХГҮЙ вэ?", "opts": ["Температур", "Даралт (Δn_хий = 0)", "N₂ нэмэх", "O₂ нэмэх", "NO зайлуулах"], "ans": 1, "explain": "2 моль = 2 моль тул даралт нөлөөлөхгүй."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺ тэнцвэрт CH₃COONa нэмбэл pH яах вэ?", "opts": ["Буурна", "Өснө (CH₃COO⁻ нэмснээр тэнцвэр зүүн шилжиж [H₃O⁺] буурна)", "Өөрчлөгдөхгүй", "Тэг болно", "7 болно"], "ans": 1, "explain": "Хажуугийн ионы нөлөө!"}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "Cl₂ + H₂O ⇌ HCl + HClO урвалд NaOH нэмбэл тэнцвэр аль тийш шилжих вэ?", "opts": ["Зүүн тийш", "Баруун тийш (OH⁻ нь H⁺-ийг саармагжуулж бүтээгдэхүүнийг хасна)", "Шилжихгүй", "Cl₂ өснө", "Урвал зогсоно"], "ans": 1, "explain": "H⁺ саармагжихад тэнцвэр урагшилна."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "2CrO₄²⁻ (шар) + 2H⁺ ⇌ Cr₂O₇²⁻ (улбар шар) + H₂O тэнцвэрт хүчил (H⁺) нэмбэл өнгө яах вэ?", "opts": ["Шар болно", "Улбар шар болно (баруун тийш шилжинэ)", "Өнгөгүй", "Хөх", "Ногоон"], "ans": 1, "explain": "H⁺ нэмэхэд баруун шилжиж Cr₂O₇²⁻ үүснэ."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "Өмнөх хромат/дихромат системд NaOH нэмбэл өнгө яах вэ?", "opts": ["Улбар шар", "Шар болно (OH⁻ нь H⁺-ийг устгаж тэнцвэр зүүн шилжинэ)", "Ногоон", "Хар", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "Зүүн шилжиж шар CrO₄²⁻ давамгайлна."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "Бикарбонатын буфер: CO₂(х) + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. Хурдан амьсгалж их CO₂ гаргахад цусан дахь pH яах вэ?", "opts": ["Буурна", "Өснө (CO₂ буурснаар тэнцвэр зүүн шилжиж [H⁺] багасна)", "Өөрчлөгдөхгүй", "0 болно", "Хөлдөнө"], "ans": 1, "explain": "[H⁺] багасахад pH өснө."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "Аммонийн уусмал NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ дээр NH₄Cl нэмбэл [OH⁻] яах вэ?", "opts": ["Өснө", "Буурна (NH₄⁺ ихэссэн тул тэнцвэр зүүн шилжинэ)", "Өөрчлөгдөхгүй", "Тэг", "2 дахин өснө"], "ans": 1, "explain": "Тэнцвэр зүүн тийш шилжинэ."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.7.1б (ГТ III)", "q": "Хийн урвалын даралтыг ихэсгэхэд K_p-ийн тоон утга яах вэ?", "opts": ["Өснө", "Өөрчлөгдөхгүй (K_p зөвхөн T-ээс хамаарна!)", "Буурна", "2 дахин өснө", "Тэг"], "ans": 1, "explain": "Тэнцвэр шилжиж болох ч K_p утга хэвээр үлдэнэ."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "K_c ба K_p-ийн хоорондын холбоо: K_p = K_c(RT)^Δn. Хэзээ K_p = K_c байх вэ?", "opts": ["ΔH = 0 үед", "Δn_хий = 0 үед (жишээ нь H₂ + I₂ ⇌ 2HI)", "T = 0 үед", "P = 0 үед", "Үргэлж"], "ans": 1, "explain": "(RT)⁰ = 1 тул Δn_хий = 0 үед K_p = K_c."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Тэнцвэрт байгаа 2HI ⇌ H₂ + I₂ урвалын K_c = 0.02 бол H₂ + I₂ ⇌ 2HI урвалын K'_c хэд вэ?", "opts": ["0.02", "50 (1 / 0.02)", "0.04", "25", "100"], "ans": 1, "explain": "1 / 0.02 = 50."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "0.5 моль A ба 0.5 моль B-г 1 л саванд хийхэд A + B ⇌ C (K_c = 4) урвал хэдэн % хувирах вэ? (Тэнцвэр дээр [C]=x: x/(0.5-x)² = 4 → x=0.25)", "opts": ["25%", "50% (0.25 / 0.5)", "75%", "10%", "80%"], "ans": 1, "explain": "0.25 / 0.25² = 0.25/0.0625 = 4 → 50% хувирна."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Аммиакийн тэнцвэрт N₂(1) + 3H₂(3) ⇌ 2NH₃(2). Үйлдвэрт 200 атм даралт өгдгийн шалтгаан юу вэ?", "opts": ["NH₃-ийг хөргөх", "Баруун талд хийн моль цөөн (2 < 4) тул даралт өсөхөд гарц ба хурд хоёулаа өснө", "Катализаторыг хайлуулах", "Эндотерм тул", "H₂-ийг уусгах"], "ans": 1, "explain": "Гарц ба хурд хоёулаа өснө."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Тэнцвэрийн холимог дахь бодисуудын концентраци нь ямар нөхцөлд тэнцвэрийг илэрхийлэх вэ?", "opts": ["Q > K", "Q = K_c", "Q < K", "Q = 0", "Q = ∞"], "ans": 1, "explain": "Урвалын харьцаа Q = K үед тэнцвэр тогтоно."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Хэрэв Q > K_c байвал систем тэнцвэрт хүрэхийн тулд:", "opts": ["Баруун тийш явна", "Зүүн тийш (бүтээгдэхүүн задрах чиглэлд) явна", "Тэнцвэрт байна", "Зогсоно", "T өснө"], "ans": 1, "explain": "Бүтээгдэхүүн ихэдсэн тул буцаж зүүн тийш шилжинэ."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Хэрэв ΔH = -50 кЖ урвалд T₁=300 K дээр K₁=100 бол T₂=500 K дээр K₂ ямар байх вэ?", "opts": ["K₂ > 100", "K₂ < 100 (экзотерм тул T өсөхөд K буурна)", "K₂ = 100", "K₂ = 0", "K₂ < 0"], "ans": 1, "explain": "K хэзээ ч сөрөг болохгүй, харин экзотермд T өсөхөд буурна."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Тэнцвэрийн үед катализатор нэмбэл шулуун ба буцах урвалын хурд яах вэ?", "opts": ["Зөвхөн шулуун өснө", "Шулуун ба буцах хурд ХОЁУЛАА ижил дахин өснө", "Зөвхөн буцах өснө", "Аль нь ч өөрчлөгдөхгүй", "Тэг болно"], "ans": 1, "explain": "Хоёулаа ижил хурдассан хэвээр тэнцүү байна."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "H₂(х) + CO₂(х) ⇌ H₂O(х) + CO(х). Тэнцвэрт 1 л саванд тус бүр 0.2, 0.2, 0.4, 0.4 моль байвал K_c хэд вэ?", "opts": ["1", "4 ((0.4×0.4)/(0.2×0.2))", "2", "0.25", "8"], "ans": 1, "explain": "0.16 / 0.04 = 4."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.7.1г*,е* (ГТ III)", "q": "Эргэх урвалын эхний үед (t = 0 үед) зөвхөн эх бодис авсан бол буцах урвалын хурд хэд вэ?", "opts": ["Хамгийн их", "Тэг (0)", "K_c-тэй тэнцүү", "Шулуун хурдтай тэнцүү", "Тодорхойгүй"], "ans": 1, "explain": "t=0 үед бүтээгдэхүүн байхгүй тул v_буц = 0."}, {"slot": 9, "variant": 1, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "H₂ + I₂ ⇌ 2HI урвалын тэнцвэрт [H₂]=0.5, [I₂]=0.5, [HI]=2.0 М бол K_c хэд вэ? (Тоогоор бичнэ үү)", "ans": "16", "explain": "2.0² / (0.5×0.5) = 4 / 0.25 = 16."}, {"slot": 9, "variant": 2, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "Хэрэв A ⇌ B урвалын K_c = 5 бол буцах урвал B ⇌ A-ийн K'_c хэд вэ? (Тоогоор бичнэ үү)", "ans": "0.2", "explain": "1 / 5 = 0.2."}, {"slot": 9, "variant": 3, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "Хэрэв A ⇌ B урвалын K_c = 3 бол 2A ⇌ 2B урвалын K'_c хэд вэ? (Тоогоор бичнэ үү)", "ans": "9", "explain": "3² = 9."}, {"slot": 9, "variant": 4, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "50 мл усанд 0.1 г I₂, 50 мл гександ 4.9 г I₂ байвал K_pc = C_гексан/C_ус хэд вэ? (Тоогоор бичнэ үү)", "ans": "49", "explain": "4.9 / 0.1 = 49."}, {"slot": 9, "variant": 5, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "N₂ + 3H₂ ⇌ 2NH₃ (K_c = 0.5). 1 л саванд [N₂]=1, [H₂]=2, [NH₃]=2 бол Q утга хэд вэ? (Тоогоор бичнэ үү)", "ans": "0.5", "explain": "2² / (1×2³) = 4/8 = 0.5."}, {"slot": 9, "variant": 6, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "N₂O₄ ⇌ 2NO₂ урвалд p(N₂O₄)=0.2 атм, p(NO₂)=0.6 атм бол K_p хэд вэ? (Тоогоор бичнэ үү)", "ans": "1.8", "explain": "0.6² / 0.2 = 0.36/0.2 = 1.8."}, {"slot": 9, "variant": 7, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "1 л саванд 2 моль A хийв: A ⇌ 2B. Тэнцвэрт [A]=1.5 М бол [B] хэдэн М вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "0.5 моль A задарч 2×0.5 = 1 моль B үүснэ."}, {"slot": 9, "variant": 8, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "K_pc = 20. Усан давхаргад [X] = 0.05 М бол органик давхаргад [X] хэдэн М вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "20 × 0.05 = 1 М."}, {"slot": 9, "variant": 9, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "PCl₅ ⇌ PCl₃ + Cl₂ тэнцвэрт [PCl₅]=0.2, [PCl₃]=0.4, [Cl₂]=0.4 М бол K_c хэд вэ? (Тоогоор бичнэ үү)", "ans": "0.8", "explain": "0.16 / 0.2 = 0.8."}, {"slot": 9, "variant": 10, "type": "fill", "sub": "B", "pts": 2, "sudsh": "11.7.1е* (Нөхөх)", "q": "A + B ⇌ 2C урвалын K_c = 9. Хэрэв 1 л саванд [A]=1, [B]=1, [C]=3 бол Q хэд вэ? (Тоогоор бичнэ үү)", "ans": "9", "explain": "3² / (1×1) = 9 (тэнцвэрт байна!)."}, {"slot": 10, "variant": 1, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) Даралт өсгөх", "opts": ["Моль цөөтэй тал руу", "Эндотерм (буцах) тал руу", "Тэнцвэр шилжихгүй", "K_c өснө"], "ans": 0}, {"left": "2) T өсгөх (ΔH < 0)", "opts": ["Моль цөөтэй тал руу", "Эндотерм (буцах) тал руу", "Тэнцвэр шилжихгүй", "K_c өснө"], "ans": 1}, {"left": "3) Катализатор нэмэх", "opts": ["Моль цөөтэй тал руу", "Эндотерм (буцах) тал руу", "Тэнцвэр шилжихгүй", "K_c өснө"], "ans": 2}], "explain": "Ле Шателье."}, {"slot": 10, "variant": 2, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) Габер процесс", "opts": ["Fe катализатор, 450°C, 200 атм", "V₂O₅ катализатор, 450°C, 2 атм", "K_pc = C₁ / C₂", "Pt, 1000 атм"], "ans": 0}, {"left": "2) Контакт процесс", "opts": ["Fe катализатор, 450°C, 200 атм", "V₂O₅ катализатор, 450°C, 2 атм", "K_pc = C₁ / C₂", "Pt, 1000 атм"], "ans": 1}, {"left": "3) Хандлалт", "opts": ["Fe катализатор, 450°C, 200 атм", "V₂O₅ катализатор, 450°C, 2 атм", "K_pc = C₁ / C₂", "Pt, 1000 атм"], "ans": 2}], "explain": "Үйлдвэр ба Хандлалт."}, {"slot": 10, "variant": 3, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) Δn_хий = 0", "opts": ["K_p = K_c ба P нөлөөлөхгүй", "K_c утга өөрчлөгдөнө", "Тэнцвэрт нөлөөлөхгүй", "ΔH = 0"], "ans": 0}, {"left": "2) Зөвхөн T өөрчлөх", "opts": ["K_p = K_c ба P нөлөөлөхгүй", "K_c утга өөрчлөгдөнө", "Тэнцвэрт нөлөөлөхгүй", "ΔH = 0"], "ans": 1}, {"left": "3) Хатуу бодис нэмэх", "opts": ["K_p = K_c ба P нөлөөлөхгүй", "K_c утга өөрчлөгдөнө", "Тэнцвэрт нөлөөлөхгүй", "ΔH = 0"], "ans": 2}], "explain": "Зүй тогтол."}, {"slot": 10, "variant": 4, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) Q < K", "opts": ["Баруун тийш явна", "Тэнцвэрт байна", "Зүүн тийш явна", "Урвал зогсоно"], "ans": 0}, {"left": "2) Q = K", "opts": ["Баруун тийш явна", "Тэнцвэрт байна", "Зүүн тийш явна", "Урвал зогсоно"], "ans": 1}, {"left": "3) Q > K", "opts": ["Баруун тийш явна", "Тэнцвэрт байна", "Зүүн тийш явна", "Урвал зогсоно"], "ans": 2}], "explain": "Q ба K харьцуулалт."}, {"slot": 10, "variant": 5, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) Экзотерм + T↑", "opts": ["K буурна", "K өснө", "K өснө", "K тэг болно"], "ans": 0}, {"left": "2) Эндотерм + T↑", "opts": ["K буурна", "K өснө", "K өснө", "K тэг болно"], "ans": 1}, {"left": "3) Экзотерм + T↓", "opts": ["K буурна", "K өснө", "K өснө", "K тэг болно"], "ans": 2}], "explain": "Температур ба K."}, {"slot": 10, "variant": 6, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) v_шул = v_буц", "opts": ["Динамик тэнцвэр", "v_буц = 0", "K_p = p(CO₂)", "Q > K"], "ans": 0}, {"left": "2) [A]₀ = 0, [B]₀ = 0", "opts": ["Динамик тэнцвэр", "v_буц = 0", "K_p = p(CO₂)", "Q > K"], "ans": 1}, {"left": "3) CaCO₃(хат)⇌CaO+CO₂", "opts": ["Динамик тэнцвэр", "v_буц = 0", "K_p = p(CO₂)", "Q > K"], "ans": 2}], "explain": "Төлөвүүд."}, {"slot": 10, "variant": 7, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) K_pc ≫ 1", "opts": ["Органик давхаргад сайн уусна", "Усанд сайн уусна", "Илүү их бодис ялгана", "Үр дүнгүй"], "ans": 0}, {"left": "2) K_pc ≪ 1", "opts": ["Органик давхаргад сайн уусна", "Усанд сайн уусна", "Илүү их бодис ялгана", "Үр дүнгүй"], "ans": 1}, {"left": "3) Олон шатат хандлалт", "opts": ["Органик давхаргад сайн уусна", "Усанд сайн уусна", "Илүү их бодис ялгана", "Үр дүнгүй"], "ans": 2}], "explain": "Түгэлтийн коэффициент."}, {"slot": 10, "variant": 8, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) 2NO₂ ⇌ N₂O₄ (халаах)", "opts": ["Хүрэн өнгө тодорно", "Улбар шар болно", "Цусан улаан тодорно", "Өнгөгүй болно"], "ans": 0}, {"left": "2) 2CrO₄²⁻+2H⁺⇌Cr₂O₇²⁻ (хүчил)", "opts": ["Хүрэн өнгө тодорно", "Улбар шар болно", "Цусан улаан тодорно", "Өнгөгүй болно"], "ans": 1}, {"left": "3) Fe³⁺+SCN⁻ (KSCN)", "opts": ["Хүрэн өнгө тодорно", "Улбар шар болно", "Цусан улаан тодорно", "Өнгөгүй болно"], "ans": 2}], "explain": "Өнгөний шилжилт."}, {"slot": 10, "variant": 9, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) K(шулуун) = 10", "opts": ["K(буцах) = 0.1", "K² = 100", "K₁ × K₂", "K₁ + K₂"], "ans": 0}, {"left": "2) 2× тэгшитгэл", "opts": ["K(буцах) = 0.1", "K² = 100", "K₁ × K₂", "K₁ + K₂"], "ans": 1}, {"left": "3) Нийлбэр 2 урвал", "opts": ["K(буцах) = 0.1", "K² = 100", "K₁ × K₂", "K₁ + K₂"], "ans": 2}], "explain": "K-ийн чанар."}, {"slot": 10, "variant": 10, "type": "match", "sub": "A", "pts": 3, "sudsh": "11.7.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох тайлбарыг харгалзуулна уу.", "pairs": [{"left": "1) CuSO₄·5H₂O (халаах)", "opts": ["Ус ууршиж цагаан болно", "Динамик тэнцвэр тогтоно", "Эргэшгүй урвал", "Δn = 0"], "ans": 0}, {"left": "2) CaCO₃ (битүү сав)", "opts": ["Ус ууршиж цагаан болно", "Динамик тэнцвэр тогтоно", "Эргэшгүй урвал", "Δn = 0"], "ans": 1}, {"left": "3) 2Mg + O₂ → 2MgO", "opts": ["Ус ууршиж цагаан болно", "Динамик тэнцвэр тогтоно", "Эргэшгүй урвал", "Δn = 0"], "ans": 2}], "explain": "Жишээнүүд."}];
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "1 л битүү саванд 1.0 моль H₂ ба 1.0 моль I₂ хийж халаав: H₂(х) + I₂(х) ⇌ 2HI(х). Тэнцвэрт 1.6 моль HI үүсэв.<br>а) Зарцуулагдсан H₂-ийн моль (a=___). б) Тэнцвэр дэх [H₂], М (b=___). в) Тэнцвэрийн тогтмол K_c (c=___). г) Эсрэг урвал 2HI ⇌ H₂ + I₂-ийн K'_c (d=___; 1/64 = 0.0156 биш, энд d-д тэнцвэр дэх [HI] утгыг ол: d=___).", "labels": ["a (ΔH₂)", "b ([H₂])", "c (K_c)", "d ([HI])"], "ans": ["0.8", "0.2", "64", "1.6"], "exp": "0.8, 0.2, 64, 1.6."}, {"v": 2, "text": "2 л саванд 2.0 моль PCl₅ хийв: PCl₅ ⇌ PCl₃ + Cl₂. Тэнцвэрт 0.4 моль Cl₂ үүсэв.<br>а) Анхны [PCl₅], М (a=___). б) Тэнцвэр дэх [Cl₂], М (b=___). в) Тэнцвэр дэх [PCl₅], М (c=___). г) K_c, моль/л (d=___).", "labels": ["a ([PCl₅]₀)", "b ([Cl₂])", "c ([PCl₅])", "d (K_c)"], "ans": ["1", "0.2", "0.8", "0.05"], "exp": "1, 0.2, 0.8, 0.05."}, {"v": 3, "text": "1 л саванд 2.0 моль SO₂ ба 1.0 моль O₂ хийв: 2SO₂ + O₂ ⇌ 2SO₃. Тэнцвэрт 1.0 моль SO₃ үүсэв.<br>а) Тэнцвэр дэх [SO₂], М (a=___). б) Тэнцвэр дэх [O₂], М (b=___). в) Тэнцвэр дэх [SO₃], М (c=___). г) K_c (d=___).", "labels": ["a ([SO₂])", "b ([O₂])", "c ([SO₃])", "d (K_c)"], "ans": ["1", "0.5", "1", "2"], "exp": "1, 0.5, 1, 1/(1×0.5)=2."}, {"v": 4, "text": "1 л саванд 0.6 моль N₂O₄ хийв: N₂O₄ ⇌ 2NO₂. Тэнцвэрт [N₂O₄] = 0.4 М.<br>а) Задарсан N₂O₄, моль (a=___). б) Үүссэн [NO₂], М (b=___). в) K_c (c=___). г) Нийт тэнцвэрийн моль (d=___).", "labels": ["a (ΔN₂O₄)", "b ([NO₂])", "c (K_c)", "d (нийт n)"], "ans": ["0.2", "0.4", "0.4", "0.8"], "exp": "0.2, 0.4, 0.16/0.4=0.4, 0.8."}, {"v": 5, "text": "CO(х) + H₂O(х) ⇌ CO₂(х) + H₂(х), K_c = 1. 1 л саванд 1.0 моль CO ба 1.0 моль H₂O хийв.<br>а) Тэнцвэрт [CO₂], М (a=___). б) Тэнцвэрт [H₂], М (b=___). в) Тэнцвэрт [CO], М (c=___). г) CO-ийн хувирлын хувь, % (d=___).", "labels": ["a ([CO₂])", "b ([H₂])", "c ([CO])", "d (хувирал %)"], "ans": ["0.5", "0.5", "0.5", "50"], "exp": "0.5, 0.5, 0.5, 50%."}, {"v": 6, "text": "A + B ⇌ 2C (K_c = 4). 1 л саванд 2.0 моль A ба 2.0 моль B хийв.<br>а) x/(2-x) харьцаа (x=[C]/2 гэж авбал 2x/(2-x) = 2 → x=1): Тэнцвэрт [C], М (a=___). б) Тэнцвэрт [A], М (b=___). в) Тэнцвэрт [B], М (c=___). г) A-ийн хувирлын хувь, % (d=___).", "labels": ["a ([C])", "b ([A])", "c ([B])", "d (%)"], "ans": ["2", "1", "1", "50"], "exp": "2²/(1×1)=4 → [C]=2, [A]=1, [B]=1, 50%."}, {"v": 7, "text": "2 л саванд 4.0 моль NH₃ хийв: 2NH₃ ⇌ N₂ + 3H₂. Тэнцвэрт 1.0 моль N₂ үүсэв.<br>а) Тэнцвэр дэх [NH₃], М (a=___). б) Тэнцвэр дэх [N₂], М (b=___). в) Тэнцвэр дэх [H₂], М (c=___). г) Сав дахь нийт хийн моль (d=___).", "labels": ["a ([NH₃])", "b ([N₂])", "c ([H₂])", "d (нийт n)"], "ans": ["1", "0.5", "1.5", "6"], "exp": "2 моль NH₃ үлдэнэ (1 М), 1 моль N₂ (0.5 М), 3 моль H₂ (1.5 М), нийт 6 моль."}, {"v": 8, "text": "H₂ + I₂ ⇌ 2HI (K_c = 64). Хэрэв 1 л саванд [H₂]=0.5, [I₂]=0.5, [HI]=2.0 М байвал:<br>а) Урвалын харьцаа Q (a=___). б) Тэнцвэр аль тийш шилжих вэ? (1=Баруун, 2=Зүүн) (b=___). в) Эсрэг урвал 2HI ⇌ H₂ + I₂-ийн K'_c (c=___; 1/64 биш: K_c=50 үед 1/50=0.02? Энд c-д 0.5 моль H₂ + 0.5 моль I₂ анхны нийлбэр молийг ол: c=___). г) Хэрэв температур өөрчлөхгүйгээр [HI]-г 4.0 болговол шинэ Q (d=___).", "labels": ["a (Q)", "b (чиглэл)", "c (n₀ нийл)", "d (шинэ Q)"], "ans": ["16", "1", "1", "64"], "exp": "16, 1 (Q<K), 1, 64."}, {"v": 9, "text": "PCl₅ ⇌ PCl₃ + Cl₂ урвалд тэнцвэрийн парциаль даралтууд: p(PCl₅)=0.5 атм, p(PCl₃)=1.0 атм, p(Cl₂)=1.0 атм.<br>а) K_p, атм (a=___). б) Системийн нийт даралт, атм (b=___). в) Cl₂-ийн молийн хувь (c=___). г) Хэрэв PCl₃ нэмбэл p(PCl₅) өсөх(1) үү, буурах(2) уу? (d=___).", "labels": ["a (K_p)", "b (P нийт)", "c (χ Cl₂)", "d (1 эсвэл 2)"], "ans": ["2", "2.5", "0.4", "1"], "exp": "2, 2.5, 1/2.5=0.4, 1."}, {"v": 10, "text": "N₂ + 3H₂ ⇌ 2NH₃ урвалд 1 л саванд тэнцвэрт [N₂]=1.0, [H₂]=1.0, [NH₃]=2.0 М.<br>а) K_c (a=___). б) Анх авсан N₂-ийн моль (b=___). в) Анх авсан H₂-ийн моль (c=___). г) Хэрэв 2N₂ + 6H₂ ⇌ 4NH₃ гэж бичвэл K''_c хэд болох вэ? (d=___).", "labels": ["a (K_c)", "b (n₀ N₂)", "c (n₀ H₂)", "d (K''_c)"], "ans": ["4", "2", "4", "16"], "exp": "4, 2, 4, 16."}],
+      "open-2-2": [{"v": 1, "text": "N₂(х) + 3H₂(х) ⇌ 2NH₃(х), ΔH = -92 кЖ. Код (1=Баруун, 2=Зүүн, 3=Шилжихгүй):<br>а) Даралт өсгөх (e=___). б) Температур өсгөх (f=___). в) Fe катализатор нэмэх (g=___). г) NH₃-ийг хөргөж зайлуулах (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "1"], "exp": "1, 2, 3, 1."}, {"v": 2, "text": "2SO₂(х) + O₂(х) ⇌ 2SO₃(х), ΔH = -197 кЖ. Код (1=Өснө, 2=Буурна, 3=Өөрчлөгдөхгүй):<br>а) O₂ нэмэхэд [SO₃] (e=___). б) Температур өсгөхөд K_c (f=___). в) V₂O₅ нэмэхэд K_c (g=___). г) Эзэлхүүн багасгахад (P↑) [SO₃] (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "1"], "exp": "1, 2, 3, 1."}, {"v": 3, "text": "100 мл усанд 2.0 г X бодис ууссан. 100 мл гексантай сэгсрэхэд K_pc = C_гексан/C_ус = 3.<br>а) Гександ шилжих X-ийн масс, г (e=___). б) Усанд үлдэх X-ийн масс, г (f=___). в) Гександ шилжсэн хувь, % (g=___). г) Температур өөрчлөгдөхгүйгээр анх 4 г авсан бол K_pc хэд байх вэ? (h=___).", "labels": ["e (гексан г)", "f (ус г)", "g (%)", "h (K_pc)"], "ans": ["1.5", "0.5", "75", "3"], "exp": "1.5, 0.5, 75%, 3."}, {"v": 4, "text": "CaCO₃(хат) ⇌ CaO(хат) + CO₂(х), ΔH = +178 кЖ. Код (1=Өснө, 2=Буурна, 3=Өөрчлөгдөхгүй):<br>а) CaCO₃ нэмэхэд p(CO₂) (e=___). б) Температур өсгөхөд K_p (f=___). в) Эзэлхүүн томосгоход CO₂-ийн моль (g=___). г) Даралт өсгөхөд K_p (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["3", "1", "1", "3"], "exp": "3, 1, 1, 3."}, {"v": 5, "text": "50 мл усанд 1.0 г I₂ байсныг 50 мл CCl₄-тай сэгсрэхэд K_pc = C_CCl₄/C_ус = 9.<br>а) CCl₄-д шилжих I₂, г (e=___). б) Усанд үлдэх I₂, г (f=___). в) Ялгарсан хувь, % (g=___). г) Хэрэв 50 мл-ийн оронд 100 мл CCl₄ авбал CCl₄-д шилжих масс өсөх(1) үү, буурах(2) уу? (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["0.9", "0.1", "90", "1"], "exp": "0.9, 0.1, 90%, 1."}, {"v": 6, "text": "H₂(х) + I₂(х) ⇌ 2HI(х), ΔH = -10 кЖ. Код (1=Баруун, 2=Зүүн, 3=Шилжихгүй):<br>а) Даралт 3 дахин өсгөх (e=___). б) Температур өсгөх (f=___). в) H₂ нэмэх (g=___). г) HI зайлуулах (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["3", "2", "1", "1"], "exp": "3, 2, 1, 1."}, {"v": 7, "text": "2NO₂(хүрэн) ⇌ N₂O₄(өнгөгүй), ΔH = -57 кЖ. Код (1=Хүрэн тодорно, 2=Цайрна/өнгөгүй болно, 3=Өөрчлөгдөхгүй):<br>а) Халаах (e=___). б) Хөргөх (f=___). в) Шахах буюу даралт өсгөх (g=___). г) V=const үед Ar нэмэх (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "2", "3"], "exp": "1, 2, 2, 3."}, {"v": 8, "text": "Үйлдвэрийн нөхцөлийг бөглө: Габерын процесст: а) Ойролцоо температур, °C (e=___; 450). б) Ойролцоо даралт, атм (f=___; 200). Контакт процесст: в) Ойролцоо температур, °C (g=___; 450). г) Ойролцоо даралт, атм (h=___; 2).", "labels": ["e (Габер T)", "f (Габер P)", "g (Контакт T)", "h (Контакт P)"], "ans": ["450", "200", "450", "2"], "exp": "450, 200, 450, 2."}, {"v": 9, "text": "100 мл усанд 5.0 г бодис байв. 100 мл эфир нэмэхэд усанд 1.0 г үлдэв.<br>а) Эфирт орсон масс, г (e=___). б) K_pc = C_эфир / C_ус (f=___). в) Ялгарсан хувь, % (g=___). г) Буцах харьцаа C_ус/C_эфир (h=___).", "labels": ["e (эфир г)", "f (K_pc)", "g (%)", "h (1/K_pc)"], "ans": ["4", "4", "80", "0.25"], "exp": "4, 4, 80, 0.25."}, {"v": 10, "text": "Код (1=Зөв, 0=Буруу):<br>а) Тэнцвэрт v_шул = v_буц (e=___). б) Катализатор K_c-г өөрчилнө (f=___). в) Зөвхөн T нь K_c-г өөрчилнө (g=___). г) Даралт өсгөхөд Δn=0 урвал шилжинэ (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "0", "1", "0"], "exp": "1, 0, 1, 0."}]
+    };
+    const SUB_NAMES = {
+      "0": "0. Суурь (10 анги): Эргэх урвал & Динамик тэнцвэр",
+      "A": "A. Ле Шателье & Габер/Контакт",
+      "B": "B. Тэнцвэрийн тогтмол (K_c, K_p) & ICE",
+      "C": "C. Түгэлтийн коэффициент (K_pc)"
+    };
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими X (II бүлэг, 2.2. Эргэх урвал — 53–60-р хуудас)", note: "Эргэх урвал ба динамик тэнцвэрийн үндэс." },
+      "A": { book: "Хими XI (Физик хими: Ле Шателье ба Үйлдвэрлэл, 11.4.2)", note: "T, P, концентрацийн нөлөө, Габер ба Контакт процесс." },
+      "B": { book: "Хими XI–XII (Тэнцвэрийн тогтмол K_c, K_p ба ICE, 11.7.1)", note: "K_c, K_p илэрхийлэл, нэгж ба ICE хүснэгтээр тооцоолох." },
+      "C": { book: "Хими XII / ЭЕШ (Түгэлтийн коэффициент, 12.12в)", note: "K_pc = C₁/C₂ болон хандлалтын тооцоо." }
+    };
+
+    let activeSlots = Array.from({length: 10}, (_, i) => ({ slot: i+1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "B" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "A" }
+      }
+    };
+
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return Object.assign({}, m, { id: "q" + s.slot, title: m.sudsh });
+      });
+    }
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        btn.classList.toggle("tab-main-active", t === name);
+        btn.classList.toggle("bg-slate-100", t !== name);
+        btn.classList.toggle("text-slate-700", t !== name);
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const act = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", act);
+        b.classList.toggle("bg-slate-100", !act);
+        b.classList.toggle("text-slate-700", !act);
+      });
+      if (sub === "A") updateEqLab();
+    }
+
+    function updateEqLab() {
+      const t = Number(document.getElementById("eq-t").value);
+      const p = Number(document.getElementById("eq-p").value);
+      document.getElementById("eq-t-lbl").textContent = t;
+      document.getElementById("eq-p-lbl").textContent = p;
+      const yld = Math.min(85, Math.max(5, Math.round(45 - (t - 450) * 0.08 + (p - 200) * 0.08)));
+      document.getElementById("eq-out").textContent = `NH₃ тэнцвэрийн гарц ≈ ${yld}%`;
+
+      const c = document.getElementById("canvas-eq");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      const h = (yld / 100) * 110;
+      ctx.fillStyle = "#34d399";
+      ctx.fillRect(105, 130 - h, 70, h);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 12px Inter"; ctx.textAlign = "center";
+      ctx.fillText(`NH₃: ${yld}%`, 140, 122 - h);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "11px Inter";
+      ctx.fillText(`T=${t}°C, P=${p} атм`, 140, 150);
+    }
+
+    function updateTestCounter() {
+      const p1 = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const p2 = Object.values(testState.open).filter(o => o.submitted && o.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1 + p2} / 12`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ?</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => onSelect(btn.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">${item.sudsh} • ${item.pts} оноо</span>
+              <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim().replace(",", ".");
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, k) => Number(s.value) === item.pairs[k].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — ICE хүснэгт & K_c, K_p тооцоо, Бүлэг B)", sub: "B", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — Ле Шателье & K_pc, Бүлэг A & C)", sub: "A", prefix: ["e", "f", "g", "h"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 29;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Химийн тэнцвэр ба Ле Шателье сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-2-3-tentsver", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+      ["eq-t", "eq-p"].forEach(id => document.getElementById(id).addEventListener("input", updateEqLab));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants = { "open-2-1": v, "open-2-2": v };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "B" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "A" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants = { "open-2-1": Math.floor(Math.random()*10)+1, "open-2-2": Math.floor(Math.random()*10)+1 };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "B" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "A" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 120 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateEqLab(); renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

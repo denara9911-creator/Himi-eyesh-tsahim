@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 1.1: Атомын бүтэц — Иж бүрэн цогц хичээл</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ДЭЭД ХЭСЭГ -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-extrabold">1. Ерөнхий хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 8.1, 9.2, 11.1.1, 11.1.2</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Атомын бүтэц — Анхан шатнаас ЭЕШ түвшин хүртэл</h1>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">
+          1. Онол &amp; Виртуал лаб
+        </button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          2. ЭЕШ Жишиг тест
+        </button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+          3. Анализ &amp; Дүн
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- 4 ДЭД БҮЛГИЙН ЦЭС -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (8–9 анги): Атом, Давхраа &amp; Үелэх хүснэгт</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Атом, Эгэл хэсэг &amp; Цахилгаан орон</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Изотоп, Aᵣ &amp; Масс-спектр</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Орбитал &amp; Электрон байгуулалт</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Иончлолын энерги &amp; Электронд төрөлсөл</button>
+    </div>
+
+    <!-- ДЭД БҮЛЭГ 0: 8-9-Р АНГИЙН СУУРЬ -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">0. Суурь мэдлэг (8–9-р анги): Атомын загвар, Давхраа ба Үелэх хүснэгт</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">СЗ 8.1, 9.2</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-slate-900">1. Дальтон → Резерфордын туршилт</div>
+            <p class="text-slate-600 leading-relaxed">Атом бол химийн урвалд задардаггүй үндсэн нэгж (Дальтон). <b>Резерфорд</b> нимгэн алтан ялтас руу α-бөөм харваж, ихэнх нь шулуун нэвтэрч, цөөн хэсэг нь ойсныг хараад <b>атом нь төвдөө маш жижиг, хүнд, эерэг цэнэгтэй цөмтэй</b> болохыг нээсэн.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+            <div class="font-extrabold text-sky-900">2. Борын давхраа (2, 8, 8, 2 дүрэм)</div>
+            <p class="text-sky-900 leading-relaxed">Эхний 20 элементэд электрон нь <b>K(2), L(8), M(8), N(2)</b> давхраагаар дүүрнэ. Жишээ нь: ₁₁Na → <b>2, 8, 1</b>; ₁₇Cl → <b>2, 8, 7</b>; ₂₀Ca → <b>2, 8, 8, 2</b>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">3. Үелэх хүснэгт ба Октет дүрэм</div>
+            <p class="text-indigo-900 leading-relaxed">• <b>Үеийн дугаар</b> = Давхрааны тоо<br>• <b>Үндсэн бүлгийн дугаар</b> = Гадаад (валентын) электроны тоо<br>• Атомууд гадаад давхраандаа <b>8 (эсвэл 2) e⁻</b>-той тогтвортой <b>октет</b> бүтэц рүү тэмүүлж ион үүсгэнэ.</p>
+          </div>
+        </div>
+
+        <!-- ЛАБ 0: 8-9 АНГИЙН ДАВХРАА БА ҮЕЛЭХ ХҮСНЭГТ -->
+        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-cyan-300">🔬 Суурь лаб (8–9 анги): Эхний 20 элементийн давхраа ба үелэх хүснэгтийн байрлал</span>
+            <div class="flex items-center gap-2 text-xs">
+              <label class="font-bold">Z = <b id="lab0-z-lbl">11 (Na)</b></label>
+              <input id="lab0-z" type="range" min="1" max="20" value="11" class="w-36 accent-cyan-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="lab0-info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЭД БҮЛЭГ A -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">A. Атомын тухай анхны ойлголт ба Эгэл хэсгүүд</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-[11px] font-bold">СЗ 11.2.1а–г</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <b>Атом</b> нь химийн элементийн шинж чанарыг хадгалдаг хамгийн жижиг цахилгаан саармаг хэсэг юм. Төвд нь эерэг цэнэгтэй <b>цөм</b> (протон ба нейтроноос тогтоно), гадуур нь сөрөг цэнэгтэй <b>электронууд</b> эргэлдэн оршино.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse rounded-xl overflow-hidden border border-slate-200">
+            <thead class="bg-slate-100 text-slate-800 font-extrabold">
+              <tr>
+                <th class="p-2.5 text-left border-b border-slate-200">Эгэл хэсэг</th>
+                <th class="p-2.5 text-center border-b border-slate-200">Тэмдэглэгээ</th>
+                <th class="p-2.5 text-center border-b border-slate-200">Харьцангуй масс</th>
+                <th class="p-2.5 text-center border-b border-slate-200">Харьцангуй цэнэг</th>
+                <th class="p-2.5 text-left border-b border-slate-200">Байрлал ба Үүрэг</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-2.5 font-bold text-rose-700">Протон</td>
+                <td class="p-2.5 text-center font-mono font-bold">p⁺</td>
+                <td class="p-2.5 text-center">1</td>
+                <td class="p-2.5 text-center font-bold text-rose-600">+1</td>
+                <td class="p-2.5">Цөм дотор. Атомын дугаар (Z)-ыг тодорхойлно.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5 font-bold text-slate-700">Нейтрон</td>
+                <td class="p-2.5 text-center font-mono font-bold">n⁰</td>
+                <td class="p-2.5 text-center">1</td>
+                <td class="p-2.5 text-center font-bold">0</td>
+                <td class="p-2.5">Цөм дотор. Масс тоонд (A = Z + N) нөлөөлнө.</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-bold text-sky-700">Электрон</td>
+                <td class="p-2.5 text-center font-mono font-bold">e⁻</td>
+                <td class="p-2.5 text-center">1 / 1836 (≈ 0)</td>
+                <td class="p-2.5 text-center font-bold text-sky-600">-1</td>
+                <td class="p-2.5">Электрон бүрхүүлд. Химийн холбоо, цэнэг (p - e) үүсгэнэ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5 text-xs">
+            <div class="font-extrabold text-sky-900">📌 Ионы томьёо ба Цэнэг</div>
+            <p>Саармаг атомд: <b>p⁺ = e⁻ = Z</b>. Электрон алдвал эерэг <b>катион</b> (Жишээ: Mg²⁺ → e⁻ = 12 - 2 = 10), авбал сөрөг <b>анион</b> (Cl⁻ → e⁻ = 17 + 1 = 18) болно.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5 text-xs">
+            <div class="font-extrabold text-amber-900">⚡ Цахилгаан орон дахь хазайлт (11.2.1б*)</div>
+            <p>Хазайлтын өнцөг нь <b>цэнэг/масс (|q|/m)</b> харьцаанаас хамаарна. <b>Электрон</b> хамгийн хөнгөн (m ≈ 1/1836) тул <b>(+) ялтас руу огцом</b> хазайна; <b>протон</b> хүнд тул <b>(−) ялтас руу бага</b> хазайна; <b>нейтрон</b> цэнэггүй тул <b>шулуун</b> явна.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 1 -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">🔬 Виртуал лаб 1: Атом угсрагч ба Цахилгаан орны туршилт</h3>
+          <button type="button" id="lab1-reset" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">🔄 Литий (⁷₃Li) болгох</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-rose-700">Протон (p⁺): <b id="lab1-p">3</b></span>
+              <div class="flex gap-1.5">
+                <button type="button" id="p-minus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">−</button>
+                <button type="button" id="p-plus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700">Нейтрон (n⁰): <b id="lab1-n">4</b></span>
+              <div class="flex gap-1.5">
+                <button type="button" id="n-minus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">−</button>
+                <button type="button" id="n-plus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-sky-700">Электрон (e⁻): <b id="lab1-e">3</b></span>
+              <div class="flex gap-1.5">
+                <button type="button" id="e-minus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">−</button>
+                <button type="button" id="e-plus" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold hover:bg-slate-100">+</button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-200 text-xs space-y-1">
+              <div>Элемент: <b id="lab1-sym" class="text-indigo-700">Li (Литий)</b></div>
+              <div>Масс тоо (A): <b id="lab1-mass">7</b> | Цэнэг: <b id="lab1-charge">0 (Саармаг атом)</b></div>
+            </div>
+          </div>
+          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-bold text-slate-300 mb-1">Атомын загвар</div>
+              <canvas id="canvas-atom" width="260" height="220" class="mx-auto"></canvas>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <div class="text-[11px] font-bold text-slate-300 mb-1">Цахилгаан орон дахь хазайлт</div>
+              <canvas id="canvas-efield" width="260" height="220" class="mx-auto"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЭД БҮЛЭГ B -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">B. Изотоп, Харьцангуй атом масс (Aᵣ) ба Масс-спектрометр</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-[11px] font-bold">СЗ 11.1.2а–в</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <b>Изотоп</b> гэдэг нь протоны тоо (Z) ижил боловч <b>нейтроны тоо (N) ба масс тоо (A)-гаараа ялгаатай</b> нэг элементийн атомууд юм (Жишээ: ³⁵₁₇Cl ба ³⁷₁₇Cl). Химийн шинж чанар нь электрон бүрхүүлээс хамаардаг тул ижил, харин физик шинж (нягт, буцлах цэг) нь ялгаатай байна.
+        </p>
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs space-y-2">
+          <div class="font-extrabold text-indigo-950">📐 Харьцангуй атом масс ба Томьёо</div>
+          <p><b>¹²C хуваарь:</b> Нэг атомын массыг нүүрстөрөгч-12 (¹²C) атомын массын 1/12 хэсэгтэй харьцуулсан тоо. Изотопуудын байгаль дахь эзлэх хувиар дундаж атом массыг олохдоо:</p>
+          <p class="font-mono bg-white px-3 py-2 rounded-xl border border-indigo-200 font-bold text-indigo-900">Aᵣ = (m₁·%₁ + m₂·%₂ + ...) / 100</p>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 2: МАСС-СПЕКТР -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-base font-extrabold text-slate-900">📊 Виртуал лаб 2: Масс-спектрометр ба Aᵣ тооцоолуур</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
+            <div>
+              <label class="font-bold text-slate-700">1-р изотоп (³⁵Cl эсвэл X₁) эзлэх хувь: <b id="iso1-pct-lbl">75%</b></label>
+              <input id="iso1-pct" type="range" min="0" max="100" value="75" class="w-full accent-indigo-600 mt-1" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-600">Масс 1 (m₁)</label>
+                <input id="iso1-m" type="number" value="35" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Масс 2 (m₂)</label>
+                <input id="iso2-m" type="number" value="37" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-indigo-200 font-extrabold text-indigo-900 text-sm">
+              Тооцоолсон Aᵣ = <span id="iso-ar-out">35.50</span>
+            </div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-bold text-slate-300 mb-1">Масс-спектрийн диаграмм (m/z)</div>
+            <canvas id="canvas-mass-spec" width="320" height="200" class="mx-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЭД БҮЛЭГ C -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">C. Орбитал, Электрон байгуулалт ба Квант дүрэм</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">СЗ 11.2.2а–в</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 mb-1">1. Ауфбаун зарчим</div>
+            <p class="text-slate-600">Электронууд хамгийн бага энергитэй орбиталаас эхлэн дүүргэнэ: <b>1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p</b>.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-slate-900 mb-1">2. Паули ба Хундын дүрэм</div>
+            <p class="text-slate-600">Нэг орбиталд эсрэг спинтэй хамгийн ихдээ <b>2 e⁻</b> орно. Ижил энергитэй орбиталуудад (pₓ, pᵧ, p_z) эхлээд <b>ганцаараа ижил чиглэлтэй</b> байрлана.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="font-extrabold text-amber-900 mb-1">3. Cr, Cu ба d-ионы онцлог</div>
+            <p class="text-amber-900">Хагас болон бүрэн дүүрсэн 3d илүү тогтвортой тул <b>Cr: 3d⁵ 4s¹</b>, <b>Cu: 3d¹⁰ 4s¹</b>. Харин ион үүсгэхдээ эхлээд гадаад <b>4s-ээс</b> алдана!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИРТУАЛ ЛАБ 3: ОРБИТАЛ ДҮҮРГЭГЧ -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-slate-900">⚛️ Виртуал лаб 3: Электрон байгуулалт ба Орбитал (Z = 1–30)</h3>
+          <div class="flex items-center gap-2 text-xs">
+            <label class="font-bold">Атомын дугаар (Z): <b id="orb-z-lbl">24 (Cr)</b></label>
+            <input id="orb-z" type="range" min="1" max="30" value="24" class="w-36 accent-emerald-600" />
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+          <div class="text-xs font-mono text-cyan-300 font-bold" id="orb-config-text"></div>
+          <div id="orb-boxes" class="flex flex-wrap gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ДЭД БҮЛЭГ D -->
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">D. Иончлолын энерги (IE) ба Электронд төрөлсөл</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-[11px] font-bold">СЗ 11.2.2г–ж</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <b>1-р иончлолын энерги (IE₁):</b> Хий төлөвт буй 1 моль саармаг атомаас хамгийн сул холбогдсон 1 моль электроныг салгахад шаардагдах энерги: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">X(х) → X⁺(х) + e⁻</code>.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+            <div class="font-extrabold text-rose-900">📉 Үеийн дагуух гажилтууд (ЭЕШ-д байнга ирдэг!)</div>
+            <p>• <b>Be &gt; B (ба Mg &gt; Al):</b> B-ийн гадаад электрон өндөр энергитэй <b>2p</b> дэд давхраанд байх тул 2s-ээс амархан салдаг.</p>
+            <p>• <b>N &gt; O (ба P &gt; S):</b> O-ийн <b>2p⁴</b> орбиталд 2 электрон хослон түлхэлцэх тул N (2p³ хагас дүүрсэн)-ээс амархан салдаг.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">🚀 Дараалсан IE-ээр бүлэг олох</div>
+            <p>Дараалсан иончлолын энергиуд (IE₁, IE₂, IE₃...) дотор <b>хамгийн том огцом үсрэлт</b> хаана гарч байгаагаар элементийн валентын электроны тоо буюу бүлгийг тогтооно. Жишээ: IE₃ → IE₄ дээр 5 дахин үсэрвэл <b>III бүлгийн элемент</b> байна.</p>
+          </div>
+        </div>
+        <div class="bg-slate-900 rounded-2xl p-4 text-center">
+          <div class="text-xs font-bold text-slate-300 mb-2">2-р үеийн элементүүдийн 1-р иончлолын энерги (кЖ/моль)</div>
+          <canvas id="canvas-ie" width="600" height="210" class="mx-auto"></canvas>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ОНОЛЫН ЖИШЭЭ БОДЛОГУУД (10 ЖИШЭЭ) -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн бодлогын алхамчилсан жишээ</h3>
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-[11px] font-bold">СҮДШ 11.1.1–11.1.2</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>1. Ионы p, n, e олох:</b> ⁵⁶₂₆Fe³⁺ → p=26, n=56−26=30, e=26−3=23.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>2. Цахилгаан орон:</b> |q|/m их бол их хазайна. e⁻ нь (+) руу огцом, p⁺ нь (−) руу бага хазайж, n⁰ шулуун явна.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>3. Изоэлектронт эгнээ:</b> N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺ бүгд 10 e⁻-той (Ne бүтэц).</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>4. Масс-спектрометр (5 шат):</b> Ууршуулах → Иончлох → Хурдасгах (цахилгаан) → Хазайлгах (соронзон) → Бүртгэх.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>5. Cl₂ молекул ион:</b> ³⁵Cl (75%), ³⁷Cl (25%) үед m/z = 70, 72, 74 пикүүд <b>9 : 6 : 1</b> харьцаатай үүснэ.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>6. Изотопын % олох:</b> Aᵣ(Ga)=69.72 → 69x + 71(100−x)=6972 → x=64% (⁶⁹Ga).</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>7. Cr ба Cu онцлог:</b> Cr: [Ar]3d⁵4s¹ (6 хослоогүй e⁻); Cu: [Ar]3d¹⁰4s¹ (1 хослоогүй e⁻).</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>8. d-ионы электрон:</b> Эхлээд 4s-ээс алдана! Fe²⁺: [Ar]3d⁶, Fe³⁺: [Ar]3d⁵.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>9. IE₁ гажилт:</b> Be(2s²)&gt;B(2p¹) ба N(2p³)&gt;O(2p⁴); мөн Mg&gt;Al, P&gt;S.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>10. Дараалсан IE ба EA:</b> Хамгийн том үсрэлтээр бүлгийг олно. EA₁ ихэвчлэн экзотерм, EA₂ (O⁻+e⁻) үргэлж эндотерм.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+        Онол ба лабаа үзэж дууссан → ЭЕШ Жишиг тест өгөх ➡️
+      </button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2: ЭЕШ ЖИШИГ ТЕСТ (5 ХУВИЛБАР + НӨХӨХ/ХАРГАЛЗУУЛАХ + 8 ОНООНЫ ЗАДГАЙ + ИТГЭЛТЭЙ БАЙДАЛ) -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">📝 Атомын бүтэц — ЭЕШ Жишиг сорил</h2>
+        <p class="text-xs text-slate-500">1-р хэсэг (16 даалгавар = 31 оноо) + 2-р хэсэг Задгай (8 оноо) = <b>Нийт 39 оноо</b>. Даалгавар бүрийн дараа өөрийн итгэлтэй байдлыг тэмдэглэнэ үү.</p>
+      </div>
+      <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">
+        Илгээсэн: 0 / 18
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 w-full">
+        <span class="text-xs font-extrabold text-slate-700">📚 160 нөөц тестийн сан (8–9 анги + 11 анги = 16 загвар × 10 хувилбар):</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">
+          🎲 Санамсаргүй 16 бодлого татах
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 1-Р ХЭСЭГ -->
+    <div id="part1-container" class="space-y-4"></div>
+
+    <!-- 2-Р ХЭСЭГ: ЗАДГАЙ ДААЛГАВАР (8 ОНОО) -->
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+          <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 8 оноо (2.1 ба 2.2 тус бүр 4 нүд × 1 оноо)</h3>
+        </div>
+      </div>
+
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">
+        📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх
+      </button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3: АНАЛИЗ ДҮГНЭЛТ & БАГШИД ИЛГЭЭХ -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Сурагчийн мэдлэгийн анализ дүгнэлт</h2>
+          <p class="text-xs text-slate-500">Авсан оноо болон асуулт бүрийн ард тэмдэглэсэн итгэлтэй байдалд үндэслэсэн зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 39</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <!-- 4 БҮЛГИЙН АХИЦ -->
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- ИТГЭЛТЭЙ БАЙДЛЫН МАТРИЦ -->
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдал ба Гүйцэтгэлийн матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+
+      <!-- ЗӨВЛӨМЖ БА БАГШИД ИЛГЭЭХ -->
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs sm:text-sm space-y-2"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+          📤 Багшид дүн ба анализ илгээх
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwhen0KTkbmLoLI3jxmWvBEAcO3-mvI4bBQ4AfeNPS4cFj5aULFS3nOOlp8w8rpXJeJ1A/exec";
+    const ELEMENTS = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn"];
+
+    // 140 НӨӨЦ ТЕСТИЙН САН (14 ЗАГВАР × 10 ХУВИЛБАР)
+    const FULL_BANK = [{"slot": 15, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Резерфордын алтан ялтасны туршилтаар цөөн тооны α-бөөм огцом буцаж ойсон нь юуг баталсан бэ?", "opts": ["Атом бүхэлдээ цул бөмбөрцөг", "Атомын төвд маш жижиг, хүнд, эерэг цэнэгтэй цөм оршино", "Электрон цөм дотор байдаг", "Атом цэнэггүй биш", "Нейтрон сөрөг цэнэгтэй"], "ans": 1, "explain": "Ихэнх α-бөөм шулуун нэвтэрсэн нь хоосон орон зай ихтэйг, цөөн хэсэг нь ойсон нь төвдөө хүнд эерэг цөмтэйг батална."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Натрийн (₁₁Na) атомын электрон давхрааны хуваарилалт (K, L, M) аль нь вэ?", "opts": ["2, 9", "2, 8, 1", "2, 7, 2", "1, 8, 2", "2, 8, 2"], "ans": 1, "explain": "K давхраанд 2, L давхраанд 8, үлдсэн 1 электрон M давхраанд орно: 2, 8, 1."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Хлорын (₁₇Cl) атомын электрон давхрааны хуваарилалт аль нь вэ?", "opts": ["2, 8, 7", "2, 7, 8", "2, 8, 6", "2, 8, 8", "2, 6, 9"], "ans": 0, "explain": "17 электрон нь 2 + 8 + 7 гэж 3 давхраанд байрлана."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Кальцийн (₂₀Ca) атомын гадаад давхраанд хэдэн электрон байх вэ?", "opts": ["8", "1", "2", "10", "4"], "ans": 2, "explain": "20Ca → 2, 8, 8, 2 тул гадаад 4-р давхраандаа 2 электронтой."}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Фосфорын (₁₅P) атомын электрон давхрааны зөв бичлэг аль нь вэ?", "opts": ["2, 8, 5", "2, 5, 8", "2, 8, 3", "2, 8, 6", "2, 7, 6"], "ans": 0, "explain": "Z=15 тул 2, 8, 5."}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Хүчилтөрөгчийн (₈O) атомд хэдэн давхраа ба гадаад давхраанд хэдэн электрон байдаг вэ?", "opts": ["2 давхраа, 8 e⁻", "2 давхраа, 6 e⁻", "3 давхраа, 6 e⁻", "1 давхраа, 6 e⁻", "2 давхраа, 4 e⁻"], "ans": 1, "explain": "8O → 2, 6 буюу 2 давхраатай, гадаад давхраанд 6 электронтой."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Аль элемент нь бүрэн дүүрсэн 2, 8 гэсэн тогтвортой электрон бүтэцтэй вэ?", "opts": ["He (Z=2)", "O (Z=8)", "Ne (Z=10)", "Ar (Z=18)", "Mg (Z=12)"], "ans": 2, "explain": "10Ne нь 2, 8 бүтэцтэй инертийн хий."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Хөнгөнцагааны (₁₃Al) атомын валентын (гадаад) электроны тоо хэд вэ?", "opts": ["1", "2", "3", "5", "8"], "ans": 2, "explain": "13Al → 2, 8, 3 тул гадаад давхраандаа 3 валентын электронтой."}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Калийн (₁₉K) атомын нийт электрон давхрааны тоо хэд вэ?", "opts": ["2", "3", "4", "5", "1"], "ans": 2, "explain": "19K → 2, 8, 8, 1 тул 4 электрон давхраатай."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.1 (Суурь 8 анги)", "q": "Резерфордын туршилтаар ихэнх α-бөөм ялтасыг ямар ч хазайлтгүй нэвтэрсэн нь юуг харуулдаг вэ?", "opts": ["Атом нь үл хуваагдах хатуу бөмбөлөг", "Атомын эзэлхүүний ихэнх хэсэг нь хоосон орон зай", "Протон бүхэлдээ тархсан", "Атомд электрон байхгүй", "Цөм нь сөрөг цэнэгтэй"], "ans": 1, "explain": "Хоосон орон зай их тул ихэнх α-бөөм саадгүй шулуун нэвтэрнэ."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "Электрон бүтэц нь 2, 8, 6 байх элемент үелэх хүснэгтийн хэддүгээр үе, хэддүгээр бүлэгт орших вэ?", "opts": ["2-р үе, VIА бүлэг", "3-р үе, VIА бүлэг", "6-р үе, IIIА бүлэг", "3-р үе, IVА бүлэг", "3-р үе, IIА бүлэг"], "ans": 1, "explain": "3 давхраа → 3-р үе; гадаад 6 электрон → VIА бүлэг (Хүхэр, S)."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "2, 8, 2 электрон бүтэцтэй элемент ямар цэнэгтэй ион үүсгэж октет бүтцэд шилжих вэ?", "opts": ["+2 (2 e⁻ алдана)", "-2 (2 e⁻ авна)", "+1 (1 e⁻ алдана)", "-6 (6 e⁻ авна)", "Ион үүсгэхгүй"], "ans": 0, "explain": "Гадаад 2 электроноо алдаж 2, 8 бүтэцтэй +2 цэнэгтэй катион (Mg²⁺) болно."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "3-р үеийн VА бүлэгт орших элементийн атомын дугаар (Z) ба электрон бүтэц аль нь вэ?", "opts": ["Z=13 (2, 8, 3)", "Z=15 (2, 8, 5)", "Z=7 (2, 5)", "Z=16 (2, 8, 6)", "Z=14 (2, 8, 4)"], "ans": 1, "explain": "3-р үе (3 давхраа), VА бүлэг (5 гадаад e⁻) → 2, 8, 5 → Z=15 (P)."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "2, 7 электрон бүтэцтэй фторын атом тогтвортой октет болохын тулд яах вэ?", "opts": ["7 e⁻ алдана", "1 e⁻ авч F⁻ ион болно", "2 e⁻ авна", "1 e⁻ алдана", "Ион үүсгэхгүй"], "ans": 1, "explain": "Гадаад давхрааг 8 болгохын тулд 1 электрон авч F⁻ (2, 8) болно."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "Аль элементийн атом гадаад давхраандаа 8 электронтой (октет) тул химийн урвалд маш идэвхгүй вэ?", "opts": ["₁₇Cl", "₁₈Ar", "₁₉K", "₁₆S", "₁₂Mg"], "ans": 1, "explain": "18Ar → 2, 8, 8 (инертийн хий)."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "Үелэх хүснэгтийн 2-р үе, IVА бүлэгт орших элемент аль нь вэ?", "opts": ["N (Z=7)", "C (Z=6)", "Si (Z=14)", "B (Z=5)", "O (Z=8)"], "ans": 1, "explain": "2 давхраа, 4 гадаад электрон → 2, 4 → Z=6 (Нүүрстөрөгч)."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "₂₀Ca²⁺ ба ₁₇Cl⁻ ионууд үүсэхэд ямар инертийн хийн электрон бүтэцтэй ижил болох вэ?", "opts": ["He (2)", "Ne (2, 8)", "Ar (2, 8, 8)", "Kr", "Xe"], "ans": 2, "explain": "Ca²⁺ (20-2=18) ба Cl⁻ (17+1=18) хоёулаа Ar (2, 8, 8)-тай ижил бүтэцтэй."}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "1s² 2s² 2p⁶ 3s¹ эсвэл 2, 8, 1 бүтэцтэй элемент ямар шинжтэй байх вэ?", "opts": ["Идэвхтэй шүлтийн металл (IА бүлэг)", "Галоген (VIIА)", "Инертийн хий", "Хүчил үүсгэгч металл биш", "IIА бүлгийн металл"], "ans": 0, "explain": "Гадаад давхраандаа 1 электронтой, 3-р үе → Натри (шүлтийн металл)."}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "Аль элементүүд ижил тооны гадаад (валентын) электронтой буюу нэг бүлэгт орших вэ?", "opts": ["₆C ба ₁₄Si", "₆C ба ₇N", "₁₁Na ба ₁₂Mg", "₈O ба ₁₇Cl", "₁₀Ne ба ₁₁Na"], "ans": 0, "explain": "₆C (2, 4) ба ₁₄Si (2, 8, 4) хоёулаа гадаад давхраандаа 4 электронтой (IVА бүлэг)."}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2 (Суурь 9 анги)", "q": "₂₀Ca ба ₁₂Mg элементүүдийн химийн шинж төстэй байдгийн учир юу вэ?", "opts": ["Протоны тоо ижил", "Давхрааны тоо ижил", "Гадаад давхрааны электроны тоо (2 e⁻) ижил", "Нейтроны тоо ижил", "Масс ижил"], "ans": 2, "explain": "Нэг бүлгийн элементүүдийн гадаад давхрааны электроны тоо ижил тул химийн шинж нь төстэй."}, {"slot": 1, "variant": 1, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "⁵⁶₂₆Fe³⁺ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["26p, 56n, 23e", "26p, 30n, 23e", "26p, 30n, 26e", "26p, 30n, 29e", "30p, 26n, 23e"], "ans": 1, "explain": "Z=26 тул 26p; N=56-26=30n; +3 цэнэгтэй тул e=26-3=23."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "³²₁₆S²⁻ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["16p, 16n, 14e", "16p, 32n, 18e", "16p, 16n, 16e", "16p, 16n, 18e", "18p, 16n, 16e"], "ans": 3, "explain": "Z=16 тул 16p; N=32-16=16n; -2 цэнэгтэй тул e=16+2=18."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "²⁷₁₃Al³⁺ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["13p, 14n, 10e", "13p, 27n, 10e", "13p, 14n, 16e", "14p, 13n, 10e", "13p, 14n, 13e"], "ans": 0, "explain": "Z=13 (13p), N=27-13=14n, e=13-3=10."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "³⁵₁₇Cl⁻ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["17p, 18n, 16e", "17p, 35n, 18e", "18p, 17n, 18e", "17p, 18n, 17e", "17p, 18n, 18e"], "ans": 4, "explain": "Z=17 (17p), N=35-17=18n, -1 цэнэг тул e=17+1=18."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "⁴⁰₂₀Ca²⁺ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["20p, 20n, 22e", "20p, 40n, 18e", "20p, 20n, 18e", "18p, 20n, 20e", "20p, 20n, 20e"], "ans": 2, "explain": "Z=20 (20p), N=40-20=20n, +2 цэнэг тул e=20-2=18."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "³¹₁₅P³⁻ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["15p, 16n, 12e", "15p, 16n, 18e", "15p, 31n, 18e", "16p, 15n, 18e", "15p, 16n, 15e"], "ans": 1, "explain": "Z=15 (15p), N=31-15=16n, -3 цэнэг тул e=15+3=18."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "⁶⁵₃₀Zn²⁺ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["30p, 35n, 32e", "30p, 65n, 28e", "35p, 30n, 28e", "30p, 35n, 28e", "30p, 35n, 30e"], "ans": 3, "explain": "Z=30 (30p), N=65-30=35n, +2 цэнэг тул e=30-2=28."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "¹⁹₉F⁻ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["9p, 10n, 10e", "9p, 10n, 8e", "9p, 19n, 10e", "10p, 9n, 10e", "9p, 10n, 9e"], "ans": 0, "explain": "Z=9 (9p), N=19-9=10n, -1 цэнэг тул e=9+1=10."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "⁵²₂₄Cr³⁺ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["24p, 28n, 27e", "24p, 52n, 21e", "24p, 28n, 24e", "28p, 24n, 21e", "24p, 28n, 21e"], "ans": 4, "explain": "Z=24 (24p), N=52-24=28n, +3 цэнэг тул e=24-3=21."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ I)", "q": "¹⁴₇N³⁻ ионд агуулагдах протон (p), нейтрон (n), электрон (e)-ы тоог зөв тодорхойлсон мөрийг сонгоно уу.", "opts": ["7p, 7n, 4e", "7p, 14n, 10e", "7p, 7n, 10e", "7p, 7n, 7e", "10p, 7n, 7e"], "ans": 2, "explain": "Z=7 (7p), N=14-7=7n, -3 цэнэг тул e=7+3=10."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Зурагт үзүүлсэн цахилгаан орон дундуур нэвтэрч буй I, II, III урсгалыг зөв тодорхойлно уу.", "opts": ["I-электрон, II-нейтрон, III-протон", "I-нейтрон, II-протон, III-электрон", "I-протон, II-электрон, III-нейтрон", "I-протон, II-нейтрон, III-электрон", "I-электрон, II-протон, III-нейтрон"], "ans": 3, "explain": "I нь (−) руу бага хазайсан протон, II нь шулуун нейтрон, III нь (+) руу огцом хазайсан хөнгөн электрон.", "svg": "<svg viewBox=\"0 0 360 110\" class=\"w-full max-w-md bg-slate-900 rounded-xl p-2\"><rect x=\"130\" y=\"8\" width=\"130\" height=\"10\" fill=\"#ef4444\" rx=\"2\"/><text x=\"266\" y=\"17\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">(-)</text><rect x=\"130\" y=\"92\" width=\"130\" height=\"10\" fill=\"#3b82f6\" rx=\"2\"/><text x=\"266\" y=\"101\" fill=\"#93c5fd\" font-size=\"11\" font-weight=\"bold\">(+)</text><line x1=\"20\" y1=\"55\" x2=\"320\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"325\" y=\"59\" fill=\"#e2e8f0\" font-size=\"11\" font-weight=\"bold\">II</text><path d=\"M 20 55 Q 190 54 315 26\" fill=\"none\" stroke=\"#f87171\" stroke-width=\"2.5\"/><text x=\"322\" y=\"29\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">I</text><path d=\"M 20 55 Q 170 57 260 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"266\" y=\"88\" fill=\"#7dd3fc\" font-size=\"11\" font-weight=\"bold\">III</text><text x=\"10\" y=\"42\" fill=\"#cbd5e1\" font-size=\"10\">Цацраг →</text></svg>"}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Яагаад III урсгал (электрон) нь I урсгалаас (протон) хамаагүй их өнцгөөр хазайдаг вэ?", "opts": ["Электроны цэнэг протонтой ижил боловч масс нь ~1836 дахин бага тул |q|/m их", "Электроны цэнэг +2 байдаг", "Протон цэнэггүй байдаг", "Электрон соронзон оронд хазайдаггүй", "Протон нь электроноос хөнгөн"], "ans": 0, "explain": "Цахилгаан орон дахь хазайлт |q|/m харьцаатай шууд пропорциональ тул маш хөнгөн электрон огцом хазайна.", "svg": "<svg viewBox=\"0 0 360 110\" class=\"w-full max-w-md bg-slate-900 rounded-xl p-2\"><rect x=\"130\" y=\"8\" width=\"130\" height=\"10\" fill=\"#ef4444\" rx=\"2\"/><text x=\"266\" y=\"17\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">(-)</text><rect x=\"130\" y=\"92\" width=\"130\" height=\"10\" fill=\"#3b82f6\" rx=\"2\"/><text x=\"266\" y=\"101\" fill=\"#93c5fd\" font-size=\"11\" font-weight=\"bold\">(+)</text><line x1=\"20\" y1=\"55\" x2=\"320\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"325\" y=\"59\" fill=\"#e2e8f0\" font-size=\"11\" font-weight=\"bold\">II</text><path d=\"M 20 55 Q 190 54 315 26\" fill=\"none\" stroke=\"#f87171\" stroke-width=\"2.5\"/><text x=\"322\" y=\"29\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">I</text><path d=\"M 20 55 Q 170 57 260 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"266\" y=\"88\" fill=\"#7dd3fc\" font-size=\"11\" font-weight=\"bold\">III</text><text x=\"10\" y=\"42\" fill=\"#cbd5e1\" font-size=\"10\">Цацраг →</text></svg>"}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Хэрэв ижил хурдтай ¹H⁺, ²H⁺ (дейтон), ⁴He²⁺ ионуудыг цахилгаан оронд оруулбал аль нь ХАМГИЙН ИХ хазайх вэ?", "opts": ["⁴He²⁺", "²H⁺", "¹H⁺", "Бүгд адил хазайна", "Нейтронтой тул хазайхгүй"], "ans": 2, "explain": "|q|/m харьцаа: ¹H⁺ = 1/1 = 1; ²H⁺ = 1/2 = 0.5; ⁴He²⁺ = 2/4 = 0.5. Тиймээс ¹H⁺ хамгийн их хазайна."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Хэрэв ижил кинетик энергитэй ¹⁶O²⁻ ба ¹⁶O⁻ ионуудыг цахилгаан оронд оруулбал аль нь (+) ялтас руу илүү огцом хазайх вэ?", "opts": ["¹⁶O⁻", "¹⁶O²⁻", "Аль нь ч хазайхгүй", "(-) ялтас руу хазайна", "Хоёулаа шулуун явна"], "ans": 1, "explain": "Масс нь ижил (16) боловч ¹⁶O²⁻ нь 2 дахин их сөрөг цэнэгтэй тул (+) ялтас руу илүү огцом хазайна."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Дараах бөөмсөөс цахилгаан оронд ОГТ ХАЗАЙХГҮЙ урсгал аль нь вэ?", "opts": ["α-бөөм (⁴He²⁺)", "β-бөөм (e⁻)", "Протон (¹H⁺)", "Оксид ион (O²⁻)", "Нейтрон (¹n⁰) ба γ-цацраг"], "ans": 4, "explain": "Нейтрон болон гамма цацраг нь цахилгаан цэнэггүй тул цахилгаан оронд шулуун нэвтэрнэ."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "¹⁴N³⁻, ¹⁶O²⁻, ¹⁹F⁻ ионуудаас цахилгаан оронд (+) ялтас руу ХАМГИЙН ИХ хазайх ионыг олно уу.", "opts": ["¹⁴N³⁻", "¹⁹F⁻", "¹⁶O²⁻", "Бүгд адил хазайна", "(-) ялтас руу хазайна"], "ans": 0, "explain": "|q|/m: N³⁻ = 3/14 ≈ 0.214; O²⁻ = 2/16 = 0.125; F⁻ = 1/19 ≈ 0.053. Хамгийн их нь ¹⁴N³⁻."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Цахилгаан оронд ижил хурдаар орсон ¹²C⁺ ба ¹³C⁺ ионуудын аль нь (-) ялтас руу арай бага хазайх вэ?", "opts": ["¹²C⁺", "¹³C⁺", "Хоёулаа огт хазайхгүй", "Хоёулаа (+) руу хазайна", "Яг ижил өнцгөөр хазайна"], "ans": 1, "explain": "Цэнэг ижил (+1) боловч ¹³C⁺ арай хүнд тул инерц ихтэй, бага хазайна."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Зураг дээрх ялтсуудын туйлыг сольвол (дээд ялтас +, доод ялтас −) I, II, III урсгал хэрхэн өөрчлөгдөх вэ?", "opts": ["Зөвхөн II хазайна", "I ба III ижил зүгт явна", "I доош (- руу), III дээш (+ руу), II шулуун хэвээр", "Бүгд дээш хазайна", "Огт өөрчлөгдөхгүй"], "ans": 2, "explain": "Туйл солигдоход эерэг протон (I) доош (−) руу, сөрөг электрон (III) дээш (+) руу хазайна, нейтрон (II) шулуун хэвээр.", "svg": "<svg viewBox=\"0 0 360 110\" class=\"w-full max-w-md bg-slate-900 rounded-xl p-2\"><rect x=\"130\" y=\"8\" width=\"130\" height=\"10\" fill=\"#ef4444\" rx=\"2\"/><text x=\"266\" y=\"17\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">(-)</text><rect x=\"130\" y=\"92\" width=\"130\" height=\"10\" fill=\"#3b82f6\" rx=\"2\"/><text x=\"266\" y=\"101\" fill=\"#93c5fd\" font-size=\"11\" font-weight=\"bold\">(+)</text><line x1=\"20\" y1=\"55\" x2=\"320\" y2=\"55\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"325\" y=\"59\" fill=\"#e2e8f0\" font-size=\"11\" font-weight=\"bold\">II</text><path d=\"M 20 55 Q 190 54 315 26\" fill=\"none\" stroke=\"#f87171\" stroke-width=\"2.5\"/><text x=\"322\" y=\"29\" fill=\"#fca5a5\" font-size=\"11\" font-weight=\"bold\">I</text><path d=\"M 20 55 Q 170 57 260 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"266\" y=\"88\" fill=\"#7dd3fc\" font-size=\"11\" font-weight=\"bold\">III</text><text x=\"10\" y=\"42\" fill=\"#cbd5e1\" font-size=\"10\">Цацраг →</text></svg>"}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Дараах ионуудаас аль нь цахилгаан оронд ⁴He²⁺-тэй яг ижил |q|/m харьцаатай (ижил хазайлттай) байх вэ?", "opts": ["¹H⁺", "⁷Li⁺", "¹²C⁺", "²H⁺ (дейтон)", "¹⁶O²⁻"], "ans": 3, "explain": "⁴He²⁺-ийн q/m = +2/4 = +0.5, ²H⁺-ийн q/m = +1/2 = +0.5 тул ижил хазайна."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1б* (ГТ III)", "q": "Масс-спектрометрт эерэг ионуудыг хурдасгах ба хазайлгахад ямар орон ашигладаг вэ?", "opts": ["Зөвхөн гравитацийн орон", "Хурдасгахад цахилгаан орон, хазайлгахад соронзон орон", "Зөвхөн дулааны орон", "Хурдасгахад соронзон, хазайлгахад оптик орон", "Вакуум шаардлагагүй"], "ans": 1, "explain": "Масс-спектрометрт цахилгаан орон ионуудыг хурдасгаж, соронзон орон m/z харьцаагаар нь хазайлган салгана."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "Аль эгнээ нь бүгд 10 электронтой (Ne-тай изоэлектронт) вэ?", "opts": ["N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺", "N³⁻, S²⁻, F⁻, Na⁺, Mg²⁺", "O²⁻, F⁻, Cl⁻, Na⁺, K⁺", "C⁴⁻, O²⁻, Ne, K⁺, Ca²⁺", "Li⁺, Be²⁺, Na⁺, Mg²⁺, Al³⁺"], "ans": 0, "explain": "N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺ бүгд 10 электронтой."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "Аль эгнээ нь бүгд 18 электронтой (Ar-тай изоэлектронт) вэ?", "opts": ["O²⁻, F⁻, Na⁺, Mg²⁺", "P³⁻, S²⁻, Cl⁻, K⁺, Ca²⁺", "N³⁻, S²⁻, Cl⁻, K⁺", "P³⁻, O²⁻, Cl⁻, Ca²⁺", "S²⁻, Br⁻, K⁺, Ca²⁺"], "ans": 1, "explain": "P³⁻(18), S²⁻(18), Cl⁻(18), K⁺(18), Ca²⁺(18)."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "Аль эгнээ нь бүгд 2 электронтой (He-тай изоэлектронт) вэ?", "opts": ["H⁺, Li⁺, Be²⁺", "H⁻, Li⁺, Na⁺", "H⁻, He, Li⁺, Be²⁺", "He, Li, Be²⁺", "H⁻, Li²⁺, B³⁺"], "ans": 2, "explain": "H⁻(2), He(2), Li⁺(2), Be²⁺(2) бүгд 2 электронтой."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "CO молекултай ижил тооны нийт электронтой (14e⁻) ион аль нь вэ?", "opts": ["O₂²⁻", "NO⁺", "Cl₂", "F₂", "SO₂"], "ans": 1, "explain": "CO = 6 + 8 = 14e⁻. NO⁺ = 7 + 8 - 1 = 14e⁻."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "NH₄⁺ ион дотор нийт хэдэн электрон ба хэдэн протон байдаг вэ?", "opts": ["11p, 11e", "10p, 11e", "11p, 10e", "10p, 10e", "7p, 10e"], "ans": 2, "explain": "N(7p)+4H(4p)=11p. +1 цэнэгтэй тул e=11-1=10e."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "SO₄²⁻ ион дахь нийт электроны тоо хэд вэ?", "opts": ["48", "46", "32", "50", "40"], "ans": 3, "explain": "S(16) + 4×O(32) + 2 = 50 электрон."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "OH⁻ ионд хэдэн протон, хэдэн электрон байх вэ?", "opts": ["9p, 8e", "8p, 9e", "9p, 9e", "10p, 9e", "9p, 10e"], "ans": 4, "explain": "O(8p)+H(1p)=9p. -1 цэнэг тул e=9+1=10e."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "Аль хос жижиг хэсэг ижил тооны электронтой боловч өөр өөр протоны тоотой вэ?", "opts": ["³⁵Cl ба ³⁷Cl", "Mg²⁺ ба Na⁺", "Fe²⁺ ба Fe³⁺", "Cu⁺ ба Cu²⁺", "K⁺ ба Mg²⁺"], "ans": 1, "explain": "Mg²⁺ (12p, 10e) ба Na⁺ (11p, 10e) нь ижил 10e-той."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "CO₃²⁻ ионд нийт хэдэн электрон агуулагдах вэ?", "opts": ["30", "28", "32", "24", "34"], "ans": 2, "explain": "C(6) + 3×O(24) + 2 = 32 электрон."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "11.2.1г (ГТ II)", "q": "Атом X нь 3 давхраатай ба гадаад давхраандаа 6 электронтой бол X²⁻ ионд хэдэн электрон байх вэ?", "opts": ["16", "14", "18", "10", "8"], "ans": 2, "explain": "2+8+6=16 (S). S²⁻ нь 16+2=18 электронтой."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Неоны масс-спектрийн графикаас харьцангуй атом массыг (Aᵣ) тооцоолно уу.", "opts": ["20.05", "20.10", "21.00", "20.90", "20.19"], "ans": 4, "explain": "Aᵣ = (20×90 + 21×1 + 22×9)/100 = 20.19.", "svg": "<svg viewBox=\"0 0 320 120\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"95\" x2=\"290\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><rect x=\"85\" y=\"23\" width=\"22\" height=\"72\" fill=\"#38bdf8\"/><text x=\"87\" y=\"19\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">90%</text><text x=\"89\" y=\"108\" fill=\"#e2e8f0\" font-size=\"10\">20</text><rect x=\"155\" y=\"93\" width=\"22\" height=\"2\" fill=\"#fbbf24\"/><text x=\"157\" y=\"88\" fill=\"#fde047\" font-size=\"10\" font-weight=\"bold\">1%</text><text x=\"159\" y=\"108\" fill=\"#e2e8f0\" font-size=\"10\">21</text><rect x=\"225\" y=\"87\" width=\"22\" height=\"8\" fill=\"#34d399\"/><text x=\"227\" y=\"82\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">9%</text><text x=\"229\" y=\"108\" fill=\"#e2e8f0\" font-size=\"10\">22</text><text x=\"135\" y=\"16\" fill=\"#cbd5e1\" font-size=\"10\">Неон (Ne) масс-спектр</text></svg>"}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Хлор нь ³⁵Cl (75%) ба ³⁷Cl (25%) изотоптой. Cl₂ молекулын масс спектрт ямар m/z пикүүд ямар харьцаатай үүсэх вэ?", "opts": ["70 : 72 : 74 = 9 : 6 : 1", "70 : 72 : 74 = 1 : 2 : 1", "35 : 37 = 1 : 1", "70 : 74 = 3 : 1", "71 : 73 = 3 : 1"], "ans": 0, "explain": "³⁵Cl₂(0.75²=9/16), ³⁵Cl³⁷Cl(2×0.75×0.25=6/16), ³⁷Cl₂(0.25²=1/16) → 9:6:1."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Бром нь ⁷⁹Br (50%) ба ⁸¹Br (50%) изотоптой. Br₂ молекулын масс спектрт m/z = 158, 160, 162 пикүүдийн өндрийн харьцаа ямар байх вэ?", "opts": ["3 : 2 : 1", "1 : 2 : 1", "1 : 1 : 1", "9 : 6 : 1", "4 : 2 : 1"], "ans": 1, "explain": "0.5² : 2×0.5×0.5 : 0.5² = 0.25 : 0.50 : 0.25 = 1 : 2 : 1."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "HCl хийн масс-спектрт (¹H = 100%; ³⁵Cl = 75%, ³⁷Cl = 25%) молекул ионы пикүүд хаана үүсэх вэ?", "opts": ["m/z = 35 ба 37 (1:1)", "m/z = 36 ба 38 (1:1)", "m/z = 36 ба 38 (3:1)", "m/z = 35 ба 38 (3:1)", "Зөвхөн m/z = 36.5"], "ans": 2, "explain": "¹H³⁵Cl⁺ = 36 (75%), ¹H³⁷Cl⁺ = 38 (25%) → 3:1 харьцаатай."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Борын байгалийн хоёр изотоп ¹⁰B (20%) ба ¹¹B (80%) бол Aᵣ(B)-г олно уу.", "opts": ["10.2", "10.5", "10.9", "10.8", "10.4"], "ans": 3, "explain": "(10×20 + 11×80)/100 = 1080/100 = 10.8."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Магни нь ²⁴Mg (79%), ²⁵Mg (10%), ²⁶Mg (11%) изотоптой бол Aᵣ(Mg) хэд вэ?", "opts": ["24.32", "24.50", "24.10", "25.00", "24.05"], "ans": 0, "explain": "(24×79 + 25×10 + 26×11)/100 = (1896+250+286)/100 = 24.32."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Масс-спектрометрийн соронзон оронд ижил цэнэгтэй (+1) ²⁰Ne⁺, ²¹Ne⁺, ²²Ne⁺ ионуудын аль нь ХАМГИЙН БАГА хазайх вэ?", "opts": ["²⁰Ne⁺", "²¹Ne⁺", "²²Ne⁺", "Бүгд ижил хазайна", "Хазайхгүй"], "ans": 2, "explain": "Хамгийн хүнд буюу m/z ихтэй ²²Ne⁺ ион хамгийн бага хазайна."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Литийн ⁶Li (7.5%) ба ⁷Li (92.5%) изотопууд өгөгдөв. Aᵣ(Li)-г тооцоол.", "opts": ["6.50", "6.925", "6.80", "6.15", "6.75"], "ans": 1, "explain": "(6×7.5 + 7×92.5)/100 = (45 + 647.5)/100 = 6.925."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Зэс нь ⁶³Cu (69%) ба ⁶⁵Cu (31%) изотопоос тогтдог бол Aᵣ(Cu) хэд вэ?", "opts": ["63.10", "64.00", "64.38", "63.62", "63.50"], "ans": 3, "explain": "(63×69 + 65×31)/100 = (4347+2015)/100 = 63.62."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.1.1.2 (ГТ III)", "q": "Масс-спектрометрийн дээжийг эхлээд хий төлөвт шилжүүлж (ууршуулж) электрон туяагаар бөмбөгддөгийн зорилго юу вэ?", "opts": ["Атомыг саармагжуулах", "Тунгаах", "Эерэг ион үүсгэн цахилгаан/соронзон оронд удирдах", "Нейтроныг салгах", "Кристаллжуулах"], "ans": 2, "explain": "Саармаг атомаас электрон сугалж эерэг ион болгосноор цахилгаан оронд хурдасгаж, соронзон оронд салгана."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "³⁵₁₇Cl ба ³⁷₁₇Cl изотопуудын талаарх аль өгүүлбэр ЗӨВ бэ?", "opts": ["Протоны тоогоор ялгаатай", "Химийн шинж нь эрс өөр", "Ижил химийн шинжтэй боловч нягт нь ялгаатай", "Гадаад электрон нь өөр", "Нейтроны тоо тэнцүү"], "ans": 2, "explain": "Изотопууд протон/электрон ижил тул химийн шинж ижил, нейтрон өөр тул физик шинж ялгаатай."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Харьцангуй атом массыг (Aᵣ) тодорхойлоход жишиг болгон авдаг стандарт атом аль нь вэ?", "opts": ["¹H", "¹⁶O", "¹²C (массын 1/12)", "¹⁴N", "⁴He"], "ans": 2, "explain": "Олон улсын стандарт нь ¹²C атомын массын 1/12 хэсэг юм."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Дараах хосуудаас аль нь ИЗОТОП биш вэ?", "opts": ["¹²C ба ¹⁴C", "¹H ба ²H", "²³⁵U ба ²³⁸U", "⁴⁰₁₈Ar ба ⁴⁰₂₀Ca", "³⁵Cl ба ³⁷Cl"], "ans": 3, "explain": "⁴⁰Ar (Z=18) ба ⁴⁰Ca (Z=20) нь протоны тоо өөр тул изотоп биш (изобар)."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Хүчилтөрөгчийн ¹⁶₈O, ¹⁷₈O, ¹⁸₈O изотопууд юугаараа ялгаатай вэ?", "opts": ["Протоны тоо", "Электроны тоо", "Цөмийн цэнэг", "Нейтроны тоо", "Валентын электрон"], "ans": 3, "explain": "Z=8 ижил, нейтрон нь 8, 9, 10 гэж ялгаатай."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Нэгэн атомын цөмд 15 протон, 16 нейтрон бий. Үүнтэй изотоп болох атом аль нь вэ?", "opts": ["16p, 16n", "15p, 17n", "14p, 16n", "16p, 15n", "17p, 16n"], "ans": 1, "explain": "Изотоп байхын тулд протоны тоо Z=15 ижил, нейтроны тоо өөр (17n) байх ёстой."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Хүнд ус (D₂O) нь энгийн уснаас (H₂O) юугаараа ялгаатай вэ? (D = ²₁H)", "opts": ["Буцлах цэг ба нягт нь арай өндөр", "Протон нь өөр", "Молекул масс нь бага", "Электрон байхгүй", "Азот агуулдаг"], "ans": 0, "explain": "Дейтерий нь протон ижил ч 1 нейтрон илүү тул D₂O нь H₂O-оос хүнд ба буцлах цэг өндөр."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "¹²C ба ¹³C изотопуудын аль шинж чанар нь ЯГ ИЖИЛ байх вэ?", "opts": ["Атомын масс", "Нейтроны тоо", "Диффузийн хурд", "Хүчилтөрөгчтэй шатаж CO₂ үүсгэх химийн шинж", "Нягт"], "ans": 3, "explain": "Электронт бүтэц ижил тул химийн урвалд орох чадвар яг ижил."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Атомын харьцангуй масс гэдэг нь ямар хэмжигдэхүүн вэ?", "opts": ["Граммаар хэмжигддэг", "Нэгжгүй харьцангуй тоо", "Килограммаар хэмжигддэг", "Моль/л нэгжтэй", "Авогадрогийн тоотой тэнцүү"], "ans": 1, "explain": "Харьцангуй атом масс Aᵣ нь нэгжгүй хэмжигдэхүүн."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "Устөрөгчийн 3 изотоп (протий ¹H, дейтерий ²H, тритий ³H)-ийн нейтроны тоог дараалуул.", "opts": ["1, 2, 3", "0, 1, 2", "1, 1, 1", "0, 2, 3", "2, 1, 0"], "ans": 1, "explain": "¹H: 0n, ²H: 1n, ³H: 2n."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "11.1.2а (ГТ II)", "q": "¹⁴₆C (нүүрстөрөгч-14) изотопын цөмд хэдэн нейтрон байдаг вэ?", "opts": ["6", "14", "8", "20", "7"], "ans": 2, "explain": "N = 14 - 6 = 8 нейтрон."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Галлий (Ga) нь ⁶⁹Ga ба ⁷¹Ga изотоптой, Aᵣ = 69.72. Байгальд ⁶⁹Ga хэдэн хувь эзлэх вэ?", "opts": ["36%", "64%", "50%", "72%", "28%"], "ans": 1, "explain": "69x + 71(100-x) = 6972 → 2x = 128 → x = 64%."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Мөнгө (Ag) нь ¹⁰⁷Ag ба ¹⁰⁹Ag изотоптой, Aᵣ = 107.88. ¹⁰⁷Ag хэдэн хувь эзлэх вэ?", "opts": ["44%", "50%", "56%", "62%", "48%"], "ans": 2, "explain": "107x + 109(100-x) = 10788 → 2x = 112 → x = 56%."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Рубиди (Rb) нь ⁸⁵Rb ба ⁸⁷Rb изотоптой, Aᵣ = 85.46. ⁸⁵Rb хэдэн хувь эзлэх вэ?", "opts": ["77%", "23%", "73%", "65%", "80%"], "ans": 0, "explain": "85x + 87(100-x) = 8546 → 2x = 154 → x = 77%."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Европи (Eu) нь ¹⁵¹Eu ба ¹⁵³Eu изотоптой, Aᵣ = 151.96. ¹⁵³Eu хэдэн хувь эзлэх вэ?", "opts": ["52%", "42%", "58%", "48%", "60%"], "ans": 3, "explain": "151(100-y) + 153y = 15196 → 2y = 96 → y = 48%."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Бор (B) нь ¹⁰B ба ¹¹B изотоптой, Aᵣ = 10.81. ¹⁰B хэдэн хувь эзлэх вэ?", "opts": ["81%", "19%", "20%", "80%", "15%"], "ans": 1, "explain": "10x + 11(100-x) = 1081 → x = 19%."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Хлор (Cl) нь ³⁵Cl ба ³⁷Cl изотоптой, Aᵣ = 35.46. ³⁷Cl хэдэн хувь эзлэх вэ?", "opts": ["77%", "23%", "25%", "75%", "46%"], "ans": 1, "explain": "35(100-y) + 37y = 3546 → 2y = 46 → y = 23%."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Зэс (Cu) нь ⁶³Cu ба ⁶⁵Cu изотоптой, Aᵣ = 63.54. ⁶³Cu хэдэн хувь эзлэх вэ?", "opts": ["27%", "73%", "69%", "31%", "54%"], "ans": 1, "explain": "63x + 65(100-x) = 6354 → 2x = 146 → x = 73%."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Сурьма (Sb) нь ¹²¹Sb ба ¹²³Sb изотоптой, Aᵣ = 121.76. ¹²¹Sb хэдэн хувь эзлэх вэ?", "opts": ["38%", "62%", "76%", "24%", "58%"], "ans": 1, "explain": "121x + 123(100-x) = 12176 → 2x = 124 → x = 62%."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Рени (Re) нь ¹⁸⁵Re ба ¹⁸⁷Re изотоптой, Aᵣ = 186.20. ¹⁸⁷Re хэдэн хувь эзлэх вэ?", "opts": ["40%", "60%", "20%", "80%", "37%"], "ans": 1, "explain": "185(100-y) + 187y = 18620 → 2y = 120 → y = 60%."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.1.1.2 (ГТ IV)", "q": "Ириди (Ir) нь ¹⁹¹Ir ба ¹⁹³Ir изотоптой, Aᵣ = 192.22. ¹⁹³Ir хэдэн хувь эзлэх вэ?", "opts": ["39%", "61%", "22%", "78%", "55%"], "ans": 1, "explain": "191(100-y) + 193y = 19222 → 2y = 122 → y = 61%."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "n = 3 энергийн түвшинд нийт хэдэн орбитал ба хамгийн ихдээ хэдэн электрон багтах вэ?", "opts": ["3 орбитал, 6 e⁻", "4 орбитал, 8 e⁻", "6 орбитал, 12 e⁻", "9 орбитал, 16 e⁻", "9 орбитал, 18 e⁻"], "ans": 4, "explain": "3s(1)+3p(3)+3d(5)=9 орбитал, 18 электрон."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "s-орбиталын орон зайн хэлбэр ямар байдаг вэ?", "opts": ["Гантель (наймын тоо)", "Бөмбөрцөг (сфер)", "Дөрвөн дэлбээт", "Шугаман", "Хавтгай гурвалжин"], "ans": 1, "explain": "s-орбитал нь бүх чиглэлд тэгш хэмтэй бөмбөрцөг хэлбэртэй."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "p-дэд давхраа хэдэн орбиталаас тогтдог ба ямар хэлбэртэй вэ?", "opts": ["1 орбитал, бөмбөрцөг", "3 орбитал (pₓ, pᵧ, p_z), гантель хэлбэртэй", "5 орбитал, гантель", "3 орбитал, бөмбөрцөг", "7 орбитал, дэлбээт"], "ans": 1, "explain": "p-дэд давхраа x, y, z тэнхлэг дагуу байрласан 3 гантель хэлбэртэй орбиталаас тогтоно."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "d-дэд давхраанд хамгийн ихдээ хэдэн орбитал, хэдэн электрон багтах вэ?", "opts": ["3 орбитал, 6 e⁻", "5 орбитал, 10 e⁻", "7 орбитал, 14 e⁻", "5 орбитал, 8 e⁻", "4 орбитал, 10 e⁻"], "ans": 1, "explain": "d-дэд давхраа 5 орбиталтай тул 5×2 = 10 электрон багтана."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "Ауфбаун зарчмаар электрон дүүрэх зөв дараалал аль нь вэ?", "opts": ["3s → 3p → 3d → 4s", "3s → 3p → 4s → 3d", "2p → 3s → 3d → 3p", "3p → 4p → 4s → 3d", "4s → 3p → 3d → 4p"], "ans": 1, "explain": "4s орбитал нь 3d-ээс бага энергитэй тул 3p → 4s → 3d гэж дүүрнэ."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "n = 2 энергийн түвшинд ямар дэд давхраанууд оршдог вэ?", "opts": ["Зөвхөн 2s", "2s ба 2p", "2s, 2p ба 2d", "2p ба 2d", "1s ба 2p"], "ans": 1, "explain": "n=2 үед зөвхөн s ба p дэд давхраа (нийт 4 орбитал, 8 e⁻) байна."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "Паулийн хоригийн зарчим юуг заадаг вэ?", "opts": ["Электрон эхлээд доод түвшинг дүүргэнэ", "Нэг орбиталд эсрэг спинтэй хамгийн ихдээ 2 электрон орно", "Ижил орбиталд ганцаараа орно", "4s-ээс электрон түрүүлж сална", "Цөм эерэг цэнэгтэй"], "ans": 1, "explain": "Паулийн зарчмаар нэг орбиталд эсрэг спинтэй дээд тал нь 2 электрон багтана."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "Хундын дүрмийг зөв илэрхийлсэн өгүүлбэр аль нь вэ?", "opts": ["Доод орбитал дүүрсний дараа дээд орбиталд орно", "Ижил энергитэй орбиталуудад электрон эхлээд ганц ганцаараа ижил спинтэй байрлана", "Нэг орбиталд 3 электрон орно", "3d нь 4s-ээс өмнө дүүрнэ", "s орбитал бөмбөрцөг хэлбэртэй"], "ans": 1, "explain": "Хундын дүрмээр pₓ, pᵧ, p_z зэрэг ижил энергитэй орбиталуудад эхлээд ганцаараа ижил чиглэлтэй орно."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "1s² 2s² 2p⁶ 3s² 3p⁴ электрон байгуулалттай атом аль нь вэ?", "opts": ["O (Z=8)", "S (Z=16)", "P (Z=15)", "Cl (Z=17)", "Si (Z=14)"], "ans": 1, "explain": "Нийт электрон = 2+2+6+2+4 = 16 → Хүхэр (S)."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "C", "pts": 1, "sudsh": "11.2.2а,б (ГТ II)", "q": "n = 4 түвшинд байх орбиталын төрлүүд аль нь вэ?", "opts": ["4s, 4p", "4s, 4p, 4d", "4s, 4p, 4d, 4f", "Зөвхөн 4s", "4p, 4d, 4f"], "ans": 2, "explain": "n=4 дээр s, p, d, f гэсэн 4 төрлийн дэд давхраа (нийт 16 орбитал) бий."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Fe³⁺ (Z=26) ионы үндсэн төлөвийн электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁵", "[Ar] 3d³ 4s²", "[Ar] 3d⁴ 4s¹", "[Ar] 3d⁶", "[Ar] 3d⁶ 4s²"], "ans": 0, "explain": "Fe: [Ar] 3d⁶ 4s². 4s-ээс 2, 3d-ээс 1 алдаад [Ar] 3d⁵ болно."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Fe²⁺ (Z=26) ионы үндсэн төлөвийн электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁶", "[Ar] 3d⁴ 4s²", "[Ar] 3d⁵ 4s¹", "[Ar] 3d⁵", "[Ar] 3d⁷"], "ans": 0, "explain": "4s²-оос 2 электрон алдаад [Ar] 3d⁶ болно."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Cu²⁺ (Z=29) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁹", "[Ar] 3d⁷ 4s²", "[Ar] 3d¹⁰ 4s¹", "[Ar] 3d⁸ 4s¹", "[Ar] 3d¹⁰"], "ans": 0, "explain": "Cu: [Ar] 3d¹⁰ 4s¹. 4s¹-ээс 1, 3d¹⁰-аас 1 алдаад [Ar] 3d⁹ болно."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Cr³⁺ (Z=24) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d³", "[Ar] 3d¹ 4s²", "[Ar] 3d² 4s¹", "[Ar] 3d⁵", "[Ar] 3d⁴"], "ans": 0, "explain": "Cr: [Ar] 3d⁵ 4s¹. 4s¹-ээс 1, 3d⁵-аас 2 алдаад [Ar] 3d³ болно."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Mn²⁺ (Z=25) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁵", "[Ar] 3d³ 4s²", "[Ar] 3d⁴ 4s¹", "[Ar] 3d⁶", "[Ar] 3d⁵ 4s²"], "ans": 0, "explain": "Mn: [Ar] 3d⁵ 4s² → 4s² алдаад [Ar] 3d⁵ болно."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Ti⁴⁺ (Z=22) ионы электрон байгуулалт аль нь вэ?", "opts": ["1s² 2s² 2p⁶ 3s² 3p⁶", "[Ar] 3d²", "[Ar] 4s²", "[Ar] 3d¹ 4s¹", "[Ar] 3d⁴"], "ans": 0, "explain": "Ti: [Ar] 3d² 4s² → 4 электрон алдаад Ar-тай ижил [Ar] болно."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Zn²⁺ (Z=30) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d¹⁰", "[Ar] 3d⁸ 4s²", "[Ar] 3d⁹ 4s¹", "[Ar] 3d⁸", "[Ar] 3d¹⁰ 4s²"], "ans": 0, "explain": "Zn: [Ar] 3d¹⁰ 4s² → 4s² алдаад [Ar] 3d¹⁰ болно."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "V³⁺ (Z=23) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d²", "[Ar] 3d⁰ 4s²", "[Ar] 3d³", "[Ar] 3d¹ 4s¹", "[Ar] 3d⁵"], "ans": 0, "explain": "V: [Ar] 3d³ 4s² → 4s² + 3d¹ алдаад [Ar] 3d² болно."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Co²⁺ (Z=27) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁷", "[Ar] 3d⁵ 4s²", "[Ar] 3d⁶ 4s¹", "[Ar] 3d⁸", "[Ar] 3d⁶"], "ans": 0, "explain": "Co: [Ar] 3d⁷ 4s² → 4s² алдаад [Ar] 3d⁷ болно."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.2в (ГТ III)", "q": "Ni²⁺ (Z=28) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁸", "[Ar] 3d⁶ 4s²", "[Ar] 3d⁷ 4s¹", "[Ar] 3d⁹", "[Ar] 3d¹⁰"], "ans": 0, "explain": "Ni: [Ar] 3d⁸ 4s² → 4s² алдаад [Ar] 3d⁸ болно."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Үндсэн төлөвтөө нийт 6 хослоогүй электронтой d-элемент аль нь вэ?", "opts": ["Mn (Z=25)", "Fe (Z=26)", "Cr (Z=24)", "Cu (Z=29)", "V (Z=23)"], "ans": 2, "explain": "Cr: [Ar] 3d⁵ 4s¹ → 5 + 1 = 6 хослоогүй электрон."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Гадаад давхраандаа 3 хослоогүй электронтой 2-р үеийн элемент аль нь вэ?", "opts": ["B (Z=5)", "C (Z=6)", "N (Z=7)", "O (Z=8)", "F (Z=9)"], "ans": 2, "explain": "N: 2s² 2p³ → pₓ¹ pᵧ¹ p_z¹ тул 3 хослоогүй электронтой."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "3d дэд давхраандаа 4 хослоогүй электронтой саармаг атом аль нь вэ?", "opts": ["Mn (Z=25)", "Co (Z=27)", "Fe (Z=26)", "Ni (Z=28)", "V (Z=23)"], "ans": 2, "explain": "Fe: 3d⁶ → 5 орбиталын нэг нь хосолсон, үлдсэн 4 нь ганцаараа (4 хослоогүй)."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Хүчилтөрөгчийн (O, Z=8) үндсэн төлөвийн 2p дэд давхраанд хэдэн хослоогүй электрон байдаг вэ?", "opts": ["0", "1", "2", "3", "4"], "ans": 2, "explain": "2p⁴ → [↑↓] [↑] [↑] буюу 2 хослоогүй электронтой."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Нүүрстөрөгчийн (C, Z=6) үндсэн төлөвт хэдэн хослоогүй электрон байх вэ?", "opts": ["0", "1", "2", "3", "4"], "ans": 2, "explain": "1s² 2s² 2p² → 2p орбиталд Хундын дүрмээр 2 хослоогүй электрон байна."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Аль ион нь 3d дэд давхраандаа ХАМГИЙН ОЛОН (5) хослоогүй электронтой вэ?", "opts": ["Cu²⁺", "Ni²⁺", "Mn²⁺", "Cr³⁺", "Zn²⁺"], "ans": 2, "explain": "Mn²⁺ нь [Ar] 3d⁵ тул 5 хослоогүй электронтой."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Дараах ионуудын аль нь огт хослоогүй электронгүй (диамагнетик) вэ?", "opts": ["Fe²⁺", "Cu²⁺", "Zn²⁺", "Cr³⁺", "Mn²⁺"], "ans": 2, "explain": "Zn²⁺ нь [Ar] 3d¹⁰ тул бүх электрон нь хосолсон (0 хослоогүй)."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "Cu (Z=29) атомын үндсэн төлөвт хэдэн хослоогүй электрон байх вэ?", "opts": ["0", "2", "1", "3", "5"], "ans": 2, "explain": "Cu: [Ar] 3d¹⁰ 4s¹ тул зөвхөн 4s¹-д 1 хослоогүй электрон бий."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "V (Z=23) атомын үндсэн төлөвт хэдэн хослоогүй электрон байх вэ?", "opts": ["1", "2", "3", "4", "5"], "ans": 2, "explain": "V: [Ar] 3d³ 4s² тул 3d³-д 3 хослоогүй электрон байна."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.1.1.3 (ГТ IV)", "q": "P (Z=15) атомын 3p дэд давхраанд хэдэн хослоогүй электрон байдаг вэ?", "opts": ["1", "2", "3", "4", "5"], "ans": 2, "explain": "P: [Ne] 3s² 3p³ → 3pₓ¹ 3pᵧ¹ 3p_z¹ тул 3 хослоогүй электронтой."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Яагаад O (Z=8)-ийн 1-р иончлолын энерги N (Z=7)-ийнхээс бага байдаг вэ?", "opts": ["O-ийн радиус их", "O-д 3s дүүрдэг", "N металл биш", "O-ийн 2p⁴ орбиталд 2 электрон хослон түлхэлцдэг", "N-ийн цэнэг их"], "ans": 3, "explain": "N (2p³) хагас дүүрсэн тогтвортой, O (2p⁴)-д хосолсон электроны түлхэлцэл энергийг бууруулна."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Яагаад B (Z=5)-ийн 1-р иончлолын энерги Be (Z=4)-ийнхээс бага байдаг вэ?", "opts": ["B-ийн цөмийн цэнэг бага", "B-ийн 2p электрон нь 2s-ээс өндөр энергитэй ба илүү халхлагдсан", "Be нь инертийн хий", "B-д 3s байдаг", "Be нь 2p орбиталтай"], "ans": 1, "explain": "B-ийн гадаад электрон 2p дэд давхраанд орших тул 2s-ээс бага энергиэр сална."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "3-р үеийн Mg (Z=12) ба Al (Z=13) элементүүдийн IE₁ яагаад Mg > Al байдаг вэ?", "opts": ["Al-ийн 3p¹ электрон нь 3s²-оос өндөр энергитэй ба халхлагдсан", "Mg-ийн радиус жижиг", "Al металл биш", "Mg нь 3d орбиталтай", "Al илүү олон давхраатай"], "ans": 0, "explain": "Be>B-тэй яг ижил: Al-ийн 3p¹ электрон 3s²-оос амархан сална."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "3-р үеийн P (Z=15) ба S (Z=16) элементүүдийн IE₁ яагаад P > S байдаг вэ?", "opts": ["S нь илүү жижиг", "P нь 3p³ хагас дүүрсэн тогтвортой, харин S (3p⁴)-д электрон хослон түлхэлцдэг", "S-д 4s дүүрдэг", "P нь хий", "S-ийн протон цөөн"], "ans": 1, "explain": "N>O-той адил P (3p³) vs S (3p⁴) хослолын түлхэлцлээс болдог."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Бүлгийн дагуу дээрээс доошлоход (жишээ нь Li → Na → K) 1-р иончлолын энерги хэрхэн өөрчлөгдөх вэ?", "opts": ["Өснө", "Өөрчлөгдөхгүй", "Буурна (давхраа олширч халхлалт ихсэнэ)", "Эхлээд өсөөд буурна", "Тэг болно"], "ans": 2, "explain": "Давхрааны тоо, радиус ба халхлалт нэмэгдэх тул гадаад электроныг салгахад амархан болно."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "2-р үеийн элементүүдээс 1-р иончлолын энерги нь ХАМГИЙН ИХ элемент аль нь вэ?", "opts": ["Li", "F", "O", "Ne", "N"], "ans": 3, "explain": "Ne нь үеийн төгсгөлд бүрэн дүүрсэн 2s² 2p⁶ тогтвортой бүрхүүлтэй тул IE₁ хамгийн их."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Натрийн 1-р иончлолын энергийг илэрхийлэх зөв тэгшитгэл аль нь вэ?", "opts": ["Na(хат) → Na⁺(хат) + e⁻", "Na(х) → Na⁺(х) + e⁻", "Na(х) + e⁻ → Na⁻(х)", "Na⁺(х) → Na²⁺(х) + e⁻", "2Na(х) → 2Na⁺(х) + 2e⁻"], "ans": 1, "explain": "Хий төлөвт буй 1 моль саармаг атомаас 1 моль электрон салгах процесс: Na(х) → Na⁺(х) + e⁻."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Магнийн 2-р иончлолын энергийн (IE₂) тэгшитгэлийг заана уу.", "opts": ["Mg(х) → Mg²⁺(х) + 2e⁻", "Mg⁺(х) → Mg²⁺(х) + e⁻", "Mg(х) → Mg⁺(х) + e⁻", "Mg²⁺(х) → Mg³⁺(х) + e⁻", "Mg(хат) → Mg²⁺(уус) + 2e⁻"], "ans": 1, "explain": "2-р иончлол гэдэг нь +1 ионоос 2 дахь электроныг салгах алхам: Mg⁺(х) → Mg²⁺(х) + e⁻."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "Яагаад нэг атомын IE₂ нь үргэлж IE₁-ээс их байдаг вэ?", "opts": ["Нейтрон нэмэгддэг", "Эерэг ионоос (цөмийн татах хүч давамгайлсан үед) электрон салгахад илүү их энерги шаардана", "Давхраа нэмэгддэг", "Протон цөөрдөг", "Масс багасдаг"], "ans": 1, "explain": "Ижил тооны протон цөөн электроныг илүү хүчтэй татдаг тул дараагийн электроныг салгахад хүнд."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.1.2.1 (ГТ III)", "q": "3-р үеийн элементүүдийн IE₁ өсөх зөв дараалал (Na, Mg, Al, Si) аль нь вэ?", "opts": ["Na < Mg < Al < Si", "Na < Al < Mg < Si", "Al < Na < Mg < Si", "Si < Mg < Al < Na", "Mg < Al < Na < Si"], "ans": 1, "explain": "Mg > Al гажилтаас болж Na < Al < Mg < Si дараалалтай байна."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">738</td><td class=\"p-1.5 border\">1451</td><td class=\"p-1.5 border\">7733</td><td class=\"p-1.5 border\">10543</td><td class=\"p-1.5 border\">13630</td></tr></tbody></table>", "opts": ["XCl", "XCl₃", "XCl₄", "X₂Cl", "XCl₂"], "ans": 4, "explain": "IE₂→IE₃ дээр 5.3 дахин огцом үсэрсэн → II бүлэг → XCl₂."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">578</td><td class=\"p-1.5 border\">1817</td><td class=\"p-1.5 border\">2745</td><td class=\"p-1.5 border\">11577</td><td class=\"p-1.5 border\">14842</td></tr></tbody></table>", "opts": ["I бүлэг", "II бүлэг", "IV бүлэг", "V бүлэг", "III бүлэг"], "ans": 4, "explain": "IE₃→IE₄ дээр 4.2 дахин огцом үсэрсэн → III бүлэг."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">496</td><td class=\"p-1.5 border\">4562</td><td class=\"p-1.5 border\">6910</td><td class=\"p-1.5 border\">9543</td><td class=\"p-1.5 border\">13354</td></tr></tbody></table>", "opts": ["II бүлэг", "III бүлэг", "IV бүлэг", "V бүлэг", "I бүлэг"], "ans": 4, "explain": "IE₁→IE₂ дээр 9.2 дахин огцом үсэрсэн → I бүлэг."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">787</td><td class=\"p-1.5 border\">1577</td><td class=\"p-1.5 border\">3232</td><td class=\"p-1.5 border\">4356</td><td class=\"p-1.5 border\">16091</td></tr></tbody></table>", "opts": ["I бүлэг", "II бүлэг", "III бүлэг", "V бүлэг", "IV бүлэг"], "ans": 4, "explain": "IE₄→IE₅ дээр 3.7 дахин огцом үсэрсэн → IV бүлэг."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">1012</td><td class=\"p-1.5 border\">1907</td><td class=\"p-1.5 border\">2914</td><td class=\"p-1.5 border\">4964</td><td class=\"p-1.5 border\">6274</td></tr></tbody></table>", "opts": ["II бүлэг", "III бүлэг", "IV бүлэг", "VI бүлэг", "V бүлэг"], "ans": 4, "explain": "IE₅→IE₆ дээр 3.4 дахин огцом үсэрсэн → V бүлэг."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">520</td><td class=\"p-1.5 border\">7298</td><td class=\"p-1.5 border\">11815</td><td class=\"p-1.5 border\">—</td><td class=\"p-1.5 border\">—</td></tr></tbody></table>", "opts": ["Be", "B", "C", "N", "Li"], "ans": 4, "explain": "Нийт 3-хан IE утгатай (3 электронтой) бөгөөд IE₁→IE₂ үсрэлттэй → Li."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">900</td><td class=\"p-1.5 border\">1757</td><td class=\"p-1.5 border\">14849</td><td class=\"p-1.5 border\">21007</td><td class=\"p-1.5 border\">—</td></tr></tbody></table>", "opts": ["Li", "B", "C", "N", "Be"], "ans": 4, "explain": "4 электронтой, IE₂→IE₃ дээр огцом үсэрсэн → Be."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">801</td><td class=\"p-1.5 border\">2427</td><td class=\"p-1.5 border\">3660</td><td class=\"p-1.5 border\">25026</td><td class=\"p-1.5 border\">32827</td></tr></tbody></table>", "opts": ["Li", "Be", "C", "N", "B"], "ans": 4, "explain": "IE₃→IE₄ дээр 6.8 дахин огцом үсэрсэн, 2-р үеийн III бүлэг → B."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">1086</td><td class=\"p-1.5 border\">2353</td><td class=\"p-1.5 border\">4621</td><td class=\"p-1.5 border\">6223</td><td class=\"p-1.5 border\">37831</td></tr></tbody></table>", "opts": ["B", "N", "O", "F", "C"], "ans": 4, "explain": "IE₄→IE₅ дээр 6 дахин огцом үсэрсэн → IV бүлэг (C)."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.2д* (ГТ IV)", "q": "Хүснэгтэд өгөгдсөн дараалсан иончлолын энергийн (кЖ/моль) утгаас тухайн элементийг/нэгдлийг тодорхойлно уу.", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">IE₁</th><th class=\"p-1.5 border\">IE₂</th><th class=\"p-1.5 border\">IE₃</th><th class=\"p-1.5 border\">IE₄</th><th class=\"p-1.5 border\">IE₅</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">590</td><td class=\"p-1.5 border\">1145</td><td class=\"p-1.5 border\">4912</td><td class=\"p-1.5 border\">6491</td><td class=\"p-1.5 border\">8153</td></tr></tbody></table>", "opts": ["Ca₂O", "XO₂", "X₂O₃", "XO₃", "XO"], "ans": 4, "explain": "IE₂→IE₃ үсрэлттэй тул II бүлгийн элемент → оксид нь XO."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Хлорын атомын 1-р электронд төрөлслийг зөв илэрхийлсэн тэгшитгэл аль нь вэ?", "opts": ["Cl₂(х) + 2e⁻ → 2Cl⁻(х)", "Cl(х) + e⁻ → Cl⁻(х)", "Cl(х) → Cl⁺(х) + e⁻", "Cl⁻(х) → Cl(х) + e⁻", "Cl(х) + e⁻ → Cl⁻(уус)"], "ans": 1, "explain": "Хий төлөвт буй 1 моль саармаг атом 1 моль электрон нэгдүүлэх процесс."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Үелэх хүснэгтийн үеийн дагуу зүүнээс баруун тийш (металлаас металл биш рүү) электронд төрөлсөл хэрхэн өөрчлөгдөх вэ?", "opts": ["Буурна", "Ихэснэ (илүү их энерги ялгарна)", "Өөрчлөгдөхгүй", "Тэг болно", "Зөвхөн металлд ихсэнэ"], "ans": 1, "explain": "Металл биш элементүүд электроныг хүчтэй татдаг тул электронд төрөлсөл үеийн дагуу ихэснэ."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Яагаад 1-р электронд төрөлсөл ихэвчлэн экзотерм (ΔH < 0), харин 2-р электронд төрөлсөл (O⁻ + e⁻ → O²⁻) заавал эндотерм (ΔH > 0) байдаг вэ?", "opts": ["Протон нэмэгддэг", "Сөрөг цэнэгтэй ион руу сөрөг электрон оруулахад түлхэлцэх хүчийг давах энерги шаардана", "Масс өсдөг", "Цөм устдаг", "2-р электрон s-орбиталд ордог"], "ans": 1, "explain": "O⁻ ба e⁻ ижил сөрөг цэнэгтэй тул түлхэлцлийг давахын тулд гаднаас энерги шингээнэ."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Дараах элементүүдээс аль нь электронд төрөлсөл ХАМГИЙН ИХ (хамгийн сөрөг ΔH) вэ?", "opts": ["Na", "Cl", "Al", "Ar", "Mg"], "ans": 1, "explain": "VII бүлгийн галоген (Cl) гадаад бүрхүүлээ дүүргэхэд 1 e⁻ дутуу тул электронд төрөлсөл хамгийн их."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Яагаад фторын (F) электронд төрөлсөл хлорынхоос (Cl) бага зэрэг бага байдаг вэ?", "opts": ["F нь том радиустай", "F-ийн 2p орбитал маш жижиг орон зайд электрон нягтрал ихтэй тул түлхэлцэл хүчтэй", "Cl нь металл", "F электрон авдаггүй", "Cl-ийн цөм жижиг"], "ans": 1, "explain": "Жижиг 2p бүрхүүлд орох электрон хоорондын түлхэлцэл их байдгаас F < Cl болдог."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Инертийн хий (Ne, Ar)-н 1-р электронд төрөлсөл яагаад эндотерм (ΔH > 0) байдаг вэ?", "opts": ["Цөм нь цэнэггүй", "Тогтвортой ns²np⁶ бүрхүүлтэй тул шинэ электрон дараагийн өндөр энергийн давхраанд орно", "Масс нь их", "Усанд уусдаг", "Протон цөөн"], "ans": 1, "explain": "Шинэ электрон дараагийн хоосон s-орбиталд орох тул энерги шаардана."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Хүчилтөрөгчийн 2-р электронд төрөлслийн тэгшитгэлийг заана уу.", "opts": ["O(х) + 2e⁻ → O²⁻(х)", "O⁻(х) + e⁻ → O²⁻(х)", "O₂(х) + 4e⁻ → 2O²⁻(х)", "O(х) + e⁻ → O⁻(х)", "O²⁻(х) → O⁻(х) + e⁻"], "ans": 1, "explain": "O⁻(х) + e⁻ → O²⁻(х) нь 2-р алхам юм."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Азотын (N) электронд төрөлсөл яагаад нүүрстөрөгч (C) ба хүчилтөрөгчийнхөөс (O) бага (бараг 0) байдаг вэ?", "opts": ["N нь шингэн", "N-ийн хагас дүүрсэн 2p³ тогтвортой орбиталд электрон хослоход түлхэлцэл үүснэ", "N нь металл", "C-д p орбитал байхгүй", "O нь 3p орбиталтай"], "ans": 1, "explain": "2p³ хагас дүүрсэн тогтвортой төлөвийг эвдэхэд ашиггүй тул түлхэлцэл давамгайлна."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "VII бүлгийн галогенуудын электронд төрөлсөл Cl > F > Br > I дараалалтай байдаг. Үүний дотор Br ба I-ийн бууралтын шалтгаан юу вэ?", "opts": ["Атомын радиус томорч цөмийн татах хүч суларна", "Нейтрон багасна", "Давхрааны тоо цөөрнө", "Цөмийн цэнэг багасна", "p-орбитал алга болно"], "ans": 0, "explain": "Бүлгийн дагуу доошлоход радиус томорч, халхлалт нэмэгдсэнээр нэмэлт электроныг татах хүч буурна."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.1.2.2 (ГТ IV)", "q": "Металлуудын электронд төрөлсөл металл бишүүдийнхтэй харьцуулахад ямар байдаг вэ?", "opts": ["Хэт их", "Маш бага (эерэг эсвэл бага сөрөг утгатай), тэд электрон алдах хандлагатай", "Яг тэнцүү", "Дандаа тэг", "Бүгд 1000 кЖ/моль"], "ans": 1, "explain": "Металлууд иончлолын энерги бага тул электрон авах бус алдах хандлагатай."}, {"slot": 13, "variant": 1, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "³²₁₆S²⁻ ион дахь протон + электроны нийлбэр тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "34", "explain": "16p + 18e = 34."}, {"slot": 13, "variant": 2, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "⁴⁰₂₀Ca²⁺ ион дахь нейтрон + электроны нийлбэр тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "38", "explain": "20n + 18e = 38."}, {"slot": 13, "variant": 3, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "²⁷₁₃Al³⁺ ион дахь протон + нейтрон + электроны нийлбэр тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "37", "explain": "13p + 14n + 10e = 37."}, {"slot": 13, "variant": 4, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "³⁵₁₇Cl⁻ ион дахь нейтрон + электроны нийлбэр тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "36", "explain": "18n + 18e = 36."}, {"slot": 13, "variant": 5, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "⁵⁶₂₆Fe³⁺ ион дахь нейтроны тооноос электроны тоог хасахад хэд гарах вэ? (Тоогоор бичнэ үү)", "ans": "7", "explain": "30n - 23e = 7."}, {"slot": 13, "variant": 6, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "¹⁴₇N³⁻ ион дахь протон + электроны нийлбэр хэд вэ? (Тоогоор бичнэ үү)", "ans": "17", "explain": "7p + 10e = 17."}, {"slot": 13, "variant": 7, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "³¹₁₅P³⁻ ион дахь нейтрон ба электроны нийлбэр хэд вэ? (Тоогоор бичнэ үү)", "ans": "34", "explain": "16n + 18e = 34."}, {"slot": 13, "variant": 8, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "⁶³₂₉Cu⁺ ион дахь нейтроны тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "34", "explain": "63 - 29 = 34."}, {"slot": 13, "variant": 9, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "⁵²₂₄Cr атомын 3d ба 4s дэд давхраан дахь нийт хослоогүй электроны тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "6", "explain": "3d⁵ 4s¹ → 5 + 1 = 6."}, {"slot": 13, "variant": 10, "type": "fill", "sub": "A", "pts": 2, "sudsh": "11.2.1г (Нөхөх)", "q": "³⁹₁₉K⁺ ион дахь электроны тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "18", "explain": "19 - 1 = 18."}, {"slot": 14, "variant": 1, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) N (Z=7)", "opts": ["2s² 2p³", "3d⁵ 4s¹", "2s² 2p⁶", "3d⁶"], "ans": 0}, {"left": "2) O²⁻ (Z=8)", "opts": ["2s² 2p³", "3d⁵ 4s¹", "2s² 2p⁶", "3d⁶"], "ans": 2}, {"left": "3) Cr (Z=24)", "opts": ["2s² 2p³", "3d⁵ 4s¹", "2s² 2p⁶", "3d⁶"], "ans": 1}], "explain": "N: 2s²2p³; O²⁻: 2s²2p⁶; Cr: 3d⁵4s¹."}, {"slot": 14, "variant": 2, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Fe²⁺ (Z=26)", "opts": ["3d⁵", "3d¹⁰ 4s¹", "3s² 3p⁶", "3d⁶"], "ans": 3}, {"left": "2) Cu (Z=29)", "opts": ["3d⁵", "3d¹⁰ 4s¹", "3s² 3p⁶", "3d⁶"], "ans": 1}, {"left": "3) S²⁻ (Z=16)", "opts": ["3d⁵", "3d¹⁰ 4s¹", "3s² 3p⁶", "3d⁶"], "ans": 2}], "explain": "Fe²⁺: 3d⁶; Cu: 3d¹⁰4s¹; S²⁻: 3s²3p⁶."}, {"slot": 14, "variant": 3, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Mn²⁺ (Z=25)", "opts": ["3d⁵", "3d¹⁰", "3s² 3p⁶", "3d³"], "ans": 0}, {"left": "2) Zn²⁺ (Z=30)", "opts": ["3d⁵", "3d¹⁰", "3s² 3p⁶", "3d³"], "ans": 1}, {"left": "3) Ti⁴⁺ (Z=22)", "opts": ["3d⁵", "3d¹⁰", "3s² 3p⁶", "3d³"], "ans": 2}], "explain": "Mn²⁺: 3d⁵; Zn²⁺: 3d¹⁰; Ti⁴⁺: [Ar] буюу 3s²3p⁶."}, {"slot": 14, "variant": 4, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) C (Z=6)", "opts": ["2s² 2p²", "2s² 2p⁶", "3s² 3p¹", "3s² 3p³"], "ans": 0}, {"left": "2) F⁻ (Z=9)", "opts": ["2s² 2p²", "2s² 2p⁶", "3s² 3p¹", "3s² 3p³"], "ans": 1}, {"left": "3) Al (Z=13)", "opts": ["2s² 2p²", "2s² 2p⁶", "3s² 3p¹", "3s² 3p³"], "ans": 2}], "explain": "C: 2s²2p²; F⁻: 2s²2p⁶; Al: 3s²3p¹."}, {"slot": 14, "variant": 5, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) P (Z=15)", "opts": ["3d²", "2s² 2p⁶", "3d⁵", "3s² 3p³"], "ans": 3}, {"left": "2) Mg²⁺ (Z=12)", "opts": ["3d²", "2s² 2p⁶", "3d⁵", "3s² 3p³"], "ans": 1}, {"left": "3) V³⁺ (Z=23)", "opts": ["3d²", "2s² 2p⁶", "3d⁵", "3s² 3p³"], "ans": 0}], "explain": "P: 3s²3p³; Mg²⁺: 2s²2p⁶; V³⁺: 3d²."}, {"slot": 14, "variant": 6, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Cl⁻ (Z=17)", "opts": ["3d³", "3d⁹", "3s² 3p⁶", "3d⁵"], "ans": 2}, {"left": "2) Cr³⁺ (Z=24)", "opts": ["3d³", "3d⁹", "3s² 3p⁶", "3d⁵"], "ans": 0}, {"left": "3) Cu²⁺ (Z=29)", "opts": ["3d³", "3d⁹", "3s² 3p⁶", "3d⁵"], "ans": 1}], "explain": "Cl⁻: 3s²3p⁶; Cr³⁺: 3d³; Cu²⁺: 3d⁹."}, {"slot": 14, "variant": 7, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Li⁺ (Z=3)", "opts": ["1s²", "3s² 3p²", "3d⁷", "3d⁵"], "ans": 0}, {"left": "2) Si (Z=14)", "opts": ["1s²", "3s² 3p²", "3d⁷", "3d⁵"], "ans": 1}, {"left": "3) Co²⁺ (Z=27)", "opts": ["1s²", "3s² 3p²", "3d⁷", "3d⁵"], "ans": 2}], "explain": "Li⁺: 1s²; Si: 3s²3p²; Co²⁺: 3d⁷."}, {"slot": 14, "variant": 8, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) B (Z=5)", "opts": ["2s² 2p¹", "2s² 2p⁶", "3d⁸", "3d⁶"], "ans": 0}, {"left": "2) N³⁻ (Z=7)", "opts": ["2s² 2p¹", "2s² 2p⁶", "3d⁸", "3d⁶"], "ans": 1}, {"left": "3) Ni²⁺ (Z=28)", "opts": ["2s² 2p¹", "2s² 2p⁶", "3d⁸", "3d⁶"], "ans": 2}], "explain": "B: 2s²2p¹; N³⁻: 2s²2p⁶; Ni²⁺: 3d⁸."}, {"slot": 14, "variant": 9, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Sc³⁺ (Z=21)", "opts": ["3d⁵", "2s² 2p⁴", "3s² 3p⁶", "3d¹⁰"], "ans": 2}, {"left": "2) Fe³⁺ (Z=26)", "opts": ["3d⁵", "2s² 2p⁴", "3s² 3p⁶", "3d¹⁰"], "ans": 0}, {"left": "3) O (Z=8)", "opts": ["3d⁵", "2s² 2p⁴", "3s² 3p⁶", "3d¹⁰"], "ans": 1}], "explain": "Sc³⁺: [Ar]; Fe³⁺: 3d⁵; O: 2s²2p⁴."}, {"slot": 14, "variant": 10, "type": "match", "sub": "C", "pts": 3, "sudsh": "11.2.2в (Харгалзуулах)", "q": "Зүүн талын атом/ион бүрт тохирох гадаад электрон байгуулалтыг сонгоно уу.", "pairs": [{"left": "1) Na⁺ (Z=11)", "opts": ["3s² 3p⁴", "2s² 2p⁶", "3d¹⁰", "3d⁹"], "ans": 1}, {"left": "2) S (Z=16)", "opts": ["3s² 3p⁴", "2s² 2p⁶", "3d¹⁰", "3d⁹"], "ans": 0}, {"left": "3) Cu⁺ (Z=29)", "opts": ["3s² 3p⁴", "2s² 2p⁶", "3d¹⁰", "3d⁹"], "ans": 2}], "explain": "Na⁺: 2s²2p⁶; S: 3s²3p⁴; Cu⁺: 3d¹⁰."}];
+let activeSlots = [15, 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(s => ({ slot: s, variant: 1 }));
+function getActivePart1() { return activeSlots.map(s => { const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant); return Object.assign({}, m, { id: 'q' + s.slot, title: m.sudsh }); }); }
+
+
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "Байгальд X элементийн ⁶³X (69%) болон ⁶⁵X (31%) гэсэн хоёр тогтвортой изотоп оршдог. X элементийн атомын дугаар Z = 29.<br>а) Aᵣ(X)-г нэг орны нарийвчлалтай ол (a=___). б) ⁶⁵X изотопын нейтроны тоо (b=___). в) X²⁺ ионы электроны тоо (c=___). г) Саармаг X атомын 3d дэд давхрааны электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (3d e⁻)"], "ans": ["63.6", "36", "27", "10"], "exp": "a=63.6; b=65-29=36; c=29-2=27; d=Cu (3d¹⁰ 4s¹) тул 10."}, {"v": 2, "text": "Хлор (Z=17) байгальд ³⁵Cl (75%) ба ³⁷Cl (25%) изотопоор оршдог.<br>а) Aᵣ(Cl)-г ол (a=___). б) ³⁷Cl изотопын нейтроны тоо (b=___). в) Cl⁻ ионы электроны тоо (c=___). г) Саармаг Cl атомын 3p дэд давхрааны электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (3p e⁻)"], "ans": ["35.5", "20", "18", "5"], "exp": "a=35.5; b=37-17=20; c=17+1=18; d=3p⁵ тул 5."}, {"v": 3, "text": "Бром (Z=35) байгальд ⁷⁹Br (50%) ба ⁸¹Br (50%) изотоптой.<br>а) Aᵣ(Br)-г ол (a=___). б) ⁸¹Br изотопын нейтроны тоо (b=___). в) Br⁻ ионы нийт электроны тоо (c=___). г) Саармаг Br атомын гадаад давхрааны электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (Валент e⁻)"], "ans": ["80", "46", "36", "7"], "exp": "a=80; b=81-35=46; c=35+1=36; d=VIIА бүлэг тул 7."}, {"v": 4, "text": "Литий (Z=3) байгальд ⁶Li (10%) ба ⁷Li (90%) изотоптой.<br>а) Aᵣ(Li)-г ол (a=___). б) ⁷Li изотопын нейтроны тоо (b=___). в) Li⁺ ионы электроны тоо (c=___). г) Li атомын электрон давхрааны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (Давхраа)"], "ans": ["6.9", "4", "2", "2"], "exp": "a=6.9; b=7-3=4; c=3-1=2; d=2s¹ тул 2 давхраа."}, {"v": 5, "text": "Бор (Z=5) байгальд ¹⁰B (20%) ба ¹¹B (80%) изотоптой.<br>а) Aᵣ(B)-г ол (a=___). б) ¹¹B изотопын нейтроны тоо (b=___). в) Саармаг B атомын 2p орбиталын электроны тоо (c=___). г) B атомын валентын электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (2p e⁻)", "d (Валент e⁻)"], "ans": ["10.8", "6", "1", "3"], "exp": "a=10.8; b=11-5=6; c=2p¹ тул 1; d=2s²2p¹ тул 3."}, {"v": 6, "text": "Магни (Z=12) байгальд ²⁴Mg (80%) ба ²⁶Mg (20%) изотопоор загварчлагдав.<br>а) Aᵣ(Mg)-г ол (a=___). б) ²⁶Mg изотопын нейтроны тоо (b=___). в) Mg²⁺ ионы электроны тоо (c=___). г) Mg²⁺ ионы давхрааны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (Давхраа)"], "ans": ["24.4", "14", "10", "2"], "exp": "a=(24×80+26×20)/100=24.4; b=26-12=14; c=12-2=10; d=2,8 тул 2."}, {"v": 7, "text": "Неон (Z=10) байгальд ²⁰Ne (90%) ба ²²Ne (10%) изотопоор загварчлагдав.<br>а) Aᵣ(Ne)-г ол (a=___). б) ²²Ne изотопын нейтроны тоо (b=___). в) Ne атомын 2p дэд давхрааны электроны тоо (c=___). г) Ne атомын хослоогүй электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (2p e⁻)", "d (Хослоогүй)"], "ans": ["20.2", "12", "6", "0"], "exp": "a=20.2; b=22-10=12; c=2p⁶ тул 6; d=бүрэн дүүрсэн тул 0."}, {"v": 8, "text": "Мөнгө (Z=47) байгальд ¹⁰⁷Ag (50%) ба ¹⁰⁹Ag (50%) изотоптой.<br>а) Aᵣ(Ag)-г ол (a=___). б) ¹⁰⁹Ag изотопын нейтроны тоо (b=___). в) Ag⁺ ионы электроны тоо (c=___). г) Ag атомын протоны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (p⁺)"], "ans": ["108", "62", "46", "47"], "exp": "a=108; b=109-47=62; c=47-1=46; d=47."}, {"v": 9, "text": "Рубиди (Z=37) байгальд ⁸⁵Rb (75%) ба ⁸⁷Rb (25%) изотоптой.<br>а) Aᵣ(Rb)-г ол (a=___). б) ⁸⁷Rb изотопын нейтроны тоо (b=___). в) Rb⁺ ионы электроны тоо (c=___). г) Rb атомын гадаад давхрааны электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (Валент e⁻)"], "ans": ["85.5", "50", "36", "1"], "exp": "a=85.5; b=87-37=50; c=37-1=36; d=IА бүлэг тул 1."}, {"v": 10, "text": "Галлий (Z=31) байгальд ⁶⁹Ga (60%) ба ⁷¹Ga (40%) изотоптой.<br>а) Aᵣ(Ga)-г ол (a=___). б) ⁷¹Ga изотопын нейтроны тоо (b=___). в) Ga³⁺ ионы электроны тоо (c=___). г) Саармаг Ga атомын 4p электроны тоо (d=___).", "labels": ["a (Aᵣ)", "b (n⁰)", "c (e⁻)", "d (4p e⁻)"], "ans": ["69.8", "40", "28", "1"], "exp": "a=69.8; b=71-31=40; c=31-3=28; d=4p¹ тул 1."}],
+      "open-2-2": [{"v": 1, "text": "3-р үеийн Y элементийн дараалсан IE (кЖ/моль): IE₁=578, IE₂=1817, IE₃=2745, IE₄=11577, IE₅=14842.<br>e) Y хэддүгээр бүлгийн элемент вэ? (e=___). f) Y-ийн атомын дугаар Z хэд вэ? (f=___). g) 3p орбитал дахь электроны тоо (g=___). h) Y³⁺ ионы давхрааны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (3p e⁻)", "h (Давхраа)"], "ans": ["3", "13", "1", "2"], "exp": "IE₃→IE₄ үсрэлт → III бүлэг (Al, Z=13), 3p¹, Al³⁺ нь 2 давхраатай."}, {"v": 2, "text": "3-р үеийн Y элементийн IE: IE₁=738, IE₂=1451, IE₃=7733, IE₄=10543.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) Гадаад 3s электроны тоо (g=___). h) Y²⁺ ионы электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (3s e⁻)", "h (Y²⁺ e⁻)"], "ans": ["2", "12", "2", "10"], "exp": "IE₂→IE₃ үсрэлт → II бүлэг (Mg, Z=12), 3s², Mg²⁺ нь 10e⁻."}, {"v": 3, "text": "3-р үеийн Y элементийн IE: IE₁=496, IE₂=4562, IE₃=6910, IE₄=9543.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) Саармаг Y атомын давхрааны тоо (g=___). h) Y⁺ ионы электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (Давхраа)", "h (Y⁺ e⁻)"], "ans": ["1", "11", "3", "10"], "exp": "IE₁→IE₂ үсрэлт → I бүлэг (Na, Z=11), 3 давхраа, Na⁺ нь 10e⁻."}, {"v": 4, "text": "3-р үеийн Y элементийн IE: IE₁=787, IE₂=1577, IE₃=3232, IE₄=4356, IE₅=16091.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 3p электроны тоо (g=___). h) Гадаад давхрааны хослоогүй электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (3p e⁻)", "h (Хослоогүй)"], "ans": ["4", "14", "2", "2"], "exp": "IE₄→IE₅ үсрэлт → IV бүлэг (Si, Z=14), 3p² тул 2 хослоогүй."}, {"v": 5, "text": "2-р үеийн Y элементийн IE: IE₁=900, IE₂=1757, IE₃=14849, IE₄=21007.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 2s электроны тоо (g=___). h) Y²⁺ ионы электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (2s e⁻)", "h (Y²⁺ e⁻)"], "ans": ["2", "4", "2", "2"], "exp": "IE₂→IE₃ үсрэлт → 2-р үе II бүлэг (Be, Z=4), 2s², Be²⁺ нь 2e⁻."}, {"v": 6, "text": "2-р үеийн Y элементийн IE: IE₁=801, IE₂=2427, IE₃=3660, IE₄=25026.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 2p электроны тоо (g=___). h) Нийт хослоогүй электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (2p e⁻)", "h (Хослоогүй)"], "ans": ["3", "5", "1", "1"], "exp": "IE₃→IE₄ үсрэлт → B (Z=5), 2p¹, 1 хослоогүй."}, {"v": 7, "text": "2-р үеийн Y элементийн IE: IE₁=1086, IE₂=2353, IE₃=4621, IE₄=6223, IE₅=37831.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 2p электроны тоо (g=___). h) Хослоогүй электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (2p e⁻)", "h (Хослоогүй)"], "ans": ["4", "6", "2", "2"], "exp": "IE₄→IE₅ үсрэлт → C (Z=6), 2p², 2 хослоогүй."}, {"v": 8, "text": "4-р үеийн Y элементийн IE: IE₁=590, IE₂=1145, IE₃=4912, IE₄=6491.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) Саармаг атомын давхрааны тоо (g=___). h) Y²⁺ ионы электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (Давхраа)", "h (Y²⁺ e⁻)"], "ans": ["2", "20", "4", "18"], "exp": "IE₂→IE₃ үсрэлт → 4-р үе II бүлэг (Ca, Z=20), 4 давхраа, Ca²⁺ нь 18e⁻."}, {"v": 9, "text": "4-р үеийн Y элементийн IE: IE₁=419, IE₂=3052, IE₃=4420, IE₄=5877.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 4s электроны тоо (g=___). h) Y⁺ ионы электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (4s e⁻)", "h (Y⁺ e⁻)"], "ans": ["1", "19", "1", "18"], "exp": "IE₁→IE₂ үсрэлт → 4-р үе I бүлэг (K, Z=19), 4s¹, K⁺ нь 18e⁻."}, {"v": 10, "text": "3-р үеийн Y элементийн IE: IE₁=1012, IE₂=1907, IE₃=2914, IE₄=4964, IE₅=6274, IE₆=21267.<br>e) Бүлгийн дугаар (e=___). f) Атомын дугаар Z (f=___). g) 3p электроны тоо (g=___). h) Хослоогүй электроны тоо (h=___).", "labels": ["e (Бүлэг)", "f (Z)", "g (3p e⁻)", "h (Хослоогүй)"], "ans": ["5", "15", "3", "3"], "exp": "IE₅→IE₆ үсрэлт → V бүлэг (P, Z=15), 3p³, 3 хослоогүй."}]
+    };
+    let openVariants = { "open-2-1": 1, "open-2-2": 1 };
+
+    const TEXTBOOK_REFS = {
+      "0": {
+        book: "Хими VIII (38–46-р хуудас) ба Хими IX (28–64-р хуудас)",
+        url: "https://econtent.edu.mn/book/8rangi",
+        note: "II бүлэг: Атомын бүтэц (2, 8, 8, 2 давхраа), Үелэх хандлага, Октет дүрэм ба ион үүсэх."
+      },
+      "A": {
+        book: "Хими VIII (38–42-р хуудас) ба Хими XI (Атомын электронт бүтэц)",
+        url: "https://econtent.edu.mn/book/11rangi",
+        note: "Эгэл хэсгүүд (p, n, e), ионы цэнэг, цахилгаан орон дахь бөөмсийн хазайлт (|q|/m)."
+      },
+      "B": {
+        book: "Хими IX (30–35-р хуудас) ба Хими XI (Изотоп, Aᵣ, Масс-спектр)",
+        url: "https://econtent.edu.mn/book/11rangi",
+        note: "¹²C хуваарь, изотопын эзлэх хувиар Aᵣ тооцоолох, масс-спектрийн 5 үе шат ба Cl₂/Br₂ пик."
+      },
+      "C": {
+        book: "Хими XI (I бүлэг: Атомын электронт бүтэц — s, p, d орбитал)",
+        url: "https://econtent.edu.mn/book/11rangi",
+        note: "Ауфбау, Паули, Хундын дүрэм, Cr/Cu онцгой бүтэц, d-элементийн ион (4s-ээс алдана)."
+      },
+      "D": {
+        book: "Хими XI (Иончлолын энерги ба Электронд төрөлсөл)",
+        url: "https://econtent.edu.mn/book/11rangi",
+        note: "IE₁ үеийн гажилт (Be>B, N>O), дараалсан IE-ийн огцом үсрэлтээр бүлэг тогтоох, EA₁/EA₂."
+      }
+    };
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — Масс-спектр ба Изотоп, Бүлэг B & A)", sub: "B", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — Дараалсан IE ба Электронт бүтэц, Бүлэг D & C)", sub: "D", prefix: ["e", "f", "g", "h"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">
+              🔁 Ижил задгай (${vNum}/10)
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+          showToast(`${cfg.key === "open-2-1" ? "2.1" : "2.2"} задгай даалгаврын ${openVariants[cfg.key]}/10 хувилбар ачааллаа.`);
+        });
+
+        const act = box.querySelector(".open-actions");
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Задгай даалгавар илгээх";
+        submitBtn.addEventListener("click", () => {
+          let earned = 0;
+          for (let idx = 0; idx < cfg.prefix.length; idx++) {
+            const val = document.getElementById(`${cfg.key}-${cfg.prefix[idx]}`).value.trim().replace(",", ".");
+            if (!val) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (val === item.ans[idx]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(submitBtn);
+        wrap.appendChild(box);
+      });
+    }
+
+    const SUB_NAMES = {
+      "0": "0. Суурь (8–9 анги): Атом & Үелэх хүснэгт",
+      A: "A. Атом, Эгэл хэсэг & Цахилгаан орон",
+      B: "B. Изотоп, Aᵣ & Масс-спектр",
+      C: "C. Орбитал & Электрон байгуулалт",
+      D: "D. Иончлолын энерги & Электронд төрөлсөл"
+    };
+
+    const testState = {
+      // responses[qid] = { submitted: bool, isCorrect: bool, earned: number, confidence: 'high'|'mid'|'low'|null, value: any }
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "B" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        if (t === name) {
+          btn.classList.add("tab-main-active");
+          btn.classList.remove("bg-slate-100", "text-slate-700");
+        } else {
+          btn.classList.remove("tab-main-active");
+          btn.classList.add("bg-slate-100", "text-slate-700");
+        }
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const active = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", active);
+        b.classList.toggle("bg-slate-100", !active);
+        b.classList.toggle("text-slate-700", !active);
+      });
+      if (sub === "D") drawIEChart();
+      if (sub === "B") drawMassSpec();
+    }
+
+
+    function updateLab0() {
+      const z = Number(document.getElementById("lab0-z").value);
+      document.getElementById("lab0-z-lbl").textContent = `${z} (${ELEMENTS[z]})`;
+      const caps = [2, 8, 8, 2];
+      let rem = z, shells = [];
+      caps.forEach(c => { if (rem > 0) { const t = Math.min(rem, c); shells.push(t); rem -= t; } });
+      const val = shells[shells.length - 1];
+      const period = shells.length;
+      const grp = z === 2 ? "VIIIА (Инерт)" : (val === 8 ? "VIIIА (Инерт)" : ["", "IА", "IIА", "IIIА", "IVА", "VА", "VIА", "VIIА", "VIIIА"][val]);
+      const ion = z === 2 || val === 8 ? "Ион үүсгэхгүй (Тогтвортой)" : (val <= 3 ? `+${val} катион (${val} e⁻ алдана)` : (val === 4 ? "Ковалент холбоо (±4)" : `${val - 8} анион (${8 - val} e⁻ авна)`));
+      document.getElementById("lab0-info").innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Давхрааны бүтэц</div><div class="font-extrabold text-cyan-300 mt-0.5">${shells.join(", ")}</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Үеийн дугаар</div><div class="font-extrabold text-white mt-0.5">${period}-р үе (${period} давхраа)</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Бүлэг / Валент e⁻</div><div class="font-extrabold text-emerald-300 mt-0.5">${grp} (${val} e⁻)</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Октет ба Ион</div><div class="font-extrabold text-amber-300 mt-0.5">${ion}</div></div>
+      `;
+    }
+
+    // --- ЛАБ 1: АТОМ БА ЦАХИЛГААН ОРОН ---
+    let lab1 = { p: 3, n: 4, e: 3 };
+    function updateLab1() {
+      document.getElementById("lab1-p").textContent = lab1.p;
+      document.getElementById("lab1-n").textContent = lab1.n;
+      document.getElementById("lab1-e").textContent = lab1.e;
+      const sym = ELEMENTS[lab1.p] || "X";
+      const A = lab1.p + lab1.n;
+      const q = lab1.p - lab1.e;
+      document.getElementById("lab1-sym").textContent = `${sym} (Z=${lab1.p})`;
+      document.getElementById("lab1-mass").textContent = A;
+      document.getElementById("lab1-charge").textContent = q === 0 ? "0 (Саармаг)" : (q > 0 ? `+${q} (Катион)` : `${q} (Анион)`);
+
+      // Атом зурах
+      const c1 = document.getElementById("canvas-atom");
+      const ctx1 = c1.getContext("2d");
+      ctx1.clearRect(0, 0, c1.width, c1.height);
+      const cx = 130, cy = 110;
+      const shells = [2, 8, 8, 2];
+      let rem = lab1.e;
+      shells.forEach((cap, idx) => {
+        if (rem <= 0) return;
+        const r = 34 + idx * 22;
+        ctx1.beginPath();
+        ctx1.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx1.strokeStyle = "rgba(148,163,184,0.35)";
+        ctx1.lineWidth = 1.5;
+        ctx1.stroke();
+        const cnt = Math.min(rem, cap);
+        for (let i = 0; i < cnt; i++) {
+          const ang = (i / cnt) * Math.PI * 2 - Math.PI / 2;
+          ctx1.beginPath();
+          ctx1.arc(cx + r * Math.cos(ang), cy + r * Math.sin(ang), 4.5, 0, Math.PI * 2);
+          ctx1.fillStyle = "#38bdf8";
+          ctx1.fill();
+        }
+        rem -= cnt;
+      });
+      ctx1.beginPath();
+      ctx1.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx1.fillStyle = "#e11d48";
+      ctx1.fill();
+      ctx1.fillStyle = "#fff";
+      ctx1.font = "bold 11px Inter";
+      ctx1.textAlign = "center";
+      ctx1.textBaseline = "middle";
+      ctx1.fillText(`${sym}`, cx, cy);
+
+      // Цахилгаан орон зурах
+      const c2 = document.getElementById("canvas-efield");
+      const ctx2 = c2.getContext("2d");
+      ctx2.clearRect(0, 0, c2.width, c2.height);
+      ctx2.fillStyle = "#ef4444"; ctx2.fillRect(70, 12, 140, 10);
+      ctx2.fillStyle = "#fca5a5"; ctx2.font = "bold 11px Inter"; ctx2.fillText("(-)", 225, 20);
+      ctx2.fillStyle = "#3b82f6"; ctx2.fillRect(70, 198, 140, 10);
+      ctx2.fillStyle = "#93c5fd"; ctx2.fillText("(+)", 225, 206);
+
+      ctx2.strokeStyle = q === 0 ? "#94a3b8" : (q > 0 ? "#f87171" : "#38bdf8");
+      ctx2.lineWidth = 3;
+      ctx2.beginPath();
+      ctx2.moveTo(15, 110);
+      const endY = q === 0 ? 110 : (q > 0 ? Math.max(30, 110 - q * 18) : Math.min(190, 110 - q * 18));
+      ctx2.quadraticCurveTo(140, 110, 240, endY);
+      ctx2.stroke();
+      ctx2.fillStyle = "#fff"; ctx2.font = "11px Inter"; ctx2.textAlign = "left";
+      ctx2.fillText(q === 0 ? "Шулуун (саармаг)" : (q > 0 ? "(-) руу хазайна" : "(+) руу хазайна"), 15, 195);
+    }
+
+    // --- ЛАБ 2: МАСС-СПЕКТР ---
+    function drawMassSpec() {
+      const p1 = Number(document.getElementById("iso1-pct").value);
+      const p2 = 100 - p1;
+      const m1 = Number(document.getElementById("iso1-m").value) || 35;
+      const m2 = Number(document.getElementById("iso2-m").value) || 37;
+      document.getElementById("iso1-pct-lbl").textContent = `${p1}% (үлдсэн ${p2}%)`;
+      const ar = ((m1 * p1 + m2 * p2) / 100).toFixed(2);
+      document.getElementById("iso-ar-out").textContent = ar;
+
+      const c = document.getElementById("canvas-mass-spec");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(40, 20); ctx.lineTo(40, 165); ctx.lineTo(295, 165); ctx.stroke();
+
+      const h1 = (p1 / 100) * 125;
+      const h2 = (p2 / 100) * 125;
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(100, 165 - h1, 34, h1);
+      ctx.fillStyle = "#34d399"; ctx.fillRect(195, 165 - h2, 34, h2);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter"; ctx.textAlign = "center";
+      ctx.fillText(`m=${m1}`, 117, 182); ctx.fillText(`${p1}%`, 117, 158 - h1);
+      ctx.fillText(`m=${m2}`, 212, 182); ctx.fillText(`${p2}%`, 212, 158 - h2);
+    }
+
+    // --- ЛАБ 3: ОРБИТАЛ ---
+    function updateOrbLab() {
+      const z = Number(document.getElementById("orb-z").value);
+      document.getElementById("orb-z-lbl").textContent = `${z} (${ELEMENTS[z]})`;
+      const order = [["1s", 1], ["2s", 1], ["2p", 3], ["3s", 1], ["3p", 3], ["4s", 1], ["3d", 5]];
+      let rem = z;
+      const counts = {};
+      order.forEach(([name, boxes]) => {
+        const take = Math.min(rem, boxes * 2);
+        counts[name] = take;
+        rem -= take;
+      });
+      if (z === 24) { counts["4s"] = 1; counts["3d"] = 5; }
+      if (z === 29) { counts["4s"] = 1; counts["3d"] = 10; }
+
+      const cfg = order.filter(([n]) => counts[n] > 0).map(([n]) => `${n}${counts[n]}`).join(" ");
+      document.getElementById("orb-config-text").textContent = `${ELEMENTS[z]} (Z=${z}): ` + cfg;
+
+      const boxWrap = document.getElementById("orb-boxes");
+      boxWrap.innerHTML = "";
+      order.forEach(([name, numBoxes]) => {
+        const eCount = counts[name];
+        if (!eCount) return;
+        const grp = document.createElement("div");
+        grp.className = "bg-slate-800 rounded-xl p-2 border border-slate-700 text-center";
+        let html = `<div class="text-[10px] text-slate-400 font-bold mb-1">${name}</div><div class="flex gap-1">`;
+        for (let b = 0; b < numBoxes; b++) {
+          const up = eCount > b ? "↑" : "";
+          const down = eCount > b + numBoxes ? "↓" : "";
+          html += `<div class="w-6 h-6 rounded border border-cyan-500/60 bg-slate-900 flex items-center justify-center text-xs font-extrabold text-cyan-300">${up}${down}</div>`;
+        }
+        html += `</div>`;
+        grp.innerHTML = html;
+        boxWrap.appendChild(grp);
+      });
+    }
+
+    // --- ЛАБ 4: ИОНЧЛОЛЫН ЭНЕРГИ ГРАФИК ---
+    function drawIEChart() {
+      const c = document.getElementById("canvas-ie");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      const pts = [["Li", 520], ["Be", 900], ["B", 801], ["C", 1086], ["N", 1402], ["O", 1314], ["F", 1681], ["Ne", 2081]];
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(45, 20); ctx.lineTo(45, 175); ctx.lineTo(575, 175); ctx.stroke();
+
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+      pts.forEach(([el, val], i) => {
+        const x = 75 + i * 68;
+        const y = 175 - ((val - 300) / 1900) * 140;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      pts.forEach(([el, val], i) => {
+        const x = 75 + i * 68;
+        const y = 175 - ((val - 300) / 1900) * 140;
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = (el === "B" || el === "O") ? "#fb7185" : "#38bdf8";
+        ctx.fill();
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter"; ctx.textAlign = "center";
+        ctx.fillText(el, x, 193);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter";
+        ctx.fillText(val, x, y - 10);
+      });
+    }
+
+    // --- ТЕСТ ҮҮСГЭХ & ИТГЭЛТЭЙ БАЙДАЛ ---
+    function updateTestCounter() {
+      const p1Done = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const o1Done = testState.open["open-2-1"].submitted && testState.open["open-2-1"].confidence ? 1 : 0;
+      const o2Done = testState.open["open-2-2"].submitted && testState.open["open-2-2"].confidence ? 1 : 0;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1Done + o1Done + o2Done} / 18`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ? (Тайлбар ба зөв хариуг нээхийн тулд сонгоно уу)</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => {
+        btn.addEventListener("click", () => onSelect(btn.dataset.conf));
+      });
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">${item.sudsh} • ${item.pts} оноо</span><button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition" data-slot="${item.slot}">🔁 Ижил (${item.variant}/10)</button></div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          ${item.table ? `<div class="py-1 overflow-x-auto">${item.table}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim();
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, idx) => Number(s.value) === item.pairs[idx].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          submitBtn.disabled = true;
+          submitBtn.classList.add("opacity-50");
+
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const confLbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${confLbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+    
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants['open-2-1'] = v; openVariants['open-2-2'] = v;
+        testState.responses = {};
+        testState.open['open-2-1'] = { submitted: false, earned: 0, confidence: null, sub: 'B' };
+        testState.open['open-2-2'] = { submitted: false, earned: 0, confidence: null, sub: 'D' };
+        renderPart1(); renderOpenPart2();
+        updateTestCounter();
+        showToast(`Хувилбар ${v} (14 бодлого) ачааллаа!`);
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants['open-2-1'] = Math.floor(Math.random() * 10) + 1; openVariants['open-2-2'] = Math.floor(Math.random() * 10) + 1;
+        testState.responses = {};
+        testState.open['open-2-1'] = { submitted: false, earned: 0, confidence: null, sub: 'B' };
+        testState.open['open-2-2'] = { submitted: false, earned: 0, confidence: null, sub: 'D' };
+        renderPart1(); renderOpenPart2();
+        updateTestCounter();
+        showToast("🎲 140 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      renderPart1();
+          updateTestCounter();
+          showToast(`№${item.slot} бодлогын ${sl.variant}/10 хувилбар ачааллаа.`);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function initOpenSection(boxKey, inputsMap, explainText) {
+      const box = document.getElementById(`${boxKey}-actions`);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+      btn.textContent = "Задгай даалгавар илгээх";
+      btn.addEventListener("click", () => {
+        let earned = 0;
+        const keys = Object.keys(inputsMap);
+        for (const k of keys) {
+          const val = document.getElementById(k).value.trim().replace(",", ".");
+          if (!val) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+          if (val === inputsMap[k]) earned += 1;
+        }
+        testState.open[boxKey].submitted = true;
+        testState.open[boxKey].earned = earned;
+        btn.disabled = true;
+
+        const confDiv = document.createElement("div");
+        const fbDiv = document.createElement("div");
+        box.innerHTML = "";
+        box.appendChild(confDiv);
+        box.appendChild(fbDiv);
+
+        renderConfidenceBar(boxKey, confDiv, (conf) => {
+          testState.open[boxKey].confidence = conf;
+          confDiv.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+          fbDiv.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+          fbDiv.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${explainText}`;
+          updateTestCounter();
+        });
+        updateTestCounter();
+      });
+      box.appendChild(btn);
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 39;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(`${q.title} (Бүлэг ${q.sub})`);
+          else if (r.isCorrect && (r.confidence === "mid" || r.confidence === "low")) matrix.luckyCheck.push(q.title);
+          else if (r.isCorrect && r.confidence === "high") matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай даалгавар (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakBranches = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 65) weakBranches.push(SUB_NAMES[s]);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 70 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв хариулсан</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      const weakKeys = ["0", "A", "B", "C", "D"].filter(s => {
+        const st = branchStats[s];
+        return st.m && Math.round((st.e / st.m) * 100) < 75;
+      });
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">
+                Онол &amp; Лаб руу очих →
+              </button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            switchMainTab("learn");
+            switchSubTab(btn.dataset.sub);
+          });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та 8–9-р ангийн суурь болон 11-р ангийн Атомын бүтцийн бүх агуулгыг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakBranches };
+    }
+
+    function sendToTeacher() {
+      const summary = renderAnalysis();
+      const payload = {
+        type: "SCORE_AUTO_SENT",
+        moduleId: "eyesh-1-1-atom",
+        score: summary.totalEarned,
+        maxScore: summary.totalMax,
+        pct: summary.pct,
+        weakTopics: summary.weakBranches
+      };
+      try {
+        window.parent.postMessage(payload, "*");
+      } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${summary.totalEarned}/${summary.totalMax} (${summary.pct}%), Сул сэдэв: ${summary.weakBranches.join(", ") || "Байхгүй"}`;
+      showToast("📤 Дүн болон анализ дүгнэлт багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => {
+        switchMainTab("analysis");
+        sendToTeacher();
+      });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        b.addEventListener("click", () => switchSubTab(b.dataset.sub));
+      });
+
+      document.getElementById("p-plus").addEventListener("click", () => { if (lab1.p < 20) lab1.p++; updateLab1(); });
+      document.getElementById("p-minus").addEventListener("click", () => { if (lab1.p > 1) lab1.p--; updateLab1(); });
+      document.getElementById("n-plus").addEventListener("click", () => { if (lab1.n < 24) lab1.n++; updateLab1(); });
+      document.getElementById("n-minus").addEventListener("click", () => { if (lab1.n > 0) lab1.n--; updateLab1(); });
+      document.getElementById("e-plus").addEventListener("click", () => { if (lab1.e < 20) lab1.e++; updateLab1(); });
+      document.getElementById("e-minus").addEventListener("click", () => { if (lab1.e > 0) lab1.e--; updateLab1(); });
+      document.getElementById("lab1-reset").addEventListener("click", () => { lab1 = { p: 3, n: 4, e: 3 }; updateLab1(); });
+
+      ["iso1-pct", "iso1-m", "iso2-m"].forEach(id => {
+        document.getElementById(id).addEventListener("input", drawMassSpec);
+      });
+      document.getElementById("orb-z").addEventListener("input", updateOrbLab);
+      document.getElementById("lab0-z").addEventListener("input", updateLab0);
+      updateLab0();
+
+      updateLab1();
+      drawMassSpec();
+      updateOrbLab();
+      drawIEChart();
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants['open-2-1'] = v; openVariants['open-2-2'] = v;
+        testState.responses = {};
+        testState.open['open-2-1'] = { submitted: false, earned: 0, confidence: null, sub: 'B' };
+        testState.open['open-2-2'] = { submitted: false, earned: 0, confidence: null, sub: 'D' };
+        renderPart1(); renderOpenPart2();
+        updateTestCounter();
+        showToast(`Хувилбар ${v} (14 бодлого) ачааллаа!`);
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants['open-2-1'] = Math.floor(Math.random() * 10) + 1; openVariants['open-2-2'] = Math.floor(Math.random() * 10) + 1;
+        testState.responses = {};
+        testState.open['open-2-1'] = { submitted: false, earned: 0, confidence: null, sub: 'B' };
+        testState.open['open-2-2'] = { submitted: false, earned: 0, confidence: null, sub: 'D' };
+        renderPart1(); renderOpenPart2();
+        updateTestCounter();
+        showToast("🎲 140 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      renderPart1();
+      renderOpenPart2();
+    });
+  </script>
+</body>
+</html>

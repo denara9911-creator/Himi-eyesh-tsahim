@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.0 Оксид, Суурь, Хүчил, Давсны Ангилал ба Генетикийн Холбоо — ЭЕШ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+    .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tab-main-active { background: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+    .sub-pill-active { background: #eef2ff; color: #4338ca; border-color: #6366f1; }
+    .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-slide { animation: fadeSlide .22s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700">3. Органик биш хими</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Хими VIII–X · СҮД 8.2.1–8.2.5, 9.1.1–9.1.3, 10.1.3</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 mt-0.5">
+          Оксид, Суурь, Хүчил, Давсны Ангилал, Нэршил &amp; Генетикийн Холбоо
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+        <button id="tab-btn-learn" class="tab-main-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">1. Онол &amp; Виртуал лаб</button>
+        <button id="tab-btn-test" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">2. ЭЕШ Жишиг тест</button>
+        <button id="tab-btn-analysis" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ТАБ 1: ОНОЛ & 5 ВИРТУАЛ ЛАБ -->
+  <main id="panel-learn" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="flex flex-wrap gap-2">
+      <button class="sub-tab-btn sub-pill-active px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="0">0. Суурь: 4 Анги &amp; Нэршил</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="A">A. Оксид &amp; Суурь (Гэрлэн дохио)</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="B">B. Хүчил, Давс &amp; Хэрэглээ</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="C">C. Генетикийн холбоо (Гинж)</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="D">D. Тэгшитгэл &amp; ЭЕШ Тооцоо</button>
+    </div>
+
+    <!-- SUB 0 -->
+    <div id="sub-pane-0" class="sub-pane grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">8–9-р анги · Химийн 4 том гэр бүл</div>
+        <h2 class="text-lg font-black">Яагаад ангиллыг хараад шууд таних ёстой вэ?</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Урвалын тэгшитгэл бичиж чадахгүй байгаагийн <b>80% нь</b> бодисоо аль ангид орохыг мэдэхгүй байгаагаас болдог! Бүх органик биш нийлмэл бодис ердөө <b>4 гэр бүлд</b> хуваагдана:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="font-extrabold text-amber-900">1. ОКСИД (ЭₓOᵧ)</div>
+            <div class="text-amber-800 mt-1">2 элемент + нэг нь заавал <b>O (-2)</b>. Ж: CaO, CO₂, Al₂O₃, CO.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="font-extrabold text-sky-900">2. СУУРЬ (M(OH)ₙ)</div>
+            <div class="text-sky-800 mt-1">Металл + <b>OH⁻</b>. Уусдаг нь <b>шүлт</b> (NaOH), уусдаггүй нь тунадас (Cu(OH)₂).</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <div class="font-extrabold text-rose-900">3. ХҮЧИЛ (HₙA)</div>
+            <div class="text-rose-800 mt-1">Урд талдаа <b>H⁺</b> + хүчлийн үлдэгдэл. Ж: HCl, H₂SO₄, HNO₃, H₃PO₄.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-extrabold text-emerald-900">4. ДАВС (MₓAᵧ)</div>
+            <div class="text-emerald-800 mt-1">Металл (эсвэл NH₄⁺) + хүчлийн үлдэгдэл. Дунд (NaCl), хүчиллэг (NaHCO₃), суурилаг (Cu(OH)Cl).</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+          <div><b>Нэрлэх алтан дүрэм:</b></div>
+          <div>• Хувьсах валенттай металлыг хаалтанд ром тоогоор заана: <span class="formula">Fe₂O₃</span> → Төмрийн (III) оксид, <span class="formula">FeO</span> → Төмрийн (II) оксид.</div>
+          <div>• Индикатор: <b>Лакмус</b> (Хүчил=Улаан, Шүлт=Хөх) · <b>Фенолфталеин</b> (Шүлт=Тод ягаан) · <b>Метилоранж</b> (Хүчил=Улаан, Шүлт=Шар).</div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🧪 Виртуал Лаб #1: 4 Анги Ялгагч ба Нэршил</span>
+          <select id="lab0-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">CaO — Кальцийн оксид</option>
+            <option value="1">Fe₂O₃ — Төмрийн (III) оксид</option>
+            <option value="2">SO₃ — Хүхрийн (VI) оксид</option>
+            <option value="3">Al₂O₃ — Хөнгөн цагааны оксид</option>
+            <option value="4">CO — Нүүрстөрөгчийн (II) оксид</option>
+            <option value="5">NaOH — Натрийн гидроксид</option>
+            <option value="6">Cu(OH)₂ — Зэсийн (II) гидроксид</option>
+            <option value="7">Zn(OH)₂ — Цайрын гидроксид</option>
+            <option value="8">HCl — Хлорт устөрөгчийн хүчил</option>
+            <option value="9">H₂SO₄ — Хүхрийн хүчил</option>
+            <option value="10">H₃PO₄ — Фосфорын хүчил</option>
+            <option value="11">NaCl — Натрийн хлорид</option>
+            <option value="12">NaHCO₃ — Натрийн гидрокарбонат</option>
+            <option value="13">Cu(OH)Cl — Зэсийн гидроксохлорид</option>
+            <option value="14">NH₄NO₃ — Аммонийн нитрат</option>
+          </select>
+        </div>
+        <canvas id="canvas-lab0" width="520" height="250" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="lab0-note" class="text-xs text-slate-700 bg-indigo-50 border border-indigo-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB A -->
+    <div id="sub-pane-A" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Оксид ба Суурийн урвалын логик</div>
+        <h2 class="text-lg font-black">Хэн хэнтэй урвалд ордог вэ? (Эсрэг шинжүүд таталцана!)</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Химийн урвалын тэгшитгэл зохиох хамгийн амархан дүрэм бол <b>«Эсрэг шинжүүд урвалд орно, ижил шинжүүд мөргөлдөхгүй»</b>:
+        </p>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
+          <li><b>Суурийн оксид / Суурь</b> + <b>Хүчил / Хүчлийн оксид</b> → <b>Давс (+ H₂O)</b>.</li>
+          <li><b>Усны урвал:</b> Зөвхөн I–II бүлгийн шүлтийн оксид (Na₂O, K₂O, CaO, BaO) устай урвалд орж шүлт үүсгэнэ. <b>CuO, Fe₂O₃, ZnO устай урвалд орохгүй!</b></li>
+          <li><b>Хүчлийн оксид + Ус:</b> SO₂, SO₃, CO₂, P₂O₅, N₂O₅ устай урвалд орж хүчил үүсгэнэ. Харин <b>SiO₂ (элс) устай урвалд орохгүй!</b></li>
+          <li><b>Амфотер (Al₂O₃, ZnO, BeO, Al(OH)₃, Zn(OH)₂):</b> Хоёр нүүртэй! Хүчилтэй ч, хүчтэй шүлттэй ч (NaOH, KOH) урвалд орж <span class="formula">Na[Al(OH)₄]</span>, <span class="formula">Na₂[Zn(OH)₄]</span> үүсгэнэ.</li>
+          <li><b>Дулааны задрал:</b> Уусдаггүй суурь халаахад <span class="formula">Cu(OH)₂ → CuO + H₂O</span>; харин шүлт (<span class="formula">NaOH, KOH</span>) задардаггүй!</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🚦 Виртуал Лаб #2: Урвалын Гэрлэн Дохио</span>
+          <div class="flex gap-2">
+            <select id="laba-r1" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+              <option value="CaO">CaO (суурийн оксид)</option>
+              <option value="CuO">CuO (үл уусах суурийн оксид)</option>
+              <option value="SO3">SO₃ (хүчлийн оксид)</option>
+              <option value="SiO2">SiO₂ (цахиурын оксид)</option>
+              <option value="Al2O3">Al₂O₃ (амфотер оксид)</option>
+              <option value="CO">CO (давс үүсгэдэггүй)</option>
+              <option value="NaOH">NaOH (шүлт)</option>
+              <option value="Cu(OH)2">Cu(OH)₂ (үл уусах суурь)</option>
+            </select>
+            <span class="text-xs font-black self-center">+</span>
+            <select id="laba-r2" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+              <option value="H2O">H₂O (ус)</option>
+              <option value="HCl">HCl (хүчил)</option>
+              <option value="NaOH">NaOH (шүлт)</option>
+              <option value="CO2">CO₂ (хүчлийн оксид)</option>
+              <option value="heat">t° (халаалт)</option>
+            </select>
+          </div>
+        </div>
+        <canvas id="canvas-labA" width="520" height="250" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="laba-note" class="text-xs text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB B -->
+    <div id="sub-pane-B" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Хүчил, Давс, Солилцооны 3 нөхцөл &amp; Хэрэглээ</div>
+        <h2 class="text-lg font-black">Давс гарган авах ба Ионы солилцооны 3 алтан нөхцөл</h2>
+        <div class="space-y-2 text-xs text-slate-700">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <b>1. Металл + Хүчил:</b> Идэвхийн эгнээнд <span class="formula">H</span>-ийн өмнө байрлах металл (Mg, Al, Zn, Fe) шингэрүүлсэн хүчлээс <span class="formula">H₂↑</span> түрнэ. <b>Cu, Ag, Au, Pt</b> түрэхгүй! (Fe + HCl → <span class="formula">FeCl₂</span>).
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <b>2. Ионы солилцоо явагдах 3 нөхцөл:</b> <b>Тунадас (↓)</b> (AgCl, BaSO₄, CaCO₃, Cu(OH)₂), <b>Хий (↑)</b> (CO₂, SO₂, H₂S, NH₃), эсвэл <b>Сул электролит (H₂O)</b> үүсэх! Гурвуулаа үүсэхгүй бол (<span class="formula">KCl + NaNO₃</span>) урвал <b>ЯВАГДАХГҮЙ</b>.
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <b>3. Чухал хэрэглээ (ЭЕШ-т тогтмол ирдэг):</b><br>
+            • <span class="formula">CaO / Ca(OH)₂</span> — барилгын шохой, хөрсний хүчиллэг саармагжуулах.<br>
+            • <span class="formula">NaHCO₃</span> — хүнсний сод, ходоодны хүчил дарах, гал унтраагуур.<br>
+            • <span class="formula">BaSO₄</span> — рентген зураг тодруулагч (хүчилд ч уусдаггүй хоргүй давс).<br>
+            • <span class="formula">H₂SO₄</span> — аккумлятор, бордооны үйлдвэрлэл · <span class="formula">NH₄NO₃</span> — азотын бордоо.
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">⚗️ Виртуал Лаб #3: Ионы Солилцоо &amp; Металл–Хүчил</span>
+          <select id="labb-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">Zn + 2HCl (Идэвхтэй металл + хүчил)</option>
+            <option value="1">Cu + HCl (Идэвхгүй металл + хүчил)</option>
+            <option value="2">Cu + 4HNO₃(конц) (Исэлдүүлэгч хүчил)</option>
+            <option value="3">BaCl₂ + Na₂SO₄ (Тунадасжуулах)</option>
+            <option value="4">Na₂CO₃ + 2HCl (Хий ялгаруулах)</option>
+            <option value="5">NaOH + HCl (Саармагжих)</option>
+            <option value="6">KCl + NaNO₃ (Тунадас/Хий/Усгүй)</option>
+            <option value="7">Fe + CuSO₄ (Халах урвал)</option>
+          </select>
+        </div>
+        <canvas id="canvas-labB" width="520" height="250" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="labb-note" class="text-xs text-slate-700 bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB C -->
+    <div id="sub-pane-C" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">9–10-р анги · Генетикийн холбооны 3 том гинж</div>
+        <h2 class="text-lg font-black">Бодисын удамшил: Дан бодисоос Давс хүртэл</h2>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          «Генетикийн холбоо» гэдэг нь нэг элемент өөр өөр ангийн нэгдлүүд рүү шилжин хувирах гинжин урвал юм. ЭЕШ дээр <span class="formula">X → Y → Z</span> олох даалгавар бүгд энэ 3 схем дээр суурилдаг:
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+            <b>1. Металлын эгнээ:</b><br>
+            Уусдаг суурьтай: <span class="formula">Ca → CaO → Ca(OH)₂ → CaCO₃</span><br>
+            Уусдаггүй суурьтай (тойрох зам!): <span class="formula">Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO → Cu</span>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <b>2. Металл бишийн эгнээ:</b><br>
+            Хүхэр: <span class="formula">S → SO₂ → SO₃ (+V₂O₅) → H₂SO₄ → BaSO₄↓</span><br>
+            Цахиур (тойрох зам!): <span class="formula">Si → SiO₂ → Na₂SiO₃ → H₂SiO₃↓ → SiO₂</span>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <b>3. Амфотер гүүр:</b><br>
+            <span class="formula">Al → Al₂O₃ → AlCl₃ → Al(OH)₃↓ → Na[Al(OH)₄]</span> (илүүдэл NaOH-д уусна, харин <span class="formula">CO₂</span>-оор буцаж тунадасжина!).
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🧬 Виртуал Лаб #4: Генетикийн Холбооны Интерактив Схем</span>
+          <select id="labc-chain" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">1) Кальци: Ca → CaO → Ca(OH)₂ → CaCO₃</option>
+            <option value="1">2) Зэс: Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO</option>
+            <option value="2">3) Хүхэр: S → SO₂ → SO₃ → H₂SO₄ → BaSO₄</option>
+            <option value="3">4) Амфотер: Al → Al₂O₃ → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄]</option>
+          </select>
+        </div>
+        <canvas id="canvas-labC" width="520" height="225" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-bold text-slate-600">Шат сонгох:</span>
+          <button type="button" class="labc-step px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white" data-step="0">Шат 1</button>
+          <button type="button" class="labc-step px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-step="1">Шат 2</button>
+          <button type="button" class="labc-step px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-step="2">Шат 3</button>
+          <button type="button" class="labc-step px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-step="3">Шат 4</button>
+        </div>
+        <div id="labc-note" class="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB D -->
+    <div id="sub-pane-D" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">ЭЕШ Мастери · Тэнцүүлэх ба Тооцоо</div>
+        <h2 class="text-lg font-black">Тэгшитгэл хурдан тэнцүүлэх 4 алхам &amp; ЭЕШ заль</h2>
+        <ol class="text-xs text-slate-700 space-y-2 list-decimal pl-4">
+          <li><b>Томьёог зөв бичих:</b> Эхлээд валент/цэнэгээр давсны томьёог зөв зохио (<span class="formula">Fe³⁺ + SO₄²⁻ → Fe₂(SO₄)₃</span>).</li>
+          <li><b>Тэнцүүлэх дараалал:</b> Эхлээд <b>Металл</b> → <b>Металл биш / Хүчлийн үлдэгдэл</b> → <b>Устөрөгч (H)</b> → хамгийн сүүлд <b>Хүчилтөрөгч (O)</b>-ээр шалга!</li>
+          <li><b>Холимог бодлого:</b> Металлын холимгийг хүчилд эсвэл шүлтэд хийхэд <b>зөвхөн урвалд ордог нь</b> хий ялгаруулна (<span class="formula">Cu+Zn + HCl</span> бол зөвхөн Zn; <span class="formula">Fe+Al + NaOH</span> бол зөвхөн Al!).</li>
+          <li><b>Амфотер тунадасжилт ба уусалт:</b> <span class="formula">AlCl₃</span> дээр 3 эквивалент <span class="formula">NaOH</span> тунадас буулгана, 4 дэх эквивалент буцааж уусгана!</li>
+        </ol>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">⚖️ Виртуал Лаб #5: Тэгшитгэл Тэнцүүлэх Жин</span>
+          <select id="labd-eq" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">Fe₂O₃ + HCl → FeCl₃ + H₂O</option>
+            <option value="1">Al + H₂SO₄ → Al₂(SO₄)₃ + H₂</option>
+            <option value="2">P₂O₅ + NaOH → Na₃PO₄ + H₂O</option>
+            <option value="3">Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O</option>
+            <option value="4">Fe(OH)₃ + H₂SO₄ → Fe₂(SO₄)₃ + H₂O</option>
+          </select>
+        </div>
+        <canvas id="canvas-labD" width="520" height="190" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs">
+          <div class="p-2 rounded-xl bg-slate-100"><div class="font-bold" id="ld-n0">A</div><input id="ld-c0" type="range" min="1" max="6" value="1" class="w-full"><div class="font-black text-indigo-700" id="ld-v0">1</div></div>
+          <div class="p-2 rounded-xl bg-slate-100"><div class="font-bold" id="ld-n1">B</div><input id="ld-c1" type="range" min="1" max="8" value="1" class="w-full"><div class="font-black text-indigo-700" id="ld-v1">1</div></div>
+          <div class="p-2 rounded-xl bg-slate-100"><div class="font-bold" id="ld-n2">C</div><input id="ld-c2" type="range" min="1" max="6" value="1" class="w-full"><div class="font-black text-indigo-700" id="ld-v2">1</div></div>
+          <div class="p-2 rounded-xl bg-slate-100"><div class="font-bold" id="ld-n3">D</div><input id="ld-c3" type="range" min="1" max="8" value="1" class="w-full"><div class="font-black text-indigo-700" id="ld-v3">1</div></div>
+        </div>
+        <div id="labd-note" class="text-xs text-slate-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-semibold"></div>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <h3 class="text-sm sm:text-base font-black text-slate-900">📌 ЭЕШ-д заавал цээжлэх 10 түлхүүр дүрэм</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Давс үүсгэдэггүй оксид:</b> CO, NO, N₂O, SiO — хүчил ба шүлттэй урвалд орохгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Амфотер жагсаалт:</b> Al₂O₃, ZnO, BeO, Cr₂O₃, PbO, SnO болон тэдгээрийн гидроксид.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Усанд уусдаггүй оксид:</b> CuO, Fe₂O₃, SiO₂ устай урвалд ордоггүй!</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Дулааны задрал:</b> Cu(OH)₂ → CuO + H₂O; харин NaOH, KOH задрахгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Металл + Хүчил:</b> Cu, Ag, Au шинг. HCl/H₂SO₄-аас H₂ түрэхгүй. Fe+HCl → FeCl₂.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Солилцооны 3 нөхцөл:</b> Тунадас (↓), Хий (↑), эсвэл Ус (H₂O) үүсэх.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Уусдаггүй тунадас:</b> AgCl (цагаан), AgBr (цайвар шар), AgI (шар), BaSO₄ (хүчилд уусахгүй), CaCO₃.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Амфотер Al(OH)₃:</b> 3NaOH тунадасжуулна, +1NaOH буцааж уусгана (NH₃-д уусахгүй).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. CO₂ + NaOH харьцаа:</b> 1:2 → Na₂CO₃ (дунд); 1:1 → NaHCO₃ (хүчиллэг).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Металлын ялтас (Fe+CuSO₄):</b> 1 моль Fe (56) уусаж 1 моль Cu (64) суухад Δm = +8 г/моль.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх (27 даалгавар) ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2: ЭЕШ ЖИШИГ ТЕСТ (ЯГ ӨМНӨХ БҮТЭЦ: ИЖИЛ 10 ДААЛГАВРЫН СОНГОЛТ ДААЛГАВАР БҮР ДЭЭР) -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Оксид, Суурь, Хүчил, Давс &amp; Генетикийн холбоо — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (22 даалгавар = 49 оноо, A–E тэнцүү) + 2-р хэсэг Задгай (5×4 = 20 оноо) = <b>Нийт 69 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 27</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 220 сонгох + 50 задгай (нийт 270 даалгаврын сан):</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-indigo-950">2-Р ХЭСЭГ. ЗАДГАЙ ДААЛГАВАР (5 даалгавар × 4 = 20 оноо • тус бүр 10 хувилбартай)</h3>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">СҮДШ 8.2.1–10.1.3</span>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg transition">📊 Дүн гаргах &amp; Сурах бичгийн зөвлөмж харах</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3: АНАЛИЗ & ДҮН -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Гүйцэтгэлийн анализ ба ЭЕШ-ийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Оксид, Суурь, Хүчил, Давс &amp; Генетикийн холбоо сэдэв тус бүрийн эзэмшилт</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-600" id="ana-total-score">0 / 69</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="ana-branches-grid"></div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Өөрийн үнэлгээний матриц</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="ana-confidence-grid"></div>
+      </div>
+
+      <div id="ana-recommendation" class="rounded-2xl p-4 border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600" id="teacher-sync-status">Багшийн систем рүү дүн илгээхэд бэлэн.</span>
+        <button type="button" id="btn-send-teacher" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">📤 Багшид дүн илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const QUESTION_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Дараах бодисуудын аль нь ОКСИД ангид хамаарах вэ?", "opts": ["H₂SO₄", "NaOH", "NaCl", "CaO", "KOH"], "ans": 3, "explain": "Оксид нь хоёр элементээс тогтох бөгөөд нэг нь хүчилтөрөгч (O²⁻) байна."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Аль томьёо нь СУУРЬ (гидроксид)-ийг илэрхийлж байна вэ?", "opts": ["K₂CO₃", "SO₃", "HNO₃", "P₂O₅", "Ba(OH)₂"], "ans": 4, "explain": "Суурь нь металлын катион ба гидроксид (OH⁻) бүлгээс тогтоно."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Дараах нэгдлүүдээс аль нь ХҮЧИЛ вэ?", "opts": ["H₃PO₄", "Ca(OH)₂", "MgSO₄", "Na₂O", "NH₃"], "ans": 0, "explain": "Хүчил нь металлд халагдах устөрөгчийн атом (H⁺) ба хүчлийн үлдэгдлээс тогтоно."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Дараах бодисуудын аль нь ДАВС вэ?", "opts": ["CO₂", "K₂SO₄", "Fe₂O₃", "Al(OH)₃", "HBr"], "ans": 1, "explain": "Давс нь металлын (эсвэл NH₄⁺) катион ба хүчлийн үлдэгдэл анионоос тогтоно."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Хүчил ба суурийн аль нь ч БИШ, харин хоёр элементээс тогтсон нэгдлийг юу гэх вэ?", "opts": ["Эфир", "Спирт", "Оксид", "Давс", "Гидроксид"], "ans": 2, "explain": "Жишээ нь FeO, CO₂, P₂O₅ нь оксидууд."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Аммонийн нитрат (NH₄NO₃) нь ямар ангийн нэгдэл вэ?", "opts": ["Шүлт", "Дан бодис", "Оксид", "Давс", "Хүчил"], "ans": 3, "explain": "NH₄⁺ катион ба NO₃⁻ хүчлийн үлдэгдлээс тогтсон давс."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Дараах эгнээний бүх бодис ХҮЧИЛ байх мөрийг олно уу.", "opts": ["HCl, HNO₃, H₂SO₄", "H₂S, Na₂S, CuO", "KOH, H₂CO₃, K₂SO₄", "NaOH, HCl, NaCl", "CaO, SO₂, H₂O"], "ans": 0, "explain": "HCl, HNO₃, H₂SO₄ гурав бүгд хүчил."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Бүх бодис нь ОКСИД байх эгнээ аль нь вэ?", "opts": ["CaO, Ca(OH)₂, CaCO₃", "NaOH, MgO, H₂O₂", "Fe₂O₃, SO₂, CO", "K₂O, KOH, KNO₃", "HCl, NaCl, Cl₂O₇"], "ans": 2, "explain": "Fe₂O₃, SO₂, CO бүгд 2 элементтэй бөгөөд нэг нь O."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Бүх бодис нь ДАВС байх эгнээ аль нь вэ?", "opts": ["Fe(OH)₃, FeCl₃, Fe₂O₃", "NaCl, HCl, KCl", "K₂O, K₂SO₄, H₂SO₄", "CaO, CaCl₂, Ca(OH)₂", "Na₂CO₃, CuSO₄, Ba(NO₃)₂"], "ans": 4, "explain": "Na₂CO₃, CuSO₄, Ba(NO₃)₂ бүгд металл + хүчлийн үлдэгдэл."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.2.1 (ГТ I)", "q": "Устөрөгчийн хэт исэл (H₂O₂) нь яагаад энгийн оксид биш вэ?", "opts": ["Шингэн тул", "Хүчилтөрөгчийн исэлдэхүйн хэм -1 (пероксид) байдаг тул", "Өнгөгүй тул", "Амархан ууршдаг тул", "Устай холилддог тул"], "ans": 1, "explain": "Оксидод хүчилтөрөгч -2 исэлдэхүйн хэмтэй байдаг."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Fe₂O₃ нэгдлийн системчилсэн зөв нэршил аль нь вэ?", "opts": ["Төмрийн сульфат", "Гурван төмрийн оксид", "Төмрийн (II) оксид", "Төмрийн (III) оксид", "Төмрийн гидроксид"], "ans": 3, "explain": "O нь -2 тул 2×Fe + 3×(-2) = 0 → Fe = +3."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Cu(OH)₂ бодисыг зөв нэрлэнэ үү.", "opts": ["Зэсийн нитрат", "Зэсийн (II) гидроксид", "Зэсийн (I) гидроксид", "Зэсийн хүчил", "Зэсийн оксид"], "ans": 1, "explain": "OH⁻ бүлэг 2 ширхэг тул зэс +2 валенттай."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "NaHCO₃ давсны ангилал ба нэршил аль нь вэ?", "opts": ["Дунд давс — натрийн карбонат", "Хүчиллэг давс — натрийн гидрокарбонат", "Хүчил — нүүрсний хүчил", "Суурилаг давс — натрийн гидроксокарбонат", "Шүлт — натрийн гидроксид"], "ans": 1, "explain": "Бүрэн халагдаагүй H⁺ агуулсан тул хүчиллэг давс."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Cu(OH)Cl буюу (CuOH)Cl нь ямар төрлийн давс вэ?", "opts": ["Комплекс давс", "Давхар давс", "Суурилаг давс", "Хүчиллэг давс", "Дунд давс"], "ans": 2, "explain": "Бүрэн саармагжаагүй OH⁻ бүлэг агуулсан давсыг суурилаг давс гэнэ."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "H₂SO₃ ба H₂SO₄ хүчлүүдийн нэрийг харгалзуулан зөв нэрлэсэн нь аль вэ?", "opts": ["Хүхэрлэг хүчил ба хүхрийн хүчил", "Хоёулаа хүхрийн хүчил", "Сульфид ба сульфат", "Хүхэрт устөрөгч ба хүхрийн хүчил", "Хүхрийн ба хүхэрлэг хүчил"], "ans": 0, "explain": "Бага исэлдэхүйн хэмтэй (+4) нь -лэг (хүхэрлэг), их (+6) нь хүхрийн хүчил."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "K₂Cr₂O₇ нэгдлийн нэр ба ангилал аль нь вэ?", "opts": ["Калийн гидроксид (суурь)", "Калийн хромат (оксид)", "Хромын хүчил (хүчил)", "Калийн пероксид", "Калийн дихромат (давс)"], "ans": 4, "explain": "K⁺ ба Cr₂O₇²⁻ анионоос тогтсон давс."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Al₂(SO₄)₃ томьёог зөв нэрлэнэ үү.", "opts": ["Хөнгөн цагааны гидросульфат", "Хөнгөн цагааны оксид", "Хөнгөн цагааны сульфит", "Хөнгөн цагааны сульфат", "Хөнгөн цагааны сульфид"], "ans": 3, "explain": "SO₄²⁻ нь сульфат, SO₃²⁻ нь сульфит, S²⁻ нь сульфид."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Фосфорын (V) оксидын химийн томьёо аль нь вэ?", "opts": ["H₃PO₄", "P₃O₅", "PO₂", "P₂O₃", "P₂O₅"], "ans": 4, "explain": "P нь +5, O нь -2 тул хамгийн бага ерөнхий хуваагдагч 10 → P₂O₅."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Төмрийн (II) нитратын зөв томьёог олно уу.", "opts": ["Fe₂(NO₃)₃", "FeNO₃", "Fe(NO₃)₂", "Fe(NO₂)₂", "Fe(NO₃)₃"], "ans": 2, "explain": "Fe²⁺ ба NO₃⁻ (1-) тул Fe(NO₃)₂."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.1 (ГТ II)", "q": "Хүчилтөрөгчгүй хүчлийн давсны төгсгөл ихэвчлэн ямар нэртэй байдаг вэ?", "opts": ["-ид", "-оксид", "-ат (жишээ нь сульфат)", "-гидроксид", "-ит (жишээ нь нитрит)"], "ans": 0, "explain": "HCl → хлорид, H₂S → сульфид, HBr → бромид."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Дараах хүчлүүдээс аль нь ХОЁР СУУРЬТ (хоёр протон өгдөг) хүчил вэ?", "opts": ["CH₃COOH", "H₂SO₄", "HCl", "HNO₃", "H₃PO₄"], "ans": 1, "explain": "H₂SO₄ молекулд металлд халагдах 2 H⁺ бий."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Усанд сайн уусаж ОН⁻ ион үүсгэдэг суурийг юу гэж нэрлэдэг вэ?", "opts": ["Шүлт", "Хүчиллэг давс", "Амфотер оксид", "Уусдаггүй суурь", "Индикатор"], "ans": 0, "explain": "NaOH, KOH, LiOH, Ba(OH)₂ бол шүлтүүд."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Дараах сууриудын аль нь УСАНД УУСАХГҮЙ суурь вэ?", "opts": ["Ba(OH)₂", "Fe(OH)₃", "LiOH", "NaOH", "KOH"], "ans": 1, "explain": "Шилжилтийн болон олонх металлын гидроксид усанд уусдаггүй."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Дараах хүчлүүдээс аль нь СУЛ ХҮЧИЛ бөгөөд задарч хий үүсгэдэг вэ?", "opts": ["H₂SO₄", "HNO₃", "HClO₄", "HCl", "H₂CO₃"], "ans": 4, "explain": "Нүүрсний хүчил сул бөгөөд H₂O + CO₂↑ болон амархан задардаг."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Цууны хүчил (CH₃COOH) нь молекулдаа 4 устөрөгчтэй боловч яагаад НЭГ СУУРЬТ хүчил вэ?", "opts": ["Хоёр суурьт", "Шүлт тул", "Усанд уусдаггүй тул", "Бүгд тасардаг тул", "Зөвхөн карбоксил (-COOH) бүлгийн 1 H⁺ ионждог тул"], "ans": 4, "explain": "CH₃- бүлгийн 3 устөрөгч ионжихгүй."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Олон суурьт хүчил (жишээ нь H₃PO₄) нь шүлттэй хэдэн төрлийн давс үүсгэж чадах вэ?", "opts": ["4 төрлийн давс", "Давс үүсгэхгүй", "3 төрлийн давс", "2 төрлийн давс", "Зөвхөн 1"], "ans": 2, "explain": "H⁺ шат дараалан халагдах тул 2 хүчиллэг + 1 дунд давс үүсгэнэ."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Дараах эгнээний бүх бодис ХҮЧТЭЙ ХҮЧИЛ байх нь аль вэ?", "opts": ["HCl, HNO₃, H₂SO₄", "CH₃COOH, H₂SiO₃, H₃PO₄", "H₂CO₃, H₂S, HF", "H₂SO₃, HClO, HCN", "NH₃, NaOH, KOH"], "ans": 0, "explain": "Усан уусмалд бүрэн диссоциацлагддаг 3 үндсэн хүчтэй хүчил."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Кальцийн гидроксид Ca(OH)₂ нь ямар ангилалд багтах вэ?", "opts": ["Хүчиллэг давс", "Усанд огт уусдаггүй хүчил", "Хоёр хүчилт суурь (бага уусдаг шүлт)", "Амфотер оксид", "Нэг хүчилт шүлт"], "ans": 2, "explain": "Тунгалаг уусмалыг нь шохойн ус гэнэ."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Хүчилтөрөгчтэй ба хүчилтөрөгчгүй хүчлийн хос зөв өгөгдсөн нь аль вэ?", "opts": ["H₂SO₄ ба H₃PO₄", "HF ба HI", "HCl ба HBr", "HNO₃ ба H₂S", "H₂CO₃ ба H₂SO₃"], "ans": 3, "explain": "HNO₃ хүчилтөрөгчтэй, H₂S хүчилтөрөгчгүй."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "9.1.1 (ГТ I)", "q": "Дараах бодисуудын аль нь УСААС ХӨНГӨН хий биш, харин усанд уусгахад ШҮЛТ үүсгэдэг хий вэ?", "opts": ["SO₂", "CO₂", "N₂", "NH₃ (аммиак)", "HCl"], "ans": 3, "explain": "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ сул шүлтлэг орчин үүсгэнэ."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Лакмус индикатор ХҮЧИЛЛЭГ, СААРМАГ, ШҮЛТЛЭГ орчинд ямар өнгөтэй болох вэ?", "opts": ["Улаан – Нил ягаан – Хөх", "Хөх – Улаан – Нил ягаан", "Шар – Ногоон – Хөх", "Улбар шар – Шар – Хөх", "Өнгөгүй – Ягаан – Улаан"], "ans": 0, "explain": "Хүчилд УЛААН, саармагт НИЛ ЯГААН, шүлтэд ХӨХ."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Фенолфталеин индикатор шүлтлэг орчинд ямар өнгөтэй болдог вэ?", "opts": ["Цэнхэр", "Өнгөгүй", "Хар", "Улбар шар", "Бөөрөлзгөнө ягаан (тод ягаан)"], "ans": 4, "explain": "Хүчил болон саармагт өнгөгүй, шүлтэд тод ягаан."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Метилоранж индикатор хүчиллэг ба шүлтлэг орчинд тус бүр ямар өнгө үзүүлдэг вэ?", "opts": ["Ногоон ба хөх", "Өнгөгүй ба ягаан", "Хөх ба улаан", "Шар ба улаан", "Улаан ба шар"], "ans": 4, "explain": "Метилоранж: хүчилд улаан, саармагт улбар шар, шүлтэд шар."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Нермэл усанд (pH = 7) фенолфталеин дусаахад ямар өнгө харагдах вэ?", "opts": ["Хөх", "Улаан", "Өнгөгүй хэвээр байна", "Тод ягаан", "Шар"], "ans": 2, "explain": "Саармаг орчинд фенолфталеин өнгөгүй."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "CaO-ийг усанд хийж сайтар хутгаад лакмус дусаавал ямар өнгө гарах вэ?", "opts": ["Нил ягаан", "Өнгөгүй", "Шар", "Хөх (Ca(OH)₂ шүлт үүссэн тул)", "Улаан"], "ans": 3, "explain": "CaO + H₂O → Ca(OH)₂ шүлтлэг уусмал."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "SO₂ хийг усанд уусгаад метилоранж дусаахад ямар өнгөтэй болох вэ?", "opts": ["Тод ягаан", "Улаан", "Шар", "Хөх", "Ногоон"], "ans": 1, "explain": "SO₂ + H₂O ⇌ H₂SO₃ хүчиллэг орчин."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Усанд огт уусдаггүй Cu(OH)₂ тунадас дээр фенолфталеин дусаахад яагаад тод ягаан өнгө өгдөггүй вэ?", "opts": ["Зэс устгана", "Уусаагүй тул OH⁻ ион уусмалд чөлөөтэй ялгарахгүй", "Хүйтэн тул", "Хүчил тул", "Өнгөгүй биш тул"], "ans": 1, "explain": "Индикатор зөвхөн уусмал дахь H⁺/OH⁻ ионы концентрацад мэдрэг."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "pH-ийн хуваарь дээр 1, 7, 13 утгууд харгалзан ямар орчныг илэрхийлэх вэ?", "opts": ["Шүлт, саармаг, хүчил", "Бүгд шүлт", "Бүгд хүчил", "Хүчтэй хүчил, саармаг, хүчтэй шүлт", "Саармаг, хүчил, шүлт"], "ans": 3, "explain": "pH < 7 хүчиллэг, pH = 7 саармаг, pH > 7 шүлтлэг."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Универсал индикаторын цаас NaOH-ийн уусмалд ямар өнгө үзүүлэх вэ?", "opts": ["Улбар шар", "Шар", "Хөх эсвэл хөх ягаан", "Улаан", "Цагаан"], "ans": 2, "explain": "Хүчтэй шүлтэд pH = 12–14 буюу гүн хөх/ягаан."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.2.2 (ГТ II)", "q": "Үл мэдэгдэх тунгалаг уусмалд фенолфталеин өнгөгүй, харин метилоранж улаан болсон бол уусмал ямар орчинтой вэ?", "opts": ["Хүчиллэг", "Шүлтлэг", "Тодорхойлох боломжгүй", "Саармаг", "Амфотер"], "ans": 0, "explain": "Метилоранж улаан болох нь хүчиллэг орчны баталгаа."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "Дараах оксидуудаас аль нь СУУРИЙН ОКСИД вэ?", "opts": ["P₂O₅", "SO₂", "CaO", "Al₂O₃", "CO"], "ans": 2, "explain": "I–II бүлгийн болон бага исэлдэхүйн хэмтэй металлын оксид."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "Аль оксид нь ХҮЧЛИЙН ОКСИД вэ?", "opts": ["ZnO", "SO₃", "NO", "FeO", "Na₂O"], "ans": 1, "explain": "Металл бишийн оксид (давс үүсгэдэг) нь хүчлийн оксид."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "Дараах оксидуудын аль нь АМФОТЕР ОКСИД (хүчил ба шүлтийн аль алинтай нь урвалд ордог) вэ?", "opts": ["CO₂", "N₂O", "MgO", "Al₂O₃", "BaO"], "ans": 3, "explain": "ZnO, Al₂O₃, BeO, Cr₂O₃, PbO, SnO нь амфотер оксид."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "ДАВС ҮҮСГЭДЭГГҮЙ (үл хувирах) оксидын эгнээ аль нь вэ?", "opts": ["CO, NO, N₂O, SiO", "SO₃, N₂O₅, Cl₂O₇", "CaO, MgO, BaO", "CO₂, SO₂, P₂O₅", "Al₂O₃, ZnO, Fe₂O₃"], "ans": 0, "explain": "CO, NO, N₂O, SiO нь хүчил ч, шүлт ч, давс ч үүсгэдэггүй."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "Шилжилтийн металл болох манганийн оксидууд MnO (+2), MnO₂ (+4), Mn₂O₇ (+7) исэлдэхүйн хэм өсөхөд шинж нь хэрхэн хувьсдаг вэ?", "opts": ["Хүчиллэг → Суурилаг", "Өөрчлөгдөхгүй", "Бүгд суурилаг", "Бүгд хүчиллэг", "Суурилаг (MnO) → Амфотер (MnO₂) → Хүчлийн (Mn₂O₇)"], "ans": 4, "explain": "Металлын исэлдэхүйн хэм өсөхөд (+1,+2 → +3,+4 → +5..+7) суурилаг шинжээс хүчиллэг рүү шилжинэ!"}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "CrO₃ (+6) нь металлын оксид мөртлөө ямар шинжтэй оксид вэ?", "opts": ["Хүчлийн оксид", "Саармаг", "Давс үүсгэдэггүй", "Пероксид", "Суурилаг"], "ans": 0, "explain": "+5, +6, +7 исэлдэхүйн хэмтэй металлын оксидууд хүчлийн шинжтэй."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "SiO₂ (цахиурын оксид / элс) нь ямар ангилалд багтах вэ?", "opts": ["Шүлт", "Суурилаг оксид", "Суурь", "Давс үүсгэдэггүй оксид", "Хүчлийн оксид"], "ans": 4, "explain": "SiO₂ + 2NaOH (хайлах) → Na₂SiO₃ + H₂O."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "ZnO (цайрын оксид) яагаад амфотер оксид вэ?", "opts": ["Зөвхөн хүчилтэй урвалд ордог", "Усанд уусдаг тул", "Хий тул", "HCl-тэй давс (ZnCl₂), харин NaOH-тай цинкат (Na₂[Zn(OH)₄]) үүсгэдэг тул", "Өнгөт тул"], "ans": 3, "explain": "Хоёрдмол (хүчил ба суурийн) шинж үзүүлнэ."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "N₂O₅ ямар хүчлийн ангидрид (хүчлийн оксид) вэ?", "opts": ["HNO₂", "NH₃", "HNO₃", "H₃PO₄", "H₂SO₄"], "ans": 2, "explain": "Азотын исэлдэхүйн хэм N₂O₅-д +5, HNO₃-д мөн +5 байна."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ I)", "q": "Дараах хослолуудаас аль нь ХҮЧЛИЙН ОКСИД + ТҮҮНД ХАРГАЛЗАХ ХҮЧИЛ мөн бэ?", "opts": ["CrO ба H₂CrO₄", "P₂O₅ ба H₃PO₄", "CO₂ ба H₂SO₃", "SO₂ ба H₂SO₄", "NO ба HNO₃"], "ans": 1, "explain": "P₂O₅ + 3H₂O → 2H₃PO₄ (хоёуланд нь P = +5)."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Дараах оксидуудын аль нь УСТАЙ шууд урвалд орж шүлт үүсгэх ВЭ?", "opts": ["ZnO", "Al₂O₃", "Fe₂O₃", "BaO", "CuO"], "ans": 3, "explain": "Зөвхөн шүлтийн болон газрын шүлтийн металлын оксидууд устай урвалд ордог."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Аль оксид нь УСТАЙ урвалд ОРОХГҮЙ вэ?", "opts": ["CaO", "Na₂O", "SiO₂", "SO₃", "P₂O₅"], "ans": 2, "explain": "SiO₂ (элс) устай шууд урвалд ордоггүй!"}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "CaO + CO₂ → ? урвалаар ямар бүтээгдэхүүн үүсэх вэ?", "opts": ["Ca(HCO₃)₂", "Ca(OH)₂", "Урвал явагдахгүй", "CaCO₃", "CaC₂"], "ans": 3, "explain": "Суурийн оксид + Хүчлийн оксид → Давс (CaCO₃)."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Дараах хосуудын аль нь хоорондоо УРВАЛД ОРОХГҮЙ вэ?", "opts": ["Na₂O + NaOH", "CaO + HCl", "SO₃ + H₂O", "CO₂ + Ba(OH)₂", "Al₂O₃ + KOH"], "ans": 0, "explain": "Ижил шинжтэй (хоёулаа суурилаг) бодисууд урвалд ордоггүй!"}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "CuO + H₂SO₄ → ? урвалын бүтээгдэхүүн болон өнгөний өөрчлөлт юу вэ?", "opts": ["CuS + H₂O", "CuSO₄ (цэнхэр уусмал) + H₂O", "Урвал явагдахгүй", "Cu(OH)₂ + SO₂", "Cu + SO₂"], "ans": 1, "explain": "Хар өнгийн CuO хүчилд уусаж цэнхэр CuSO₄ уусмал үүсгэнэ."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Амфотер оксид болох Al₂O₃-ийг илүүдэл халуун NaOH уусмалтай урвалд оруулахад юу үүсэх вэ?", "opts": ["Al + O₂", "Al(OH)₃ + Na₂O", "Na₂O + H₂", "Урвал явагдахгүй", "Na[Al(OH)₄]"], "ans": 4, "explain": "Хайлмал үед NaAlO₂, уусмалд Na[Al(OH)₄] үүсгэнэ."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Fe₂O₃ + 6HCl → ? урвалын бүтээгдэхүүн аль нь вэ?", "opts": ["Fe(OH)₃ + Cl₂", "Fe + HClO", "FeCl₂ + H₂O + Cl₂", "Урвал явагдахгүй", "2FeCl₃ + 3H₂O"], "ans": 4, "explain": "Солилцох урвалд исэлдэхүйн хэм (+3) хэвээр хадгалагдана."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "P₂O₅ + 6NaOH → ? урвалын зөв бүтээгдэхүүн аль нь вэ?", "opts": ["2Na₃PO₄ + 3H₂O", "Na₃PO₃ + H₂O", "NaPO₃ + H₂", "Na₂HPO₄ + O₂", "Урвал явагдахгүй"], "ans": 0, "explain": "P₂O₅-д харгалзах хүчил нь H₃PO₄ тул фосфат Na₃PO₄ үүснэ."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "Кальцийн оксидыг (түүхий шохой) барилгад ус хийж 'унтраахад' ямар урвал явагдах вэ?", "opts": ["Эндотерм задрал", "Урвал болохгүй", "CaO + H₂O → Ca(OH)₂ + Q (их дулаан ялгарна)", "Устөрөгч ялгарна", "CaCO₃ үүснэ"], "ans": 2, "explain": "Шохой унтраах урвал экзотерм явагдаж унтраасан шохой Ca(OH)₂ үүсгэнэ."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "8.2.3 (ГТ II)", "q": "СО₂ хийг илүүдэл Ca(OH)₂ (шохойн ус)-аар үлээлгэхэд яагаад булингартаж сүүлдээ ахиад тунгалаг болдог вэ?", "opts": ["Кальци ялгардаг", "Эхлээд CaCO₃↓ (цагаан тунадас), илүүдэл CO₂-т уусдаг Ca(HCO₃)₂ үүсдэг", "CO үүсдэг", "Ус ууршдаг", "CaO үүсдэг"], "ans": 1, "explain": "CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Дараах гидроксидуудаас аль нь ХАЛААХАД задарч оксид ба ус үүсгэдэг вэ?", "opts": ["KOH", "Cu(OH)₂", "Ba(OH)₂", "NaOH", "LiOH"], "ans": 1, "explain": "Усанд уусдаггүй сууриуд халаахад задарна: Cu(OH)₂ → CuO + H₂O."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Fe(OH)₃ (бор тунадас)-ийг халаахад ямар бодис үүсэх вэ?", "opts": ["FeO + H₂O", "Задрахгүй", "Fe₂O₃ (улаан хүрэн) + 3H₂O", "Fe₃O₄ + H₂", "Fe + O₂"], "ans": 2, "explain": "2Fe(OH)₃ → Fe₂O₃ + 3H₂O."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Ямар суурь нь фенолфталеиныг ТОД ЯГААН болгох ч чадвартай, мөн CuSO₄-тэй хөх тунадас өгөх вэ?", "opts": ["Fe(OH)₃", "Al(OH)₃", "Mg(OH)₂", "NaOH (эсвэл KOH)", "Cu(OH)₂"], "ans": 3, "explain": "Усанд уусдаг шүлт л OH⁻ ион үүсгэж тунадасжуулна."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "2NaOH + CuCl₂ → ? урвалаар ямар өнгийн тунадас буух вэ?", "opts": ["Цэнхэр (хөх) Cu(OH)₂ тунадас + 2NaCl", "Цагаан тунадас", "Тунадас буухгүй", "Бор тунадас", "Шар тунадас"], "ans": 0, "explain": "Шүлт + Уусдаг давс → Шинэ уусдаггүй суурь↓ + Шинэ давс."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Дараах хосуудаас аль нь УРВАЛД ОРОХГҮЙ вэ?", "opts": ["Fe(OH)₃ + HNO₃", "KOH + H₂SO₄", "Ba(OH)₂ + CO₂", "Al(OH)₃ + NaOH", "Cu(OH)₂ + NaCl"], "ans": 4, "explain": "Уусдаггүй суурь давстай урвалд ордоггүй!"}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Амфотер гидроксид болох Zn(OH)₂-ийг NaOH уусмалд уусгахад ямар нэгдэл үүсэх вэ?", "opts": ["Уусахгүй", "ZnH₂", "Na₂[Zn(OH)₄]", "ZnCl₂", "ZnO + Na₂O"], "ans": 2, "explain": "Цагаан тунадас Zn(OH)₂ илүүдэл шүлтэд уусаж тунгалаг болно."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Агаарт удаан задгай орхисон NaOH-ийн хатуу мөхлөг яагаад норж улмаар Na₂CO₃ болж хувирдаг вэ?", "opts": ["Азоттой урвалд ордог", "Ууршдаг", "Хүчилтөрөгчтэй урвалд ордог", "Тусгаарлагддаг", "Агаараас чийг (H₂O) шингээж, CO₂-той урвалд ордог"], "ans": 4, "explain": "2NaOH + CO₂ → Na₂CO₃ + H₂O тул шүлтийг битүү саванд хадгална."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Аль гидроксид нь хүчтэй халаахад ЗАДРАХГҮЙ хайлдаг вэ?", "opts": ["Zn(OH)₂", "Al(OH)₃", "Fe(OH)₂", "KOH", "Mg(OH)₂"], "ans": 3, "explain": "NaOH, KOH дулаанд тогтвортой (задардаггүй)."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Саармагжуулах урвал гэж яг ямар хоёр бодисын хоорондох урвалыг хэлдэг вэ?", "opts": ["Хүчил + Суурь → Давс + Ус", "Давс + Давс", "Оксид + Ус", "Металл + Хүчил", "Металл + Ус"], "ans": 0, "explain": "Гол ионы тэгшитгэл нь үргэлж H⁺ + OH⁻ → H₂O."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "9.1.2 (ГТ II)", "q": "Fe(OH)₂ (цайвар ногоон тунадас) агаарт хурдан бор өнгөтэй болдог шалтгаан юу вэ?", "opts": ["Хүчил болдог", "Агаарын O₂ ба усаар исэлдэж Fe(OH)₃ (бор) болдог", "Задардаг", "Шүлт болдог", "Ууршдаг"], "ans": 1, "explain": "4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "AlCl₃ уусмалд NaOH-ийг дусал дуслаар илүүдэл болтол нэмэхэд ямар үзэгдэл ажиглагдах вэ?", "opts": ["Улаан уусмал болно", "Хий ялгарна", "Тунадас огт гарахгүй", "Хөх тунадас бууна", "Эхлээд цагаан тунадас Al(OH)₃ буугаад, илүүдэл NaOH-д бүрэн уусна"], "ans": 4, "explain": "Амфотер Al(OH)₃-ийн хамгийн сонгодог таних шинж!"}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "MgCl₂ уусмалд илүүдэл NaOH нэмэхэд AlCl₃-аас ямар ялгаатай үзэгдэл гарах вэ?", "opts": ["Хий гарна", "Өнгөгүй хий гарна", "Уусаж тунгалаг болно", "Цагаан тунадас Mg(OH)₂ буух боловч илүүдэл NaOH-д УУСАХГҮЙ", "Хөх тунадас болно"], "ans": 3, "explain": "Mg(OH)₂ нь амфотер биш, зөвхөн суурь тул шүлтэд уусахгүй."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Al, Zn металлууд энгийн металлуудаас ялгаатай нь HCl-аас гадна өөр юунд уусаж H₂↑ ялгаруулдаг вэ?", "opts": ["Нэрмэл ус", "Бензин", "Этанол", "Шүлтийн (NaOH, KOH) усан уусмал", "Хоолны давсны уусмал"], "ans": 3, "explain": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Зөвхөн НЭГ урвалжаар (NaOH уусмал) FeCl₃, AlCl₃, CuCl₂ гурван уусмалыг ялгаж болох уу?", "opts": ["Бүгд цагаан тунадас өгнө", "Тийм: FeCl₃ → бор тунадас, CuCl₂ → хөх тунадас, AlCl₃ → илүүдэлд уусдаг цагаан тунадас", "Зөвхөн хоёрыг нь", "Хий ялгарна", "Болохгүй"], "ans": 1, "explain": "Шүлтээр катионыг өнгө болон амфотер шинжээр нь шууд ялгана."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Шүлтийн ба газрын шүлтийн металлын оксид уу, эсвэл усанд уусдаггүй оксид уу гэдгийг ялгах хамгийн хялбар арга?", "opts": ["Давс нэмэх", "Хөлдөөх", "Ус нэмээд фенолфталеин дусаах", "Үнэрлэх", "Соронздох"], "ans": 2, "explain": "Na₂O, CaO усанд уусаж шүлт үүсгэнэ; CuO, Fe₂O₃ уусахгүй."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Na₂O + H₂O → 2NaOH урвалын дараа уусмалын pH хэрхэн өөрчлөгдөх вэ?", "opts": ["7-оос их (12–14) болж өснө", "7-оос бага болно", "Өөрчлөгдөхгүй", "Тэг болно", "Яг 7 үлдэнэ"], "ans": 0, "explain": "Хүчтэй шүлт үүссэн тул pH огцом өснө."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Амфотер шинжтэй хос бодис аль нь вэ?", "opts": ["MgO ба Mg(OH)₂", "BeO ба Be(OH)₂", "CaO ба Ca(OH)₂", "Na₂O ба NaOH", "BaO ба Ba(OH)₂"], "ans": 1, "explain": "II бүлгийн бериллий (Be) амфотер шинжтэй."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Al(OH)₃ + 3HCl → ? урвалд Al(OH)₃ ямар үүргээр оролцож байна вэ?", "opts": ["Исэлдүүлэгчээр", "Хүчлийн үүргээр", "Уусгагчаар", "Катализатораар", "Суурийн үүргээр"], "ans": 4, "explain": "Хүчилтэй урвалд орохдоо суурь болно."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Al(OH)₃ + NaOH → Na[Al(OH)₄] урвалд Al(OH)₃ ямар үүргээр оролцож байна вэ?", "opts": ["Индикатораар", "Ангижруулагчаар", "Хүчлийн үүргээр", "Давс үүсгэгчгүй", "Суурийн үүргээр"], "ans": 2, "explain": "Шүлттэй урвалд орохдоо хүчил шинж үзүүлнэ."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Лабораторид уусаагүй NaOH-ийг арьсанд хүргэвэл яагаад аюултай вэ?", "opts": ["Уураг ба өөх тосыг задалж эдийг гүн түлдэг (идэмхий шүлт)", "Зүгээр л хүйтэн", "Аюулгүй", "Хөлдөөдөг", "Өнгө будна"], "ans": 0, "explain": "Тиймээс NaOH-ийг 'идэмхий натр' гэдэг; хүргэвэл их усаар угааж сул бор/уксусын хүчлээр саармагжуулна."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Шингэрүүлсэн HCl ба H₂SO₄-өөс устөрөгч (H₂↑) түрж гаргаж ЧАДАХГҮЙ металлын эгнээ аль нь вэ?", "opts": ["Mg, Zn, Fe", "Fe, Sn, Pb", "Cu, Ag, Au, Pt", "Al, Zn, Ni", "Na, K, Ca"], "ans": 2, "explain": "Идэвхийн эгнээнд H-ийн ард байрлах металлууд шингэн хүчлээс H₂ ялгаруулахгүй."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Zn + 2HCl → ZnCl₂ + H₂↑ урвал ямар төрлийн урвал вэ?", "opts": ["Солилцох", "Нэгдэх", "Задрах", "Халах урвал (исэлдэн-ангижрах)", "Саармагжих"], "ans": 3, "explain": "Цайр устөрөгчийг халаад давс + H₂ үүсгэнэ."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Төмөр (Fe)-ийг шингэрүүлсэн HCl-тэй урвалд оруулахад ямар давс үүсэх вэ?", "opts": ["FeCl₃", "Fe(OH)₂", "FeCl₂ + H₂↑", "FeO", "Урвал явагдахгүй"], "ans": 2, "explain": "H⁺ сул исэлдүүлэгч тул төмрийг зөвхөн +2 хүртэл исэлдүүлж FeCl₂ үүсгэнэ!"}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Зэсийг (Cu) ямар хүчилд уусгаж болох бөгөөд тэр үед H₂ биш ямар хий ялгарах вэ?", "opts": ["Концентрацтай HNO₃", "Шингэрүүлсэн H₂SO₄", "H₂CO₃", "Уусаагүй", "Шингэрүүлсэн HCl"], "ans": 0, "explain": "Cu + 4HNO₃(конц) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Хүйтэн концентрацтай HNO₃ болон H₂SO₄ хүчилд ямар металлууд 'идэвхгүйждэг' (пассивждаг) тул төмөр цистернээр тээвэрлэдэг вэ?", "opts": ["Na, K", "Cu, Ag", "Zn, Mg", "Ca, Ba", "Fe, Al, Cr"], "ans": 4, "explain": "Гадаргуу дээрээ бат бөх оксидын хальс үүсгэж цааш урвалд ордоггүй."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "CuSO₄ цэнхэр уусмалд төмөр хадаас дүрэхэд ямар өөрчлөлт ажиглагдах вэ?", "opts": ["Хадаас дээр улаан хүрэн зэс сууж, уусмал цайвар ногоон (FeSO₄) болно", "Уусмал харлана", "Өөрчлөлт гарахгүй", "Устөрөгч ялгарна", "Шар тунадас бууна"], "ans": 0, "explain": "Fe нь Cu-ээс идэвхтэй тул Fe + CuSO₄ → FeSO₄ + Cu↓."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Mg, Cu, Fe, Ag металлуудын идэвх БУУРАХ зөв дарааллыг сонгоно уу.", "opts": ["Ag > Cu > Fe > Mg", "Cu > Mg > Fe > Ag", "Fe > Mg > Ag > Cu", "Mg > Fe > Cu > Ag", "Mg > Cu > Fe > Ag"], "ans": 3, "explain": "Li, K, Ba, Ca, Na, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Hg, Ag, Pt, Au."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Аль хос металл нь FeSO₄ уусмалаас төмрийг түрж гаргаж ЧАДАХ вэ?", "opts": ["Sn, Ag", "Mg, Zn", "Pb, Cu", "Cu, Ag", "Hg, Au"], "ans": 1, "explain": "Fe-ийн өмнө орших илүү идэвхтэй металлууд (Mg, Al, Zn)."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Натрийг (Na) CuSO₄-ийн усан уусмалд хийхэд яагаад цэвэр зэс (Cu) биш, харин хөх тунадас Cu(OH)₂ ба H₂↑ үүсдэг вэ?", "opts": ["Зэс ууршдаг", "Маш идэвхтэй Na эхлээд устай урвалд орж NaOH + H₂↑ үүсгээд, NaOH нь CuSO₄-тэй тунадасжуулна", "Хүчилтөрөгч гардаг", "H₂SO₄ үүсдэг", "Урвал болохгүй"], "ans": 1, "explain": "Шүлтийн металлууд усан уусмалд эхлээд устай урвалд ордог онцгой тохиолдол!"}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.4 (ГТ I)", "q": "Концентрацтай H₂SO₄-ийг шингэрүүлэх аюулгүй дүрэм аль нь вэ?", "opts": ["Хутгахгүй байх", "Шүлт нэмэх", "Халуун усанд асгах", "Хүчил дээр ус хийх", "Усан дээр хүчлийг хана дагуулан аажим хийж хутгах"], "ans": 4, "explain": "Хүчил усанд уусахдаа их дулаан ялгаруулж ус буцалж үсрэх аюултай."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Уусмал дахь ионы солилцооны урвал эцэстээ хүртэл ЯВАГДАХ 3 үндсэн нөхцөл юу вэ?", "opts": ["Зөвхөн өнгө өөрчлөгдөх", "Оксид үүсэх", "Халах, халаах, хөргөх", "Тунадас (↓) үүсэх, Хий (↑) ялгарах, эсвэл Ус/сул электролит (H₂O) үүсэх", "Бүх давс уусах"], "ans": 3, "explain": "Гурван нөхцөлийн ядаж нэг нь биелэхгүй бол ионууд холилдоод л үлдэнэ."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Дараах хосуудаас аль нь хоорондоо ионы солилцооны урвалд ОРОХГҮЙ вэ?", "opts": ["BaCl₂ + Na₂SO₄", "Na₂CO₃ + HCl", "AgNO₃ + NaCl", "KCl + NaNO₃", "KOH + HNO₃"], "ans": 3, "explain": "KNO₃ ба NaCl хоёулаа сайн уусдаг, хий ч, ус ч үүсэхгүй тул урвал явагдахгүй!"}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl урвалын ХУРААНГУЙ ИОНЫ тэгшитгэл аль нь вэ?", "opts": ["Ba²⁺ + SO₄²⁻ → BaSO₄↓", "Бүгд уусаж устана", "Na⁺ + Cl⁻ → NaCl", "Na⁺ + SO₄²⁻ → Na₂SO₄", "Ba²⁺ + 2Cl⁻ → BaCl₂"], "ans": 0, "explain": "Давсны уусмалд уусаагүй тунадасыг ионоор задлахгүй, үзэгч ионыг хураана."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "HCl + NaOH → NaCl + H₂O урвалын ХУРААНГУЙ ИОНЫ тэгшитгэл аль нь вэ?", "opts": ["Na⁺ + OH⁻ → NaOH", "Урвал болохгүй", "Na⁺ + Cl⁻ → NaCl", "H⁺ + Cl⁻ → HCl", "H⁺ + OH⁻ → H₂O"], "ans": 4, "explain": "Бүх хүчтэй хүчил + шүлтийн саармагжих урвалын мөн чанар: H⁺ + OH⁻ → H₂O."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑ урвал явагдах шалтгаан юу вэ?", "opts": ["Исэлдсэн", "Тогтворгүй H₂CO₃ үүсэж H₂O + CO₂↑ хий ялгарсан", "Тунадас буусан", "Шүлт үүссэн", "Уусдаггүй давс үүссэн"], "ans": 1, "explain": "Хүчтэй хүчил сул, дэгдэмхий хүчлийг давснаас нь түрж гаргана."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Дараах давсуудын аль нь усанд УУСДАГГҮЙ (тунадас) вэ?", "opts": ["MgCl₂", "K₂SO₄", "AgCl", "NH₄Cl", "NaNO₃"], "ans": 2, "explain": "Бүх нитрат, Na⁺/K⁺/NH₄⁺ давс уусдаг; харин AgCl, BaSO₄, CaCO₃ уусдаггүй."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "NH₄Cl + NaOH (халаах) → ? урвал явагдах шалтгаан ба гарах хий юу вэ?", "opts": ["NH₃↑ аммиак хий (хурц үнэртэй) ба H₂O үүсэх", "H₂↑ гарах", "Тунадас буух", "Cl₂↑ гарах", "Урвал болохгүй"], "ans": 0, "explain": "Аммонийн давсыг шүлттэй халаахад NH₃↑ ялгардаг (NH₄⁺ таних урвал)."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄ урвалын хураангуй ионы тэгшитгэл?", "opts": ["2Na⁺ + 2OH⁻ → 2NaOH", "Cu²⁺ + 2OH⁻ → Cu(OH)₂↓", "Cu²⁺ + SO₄²⁻ → CuSO₄", "H⁺ + OH⁻ → H₂O", "Na⁺ + SO₄²⁻ → Na₂SO₄"], "ans": 1, "explain": "Na⁺ ба SO₄²⁻ үзэгч ионууд хураагдана."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Аль урвал нь хураангуй ионы Ca²⁺ + CO₃²⁻ → CaCO₃↓ тэгшитгэлд тохирох вэ?", "opts": ["Ca(OH)₂ + H₂CO₃", "CaO + CO₂", "CaCl₂ + Na₂CO₃", "CaCO₃ + HCl", "CaSO₄ + K₂CO₃"], "ans": 2, "explain": "Хоёр сайн уусдаг давснаас уусдаггүй CaCO₃↓ үүсэж байна."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Дараах хосуудаас аль нь ХОЁР ӨӨР ТУНАДАС зэрэг үүсгэх вэ?", "opts": ["NaCl + AgNO₃", "KCl + H₂SO₄", "KOH + HCl", "Na₂CO₃ + CaCl₂", "Ba(OH)₂ + CuSO₄ → BaSO₄↓ (цагаан) + Cu(OH)₂↓ (хөх)"], "ans": 4, "explain": "BaSO₄ ба Cu(OH)₂ хоёулаа уусдаггүй!"}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Усанд САЙН УУСДАГ NaCl, KNO₃ зэрэг давсыг хүчил + шүлтээр цэвэр гарган авахад ямар арга хэрэглэх вэ?", "opts": ["Шүүх", "Титрлэлт", "Усанд угаах", "Тунадасжуулах", "Халааж задлах"], "ans": 1, "explain": "Урвалж хоёулаа уусдаг тул эквивалент цэгийг индикатороор тааруулж титрлэнэ."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Усанд УУСДАГГҮЙ BaSO₄ давсыг гарган авах хамгийн зөв арга аль нь вэ?", "opts": ["Хоёр уусдаг давсны (BaCl₂ + Na₂SO₄) тунадасжуулах урвал + шүүх + угаах", "Титрлэлт", "BaO + H₂O", "Дулаанаар задлах", "Ba + H₂SO₄"], "ans": 0, "explain": "Уусдаггүй давсыг хоёр уусдаг уусмал хольж тунадасжуулан шүүж авна."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Хүчилтэй урвалд ордоггүй зэсээс зэсийн сульфат (CuSO₄) давс гарган авахын тулд ямар хос авах вэ?", "opts": ["Cu + Na₂SO₄", "CuO (илүүдэл) + шинг. H₂SO₄ → шүүж талсжуулах", "Cu + шинг. H₂SO₄", "Cu(OH)₂ + NaCl", "Cu + H₂O"], "ans": 1, "explain": "Зэс H₂SO₄(шинг)-тай урвалд орохгүй ч оксид нь (CuO) урвалд орно!"}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Магнигаас MgCl₂ давс гарган авахад яагаад металлыг ИЛҮҮДЛЭЭР авч дараа нь шүүдэг вэ?", "opts": ["Урвал удаашруулах", "Хий барих", "Өнгө өөрчлөх", "Давс тунадасжих", "Бүх HCl хүчлийг бүрэн зарцуулж, илүүдэл хатуу Mg-ийг шүүгээд цэвэр MgCl₂ уусмал авахын тулд"], "ans": 4, "explain": "Уусдаггүй илүүдлийг шүүж ялгахад маш амархан."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "FeCl₃ давсыг гарган авахад яагаад Fe + HCl биш, харин Fe + Cl₂ эсвэл Fe₂O₃ + HCl ашигладаг вэ?", "opts": ["Fe + HCl нь зөвхөн FeCl₂ үүсгэдэг, харин Cl₂ эсвэл Fe₂O₃ нь +3 валенттай FeCl₃ үүсгэнэ", "Ялгаагүй", "Fe HCl-тай урвалд орохгүй", "Cl₂ аюулгүй", "Fe₂O₃ хий"], "ans": 0, "explain": "Cl₂ хүчтэй исэлдүүлэгч тул Fe-ийг +3 хүртэл исэлдүүлнэ."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Дараах урвалуудын аль нь ДАВС гарган авах 'Металл + Металл биш' шууд синтезийн арга вэ?", "opts": ["CaO + CO₂ → CaCO₃", "NaOH + HCl → NaCl + H₂O", "AgNO₃ + NaCl → AgCl + NaNO₃", "2Na + Cl₂ → 2NaCl", "Zn + H₂SO₄ → ZnSO₄ + H₂"], "ans": 3, "explain": "Дан металл ба дан металл биш шууд нэгдэж хүчилтөрөгчгүй давс үүсгэнэ."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Шохойн чулуу (CaCO₃)-аас кальцийн нитрат Ca(NO₃)₂ гарган авах арга?", "opts": ["CaCO₃ + NaNO₃", "CaCO₃ + NH₃", "CaCO₃ + 2HNO₃ → Ca(NO₃)₂ + H₂O + CO₂↑", "Халаах", "CaCO₃ + NO"], "ans": 2, "explain": "Уусдаггүй карбонат + хүчил → уусдаг давс + H₂O + CO₂↑."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Зэсийн (II) сульфатын цэнхэр талст (CuSO₄·5H₂O) гарган авахын тулд уусмалыг яагаад ХУУРАЙ БОЛТОЛ УУРШУУЛАХГҮЙ харин хагас ууршуулаад хөргөдөг вэ?", "opts": ["Талст томрохгүй", "Зэс шатна", "Уусчихна", "Хуурай болтол ууршуулбал кристалл ус алдагдаж цагаан нунтаг (CuSO₄) болно", "Удаашрах"], "ans": 3, "explain": "Кристалл гидрат ургуулахын тулд халуун ханасан уусмалыг аажим хөргөнө."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Давс гарган авах ямар аргаар Li, Na, K-ийн давсыг шууд металл + хүчлээр гаргаж БОЛОХГҮЙ вэ?", "opts": ["Саармагжуулах", "Зөвхөн хий үүснэ", "Урвал явагдахгүй", "Тунадас бууна", "Шүлтийн металлууд устай ба хүчилтэй ТЭСРЭЛТТЭЙ урвалд ордог тул аюултай"], "ans": 4, "explain": "Na + HCl маш аюултай тул NaOH + HCl титрлэлтээр авна."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Аммонийн сульфат (NH₄)₂SO₄ (эрдэс бордоо)-г үйлдвэрт ямар хоёр бодисоор гарган авдаг вэ?", "opts": ["N₂O + H₂O", "N₂ + H₂SO₄", "2NH₃ + H₂SO₄ → (NH₄)₂SO₄", "NO₂ + H₂SO₄", "NH₄Cl + Na₂SO₄"], "ans": 2, "explain": "Аммиак (суурь) + Хүхрийн хүчил → Аммонийн давс."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Барилгад шохойн зуурмаг, цемент хийх болон хөрсний хүчиллэгийг саармагжуулахад аль бодисуудыг өргөн хэрэглэдэг вэ?", "opts": ["CuSO₄ ба AgNO₃", "SO₂ ба NO₂", "NaCl ба KCl", "HCl ба H₂SO₄", "CaO (түүхий шохой), Ca(OH)₂ (унтраасан шохой), CaCO₃"], "ans": 4, "explain": "Шохойн нэгдлүүд хямд бөгөөд суурилаг шинжтэй."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Хүний ходоодны илүүдэл хүчлийг (HCl) саармагжуулах 'хүнсний сод'-ны томьёо ба урвал?", "opts": ["CaO", "Na₂CO₃", "KOH", "NaHCO₃", "NaOH"], "ans": 3, "explain": "NaHCO₃ зөөлөн суурилаг тул ходоодыг түлэхгүйгээр HCl-ийг саармагжуулна."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Шүдний оо, хуурай гал унтраагуур ба талх нарийн боов хөөлгөхөд аль давсыг ашигладаг вэ?", "opts": ["NaHCO₃", "CuSO₄", "Na₂SO₄", "BaSO₄", "AgNO₃"], "ans": 0, "explain": "Халах ба хүчилд CO₂↑ ялгаруулдаг."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Рентген оношилгоонд ходоод, гэдэсний зургийг тодруулах 'барийн зутан'-д ямар уусдаггүй, хоргүй давс ашигладаг вэ?", "opts": ["BaCl₂ (маш хортой)", "BaSO₄", "BaCO₃", "Ba(NO₃)₂", "BaO"], "ans": 1, "explain": "Усанд ба HCl-д уусдаг Ba²⁺ давсууд хортой, харин BaSO₄ огт уусдаггүй!"}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Автомашины хар тугалган аккумляторын электролит ба бордооны үйлдвэрийн 'гол хүчил' аль нь вэ?", "opts": ["H₂SO₄ (хүхрийн хүчил)", "H₂SiO₃", "HF", "CH₃COOH", "H₂CO₃"], "ans": 0, "explain": "Хүхрийн хүчил нь химийн үйлдвэрийн цус гэгддэг."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Гамбургер, шил, саван болон цаасны үйлдвэрт өөх тосыг саванжуулахад ямар шүлтийг голчлон хэрэглэдэг вэ?", "opts": ["Fe(OH)₃", "HCl", "NaOH (идэмхий натр)", "Cu(OH)₂", "Al(OH)₃"], "ans": 2, "explain": "Хүчтэй суурь NaOH өөх тосыг саван ба глицерин болгон задална."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Хөдөө аж ахуйд ургамлын азотын гол бордоо болох 'аммонийн шүү' гэж ямар давсыг нэрлэдэг вэ?", "opts": ["AgCl", "NH₄NO₃", "K₂SO₄", "NaCl", "CaCO₃"], "ans": 1, "explain": "Азот 35% агуулсан өндөр үр дүнтэй бордоо."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Байгальд шохойн чулуу, гантиг, цэрд, сувд зэрэг нь ямар химийн нэгдлээс тогтдог вэ?", "opts": ["Ca(OH)₂", "CaSO₄", "CaCO₃ (кальцийн карбонат)", "SiO₂", "CaCl₂"], "ans": 2, "explain": "Кальцийн карбонат байгальд маш өргөн тархсан."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Хүхэр, фосфор, азотын бордоо болон ундны ус халдваргүйжүүлэхэд хэрэглэдэг хлорт шохойн гол шинж юу вэ?", "opts": ["Хүчил үүсгэхгүй", "Өнгөгүй хий", "Шатамхай", "Усанд уусахгүй", "Исэлдүүлэгч ба ариутгагч шинжтэй"], "ans": 4, "explain": "Бактери, бичил биетнийг устгана."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "8.2.5 (ГТ I)", "q": "Гал унтраагуур ба хийжүүлсэн ундаанд даралттайгаар ашигладаг хүчлийн оксид аль нь вэ?", "opts": ["P₂O₅", "CO", "SO₂", "CO₂", "NO₂"], "ans": 3, "explain": "CO₂ шаталтыг дэмждэггүй, усанд уусаж H₂CO₃ үүсгэнэ."}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Гурван хуруу шилэнд NaCl, Na₂CO₃, Na₂SO₄ уусмал бий. Зөвхөн BaCl₂ ба HNO₃ ашиглаж таних дараалал?", "opts": ["HNO₃-аар танихгүй", "NaCl тунадас өгнө", "BaCl₂ нэмэхэд Na₂CO₃ ба Na₂SO₄ цагаан тунадас өгнө; дараа нь HNO₃ хийхэд BaCO₃ уусна (CO₂↑), харин BaSO₄ уусахгүй", "Бүгд цагаан тунадас өгөх тул болохгүй", "Шар тунадас гарна"], "ans": 2, "explain": "Карбонат хүчилд CO₂↑ ялгаруулж уусна, сульфат уусахгүй."}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "AgNO₃ уусмалаар Cl⁻, Br⁻, I⁻ ионыг танихад харгалзан ямар өнгийн тунадас үүсэх вэ?", "opts": ["Бор, Шар, Цагаан", "Хөх, Ногоон, Улаан", "Улаан, Цагаан, Хөх", "Бүгд хар", "Цагаан (AgCl), Цайвар шар (AgBr), Шар (AgI)"], "ans": 4, "explain": "Галид ион таних сонгодог урвал."}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Давсны хүчлийг (HCl) хүхрийн хүчлээс (H₂SO₄) ялгах хамгийн найдвартай урвалж аль нь вэ?", "opts": ["Фенолфталеин", "BaCl₂ уусмал", "Лакмус (хоёуланг улаан болгоно)", "Zn (хоёулантай H₂↑ өгнө)", "NaOH (хоёулантай урвалд орно)"], "ans": 1, "explain": "SO₄²⁻-ийг Ba²⁺ ионоор ялгадаг."}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Аммонийн давсыг (жишээ нь NH₄NO₃) танихын тулд NaOH нэмж халаахад ялгарсан хийг чийгтэй УЛААН лакмусын цаасаар шалгахад яах вэ?", "opts": ["Улаан хэвээр байна", "Өнгөгүй болно", "Цаас шатна", "ХӨХ өнгөтэй болно (NH₃ шүлтлэг хий)", "Ногоон болно"], "ans": 3, "explain": "Аммиак усанд уусаж шүлтлэг орчин үүсгэдэг цорын ганц түгээмэл хий."}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Дараах урвалуудаас аль нь БАРИЙН КАРБОНАТ (BaCO₃) ба БАРИЙН СУЛЬФАТ (BaSO₄) хоёр цагаан тунадасыг ялгах вэ?", "opts": ["Усанд уусгах", "HCl нэмэх", "Шүүх", "NaCl нэмэх", "Хөлдөөх"], "ans": 1, "explain": "Барийн сульфат хүчилд ч уусдаггүй маш тогтвортой давс."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "NaOH, H₂SO₄, NaCl гурван өнгөгүй уусмалыг зөвхөн НЭГ урвалж (улаан лакмус эсвэл CuSO₄) ашиглаж танихад CuSO₄-тэй аль нь хөх тунадас өгөх вэ?", "opts": ["Аль нь ч биш", "H₂SO₄", "Бүгд", "NaCl", "NaOH (Cu(OH)₂ хөх тунадас)"], "ans": 4, "explain": "NaOH + CuSO₄ → Cu(OH)₂↓ (хөх)."}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Шингэрүүлсэн HCl нэмэхэд хий (↑) ялгаруулж, тэр хий нь шохойн усыг булингартуулдаг бол анхны бодис ямар анионтой вэ?", "opts": ["CO₃²⁻ (эсвэл HCO₃⁻)", "Cl⁻", "PO₄³⁻", "SO₄²⁻", "NO₃⁻"], "ans": 0, "explain": "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Хүхэрхүчлийн натри (Na₂SO₄) болон натрийн сульфит (Na₂SO₃) хоёрыг ялгахын тулд HCl нэмбэл ямар ялгаа гарах вэ?", "opts": ["Ялгаагүй", "Хоёулаа өнгөгүй", "Хоёулаа тунадас бууна", "Na₂SO₃ нь хурц үнэртэй SO₂↑ хий ялгаруулна, Na₂SO₄ урвалд орохгүй", "Na₂SO₄ хий гаргана"], "ans": 3, "explain": "Na₂SO₃ + 2HCl → 2NaCl + H₂O + SO₂↑."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "FeCl₂ ба FeCl₃ уусмалуудыг NaOH нэмэхэд ямар ялгаатай тунадас буух вэ?", "opts": ["FeCl₂ → хөх; FeCl₃ → шар", "Тунадас гарахгүй", "FeCl₂ → цайвар ногоон Fe(OH)₂↓; FeCl₃ → улаан бор Fe(OH)₃↓", "Хоёулаа цагаан", "Хоёулаа хар"], "ans": 2, "explain": "Төмрийн +2 ба +3 ион өөр өнгийн гидроксид үүсгэнэ."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Цэвэр Na₂CO₃-ийг NaOH-аас ялгахын тулд HCl дусаахад ямар шинж ажиглагдах вэ?", "opts": ["Na₂CO₃ дээр хийн хөөс (CO₂↑) оргилно, харин NaOH чимээгүй саармагжина", "Аль нь ч урвалд орохгүй", "Хөх өнгө гарна", "Хоёулаа хий гаргана", "Тунадас үүснэ"], "ans": 0, "explain": "Шүлт хүчилтэй хий гаргахгүй, карбонат CO₂↑ ялгаруулна."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Металлын генетикийн холбооны сонгодог дараалал аль нь вэ?", "opts": ["Металл → Хүчил → Давс → Оксид", "Хүчил → Оксид → Металл → Давс", "Металл → Суурийн оксид → Суурь → Давс", "Давс → Хүчил → Суурийн оксид → Металл", "Оксид → Хүчил → Суурь"], "ans": 2, "explain": "Жишээ: Ca → CaO → Ca(OH)₂ → CaCl₂."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Ca → CaO → Ca(OH)₂ → CaCO₃ гинжний 2-р шат (CaO → Ca(OH)₂)-ийг ямар бодисоор гүйцэтгэх вэ?", "opts": ["NaCl", "O₂", "HCl", "CO₂", "H₂O (ус)"], "ans": 4, "explain": "CaO + H₂O → Ca(OH)₂."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO гинжинд CuO-оос шууд Cu(OH)₂ авч БОЛОХГҮЙН учир юу вэ?", "opts": ["CuO усанд уусаж урвалд ордоггүй тул заавал давсаар (CuCl₂) дамжуулж шүлтээр тунадасжуулна", "CuO үнэтэй", "Ус байхгүй", "Cu(OH)₂ оршин тогтнохгүй", "Хүчил хэрэггүй"], "ans": 0, "explain": "Уусдаггүй суурийг оксид+усаар биш, давс+шүлтээр авдаг алтан дүрэм!"}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Fe → FeCl₂ → Fe(OH)₂ → FeO гинжний сүүлийн шатыг (Fe(OH)₂ → FeO) хэрхэн явуулах вэ?", "opts": ["Хөргөх", "Хүчилтөрөгчгүй орчинд халааж задлах (t°)", "NaOH нэмэх", "HCl нэмэх", "Ус нэмэх"], "ans": 1, "explain": "Fe(OH)₂ → FeO + H₂O (агааргүй орчинд)."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Na → Na₂O → NaOH → Na₂SO₄ гинжинд 3-р шат (NaOH → Na₂SO₄)-ийн урвалж аль нь вэ?", "opts": ["H₂SO₄ (эсвэл SO₃)", "SO₂ биш зөвхөн O₂", "NaCl", "H₂O", "BaSO₄"], "ans": 0, "explain": "2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Mg → MgO → MgSO₄ → Mg(OH)₂ → MgCl₂ гинжинд нийт хэдэн урвал явагдсан бэ?", "opts": ["6", "4", "2", "3", "5"], "ans": 1, "explain": "4 сум = 4 урвал."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "CuO-оос цэвэр зэс (Cu) буцаан гарган авахад ямар ангижруулагч хийг халааж нэвтрүүлдэг вэ?", "opts": ["N₂", "CO₂", "Cl₂", "H₂ эсвэл CO", "O₂"], "ans": 3, "explain": "Устөрөгч эсвэл нүүрстөрөгчийн дутуу исэл металлын оксидыг ангижруулна."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Li → Li₂O → LiOH → Li₂CO₃ гинжинд LiOH → Li₂CO₃ хувиргалтыг ямар хийгээр хийх вэ?", "opts": ["SO₂", "O₂", "H₂", "CO₂", "NH₃"], "ans": 3, "explain": "2LiOH + CO₂ → Li₂CO₃ + H₂O."}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Fe₂O₃ → Fe → FeCl₃ → Fe(OH)₃ → Fe₂O₃ цагираг гинжний 2-р шат (Fe → FeCl₃)-д ямар бодис шаардлагатай вэ?", "opts": ["FeCl₂", "NaCl", "Cl₂ (хлор хий, халаалт)", "HCl", "H₂O"], "ans": 2, "explain": "2Fe + 3Cl₂ → 2FeCl₃ (HCl нь FeCl₂ өгдөг)."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Ba → BaO → Ba(OH)₂ → BaSO₄ гинжинд Ba(OH)₂-ийг хамгийн цэвэр BaSO₄ болгох урвалж?", "opts": ["HNO₃", "HCl", "NaCl", "CO₂", "H₂SO₄ (эсвэл Na₂SO₄)"], "ans": 4, "explain": "Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O."}, {"slot": 15, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Металл бишийн генетикийн холбооны ерөнхий эгнээ аль нь вэ?", "opts": ["Металл биш → Хүчлийн оксид → Хүчил → Давс", "Металл биш → Суурь → Давс", "Хүчил → Металл → Оксид", "Оксид → Металл биш → Шүлт", "Давс → Суурийн оксид → Металл"], "ans": 0, "explain": "Жишээ: S → SO₂ → SO₃ → H₂SO₄ → Na₂SO₄."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "P → P₂O₅ → H₃PO₄ → Ca₃(PO₄)₂ гинжний 2-р шат (P₂O₅ → H₃PO₄)-ийг хэрхэн явуулах вэ?", "opts": ["NaOH нэмэх", "O₂ нэмэх", "HCl нэмэх", "Халуун ус (3H₂O) нэмэх", "Халаах"], "ans": 3, "explain": "P₂O₅ + 3H₂O(халуун) → 2H₃PO₄."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "C → CO₂ → CaCO₃ → CO₂ гинжний 3-р шатанд CaCO₃-аас CO₂-ийг ямар 2 аргаар гаргаж болох вэ?", "opts": ["O₂ нэмэх", "Ус нэмэх эсвэл шүлт нэмэх", "Хөргөх эсвэл шүүх", "Боломжгүй", "Өндөр температурт халаах (t°) эсвэл хүчил (HCl) үйлчлэх"], "ans": 4, "explain": "CaCO₃ → CaO + CO₂↑ эсвэл CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "S → SO₂ → SO₃ → H₂SO₄ → BaSO₄ гинжинд SO₂ → SO₃ шатанд ямар катализатор ба нөхцөл хэрэглэдэг вэ?", "opts": ["Ус, 0°C", "Өрөөний температур", "O₂ ба V₂O₅ катализатор (~450°C)", "H₂ ба Ni", "Fe ба N₂"], "ans": 2, "explain": "Контакт аргаар хүхрийн хүчил үйлдвэрлэх гол урвал."}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Si → SiO₂ → Na₂SiO₃ → H₂SiO₃ → SiO₂ гинжинд яагаад SiO₂-оос шууд H₂SiO₃ авч болдоггүй вэ?", "opts": ["Si металл тул", "H₂SiO₃ хий тул", "Хүчил нэмнэ", "SiO₂ хий тул", "SiO₂ усанд уусдаггүй бөгөөд устай урвалд ордоггүй тул шүлттэй хайлуулж давсаар дамжина"], "ans": 4, "explain": "H₂SiO₃ усанд уусдаггүй тул Na₂SiO₃ + 2HCl → 2NaCl + H₂SiO₃↓ тунадасаар авна!"}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "N₂ → NH₃ → NO → NO₂ → HNO₃ гинжинд ямар урвалууд исэлдэн-ангижрах урвал бэ?", "opts": ["Бүгд", "Аль нь ч биш", "Зөвхөн эхнийх", "Зөвхөн хоёр", "Зөвхөн сүүлийнх"], "ans": 0, "explain": "Азотын үйлдвэрлэлийн сонгодог гинж."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Cl₂ → HCl → NaCl → AgCl гинжний 1-р шатанд Cl₂-оос HCl авах урвал аль нь вэ?", "opts": ["Cl₂ + H₂O зөвхөн", "H₂ + Cl₂ → 2HCl", "Cl₂ + Na", "Cl₂ + O₂", "Cl₂ + NaOH"], "ans": 1, "explain": "Устөрөгч хлорт шатаж хлорт устөрөгч үүсгэнэ."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "S → H₂S → SO₂ → H₂SO₃ → Na₂SO₃ гинжний 2-р шат (H₂S → SO₂)-ыг ямар урвалаар явуулах вэ?", "opts": ["HCl нэмэх", "Илүүдэл O₂-т шатаах", "NaOH нэмэх", "Шүүх", "Ус нэмэх"], "ans": 1, "explain": "Дутуу хүчилтөрөгчид S, илүүдэльд SO₂ үүснэ."}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "H₃PO₄ → NaH₂PO₄ → Na₂HPO₄ → Na₃PO₄ гинж нь ямар зарчмыг харуулж байна вэ?", "opts": ["Амфотер задрал", "Исэлдэн-ангижрах", "Гидролиз", "Олон суурьт хүчлийг шүлтээр (NaOH) шат дараалан саармагжуулах", "Хүчил задрал"], "ans": 3, "explain": "Молийн харьцаа 1:1, 1:2, 1:3 үед дараалсан давс үүснэ."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "CO₂ → Na₂CO₃ → NaHCO₃ гинжний 2-р шатанд Na₂CO₃ уусмал руу юу нэмбэл NaHCO₃ үүсэх вэ?", "opts": ["HCl", "NaOH", "H₂O + CO₂", "O₂", "CaO"], "ans": 2, "explain": "Na₂CO₃ + H₂O + CO₂ → 2NaHCO₃."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Al → Al₂O₃ → AlCl₃ → Al(OH)₃ → Na[Al(OH)₄] гинжний 4-р шат (Al(OH)₃ → Na[Al(OH)₄])-ийн урвалж аль нь вэ?", "opts": ["HCl", "H₂O", "NaCl", "NH₃·H₂O", "NaOH (уусмал)"], "ans": 4, "explain": "Амфотер гидроксид зөвхөн хүчтэй шүлтэд уусна (NH₃-д уусахгүй!)."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Na[Al(OH)₄] уусмалаас буцааж Al(OH)₃ цагаан тунадас буулгахын тулд дусал дуслаар юу нэмэх ёстой вэ?", "opts": ["Илүүдэл NaOH", "H₂O", "BaCl₂", "Сул хүчил (H₂CO₃/CO₂) эсвэл хэмжээтэй HCl", "Na₂SO₄"], "ans": 3, "explain": "Na[Al(OH)₄] + CO₂ → Al(OH)₃↓ + NaHCO₃."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Zn → ZnO → Zn(NO₃)₂ → Zn(OH)₂ → K₂[Zn(OH)₄] гинжинд Zn(OH)₂ хэддүгээр шатанд хүчилтэй, хэддүгээрт суурьтай урвалд орсон бэ?", "opts": ["Огт ороогүй", "Эхний шатанд", "Сүүлийн шатанд K₂[Zn(OH)₄] үүсэхдээ KOH (суурь)-тай урвалд орсон", "1-р шатанд", "2-р шатанд"], "ans": 2, "explain": "Zn(OH)₂ + 2KOH → K₂[Zn(OH)₄]."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Al₂O₃ → X → Al(OH)₃ → Al₂O₃ гинжинд X бодис юу байж БОЛОХГҮЙ вэ?", "opts": ["Al₂(SO₄)₃", "Al(NO₃)₃", "AlCl₃", "Na[Al(OH)₄]", "Al (металлаас шууд Al(OH)₃ гарахгүй)"], "ans": 4, "explain": "Давс болон алюминатуудаас Al(OH)₃ авч болно."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Хөнгөн цагааны (Al) нунтаг дээр NaOH уусмал хийхэд ямар хий ялгарах ба уусмалд юу үүсэх вэ?", "opts": ["H₂↑ хий ба Na[Al(OH)₄]", "O₂ ба Al₂O₃", "Урвал болохгүй", "CO₂ ба Na₂CO₃", "Cl₂ ба AlCl₃"], "ans": 0, "explain": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "ZnO-ийг HCl ба NaOH-д тус тусад нь уусгахад ямар давсууд үүсэх вэ?", "opts": ["Zn ба O₂", "ZnCl₂ ба Na₂[Zn(OH)₄]", "Зөвхөн ZnCl₂", "Зөвхөн Na₂ZnO₂", "Zn(OH)₂ ба NaCl"], "ans": 1, "explain": "Хүчилд Zn²⁺ катион, шүлтэд [Zn(OH)₄]²⁻ анион үүсгэнэ."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Al(OH)₃ → X → Al₂(SO₄)₃ гинжинд X нь Al₂O₃ байвал 2 урвалын тэгшитгэл ямар байх вэ?", "opts": ["Al + SO₂", "Al(OH)₃ + H₂O", "2Al(OH)₃ → Al₂O₃ + 3H₂O; Al₂O₃ + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂O", "Урвал болохгүй", "Al₂O₃ + Na₂SO₄"], "ans": 2, "explain": "Халааж задлаад, хүхрийн хүчилд уусгана."}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Cr(OH)₃ нь амфотер гидроксид тул илүүдэл NaOH-д уусаж ямар комплекс үүсгэх вэ?", "opts": ["Na₃[Cr(OH)₆] (ногоон уусмал)", "CrCl₃", "Cr₂O₃ тунадас", "Na₂CrO₄ шууд", "Уусахгүй"], "ans": 0, "explain": "Хром (III)-ийн гидроксид яг Al(OH)₃ шиг амфотер."}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "AlCl₃ + 3NH₃·H₂O → Al(OH)₃↓ + 3NH₄Cl урвалд илүүдэл NH₃·H₂O нэмэхэд Al(OH)₃ уусах уу?", "opts": ["Улаан болно", "Үгүй, NH₃·H₂O сул суурь тул Al(OH)₃-ийг уусгаж чадахгүй", "Тийм, бүрэн уусна", "Хөх болно", "Хий гарна"], "ans": 1, "explain": "Al(OH)₃-ийг зөвхөн хүчтэй шүлт л уусгана!"}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Cu(OH)₂ ба Zn(OH)₂ хоёр тунадасыг зөвхөн NaOH уусмалаар ялгаж болох уу?", "opts": ["Хоёулаа уусна", "Хоёулаа уусахгүй", "Өнгө нь ижил", "Тийм: Zn(OH)₂ уусна (амфотер), Cu(OH)₂ уусахгүй", "Болохгүй"], "ans": 3, "explain": "Амфотер шинжээр ялгах сонгодог ЭЕШ даалгавар."}, {"slot": 17, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "CaCO₃ --(t°)--> X --(+H₂O)--> Y --(+CO₂)--> CaCO₃↓ гинжний X ба Y бодисыг нэрлэ.", "opts": ["X = CaC₂, Y = C₂H₂", "X = CO₂, Y = H₂CO₃", "X = CaCl₂, Y = CaO", "Ca ба CaO", "X = CaO, Y = Ca(OH)₂"], "ans": 4, "explain": "Шохойн чулууны байгалийн эргэлт."}, {"slot": 17, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Cu --(+O₂, t°)--> X --(+H₂SO₄)--> Y --(+NaOH)--> Z (хөх тунадас). X, Y, Z юу вэ?", "opts": ["X = CuS, Y = CuSO₄, Z = CuO", "X = Cu(OH)₂, Y = CuO, Z = Cu", "X = CuO, Y = CuCl₂, Z = CuSO₄", "Cu₂O, CuS, CuO", "X = CuO, Y = CuSO₄, Z = Cu(OH)₂"], "ans": 4, "explain": "Зэсийн генетикийн сонгодог гинж."}, {"slot": 17, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "S --(+O₂)--> X --(+O₂, V₂O₅)--> Y --(+H₂O)--> Z --(+BaCl₂)--> BaSO₄↓. X, Y, Z юу вэ?", "opts": ["X = H₂SO₄, Y = SO₂, Z = SO₃", "H₂S, SO₂, H₂SO₃", "X = SO₂, Y = SO₃, Z = H₂SO₄", "X = SO₃, Y = SO₂, Z = H₂SO₃", "X = SO₂, Y = H₂SO₃, Z = H₂SO₄"], "ans": 2, "explain": "Хүхрийн хүчил гарган авах үе шат."}, {"slot": 17, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Fe₂O₃ --(+3CO, t°)--> X --(+2HCl)--> Y --(+2NaOH)--> Z (цайвар ногоон тунадас). X, Y, Z?", "opts": ["FeO, FeCl₃, Fe(OH)₃", "X = Fe₃O₄, Y = FeCl₂, Z = FeO", "X = Fe, Y = FeCl₃, Z = Fe(OH)₃", "X = Fe, Y = FeCl₂, Z = Fe(OH)₂", "X = Fe, Y = FeSO₄, Z = Fe₂O₃"], "ans": 3, "explain": "Анхаар: Fe + HCl нь FeCl₂ өгдөг тул Z нь цайвар ногоон Fe(OH)₂!"}, {"slot": 17, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Na --(+H₂O)--> X --(+HCl)--> Y --(+AgNO₃)--> Z (цагаан тунадас). X, Y, Z юу вэ?", "opts": ["X = Na₂O₂, Y = NaOH, Z = Ag₂O", "X = NaOH, Y = NaCl, Z = AgCl", "X = NaH, Y = NaCl, Z = AgCl", "Na₂O, NaCl, NaNO₃", "X = NaOH, Y = NaNO₃, Z = AgCl"], "ans": 1, "explain": "2Na + 2H₂O → 2NaOH + H₂↑; NaOH + HCl → NaCl; AgCl↓."}, {"slot": 17, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "P --(+O₂)--> X --(+H₂O, халуун)--> Y --(+3KOH)--> Z. X, Y, Z юу вэ?", "opts": ["X = PH₃, Y = H₃PO₄, Z = K₃PO₄", "X = PO₂, Y = HPO₃, Z = KPO₃", "X = P₂O₅, Y = H₃PO₄, Z = K₃PO₄", "X = P₂O₅, Y = H₃PO₃, Z = K₂HPO₄", "P₂O₃, H₃PO₃, K₃PO₃"], "ans": 2, "explain": "Фосфорын генетикийн эгнээ."}, {"slot": 17, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Al --(+Cl₂)--> X --(+3NaOH)--> Y (цагаан тунадас) --(+NaOH, илүүдэл)--> Z. X, Y, Z юу вэ?", "opts": ["X = AlCl₃, Y = Al(OH)₃, Z = Na[Al(OH)₄]", "X = Al₂S₃, Y = Al(OH)₃, Z = Al₂O₃", "X = AlCl₃, Y = NaAlO₂, Z = Al(OH)₃", "X = AlCl₃, Y = Al₂O₃, Z = Al", "Al₂O₃, Al(OH)₃, AlCl₃"], "ans": 0, "explain": "Амфотер шилжилт."}, {"slot": 17, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "NH₄Cl --(+NaOH, t°)--> X (хий) --(+H₂O)--> Y --(+H₂SO₄)--> Z (бордоо). X, Y, Z юу вэ?", "opts": ["N₂, NH₃, NH₄NO₃", "Cl₂, HCl, NaCl", "X = H₂, Y = H₂O, Z = H₂SO₄", "X = NH₃, Y = NH₃·H₂O, Z = (NH₄)₂SO₄", "X = NO, Y = HNO₃, Z = NH₄NO₃"], "ans": 3, "explain": "Аммиак ялгарах ба бордоо үүсэх гинж."}, {"slot": 17, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "C --(+O₂, илүүдэл)--> X --(+2NaOH)--> Y --(+CaCl₂)--> Z (цагаан тунадас). X, Y, Z юу вэ?", "opts": ["X = CO₂, Y = Na₂CO₃, Z = CaCO₃", "CO, NaOH, Ca(OH)₂", "X = CO₂, Y = NaHCO₃, Z = CaCl₂", "X = CO₂, Y = H₂CO₃, Z = CaO", "X = CO, Y = Na₂CO₃, Z = CaCO₃"], "ans": 0, "explain": "Илүүдэл O₂ үед CO₂ үүснэ."}, {"slot": 17, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.3 (ГТ III)", "q": "Mg --(+HCl)--> X --(+NaOH)--> Y --(t°)--> Z + H₂O. X, Y, Z юу вэ?", "opts": ["X = MgCO₃, Y = MgO, Z = Mg", "X = MgCl₂, Y = Mg(OH)₂, Z = MgO", "MgO, Mg(OH)₂, Mg", "X = MgH₂, Y = MgO, Z = Mg", "X = MgCl₂, Y = MgO, Z = Mg(OH)₂"], "ans": 1, "explain": "Уусдаггүй Mg(OH)₂ халаахад MgO + H₂O болж задарна."}, {"slot": 18, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Дараах генетикийн хувиргалтын АЛЬ ШАТ нь ШУУД (1 урвалаар) явагдах БОЛОМЖТОЙ вэ?", "opts": ["CaO → Ca(OH)₂", "Al₂O₃ → Al(OH)₃", "SiO₂ → H₂SiO₃", "Fe₂O₃ → Fe(OH)₃", "CuO → Cu(OH)₂"], "ans": 0, "explain": "Зөвхөн уусдаг сууриудын (шүлтийн) оксид л устай шууд урвалд орж гидроксид үүсгэнэ!"}, {"slot": 18, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Аль шилжилт нь НЭГ АЛХМААР (1 урвалаар) ЯВАГДАХГҮЙ вэ?", "opts": ["SO₃ → H₂SO₄", "ZnO → ZnCl₂", "CaCO₃ → CaO", "Cu(OH)₂ → CuO", "Fe → Fe(OH)₃"], "ans": 4, "explain": "Төмөр устай ч, хүчилтэй ч шууд Fe(OH)₃ үүсгэдэггүй (давсаар дамжина)."}, {"slot": 18, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Дараах урвалуудын аль нь БОДИТОЙ ЯВАГДАХ УРВАЛ вэ?", "opts": ["Fe₂O₃ + 6HNO₃ → 2Fe(NO₃)₃ + 3H₂O", "Cu + 2HCl → CuCl₂ + H₂↑", "KCl + Na₂SO₄ → K₂SO₄ + NaCl", "SiO₂ + H₂O → H₂SiO₃", "NaOH + CaO → Ca(OH)₂ + Na₂O"], "ans": 0, "explain": "Суурийн оксид + хүчил үргэлж явагдана; бусад 4 нь явагдахгүй!"}, {"slot": 18, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Аль хос бодисын хооронд химийн урвал ЯВАГДАХГҮЙ вэ?", "opts": ["BaCl₂ + K₂SO₄", "CO₂ + HCl", "MgO + H₂SO₄", "CO₂ + KOH", "ZnO + NaOH"], "ans": 1, "explain": "CO₂ (хүчлийн оксид) + HCl (хүчил) — ижил шинжтэй тул урвалдахгүй!"}, {"slot": 18, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Зэсийг (Cu) Cu(OH)₂ болгоход хамгийн цөөн буюу 2–3 алхамтай зөв зам аль нь вэ?", "opts": ["Cu + H₂O → Cu(OH)₂", "Cu → CuO → CuCl₂ → Cu(OH)₂ (эсвэл Cu + конц.HNO₃ → Cu(NO₃)₂ → Cu(OH)₂)", "Cu + NaOH → Cu(OH)₂", "Cu + HCl → CuCl₂ → Cu(OH)₂", "Боломжгүй"], "ans": 1, "explain": "Учир нь Cu нь HCl ба H₂O-тай урвалд ордоггүй."}, {"slot": 18, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Аль шилжилт нь амфотер шинжээр явагдах вэ?", "opts": ["Ca(OH)₂ → CaCl₂", "NaOH → Na₂SO₄", "MgO → MgCl₂", "Al(OH)₃ → Na[Al(OH)₄]", "Fe(OH)₃ → Fe₂O₃"], "ans": 3, "explain": "Суурь шүлттэй урвалд орж комплекс давс үүсгэх нь амфотер шинж."}, {"slot": 18, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Дараах давсуудын аль нь хүчилтэй урвалд орж ХИЙ ялгаруулах вэ?", "opts": ["NaCl", "Na₂SO₄", "K₂CO₃", "KNO₃", "BaSO₄"], "ans": 2, "explain": "Карбонат + Хүчил → CO₂↑."}, {"slot": 18, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Хүчил ба суурийн оксидууд хоорондоо урвалд ороод ямар ангийн бодис үүсгэдэг вэ?", "opts": ["Шинэ суурь", "Шинэ хүчил", "Дан металл", "Ус", "Давс"], "ans": 4, "explain": "Жишээ нь: Na₂O + CO₂ → Na₂CO₃."}, {"slot": 18, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Халаахад задарч 1 суурийн оксид + 1 хүчлийн оксид үүсгэдэг бодис аль нь вэ?", "opts": ["NaCl", "NaOH", "Cu(OH)₂", "CaCO₃ (→ CaO + CO₂↑)", "H₂SO₄"], "ans": 3, "explain": "Карбонатууд (шүлтийн металлаас бусад) халаахад хоёр оксид болон задарна."}, {"slot": 18, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "9.1.3 (ГТ II)", "q": "Аль урвалаар цэвэр ХИЙ (H₂, CO₂ эсвэл O₂) ЯЛГАРАХГҮЙ вэ?", "opts": ["2KMnO₄ (t°)", "CaCO₃ + 2HCl", "CaO + 2HCl", "Zn + 2HCl", "2Na + 2H₂O"], "ans": 2, "explain": "CaO + 2HCl → CaCl₂ + H₂O (зөвхөн давс ба ус, хий гарахгүй)."}, {"slot": 19, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Fe₂O₃ + HCl → FeCl₃ + H₂O тэгшитгэлийг тэнцүүлэхэд бүх коэффициентийн нийлбэр хэд болох вэ?", "opts": ["14", "12 (1 + 6 + 2 + 3)", "7", "9", "10"], "ans": 1, "explain": "Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O; 1+6+2+3 = 12."}, {"slot": 19, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Al + H₂SO₄(шинг) → Al₂(SO₄)₃ + H₂↑ тэгшитгэлийг тэнцүүлсний дараа устөрөгчийн өмнөх коэффициент хэд вэ?", "opts": ["4", "6", "2", "3 (2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑)", "1"], "ans": 3, "explain": "2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑."}, {"slot": 19, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "P₂O₅ + NaOH → Na₃PO₄ + H₂O тэгшитгэлийн бүх коэффициентийн нийлбэрийг олно уу.", "opts": ["9", "8", "10", "14", "12 (1 + 6 + 2 + 3)"], "ans": 4, "explain": "P₂O₅ + 6NaOH → 2Na₃PO₄ + 3H₂O; 1+6+2+3 = 12."}, {"slot": 19, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O тэгшитгэлийн усны (H₂O) өмнөх коэффициент хэд вэ?", "opts": ["1", "3", "2", "6 (3Ca(OH)₂ + 2H₃PO₄ → Ca₃(PO₄)₂ + 6H₂O)", "4"], "ans": 3, "explain": "3Ca(OH)₂ + 2H₃PO₄ → Ca₃(PO₄)₂ + 6H₂O."}, {"slot": 19, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Fe(OH)₃ + H₂SO₄ → Fe₂(SO₄)₃ + H₂O тэгшитгэлийн бүх коэффициентийн нийлбэр хэд вэ?", "opts": ["10", "14", "12 (2 + 3 + 1 + 6)", "8", "11"], "ans": 2, "explain": "2Fe(OH)₃ + 3H₂SO₄ → Fe₂(SO₄)₃ + 6H₂O; 2+3+1+6 = 12."}, {"slot": 19, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Al₂O₃ + H₂SO₄ → Al₂(SO₄)₃ + H₂O тэгшитгэлийг тэнцүүлэхэд H₂SO₄-ийн өмнө ямар коэффициент тавих вэ?", "opts": ["3", "6", "2", "1", "4"], "ans": 0, "explain": "Al₂O₃ + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂O."}, {"slot": 19, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Cu(NO₃)₂ → CuO + NO₂↑ + O₂↑ задралын урвалыг тэнцүүлэхэд бүх коэффициентийн нийлбэр хэд вэ?", "opts": ["7", "11", "8", "6", "9 (2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂)"], "ans": 4, "explain": "2 + 2 + 4 + 1 = 9."}, {"slot": 19, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "Al + NaOH + H₂O → Na[Al(OH)₄] + H₂↑ урвалыг тэнцүүлэхэд H₂-ийн өмнөх коэффициент хэд вэ?", "opts": ["1", "2", "3 (2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂)", "4", "6"], "ans": 2, "explain": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑."}, {"slot": 19, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "FeCl₃ + NaOH → Fe(OH)₃↓ + NaCl тэгшитгэлийн бүх коэффициентийн нийлбэр хэд вэ?", "opts": ["6", "8 (1 + 3 + 1 + 3)", "10", "5", "7"], "ans": 1, "explain": "FeCl₃ + 3NaOH → Fe(OH)₃ + 3NaCl; 1+3+1+3 = 8."}, {"slot": 19, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "8.1.3 (ГТ II)", "q": "K₂Cr₂O₇ + HCl → KCl + CrCl₃ + Cl₂↑ + H₂O урвалыг тэнцүүлсний дараа HCl-ийн өмнөх коэффициент хэд вэ?", "opts": ["14", "8", "6", "10", "12"], "ans": 0, "explain": "K₂Cr₂O₇ + 14HCl → 2KCl + 2CrCl₃ + 3Cl₂ + 7H₂O."}, {"slot": 20, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "5.6 г кальцийн оксидыг (CaO, M=56) илүүдэл давсны хүчилд бүрэн уусгахад хэдэн моль CaCl₂ үүсэх вэ?", "opts": ["0.2 моль", "0.05 моль", "1.0 моль", "0.5 моль", "0.1 моль"], "ans": 4, "explain": "n(CaO) = 5.6/56 = 0.1 моль; CaO + 2HCl → CaCl₂ + H₂O тул 0.1 моль."}, {"slot": 20, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "20 г NaOH (M=40)-ийг бүрэн саармагжуулахад хэдэн моль H₂SO₄ шаардлагатай вэ?", "opts": ["1.00 моль", "0.25 моль", "0.10 моль", "0.50 моль", "0.40 моль"], "ans": 1, "explain": "n(NaOH) = 20/40 = 0.5 моль; 2NaOH + H₂SO₄ → тул n(H₂SO₄) = 0.25 моль."}, {"slot": 20, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "10 г CaCO₃ (M=100)-ыг илүүдэл HCl-д хийхэд хэвийн нөхцөлд (22.4 л/моль) хэдэн литр CO₂ ялгарах вэ?", "opts": ["22.4 л", "4.48 л", "2.24 л", "11.2 л", "1.12 л"], "ans": 2, "explain": "n(CaCO₃) = 0.1 моль → n(CO₂) = 0.1 моль → V = 2.24 л."}, {"slot": 20, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "6.5 г цайрыг (Zn, M=65) илүүдэл HCl-тэй урвалд оруулахад х.н-д хэдэн литр H₂ ялгарах вэ?", "opts": ["1.12 л", "0.224 л", "4.48 л", "2.24 л", "22.4 л"], "ans": 3, "explain": "n(Zn) = 0.1 моль → 1:1 тул V(H₂) = 2.24 л."}, {"slot": 20, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "16 г CuSO₄ (M=160) агуулсан уусмалд илүүдэл NaOH хийхэд хэдэн грамм Cu(OH)₂ (M=98) тунадас буух вэ?", "opts": ["9.8 г", "16.0 г", "12.0 г", "19.6 г", "4.9 г"], "ans": 0, "explain": "n(CuSO₄) = 0.1 моль → n(Cu(OH)₂) = 0.1 моль → 9.8 г."}, {"slot": 20, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "0.2 моль Fe₂O₃ (M=160)-ийг HCl-д бүрэн уусгахад хэдэн моль HCl зарцуулагдах вэ?", "opts": ["1.2 моль", "2.4 моль", "0.2 моль", "0.6 моль", "0.4 моль"], "ans": 0, "explain": "Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O; 0.2 × 6 = 1.2 моль."}, {"slot": 20, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "5.4 г хөнгөн цагааныг (Al, M=27) илүүдэл NaOH уусмалд уусгахад х.н-д хэдэн литр H₂ ялгарах вэ?", "opts": ["13.44 л", "4.48 л", "3.36 л", "2.24 л", "6.72 л"], "ans": 4, "explain": "n(Al) = 0.2 моль; 2Al → 3H₂ тул n(H₂) = 0.3 моль → 6.72 л."}, {"slot": 20, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "0.1 моль P₂O₅-ийг усанд бүрэн уусгахад хэдэн моль H₃PO₄ үүсэх вэ?", "opts": ["0.3 моль", "0.1 моль", "0.2 моль", "0.4 моль", "0.5 моль"], "ans": 2, "explain": "P₂O₅ + 3H₂O → 2H₃PO₄ тул 2 × 0.1 = 0.2 моль."}, {"slot": 20, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "23.3 г BaSO₄ (M=233) тунадас гарган авахад доод тал нь хэдэн моль BaCl₂ шаардлагатай вэ?", "opts": ["0.5 моль", "0.1 моль", "0.05 моль", "0.2 моль", "1.0 моль"], "ans": 1, "explain": "n(BaSO₄) = 23.3/233 = 0.1 моль → BaCl₂ = 0.1 моль."}, {"slot": 20, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.1 (ГТ III)", "q": "8 г NaOH ба 14.7 г H₂SO₄ (M=98) хоёрыг холиход уусмалын орчин ямар болох вэ?", "opts": ["Саармаг", "Шүлтлэг", "Тодорхойгүй", "Хүчиллэг (n(NaOH)=0.2, n(H₂SO₄)=0.15; 0.15 моль хүчилд 0.3 моль шүлт хэрэгтэй)", "Хий гарна"], "ans": 3, "explain": "NaOH дутагдаж H₂SO₄ илүү үлдэнэ (NaHSO₄ + илүүдэл хүчил)."}, {"slot": 21, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Зэс ба цайрын 10 г холимгийг илүүдэл HCl-д хийхэд х.н-д 2.24 л H₂ ялгарчээ. Холимог дахь зэсийн (Cu) массыг ол (Zn=65).", "opts": ["3.5 г", "2.5 г", "8.0 г", "5.0 г", "6.5 г"], "ans": 0, "explain": "Зөвхөн Zn урвалд орно: n(H₂) = 0.1 моль → m(Zn) = 6.5 г → m(Cu) = 10 - 6.5 = 3.5 г."}, {"slot": 21, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Fe ба Al-ийн нунтгийг ялгахын тулд 10 г холимгийг илүүдэл NaOH уусмалд хийхэд х.н-д 3.36 л H₂ ялгарчээ. Хөнгөн цагааны эзлэх хувийг ол (Al=27).", "opts": ["73%", "40%", "15%", "54%", "27% (n(H₂)=0.15 → n(Al)=0.10 моль → 2.7 г)"], "ans": 4, "explain": "Зөвхөн Al шүлтэд уусна: 2Al → 3H₂ → 0.1 моль Al = 2.7 г = 27%."}, {"slot": 21, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "CaO ба CaCO₃-ын 15.6 г холимгийг илүүдэл HCl-д уусгахад х.н-д 2.24 л CO₂ ялгарчээ. Холимог дахь CaO-ийн массыг ол (CaCO₃=100).", "opts": ["4.4 г", "5.6 г", "10.0 г", "8.0 г", "11.2 г"], "ans": 1, "explain": "Зөвхөн CaCO₃ CO₂ гаргана: 0.1 моль = 10.0 г → CaO = 15.6 - 10.0 = 5.6 г."}, {"slot": 21, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Ag ба Mg-ийн 8 г холимгийг шингэрүүлсэн H₂SO₄-т уусгахад 2.24 л (х.н) хий ялгарсан бол Ag-ийн масс хэд вэ (Mg=24)?", "opts": ["6.0 г", "3.2 г", "5.6 г", "2.4 г", "4.0 г"], "ans": 2, "explain": "n(Mg) = 0.1 моль = 2.4 г → m(Ag) = 8 - 2.4 = 5.6 г."}, {"slot": 21, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "CuO ба Fe₂O₃-ийн холимог дээр ямар урвалж нэмбэл тэдгээрийг ялгахГҮЙ, хоёулаа уусаж давс болох вэ?", "opts": ["NaOH", "HCl (эсвэл H₂SO₄)", "NH₃", "NaCl", "H₂O"], "ans": 1, "explain": "Хоёулаа суурийн оксид тул хүчилд уусна."}, {"slot": 21, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Al₂O₃ ба Fe₂O₃-ийн 26.2 г холимгийг илүүдэл NaOH уусмалаар үйлчлэхэд 16.0 г уусаагүй тунадас үлдэв. Al₂O₃-ийн масс хэд вэ?", "opts": ["13.1 г", "5.1 г", "16.0 г", "10.2 г (0.1 моль)", "20.4 г"], "ans": 3, "explain": "Fe₂O₃ NaOH уусмалд уусахгүй тул 16.0 г нь Fe₂O₃; үлдсэн 10.2 г нь Al₂O₃."}, {"slot": 21, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "CaCO₃ ба Na₂CO₃-ын холимогт ус нэмж шүүхэд шүүлтүүрийн цаасан дээр үлдэх бодисыг нэрлэ.", "opts": ["Na₂CO₃", "CaO", "Хоёулаа шүүгдэнэ", "CaCO₃", "Хоёулаа үлдэнэ"], "ans": 3, "explain": "CaCO₃ усанд уусдаггүй."}, {"slot": 21, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "NaOH ба KOH-ийн нийлбэр 0.3 моль холимог уусмалыг бүрэн саармагжуулахад 0.5 М концентрацтай H₂SO₄ уусмалаас хэдэн мл шаардлагатай вэ?", "opts": ["300 мл (n(H₂SO₄) = 0.15 моль → V = 0.3 л)", "500 мл", "600 мл", "150 мл", "200 мл"], "ans": 0, "explain": "2MOH + H₂SO₄ → тул n(H₂SO₄) = 0.3/2 = 0.15 моль → 0.15/0.5 = 0.3 л = 300 мл."}, {"slot": 21, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "100 г 10%-ийн CuSO₄ уусмалд илүүдэл төмөр үртэс хийхэд хэдэн грамм цэвэр зэс (Cu=64, CuSO₄=160) ялгарах вэ?", "opts": ["8.0 г", "6.4 г", "4.0 г (n(CuSO₄)=10/160=0.0625 → m(Cu)=4.0 г)", "10.0 г", "3.2 г"], "ans": 2, "explain": "m(CuSO₄) = 10 г → n = 0.0625 моль → m(Cu) = 0.0625 × 64 = 4.0 г."}, {"slot": 21, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Шохойн чулууны 250 г дээжийг бүрэн шатаахад 44.8 л (х.н) CO₂ ялгарсан бол дээж дэх цэвэр CaCO₃-ын эзлэх хувь хэд вэ?", "opts": ["90%", "50%", "100%", "40%", "80%"], "ans": 4, "explain": "n(CO₂) = 44.8/22.4 = 2 моль → m(CaCO₃) = 200 г → 200/250 = 80%."}, {"slot": 22, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Агаар дахь CO₂-ийг барихын тулд 11.2 л (х.н) CO₂-ийг 1 моль NaOH агуулсан уусмалаар үлээлгэв. Ямар давс ба хэдэн моль үүсэх вэ?", "opts": ["0.5 моль NaHCO₃", "Урвал болохгүй", "0.25 моль Na₂CO₃ ба 0.5 моль NaHCO₃", "0.5 моль Na₂CO₃", "1.0 моль Na₂CO₃"], "ans": 3, "explain": "n(CO₂) = 0.5 моль, n(NaOH) = 1.0 моль буюу яг 1:2 харьцаа тул 0.5 моль дунд давс Na₂CO₃ үүснэ!"}, {"slot": 22, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Хэрэв 0.4 моль CO₂-ийг 0.4 моль NaOH уусмалаар үлээлгэвэл ямар давс үүсэх вэ?", "opts": ["0.4 моль Na₂CO₃", "0.2 моль Na₂CO₃", "Хий уусахгүй", "0.2 моль NaHCO₃", "0.4 моль NaHCO₃"], "ans": 4, "explain": "CO₂ + NaOH → NaHCO₃ (1:1 харьцаа)."}, {"slot": 22, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "0.3 моль H₃PO₄ дээр 0.6 моль KOH нэмэхэд ямар давс давамгайлан үүсэх вэ?", "opts": ["KH₂PO₄", "Шүлт үлдэнэ", "K₂HPO₄ (1:2 харьцаа)", "K₃PO₄", "Хүчил үлдэнэ"], "ans": 2, "explain": "H₃PO₄ + 2KOH → K₂HPO₄ + 2H₂O."}, {"slot": 22, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Масс 14 г болох CaO ба MgO-ийн холимгийг 0.6 моль HCl уусмалд яг бүрэн уусгав. Холимог дахь CaO-ийн моль хэд вэ (CaO=56, MgO=40)?", "opts": ["0.175 моль", "0.125 моль (56x + 40(0.3-x) = 14 → 16x = 2 → x = 0.125)", "0.20 моль", "0.25 моль", "0.10 моль"], "ans": 1, "explain": "Нийт оксид = 0.6/2 = 0.3 моль. 56x + 40(0.3-x) = 14 → 16x = 2 → x = 0.125 моль."}, {"slot": 22, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "0.1 моль AlCl₃ уусмалд 0.35 моль NaOH нэмэхэд хэдэн моль Al(OH)₃ тунадас эцэстээ үлдэх вэ?", "opts": ["0.15 моль", "0.35 моль", "0.00 моль", "0.10 моль", "0.05 моль (0.3 моль нь 0.1 моль Al(OH)₃ үүсгээд, үлдсэн 0.05 моль NaOH нь 0.05 моль тунадасыг уусгана)"], "ans": 4, "explain": "Al(OH)₃ + NaOH → Na[Al(OH)₄] тул 0.10 - 0.05 = 0.05 моль үлдэнэ!"}, {"slot": 22, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "100 г 19.6%-ийн H₂SO₄ уусмалыг бүрэн саармагжуулахад 20%-ийн NaOH уусмалаас хэдэн грамм хэрэгтэй вэ (H₂SO₄=98, NaOH=40)?", "opts": ["80 г (n(H₂SO₄)=0.2 → n(NaOH)=0.4 → m=16 г → m_уус=80 г)", "20 г", "40 г", "160 г", "100 г"], "ans": 0, "explain": "m(H₂SO₄)=19.6 г = 0.2 моль → m(NaOH)=0.4×40=16 г → 16/0.2 = 80 г."}, {"slot": 22, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "CuO ба Cu-ийн 14.4 г холимгийг илүүдэл HCl-д уусгахад 6.4 г үлдэгдэл үлдэв. Анхны холимог дахь CuO-ийн молийг ол (CuO=80).", "opts": ["0.1 моль", "0.15 моль", "0.05 моль", "0.8 моль", "0.2 моль"], "ans": 0, "explain": "Зэс HCl-д уусахгүй тул 6.4 г нь Cu; 8.0 г нь CuO = 0.1 моль."}, {"slot": 22, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Fe + CuSO₄ урвалын дараа 11.2 г төмөр хадаасыг гарган хатааж жинлэхэд 12.0 г болсон бол хэдэн моль зэс хадаас дээр суусан бэ (Fe=56, Cu=64)?", "opts": ["0.5 моль", "0.05 моль", "0.15 моль", "0.1 моль", "0.2 моль"], "ans": 3, "explain": "1 моль Fe (56 г) уусаж 1 моль Cu (64 г) суухад масс +8 г нэмэгдэнэ. Δm = 0.8 г → n = 0.1 моль."}, {"slot": 22, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "Амфотер Zn(OH)₂ тунадас (0.2 моль)-ийг бүрэн уусгахын тулд доод тал нь хэдэн моль KOH шаардлагатай вэ?", "opts": ["0.2 моль", "0.1 моль", "0.4 моль (Zn(OH)₂ + 2KOH → K₂[Zn(OH)₄])", "0.6 моль", "0.8 моль"], "ans": 2, "explain": "1:2 молийн харьцаа тул 0.4 моль KOH."}, {"slot": 22, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "10.1.3 (ГТ IV)", "q": "0.2 моль Na₂O-ийг 100 г усанд уусгахад үүсэх NaOH уусмалын концентрац (w%) ойролцоогоор хэд вэ (Na₂O=62, NaOH=40)?", "opts": ["10.0%", "14.2% (m(NaOH)=0.4×40=16 г; m_уус=100+12.4=112.4 г; 16/112.4=14.2%)", "8.0%", "16.0%", "20.0%"], "ans": 1, "explain": "m(Na₂O)=12.4 г, m(NaOH)=16 г → 16/112.4 ≈ 14.2%."}];
+    const OPEN_BANK = {"A": [{"variant": 1, "sub": "0", "sudsh": "8.2.1 (ГТ II)", "title": "Нэгдлийн ангилал ба Валент", "body": "Дараах нэгдлүүдийн ангилал болон төвийн элементийн исэлдэхүйн хэмийг (тоо) тодорхойлно уу: <b>Fe₂O₃</b> ба <b>H₂SO₄</b>.", "inputs": [{"id": "a", "label": "1) Fe₂O₃ ямар анги (Оксид/Суурь/Хүчил/Давс)?", "ans": "Оксид", "tol": 0}, {"id": "b", "label": "2) Fe₂O₃ дахь Fe-ийн исэлдэхүйн хэм (+ тоо)", "ans": "3", "tol": 0}, {"id": "c", "label": "3) H₂SO₄ дахь S-ийн исэлдэхүйн хэм (+ тоо)", "ans": "6", "tol": 0}, {"id": "d", "label": "4) H₂SO₄ хэдэн суурьт хүчил вэ (тоо)?", "ans": "2", "tol": 0}], "explain": "Fe₂O₃ бол суурийн оксид (Fe=+3); H₂SO₄ бол 2 суурьт хүчил (S=+6)."}, {"variant": 2, "sub": "0", "sudsh": "8.2.1 (ГТ II)", "title": "Оксидын ангилал ба Валент", "body": "Өгөгдсөн оксидууд: <b>SO₃</b> ба <b>Al₂O₃</b>.", "inputs": [{"id": "a", "label": "1) SO₃-д S-ийн исэлдэхүйн хэм (тоо)", "ans": "6", "tol": 0}, {"id": "b", "label": "2) Al₂O₃ ямар төрлийн оксид вэ (Суурийн/Хүчлийн/Амфотер)?", "ans": "Амфотер", "tol": 0}, {"id": "c", "label": "3) SO₃ устай урвалд орж ямар хүчил үүсгэх вэ (томьёо)?", "ans": "H2SO4", "tol": 0}, {"id": "d", "label": "4) CO нь давс үүсгэдэг үү (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "SO₃ (S=+6) → H₂SO₄; Al₂O₃ нь амфотер оксид; CO давс үүсгэдэггүй."}, {"variant": 3, "sub": "0", "sudsh": "8.2.1 (ГТ II)", "title": "Давсны төрөл ба Нэршил", "body": "<b>NaHCO₃</b> ба <b>Cu(OH)Cl</b> давсуудыг шинжилнэ үү.", "inputs": [{"id": "a", "label": "1) NaHCO₃ ямар давс вэ (Дунд/Хүчиллэг/Суурилаг)?", "ans": "Хүчиллэг", "tol": 0}, {"id": "b", "label": "2) Cu(OH)Cl ямар давс вэ (Дунд/Хүчиллэг/Суурилаг)?", "ans": "Суурилаг", "tol": 0}, {"id": "c", "label": "3) NaHCO₃ дахь C-ийн исэлдэхүйн хэм (тоо)", "ans": "4", "tol": 0}, {"id": "d", "label": "4) Дунд давсны жишээ: K₂SO₄-т хэдэн катион (K⁺) байна?", "ans": "2", "tol": 0}], "explain": "H⁺ үлдсэн бол хүчиллэг, OH⁻ үлдсэн бол суурилаг давс."}, {"variant": 4, "sub": "0", "sudsh": "8.2.2 (ГТ II)", "title": "Индикаторын өнгө ба Орчин", "body": "3 хуруу шилэнд HCl, H₂O, KOH байна.", "inputs": [{"id": "a", "label": "1) Лакмус HCl-д ямар өнгө өгөх вэ?", "ans": "Улаан", "tol": 0}, {"id": "b", "label": "2) Лакмус KOH-д ямар өнгө өгөх вэ?", "ans": "Хөх", "tol": 0}, {"id": "c", "label": "3) Фенолфталеин KOH-д ямар өнгө өгөх вэ?", "ans": "Ягаан", "tol": 0}, {"id": "d", "label": "4) Саармаг H₂O-ийн pH утга (тоо)", "ans": "7", "tol": 0}], "explain": "Лакмус хүчилд улаан, шүлтэд хөх; фенолфталеин шүлтэд ягаан."}, {"variant": 5, "sub": "0", "sudsh": "9.1.1 (ГТ I)", "title": "Хүчлийн суурьшил ба Суурийн ангилал", "body": "<b>H₃PO₄</b>, <b>HNO₃</b>, <b>Ba(OH)₂</b>, <b>Cu(OH)₂</b> бодисуудыг ангилна уу.", "inputs": [{"id": "a", "label": "1) H₃PO₄ хэдэн суурьт хүчил вэ (тоо)?", "ans": "3", "tol": 0}, {"id": "b", "label": "2) HNO₃ хэдэн суурьт хүчил вэ (тоо)?", "ans": "1", "tol": 0}, {"id": "c", "label": "3) Ba(OH)₂ усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "d", "label": "4) Cu(OH)₂ усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "H₃PO₄ 3 суурьт, HNO₃ 1 суурьт; Ba(OH)₂ шүлт, Cu(OH)₂ уусдаггүй суурь."}, {"variant": 6, "sub": "0", "sudsh": "8.2.1 (ГТ II)", "title": "Оксидын томьёо ба Валент", "body": "Фосфорын (V) оксид ба Төмрийн (II) гидроксид.", "inputs": [{"id": "a", "label": "1) P₂O₅-т P-ийн исэлдэхүйн хэм (тоо)", "ans": "5", "tol": 0}, {"id": "b", "label": "2) P₂O₅ молекулд нийт хэдэн атом байна (тоо)?", "ans": "7", "tol": 0}, {"id": "c", "label": "3) Төмрийн (II) гидроксид дахь OH бүлгийн тоо", "ans": "2", "tol": 0}, {"id": "d", "label": "4) N₂O₅-д N-ийн исэлдэхүйн хэм (тоо)", "ans": "5", "tol": 0}], "explain": "P₂O₅ (2+5=7 атом, P=+5), Fe(OH)₂ (2 ширхэг OH), N₂O₅ (N=+5)."}, {"variant": 7, "sub": "0", "sudsh": "8.2.1 (ГТ II)", "title": "Хүчлийн үлдэгдэл ба Давс", "body": "H₂SO₃, H₂S, HNO₂ хүчлүүдийн үлдэгдлийн цэнэгийг тодорхойлно уу.", "inputs": [{"id": "a", "label": "1) Сульфит (SO₃) ионы цэнэгийн хэмжээ (тоо)", "ans": "2", "tol": 0}, {"id": "b", "label": "2) Сульфид (S) ионы цэнэгийн хэмжээ (тоо)", "ans": "2", "tol": 0}, {"id": "c", "label": "3) Нитрит (NO₂) ионы цэнэгийн хэмжээ (тоо)", "ans": "1", "tol": 0}, {"id": "d", "label": "4) Al³⁺ ба SO₄²⁻-аас үүсэх Al₂(SO₄)₃ давсны нийт атомын тоо", "ans": "17", "tol": 0}], "explain": "2 Al + 3 S + 12 O = 17 атом."}, {"variant": 8, "sub": "0", "sudsh": "8.2.3 (ГТ I)", "title": "Хүчлийн оксид ба Харгалзах хүчил", "body": "<b>CO₂, P₂O₅, N₂O₅, SO₂</b> оксидуудад харгалзах хүчлийг бичнэ үү (жишээ нь H2CO3).", "inputs": [{"id": "a", "label": "1) CO₂-т харгалзах хүчил (томьёо)", "ans": "H2CO3", "tol": 0}, {"id": "b", "label": "2) P₂O₅-т харгалзах хүчил (томьёо)", "ans": "H3PO4", "tol": 0}, {"id": "c", "label": "3) N₂O₅-т харгалзах хүчил (томьёо)", "ans": "HNO3", "tol": 0}, {"id": "d", "label": "4) SO₂-т харгалзах хүчил (томьёо)", "ans": "H2SO3", "tol": 0}], "explain": "Төвийн атомын исэлдэхүйн хэм хэвээр хадгалагдана."}, {"variant": 9, "sub": "0", "sudsh": "8.2.2 (ГТ II)", "title": "Метилоранж ба pH", "body": "Хүчиллэг (pH=2) ба шүлтлэг (pH=12) уусмалууд өгөгдөв.", "inputs": [{"id": "a", "label": "1) Метилоранж хүчилд ямар өнгө өгөх вэ?", "ans": "Улаан", "tol": 0}, {"id": "b", "label": "2) Метилоранж шүлтэд ямар өнгө өгөх вэ?", "ans": "Шар", "tol": 0}, {"id": "c", "label": "3) Фенолфталеин pH=2 орчинд ямар өнгөтэй вэ?", "ans": "Өнгөгүй", "tol": 0}, {"id": "d", "label": "4) Саармагжих урвалаар үүсэх усны pH хэд вэ?", "ans": "7", "tol": 0}], "explain": "Метилоранж: хүчилд улаан, шүлтэд шар."}, {"variant": 10, "sub": "0", "sudsh": "9.1.1 (ГТ I)", "title": "Олон суурьт хүчил", "body": "Фосфорын хүчил H₃PO₄-ийг NaOH-аар шат дараалан саармагжуулав.", "inputs": [{"id": "a", "label": "1) H₃PO₄ нийт хэдэн төрлийн давс үүсгэж чадах вэ?", "ans": "3", "tol": 0}, {"id": "b", "label": "2) 1:1 харьцаатай урвалаар үүсэх давсны томьёо", "ans": "NaH2PO4", "tol": 0}, {"id": "c", "label": "3) 1:3 харьцаатай урвалаар үүсэх дунд давсны томьёо", "ans": "Na3PO4", "tol": 0}, {"id": "d", "label": "4) Na₃PO₄ дахь P-ийн исэлдэхүйн хэм", "ans": "5", "tol": 0}], "explain": "NaH₂PO₄, Na₂HPO₄, Na₃PO₄ гэсэн 3 давс үүснэ."}], "B": [{"variant": 1, "sub": "A", "sudsh": "8.2.3 (ГТ II)", "title": "Оксид ба Суурийн урвал", "body": "Дараах хосууд урвалд орох эсэх ба үүсэх бүтээгдэхүүнийг тодорхойл: <b>CaO + H₂O</b>, <b>CuO + H₂O</b>, <b>CaO + CO₂</b>, <b>Cu(OH)₂ (t°)</b>.", "inputs": [{"id": "a", "label": "1) CaO + H₂O урвалд орох уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "b", "label": "2) CuO + H₂O урвалд орох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "c", "label": "3) CaO + CO₂ урвалаар үүсэх давс (томьёо)", "ans": "CaCO3", "tol": 0}, {"id": "d", "label": "4) Cu(OH)₂ халаахад үүсэх хар оксид (томьёо)", "ans": "CuO", "tol": 0}], "explain": "Шүлтийн ба газрын шүлтийн оксид устай урвалд орно; CuO орохгүй."}, {"variant": 2, "sub": "A", "sudsh": "9.1.2 (ГТ II)", "title": "Амфотер ба Дулааны задрал", "body": "<b>Al₂O₃, Zn(OH)₂, NaOH, Fe(OH)₃</b> бодисууд өгөгдөв.", "inputs": [{"id": "a", "label": "1) NaOH дулаанд задардаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "b", "label": "2) Fe(OH)₃ халаахад үүсэх оксид (томьёо)", "ans": "Fe2O3", "tol": 0}, {"id": "c", "label": "3) Al₂O₃ + 6HCl → ?AlCl₃ + 3H₂O (AlCl₃-ийн коэффициент)", "ans": "2", "tol": 0}, {"id": "d", "label": "4) Zn(OH)₂ илүүдэл NaOH-д уусах уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "NaOH задрахгүй; Fe(OH)₃ → Fe₂O₃; Zn(OH)₂ амфотер тул NaOH-д уусна."}, {"variant": 3, "sub": "A", "sudsh": "8.2.3 (ГТ II)", "title": "Урвалын Гэрлэн Дохио", "body": "Аль хосууд урвалд орохыг (Тийм/Үгүй) бичнэ үү.", "inputs": [{"id": "a", "label": "1) Na₂O + NaOH", "ans": "Үгүй", "tol": 0}, {"id": "b", "label": "2) SO₃ + KOH", "ans": "Тийм", "tol": 0}, {"id": "c", "label": "3) SiO₂ + H₂O", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) Al₂O₃ + NaOH", "ans": "Тийм", "tol": 0}], "explain": "Ижил шинжтэй ба SiO₂+ус урвалд орохгүй; амфотер хоёулантай нь орно."}, {"variant": 4, "sub": "A", "sudsh": "10.1.3 (ГТ II)", "title": "Амфотер AlCl₃ + NaOH", "body": "AlCl₃ уусмал дээр NaOH-ийг бага багаар илүүдэл болтол нэмэв.", "inputs": [{"id": "a", "label": "1) Эхний шатанд үүсэх цагаан тунадас (томьёо)", "ans": "Al(OH)3", "tol": 0}, {"id": "b", "label": "2) 1 моль AlCl₃-аас 1 моль Al(OH)₃ буулгахад хэдэн моль NaOH хэрэгтэй?", "ans": "3", "tol": 0}, {"id": "c", "label": "3) Илүүдэл NaOH нэмэхэд тунадас уусах уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "d", "label": "4) Mg(OH)₂ илүүдэл NaOH-д уусах уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Al(OH)₃ амфотер тул уусна, Mg(OH)₂ уусахгүй."}, {"variant": 5, "sub": "A", "sudsh": "8.2.3 (ГТ II)", "title": "Хүчлийн ба Амфотер Оксид", "body": "<b>P₂O₅ + 6NaOH → 2Na₃PO₄ + 3H₂O</b> ба <b>ZnO + 2HCl → ZnCl₂ + H₂O</b>.", "inputs": [{"id": "a", "label": "1) P₂O₅ + 6NaOH урвалын нийт коэффициентийн нийлбэр", "ans": "12", "tol": 0}, {"id": "b", "label": "2) ZnO нь хүчилтэй урвалд орохдоо ямар үүрэгтэй вэ (Суурийн/Хүчлийн)?", "ans": "Суурийн", "tol": 0}, {"id": "c", "label": "3) CO₂ + HCl урвалд орох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) 0.5 моль CaO устай бүрэн урвалд ороход хэдэн моль Ca(OH)₂ үүсэх вэ?", "ans": "0.5", "tol": 0.02}], "explain": "1+6+2+3=12; CaO:Ca(OH)₂ = 1:1."}, {"variant": 6, "sub": "A", "sudsh": "9.1.2 (ГТ II)", "title": "Суурийн задрал ба Үл уусах тунадас", "body": "CuSO₄ уусмалд NaOH хийгээд, үүссэн тунадасыг шүүж халаав.", "inputs": [{"id": "a", "label": "1) Үүссэн хөх тунадасны томьёо", "ans": "Cu(OH)2", "tol": 0}, {"id": "b", "label": "2) Халаахад үүссэн хар бодисын томьёо", "ans": "CuO", "tol": 0}, {"id": "c", "label": "3) CuO + H₂SO₄ урвалаар үүсэх уусмалын өнгө (Цэнхэр/Улаан)", "ans": "Цэнхэр", "tol": 0}, {"id": "d", "label": "4) 2 моль Fe(OH)₃ задрахад хэдэн моль H₂O үүсэх вэ?", "ans": "3", "tol": 0}], "explain": "2Fe(OH)₃ → Fe₂O₃ + 3H₂O."}, {"variant": 7, "sub": "A", "sudsh": "8.2.3 (ГТ I)", "title": "Шилжилтийн металлын оксид", "body": "Манганийн оксидууд: MnO (+2), MnO₂ (+4), Mn₂O₇ (+7).", "inputs": [{"id": "a", "label": "1) MnO ямар шинжтэй оксид вэ (Суурийн/Хүчлийн)?", "ans": "Суурийн", "tol": 0}, {"id": "b", "label": "2) Mn₂O₇ ямар шинжтэй оксид вэ (Суурийн/Хүчлийн)?", "ans": "Хүчлийн", "tol": 0}, {"id": "c", "label": "3) Mn₂O₇ устай урвалд ороход үүсэх хүчил (HMnO4)", "ans": "HMnO4", "tol": 0}, {"id": "d", "label": "4) Амфотер оксидын жишээ BeO-ийн Be-ийн валент (тоо)", "ans": "2", "tol": 0}], "explain": "Исэлдэхүйн хэм өсөхөд суурилагаас хүчиллэг рүү шилжинэ."}, {"variant": 8, "sub": "A", "sudsh": "8.2.3 (ГТ II)", "title": "Шохой унтраах ба Карбонатжих", "body": "CaO + H₂O → Ca(OH)₂ → CaCO₃.", "inputs": [{"id": "a", "label": "1) CaO-ийн молийн масс (г/моль, Ca=40, O=16)", "ans": "56", "tol": 0}, {"id": "b", "label": "2) 11.2 г CaO-оос хэдэн моль Ca(OH)₂ үүсэх вэ?", "ans": "0.2", "tol": 0.01}, {"id": "c", "label": "3) Ca(OH)₂-ийг CaCO₃ болгоход ямар хий хэрэгтэй (томьёо)?", "ans": "CO2", "tol": 0}, {"id": "d", "label": "4) Илүүдэл CO₂ хийвэл уусмал тунгалагжих уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "n(CaO) = 11.2/56 = 0.2 моль → Ca(HCO₃)₂ уусаж тунгалагжина."}, {"variant": 9, "sub": "A", "sudsh": "10.1.3 (ГТ II)", "title": "Металлын амфотер шинж", "body": "2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑.", "inputs": [{"id": "a", "label": "1) Тэгшитгэлд 2 моль Al-аас хэдэн моль H₂ үүсэх вэ?", "ans": "3", "tol": 0}, {"id": "b", "label": "2) 0.2 моль Al бүрэн урвалд ороход х.н-д хэдэн литр H₂ гарах вэ?", "ans": "6.72", "tol": 0.1}, {"id": "c", "label": "3) Zn шүлтийн уусмалд уусах уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "d", "label": "4) Cu шүлтийн уусмалд уусах уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "0.3 моль H₂ × 22.4 = 6.72 л."}, {"variant": 10, "sub": "A", "sudsh": "9.1.2 (ГТ II)", "title": "Fe(OH)₂ исэлдэх ба NaOH хадгалалт", "body": "4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃.", "inputs": [{"id": "a", "label": "1) Fe(OH)₂-ийн анхны өнгө (Ногоон/Бор)", "ans": "Ногоон", "tol": 0}, {"id": "b", "label": "2) Fe(OH)₃-ийн өнгө (Ногоон/Бор)", "ans": "Бор", "tol": 0}, {"id": "c", "label": "3) Хатуу NaOH агаараас ямар хий шингээж сод болдог вэ (томьёо)?", "ans": "CO2", "tol": 0}, {"id": "d", "label": "4) Тэгшитгэлийн нийт коэффициентийн нийлбэр (4+1+2+4)", "ans": "11", "tol": 0}], "explain": "Fe(OH)₂ цайвар ногоон, агаарт бор Fe(OH)₃ болно."}], "C": [{"variant": 1, "sub": "B", "sudsh": "10.1.3 (ГТ II)", "title": "Ионы солилцооны 3 нөхцөл", "body": "Дараах хосууд урвалд орох эсэх (Тийм/Үгүй) болон шалтгааныг шинжилнэ үү.", "inputs": [{"id": "a", "label": "1) BaCl₂ + Na₂SO₄ урвалд орох уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "b", "label": "2) KCl + NaNO₃ урвалд орох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "c", "label": "3) CaCO₃ + 2HCl урвалаар ялгарах хий (томьёо)", "ans": "CO2", "tol": 0}, {"id": "d", "label": "4) BaSO₄ тунадасны өнгө (Цагаан/Хөх)", "ans": "Цагаан", "tol": 0}], "explain": "Тунадас, хий эсвэл ус үүсэхгүй бол солилцоо явагдахгүй."}, {"variant": 2, "sub": "B", "sudsh": "8.2.4 (ГТ I)", "title": "Металл ба Хүчил", "body": "<b>Zn, Fe, Cu, Ag</b> металлуудыг шингэрүүлсэн HCl-д хийв.", "inputs": [{"id": "a", "label": "1) Cu нь шингэрүүлсэн HCl-тай урвалд орох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "b", "label": "2) Fe + 2HCl урвалаар үүсэх давс (FeCl2/FeCl3)", "ans": "FeCl2", "tol": 0}, {"id": "c", "label": "3) Zn + 2HCl урвалаар ялгарах хий (томьёо)", "ans": "H2", "tol": 0}, {"id": "d", "label": "4) Fe + CuSO₄ урвалаар ялгарах улаан металл (тэмдэг)", "ans": "Cu", "tol": 0}], "explain": "H-ийн ард байгаа Cu, Ag урвалдахгүй; Fe+HCl нь FeCl₂ өгнө."}, {"variant": 3, "sub": "B", "sudsh": "10.1.3 (ГТ II)", "title": "Давс гарган авах арга", "body": "NaCl, BaSO₄, CuSO₄ давсуудыг гарган авах.", "inputs": [{"id": "a", "label": "1) NaOH + HCl урвал ямар арга вэ (Титрлэлт/Тунадасжуулах)?", "ans": "Титрлэлт", "tol": 0}, {"id": "b", "label": "2) BaCl₂ + Na₂SO₄ → BaSO₄↓ ямар арга вэ (Титрлэлт/Тунадасжуулах)?", "ans": "Тунадасжуулах", "tol": 0}, {"id": "c", "label": "3) CuSO₄ гарган авахад шинг. H₂SO₄ дээр юу нэмэх вэ (Cu/CuO)?", "ans": "CuO", "tol": 0}, {"id": "d", "label": "4) NH₃ + H₂SO₄ урвалаар үүсэх бордооны томьёон дахь N-ийн тоо", "ans": "2", "tol": 0}], "explain": "(NH₄)₂SO₄ нь 2 ширхэг N агуулна."}, {"variant": 4, "sub": "B", "sudsh": "8.2.5 (ГТ I)", "title": "Өдөр тутмын хэрэглээ", "body": "Химийн бодисуудын практик хэрэглээг таана уу.", "inputs": [{"id": "a", "label": "1) Ходоодны хүчил саармагжуулах хүнсний содын томьёо", "ans": "NaHCO3", "tol": 0}, {"id": "b", "label": "2) Рентген зурагт уудаг хоргүй тунадасны томьёо", "ans": "BaSO4", "tol": 0}, {"id": "c", "label": "3) Шохойн чулуу ба гантигийн үндсэн бодис (томьёо)", "ans": "CaCO3", "tol": 0}, {"id": "d", "label": "4) Аккумляторт ашигладаг хүчтэй хүчил (томьёо)", "ans": "H2SO4", "tol": 0}], "explain": "NaHCO₃, BaSO₄, CaCO₃, H₂SO₄."}, {"variant": 5, "sub": "B", "sudsh": "10.1.3 (ГТ III)", "title": "Давс ба Анион таних", "body": "AgNO₃ ба BaCl₂ ашиглаж ион танив.", "inputs": [{"id": "a", "label": "1) Ag⁺ + Cl⁻ урвалаар үүсэх тунадасны өнгө", "ans": "Цагаан", "tol": 0}, {"id": "b", "label": "2) Ag⁺ + I⁻ урвалаар үүсэх тунадасны өнгө", "ans": "Шар", "tol": 0}, {"id": "c", "label": "3) NH₄Cl + NaOH (t°) үед ялгарах хий (томьёо)", "ans": "NH3", "tol": 0}, {"id": "d", "label": "4) BaCO₃ нь HCl хүчилд уусах уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "AgCl цагаан, AgI шар; NH₃ хий; BaCO₃ хүчилд уусаж CO₂ гаргана."}, {"variant": 6, "sub": "B", "sudsh": "8.2.4 (ГТ I)", "title": "Металлын идэвхийн эгнээ", "body": "Mg, Fe, Cu, Ag металлууд.", "inputs": [{"id": "a", "label": "1) Эдгээрээс хамгийн идэвхтэй металл", "ans": "Mg", "tol": 0}, {"id": "b", "label": "2) Эдгээрээс хамгийн идэвхгүй металл", "ans": "Ag", "tol": 0}, {"id": "c", "label": "3) Cu + 4HNO₃(конц) үед ялгарах бор хий (томьёо)", "ans": "NO2", "tol": 0}, {"id": "d", "label": "4) 13 г Zn (M=65) илүүдэл HCl-д уусахад гарах H₂-ийн моль", "ans": "0.2", "tol": 0.01}], "explain": "n(Zn) = 13/65 = 0.2 моль → 0.2 моль H₂."}, {"variant": 7, "sub": "B", "sudsh": "10.1.3 (ГТ II)", "title": "Хураангуй ионы тэгшитгэл", "body": "Ba(OH)₂ + H₂SO₄ → BaSO₄↓ + 2H₂O ба CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄.", "inputs": [{"id": "a", "label": "1) Эхний урвалд хэдэн төрлийн ион бүгд тунадас/ус болж хувирсан бэ (2/4)?", "ans": "4", "tol": 0}, {"id": "b", "label": "2) Хоёр дахь урвалд үзэгч хэвээр үлдэх катион", "ans": "Na+", "tol": 0}, {"id": "c", "label": "3) Хоёр дахь урвалд тунадас үүсгэх катион", "ans": "Cu2+", "tol": 0}, {"id": "d", "label": "4) Cu(OH)₂-ийн өнгө", "ans": "Хөх", "tol": 0}], "explain": "Ba(OH)₂ + H₂SO₄ урвалд бүх 4 ион урвалд оролцдог (үзэгч ионгүй!)."}, {"variant": 8, "sub": "B", "sudsh": "10.1.3 (ГТ III)", "title": "Fe²⁺ ба Fe³⁺ таних", "body": "FeCl₂ ба FeCl₃ уусмалуудад NaOH дусаав.", "inputs": [{"id": "a", "label": "1) FeCl₃ + 3NaOH → ? тунадас (томьёо)", "ans": "Fe(OH)3", "tol": 0}, {"id": "b", "label": "2) Fe(OH)₃-ийн өнгө", "ans": "Бор", "tol": 0}, {"id": "c", "label": "3) FeCl₃-ийг Fe + Cl₂-оор гаргахад Cl₂-ийн коэффициент (2Fe + ?Cl₂ → 2FeCl₃)", "ans": "3", "tol": 0}, {"id": "d", "label": "4) FeCl₃ нь 1 моль NaOH-тай биш, 1 моль FeCl₃ бүрэн тунадасжихад хэдэн моль NaOH хэрэгтэй?", "ans": "3", "tol": 0}], "explain": "FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl."}, {"variant": 9, "sub": "B", "sudsh": "8.2.5 (ГТ I)", "title": "Кристалл гидрат ба Талсжуулалт", "body": "Цэнхэр байван буюу зэсийн сульфатын кристалл гидрат CuSO₄·5H₂O.", "inputs": [{"id": "a", "label": "1) 1 моль CuSO₄·5H₂O-т хэдэн моль ус байна?", "ans": "5", "tol": 0}, {"id": "b", "label": "2) Халааж усгүй болгоход үүсэх CuSO₄ ямар өнгөтэй вэ?", "ans": "Цагаан", "tol": 0}, {"id": "c", "label": "3) Усгүй CuSO₄ дээр ус дусаахад ямар өнгөтэй болох вэ?", "ans": "Цэнхэр", "tol": 0}, {"id": "d", "label": "4) CuSO₄-ийн молийн масс (г/моль, Cu=64, S=32, O=16)", "ans": "160", "tol": 0}], "explain": "Усгүй CuSO₄ нь ус байгаа эсэхийг таних цагаан урвалж."}, {"variant": 10, "sub": "B", "sudsh": "10.1.3 (ГТ II)", "title": "Шүлтийн металл ба Ус", "body": "Натрийг (Na) CuSO₄-ийн усан уусмалд хийв.", "inputs": [{"id": "a", "label": "1) Na эхлээд устай урвалд ороход ялгарах хий (томьёо)", "ans": "H2", "tol": 0}, {"id": "b", "label": "2) Дараа нь үүссэн NaOH нь CuSO₄-тэй урвалдаж үүсэх тунадас", "ans": "Cu(OH)2", "tol": 0}, {"id": "c", "label": "3) Цэвэр Cu металл ялгарах уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) 2Na + 2H₂O урвалд 2 моль Na-аас хэдэн моль H₂ үүсэх вэ?", "ans": "1", "tol": 0}], "explain": "Шүлтийн металлууд усан уусмалд эхлээд устай урвалдана."}], "D": [{"variant": 1, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Кальцийн генетикийн эгнээ", "body": "<b>Ca --(1)--> CaO --(2)--> Ca(OH)₂ --(3)--> CaCO₃ --(4)--> CaO</b>", "inputs": [{"id": "a", "label": "1) (1) шатны урвалж (томьёо)", "ans": "O2", "tol": 0}, {"id": "b", "label": "2) (2) шатны урвалж (томьёо)", "ans": "H2O", "tol": 0}, {"id": "c", "label": "3) (3) шатны урвалж (томьёо)", "ans": "CO2", "tol": 0}, {"id": "d", "label": "4) (4) шатыг явуулах нөхцөл (Халаах/Хөргөх)", "ans": "Халаах", "tol": 0}], "explain": "Ca → CaO → Ca(OH)₂ → CaCO₃ → CaO."}, {"variant": 2, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Хүхрийн генетикийн эгнээ", "body": "<b>S --(1)--> SO₂ --(2)--> SO₃ --(3)--> H₂SO₄ --(4)--> BaSO₄</b>", "inputs": [{"id": "a", "label": "1) (2) шатанд хэрэглэдэг катализатор (томьёо)", "ans": "V2O5", "tol": 0}, {"id": "b", "label": "2) (3) шатны урвалж (томьёо)", "ans": "H2O", "tol": 0}, {"id": "c", "label": "3) (4) шатанд нэмж болох давс (жишээ нь BaCl2)", "ans": "BaCl2", "tol": 0}, {"id": "d", "label": "4) H₂SO₄ дахь хүхрийн исэлдэхүйн хэм (тоо)", "ans": "6", "tol": 0}], "explain": "Контакт аргаар SO₂ → SO₃ → H₂SO₄."}, {"variant": 3, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Зэсийн генетикийн эгнээ", "body": "<b>Cu --(1)--> CuO --(2)--> CuCl₂ --(3)--> Cu(OH)₂ --(4)--> CuO --(5)--> Cu</b>", "inputs": [{"id": "a", "label": "1) (2) шатанд хэрэглэх хүчил (томьёо)", "ans": "HCl", "tol": 0}, {"id": "b", "label": "2) (3) шатанд хэрэглэх шүлт (жишээ нь NaOH)", "ans": "NaOH", "tol": 0}, {"id": "c", "label": "3) (5) шатанд CuO-г ангижруулах хий (жишээ нь H2)", "ans": "H2", "tol": 0}, {"id": "d", "label": "4) CuO-оос шууд устай урвалдуулж Cu(OH)₂ авч болох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Уусдаггүй суурь тул давсаар дамжина."}, {"variant": 4, "sub": "C", "sudsh": "10.1.3 (ГТ III)", "title": "Амфотер Хөнгөн цагааны гинж", "body": "<b>Al --(1)--> Al₂O₃ --(2)--> AlCl₃ --(3)--> Al(OH)₃ --(4)--> Na[Al(OH)₄]</b>", "inputs": [{"id": "a", "label": "1) (2) шатны урвалж (томьёо)", "ans": "HCl", "tol": 0}, {"id": "b", "label": "2) (3) шатанд хэмжээтэй нэмэх шүлт (жишээ нь NaOH)", "ans": "NaOH", "tol": 0}, {"id": "c", "label": "3) (4) шатанд илүүдэл шүлт нэмэхэд Al(OH)₃ ямар шинж үзүүлсэн бэ (Хүчиллэг/Суурилаг)?", "ans": "Хүчиллэг", "tol": 0}, {"id": "d", "label": "4) 1 моль Al₂O₃-аас хэдэн моль AlCl₃ үүсэх вэ?", "ans": "2", "tol": 0}], "explain": "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O."}, {"variant": 5, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Фосфорын генетикийн эгнээ", "body": "<b>P --(1)--> P₂O₅ --(2)--> H₃PO₄ --(3)--> Ca₃(PO₄)₂</b>", "inputs": [{"id": "a", "label": "1) 4P + ?O₂ → 2P₂O₅ (O₂-ийн коэффициент)", "ans": "5", "tol": 0}, {"id": "b", "label": "2) P₂O₅ + ?H₂O → 2H₃PO₄ (H₂O-ийн коэффициент)", "ans": "3", "tol": 0}, {"id": "c", "label": "3) 2H₃PO₄ + 3Ca(OH)₂ → Ca₃(PO₄)₂ + ?H₂O (H₂O-ийн коэффициент)", "ans": "6", "tol": 0}, {"id": "d", "label": "4) Ca₃(PO₄)₂ усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "4P+5O₂→2P₂O₅; P₂O₅+3H₂O→2H₃PO₄; 2H₃PO₄+3Ca(OH)₂→Ca₃(PO₄)₂+6H₂O."}, {"variant": 6, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Цахиурын генетикийн эгнээ", "body": "<b>Si --(1)--> SiO₂ --(2)--> Na₂SiO₃ --(3)--> H₂SiO₃↓ --(4)--> SiO₂</b>", "inputs": [{"id": "a", "label": "1) SiO₂ + H₂O урвалаар шууд H₂SiO₃ авч болох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "b", "label": "2) (2) шатанд SiO₂-ийг юутай хайлуулах вэ (жишээ нь NaOH)?", "ans": "NaOH", "tol": 0}, {"id": "c", "label": "3) (3) шатанд ямар хүчил нэмж H₂SiO₃↓ тунадасжуулах вэ (жишээ нь HCl)?", "ans": "HCl", "tol": 0}, {"id": "d", "label": "4) H₂SiO₃ халаахад ямар оксид ба ус болох вэ (томьёо)?", "ans": "SiO2", "tol": 0}], "explain": "SiO₂ усанд уусдаггүй тул давсаар дамжуулна."}, {"variant": 7, "sub": "C", "sudsh": "10.1.3 (ГТ III)", "title": "Төмрийн (II) ба (III) эгнээ", "body": "<b>Fe₂O₃ --(+3CO)--> X --(+2HCl)--> Y --(+2NaOH)--> Z</b>", "inputs": [{"id": "a", "label": "1) X бодисын томьёо", "ans": "Fe", "tol": 0}, {"id": "b", "label": "2) Y бодисын томьёо", "ans": "FeCl2", "tol": 0}, {"id": "c", "label": "3) Z тунадасны томьёо", "ans": "Fe(OH)2", "tol": 0}, {"id": "d", "label": "4) Хэрэв Fe-г Cl₂-той урвалдуулбал үүсэх давс (FeCl3)", "ans": "FeCl3", "tol": 0}], "explain": "Fe+HCl нь FeCl₂, харин Fe+Cl₂ нь FeCl₃ өгдөг."}, {"variant": 8, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Нүүрстөрөгчийн эргэлт", "body": "<b>C → CO₂ → Na₂CO₃ → NaHCO₃ → CO₂</b>", "inputs": [{"id": "a", "label": "1) CO₂ → Na₂CO₃ шатны шүлт (томьёо)", "ans": "NaOH", "tol": 0}, {"id": "b", "label": "2) Na₂CO₃ + H₂O + CO₂ → ?NaHCO₃ (коэффициент)", "ans": "2", "tol": 0}, {"id": "c", "label": "3) 2NaHCO₃ (t°) → Na₂CO₃ + H₂O + ? (хий)", "ans": "CO2", "tol": 0}, {"id": "d", "label": "4) CO нь хүчил ба шүлттэй урвалд ордог уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Содын харилцан хувирал."}, {"variant": 9, "sub": "C", "sudsh": "10.1.3 (ГТ III)", "title": "Азотын эгнээ", "body": "<b>N₂ --(1)--> NH₃ --(2)--> NO --(3)--> NO₂ --(4)--> HNO₃</b>", "inputs": [{"id": "a", "label": "1) (1) шатны урвалд орох хий (томьёо)", "ans": "H2", "tol": 0}, {"id": "b", "label": "2) (3) шатанд үүсэх бор хий (томьёо)", "ans": "NO2", "tol": 0}, {"id": "c", "label": "3) NO нь давс үүсгэдэг оксид мөн үү (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) NH₃ + HNO₃ урвалаар үүсэх давс (томьёо)", "ans": "NH4NO3", "tol": 0}], "explain": "N₂ + 3H₂ ⇌ 2NH₃; 2NO + O₂ → 2NO₂."}, {"variant": 10, "sub": "C", "sudsh": "9.1.3 (ГТ II)", "title": "Магнийн эгнээ", "body": "<b>Mg → MgO → MgSO₄ → Mg(OH)₂ → MgCl₂</b>", "inputs": [{"id": "a", "label": "1) MgO → MgSO₄ шатны хүчил (томьёо)", "ans": "H2SO4", "tol": 0}, {"id": "b", "label": "2) Mg(OH)₂ → MgCl₂ шатны хүчил (томьёо)", "ans": "HCl", "tol": 0}, {"id": "c", "label": "3) Mg(OH)₂ усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) 1 моль Mg-аас энэ гинжээр хэдэн моль MgCl₂ үүсэх вэ?", "ans": "1", "tol": 0}], "explain": "Бүх шат 1:1 молийн харьцаатай."}], "E": [{"variant": 1, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Тэнцүүлэлт ба Стехиометр #1", "body": "Тэгшитгэлийг тэнцүүлж тооцоолно уу: <b>Fe₂O₃ + HCl → FeCl₃ + H₂O</b>. (Fe₂O₃ = 160 г/моль).", "inputs": [{"id": "a", "label": "1) HCl-ийн өмнөх коэффициент", "ans": "6", "tol": 0}, {"id": "b", "label": "2) Нийт коэффициентийн нийлбэр (1+6+2+3)", "ans": "12", "tol": 0}, {"id": "c", "label": "3) 16 г Fe₂O₃ уусгахад хэдэн моль HCl хэрэгтэй?", "ans": "0.6", "tol": 0.02}, {"id": "d", "label": "4) Үүсэх FeCl₃-ийн моль", "ans": "0.2", "tol": 0.01}], "explain": "Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O; n(Fe₂O₃) = 0.1 моль."}, {"variant": 2, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Тэнцүүлэлт ба Холимог #2", "body": "Cu ба Zn-ийн 15 г холимгийг илүүдэл HCl-д хийхэд х.н-д 2.24 л H₂ ялгарав (Zn=65).", "inputs": [{"id": "a", "label": "1) Ялгарсан H₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) Урвалд орсон Zn-ийн масс (г)", "ans": "6.5", "tol": 0.1}, {"id": "c", "label": "3) Холимог дахь Cu-ийн масс (г)", "ans": "8.5", "tol": 0.1}, {"id": "d", "label": "4) Cu нь HCl-тэй урвалд орсон уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "n(H₂)=0.1 → m(Zn)=6.5 г → m(Cu)=15-6.5=8.5 г."}, {"variant": 3, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Саармагжих урвалын тооцоо #3", "body": "3Ca(OH)₂ + 2H₃PO₄ → Ca₃(PO₄)₂↓ + 6H₂O. (Ca(OH)₂ = 74 г/моль).", "inputs": [{"id": "a", "label": "1) Бүх коэффициентийн нийлбэр", "ans": "12", "tol": 0}, {"id": "b", "label": "2) 0.3 моль Ca(OH)₂-той яг урвалд орох H₃PO₄-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "c", "label": "3) Үүсэх Ca₃(PO₄)₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "d", "label": "4) Үүсэх усны (H₂O) моль", "ans": "0.6", "tol": 0.02}], "explain": "3:2:1:6 молийн харьцаа."}, {"variant": 4, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Амфотер холимгийн бодлого #4", "body": "Al ба Fe-ийн 12 г холимгийг илүүдэл NaOH уусмалд хийхэд х.н-д 6.72 л H₂ ялгарав (Al=27).", "inputs": [{"id": "a", "label": "1) Ялгарсан H₂-ийн моль", "ans": "0.3", "tol": 0.01}, {"id": "b", "label": "2) Холимог дахь Al-ийн моль (2Al → 3H₂)", "ans": "0.2", "tol": 0.01}, {"id": "c", "label": "3) Al-ийн масс (г)", "ans": "5.4", "tol": 0.1}, {"id": "d", "label": "4) Үлдсэн Fe-ийн масс (г)", "ans": "6.6", "tol": 0.1}], "explain": "Зөвхөн Al NaOH-д уусна: 0.2 моль Al = 5.4 г → Fe = 6.6 г."}, {"variant": 5, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Карбонатын бодлого #5", "body": "CaCO₃ (M=100) ба CaO (M=56)-ийн 21.2 г холимгийг илүүдэл HCl-д уусгахад х.н-д 2.24 л CO₂ ялгарав.", "inputs": [{"id": "a", "label": "1) Ялгарсан CO₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) CaCO₃-ийн масс (г)", "ans": "10", "tol": 0.1}, {"id": "c", "label": "3) CaO-ийн масс (г)", "ans": "11.2", "tol": 0.1}, {"id": "d", "label": "4) CaO-ийн моль", "ans": "0.2", "tol": 0.01}], "explain": "n(CaCO₃)=0.1 моль (10 г) → m(CaO)=11.2 г (0.2 моль)."}, {"variant": 6, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Al(OH)₃ тунадас ба уусалт #6", "body": "0.2 моль AlCl₃ уусмалд 0.7 моль NaOH нэмэв.", "inputs": [{"id": "a", "label": "1) Эхлээд үүсэх нийт Al(OH)₃-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "b", "label": "2) Түүнийг буулгахад зарцуулагдсан NaOH-ийн моль", "ans": "0.6", "tol": 0.01}, {"id": "c", "label": "3) Илүү үлдэж Al(OH)₃-ийг уусгах NaOH-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "d", "label": "4) Эцэст нь үлдэх Al(OH)₃ тунадасны моль", "ans": "0.1", "tol": 0.01}], "explain": "0.2 - 0.1 = 0.1 моль тунадас үлдэнэ."}, {"variant": 7, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Металл ялтасны массын өөрчлөлт #7", "body": "Fe + CuSO₄ → FeSO₄ + Cu↓. (Fe=56, Cu=64). 20 г төмөр ялтасыг CuSO₄ уусмалд дүрээд гаргахад 21.6 г болов.", "inputs": [{"id": "a", "label": "1) Ялтасны массын өсөлт Δm (г)", "ans": "1.6", "tol": 0.05}, {"id": "b", "label": "2) 1 моль Fe → 1 моль Cu солигдоход масс хэдэн граммаар өсөх вэ?", "ans": "8", "tol": 0}, {"id": "c", "label": "3) Урвалд орсон Fe ба суусан Cu-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "d", "label": "4) Суусан цэвэр Cu-ийн масс (г)", "ans": "12.8", "tol": 0.2}], "explain": "Δm = 1.6 г → n = 1.6/8 = 0.2 моль → m(Cu) = 0.2×64 = 12.8 г."}, {"variant": 8, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "CO₂ ба Шүлтийн харьцаа #8", "body": "11.2 л (х.н) CO₂ хийг 0.5 моль NaOH агуулсан уусмалд шингээв.", "inputs": [{"id": "a", "label": "1) CO₂-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "b", "label": "2) CO₂ : NaOH молийн харьцаа яг хэд вэ (1:1 эсвэл 1:2)?", "ans": "1:1", "tol": 0}, {"id": "c", "label": "3) Үүсэх давсны томьёо", "ans": "NaHCO3", "tol": 0}, {"id": "d", "label": "4) Үүсэх давсны моль", "ans": "0.5", "tol": 0.01}], "explain": "1:1 харьцаа тул 0.5 моль NaHCO₃ үүснэ."}, {"variant": 9, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Тунадасжуулах бодлого #9", "body": "20.8 г BaCl₂ (M=208) уусмалд илүүдэл H₂SO₄ хийв (BaSO₄ = 233).", "inputs": [{"id": "a", "label": "1) BaCl₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) Үүссэн BaSO₄ тунадасны моль", "ans": "0.1", "tol": 0.01}, {"id": "c", "label": "3) BaSO₄ тунадасны масс (г)", "ans": "23.3", "tol": 0.1}, {"id": "d", "label": "4) Хамт үүссэн HCl-ийн моль", "ans": "0.2", "tol": 0.01}], "explain": "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl."}, {"variant": 10, "sub": "D", "sudsh": "10.1.3 (ГТ IV)", "title": "Оксидын уусалт ба Концентрац #10", "body": "0.5 моль Na₂O (M=62)-ийг 169 г усанд уусгав (NaOH=40).", "inputs": [{"id": "a", "label": "1) 0.5 моль Na₂O-ийн масс (г)", "ans": "31", "tol": 0.2}, {"id": "b", "label": "2) Үүссэн NaOH-ийн моль (Na₂O + H₂O → 2NaOH)", "ans": "1", "tol": 0.02}, {"id": "c", "label": "3) Үүссэн NaOH-ийн масс (г)", "ans": "40", "tol": 0.2}, {"id": "d", "label": "4) Нийт уусмалын масс (г)", "ans": "200", "tol": 0.5}], "explain": "m(уусмал) = 169 + 31 = 200 г; w = 40/200 = 20%."}]};
+    const TOTAL_MAX_SCORE = 69;
+    const TOTAL_TASKS = 27;
+
+    const SUB_NAMES = {
+      "0": "0. Ангилал, Нэршил & Индикатор",
+      A: "A. Оксид ба Суурийн шинж",
+      B: "B. Хүчил, Давс & Хэрэглээ",
+      C: "C. Генетикийн холбоо (Гинж)",
+      D: "D. Тэгшитгэл & ЭЕШ Тооцоо"
+    };
+
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими VIII (Бүлэг 2: 8.2.1–8.2.2)", note: "Оксид, суурь, хүчил, давсыг ялгах, валентаар нэрлэх, индикаторын өнгө." },
+      A: { book: "Хими VIII–IX (8.2.3, 9.1.2) & Хими X (10.1.3)", note: "Оксидын 4 анги, шүлт ба амфотер (Al₂O₃, ZnO) шинж, дулааны задрал." },
+      B: { book: "Хими VIII (8.2.4–8.2.5) & Хими X (1.3, х. 25–33)", note: "Металлын идэвхийн эгнээ, ионы солилцооны 3 нөхцөл, давс гарган авах арга, хэрэглээ." },
+      C: { book: "Хими IX (9.1.3) & Хими X (10.1.3)", note: "Металл ба металл бишийн генетикийн эгнээ, уусдаггүй суурь/хүчлийг тойрох зам." },
+      D: { book: "Хими VIII (8.1.3) & Хими X (1.1, 1.3)", note: "Урвал тэнцүүлэх, холимгийн тооцоо, ялтасны масс, амфотер тунадасны тооцоо." }
+    };
+
+    const OPEN_CFGS = [
+      { key: "A", title: "2.1 (4 оноо — Ангилал & Нэршил, Бүлэг 0)", sub: "0" },
+      { key: "B", title: "2.2 (4 оноо — Оксид & Суурийн шинж, Бүлэг A)", sub: "A" },
+      { key: "C", title: "2.3 (4 оноо — Хүчил, Давс & Ионы урвал, Бүлэг B)", sub: "B" },
+      { key: "D", title: "2.4 (4 оноо — Генетикийн холбоо, Бүлэг C)", sub: "C" },
+      { key: "E", title: "2.5 (4 оноо — Тэгшитгэл & ЭЕШ Тооцоо, Бүлэг D)", sub: "D" }
+    ];
+
+    let activeSlots = Array.from({ length: 22 }, (_, i) => ({ slot: i + 1, variant: 1 }));
+    let openVariants = { A: 1, B: 1, C: 1, D: 1, E: 1 };
+    const testState = {
+      responses: {},
+      open: {
+        A: { submitted: false, earned: 0, confidence: null, sub: "0" },
+        B: { submitted: false, earned: 0, confidence: null, sub: "A" },
+        C: { submitted: false, earned: 0, confidence: null, sub: "B" },
+        D: { submitted: false, earned: 0, confidence: null, sub: "C" },
+        E: { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function switchMainTab(tab) {
+      ["learn", "test", "analysis"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        const b = document.getElementById(`tab-btn-${k}`);
+        b.classList.toggle("tab-main-active", k === tab);
+        b.classList.toggle("bg-slate-100", k !== tab);
+        b.classList.toggle("text-slate-700", k !== tab);
+      });
+      if (tab === "analysis") renderAnalysis();
+      if (tab === "learn") { updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD(); }
+    }
+
+    function switchSubTab(sub) {
+      document.querySelectorAll(".sub-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("sub-pane-" + sub).classList.remove("hidden");
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        const active = btn.dataset.sub === sub;
+        btn.classList.toggle("sub-pill-active", active);
+      });
+    }
+
+    // ======================== LAB 0: 4 CLASSES & NAMING ========================
+    const LAB0_DATA = [
+      { f:"CaO", cls:"ОКСИД", sub:"Суурийн оксид", p1:"Ca²⁺", p2:"O²⁻", name:"Кальцийн оксид", color:"#f59e0b", note:"I–II бүлгийн металлын оксид. Устай урвалд орж шүлт Ca(OH)₂ үүсгэнэ." },
+      { f:"Fe₂O₃", cls:"ОКСИД", sub:"Суурийн оксид", p1:"2×Fe³⁺", p2:"3×O²⁻", name:"Төмрийн (III) оксид", color:"#f59e0b", note:"Төмөр хувьсах валенттай тул (III) гэж заана. Устай урвалд орохгүй, хүчилд уусна." },
+      { f:"SO₃", cls:"ОКСИД", sub:"Хүчлийн оксид", p1:"S⁶⁺", p2:"3×O²⁻", name:"Хүхрийн (VI) оксид", color:"#f59e0b", note:"Устай урвалд орж хүхрийн хүчил H₂SO₄ үүсгэнэ." },
+      { f:"Al₂O₃", cls:"ОКСИД", sub:"Амфотер оксид", p1:"2×Al³⁺", p2:"3×O²⁻", name:"Хөнгөн цагааны оксид", color:"#f59e0b", note:"Хоёрдмол шинжтэй: хүчилтэй ч (AlCl₃), шүлттэй ч (Na[Al(OH)₄]) урвалд орно." },
+      { f:"CO", cls:"ОКСИД", sub:"Давс үүсгэдэггүй оксид", p1:"C²⁺", p2:"O²⁻", name:"Нүүрстөрөгчийн (II) оксид (угаарын хий)", color:"#f59e0b", note:"Хүчил ба шүлтийн аль алинтай нь урвалд ордоггүй (давс үүсгэдэггүй)." },
+      { f:"NaOH", cls:"СУУРЬ", sub:"Шүлт (усанд уусдаг)", p1:"Na⁺", p2:"OH⁻", name:"Натрийн гидроксид (идэмхий натр)", color:"#38bdf8", note:"Лакмусыг хөх, фенолфталеиныг тод ягаан болгоно. Дулаанд задрахгүй." },
+      { f:"Cu(OH)₂", cls:"СУУРЬ", sub:"Усанд уусдаггүй суурь", p1:"Cu²⁺", p2:"2×OH⁻", name:"Зэсийн (II) гидроксид", color:"#38bdf8", note:"Хөх өнгийн тунадас. Халаахад хар өнгийн CuO + H₂O болж задарна." },
+      { f:"Zn(OH)₂", cls:"СУУРЬ", sub:"Амфотер гидроксид", p1:"Zn²⁺", p2:"2×OH⁻", name:"Цайрын гидроксид", color:"#38bdf8", note:"Цагаан тунадас. Хүчилд ч, илүүдэл шүлтэд ч (Na₂[Zn(OH)₄]) уусна." },
+      { f:"HCl", cls:"ХҮЧИЛ", sub:"1 суурьт, хүчилтөрөгчгүй хүчтэй", p1:"H⁺", p2:"Cl⁻", name:"Хлорт устөрөгчийн (давсны) хүчил", color:"#fb7185", note:"Уусмалд бүрэн ионжино. Лакмус ба метилоранжийг улаан болгоно." },
+      { f:"H₂SO₄", cls:"ХҮЧИЛ", sub:"2 суурьт, хүчилтөрөгчтэй хүчтэй", p1:"2×H⁺", p2:"SO₄²⁻", name:"Хүхрийн хүчил", color:"#fb7185", note:"2 шатаар диссоциацлагдана. Ba²⁺ ионтой цагаан BaSO₄↓ тунадас өгнө." },
+      { f:"H₃PO₄", cls:"ХҮЧИЛ", sub:"3 суурьт, дунд хүчтэй", p1:"3×H⁺", p2:"PO₄³⁻", name:"Фосфорын хүчил", color:"#fb7185", note:"Шүлттэй 3 төрлийн давс (NaH₂PO₄, Na₂HPO₄, Na₃PO₄) үүсгэж чадна." },
+      { f:"NaCl", cls:"ДАВС", sub:"Дунд (хэвийн) давс", p1:"Na⁺", p2:"Cl⁻", name:"Натрийн хлорид (хоолны давс)", color:"#34d399", note:"Устөрөгч ба OH⁻ үлдэгдэлгүй бүрэн саармагжсан давс." },
+      { f:"NaHCO₃", cls:"ДАВС", sub:"Хүчиллэг давс", p1:"Na⁺ + H⁺", p2:"CO₃²⁻", name:"Натрийн гидрокарбонат (хүнсний сод)", color:"#34d399", note:"Дунд нь H⁺ агуулсан. Хүчилд CO₂↑ хий ялгаруулна." },
+      { f:"Cu(OH)Cl", cls:"ДАВС", sub:"Суурилаг давс", p1:"Cu²⁺ + OH⁻", p2:"Cl⁻", name:"Зэсийн (II) гидроксохлорид", color:"#34d399", note:"Дунд нь OH⁻ бүлэг үлдсэн суурилаг давс." },
+      { f:"NH₄NO₃", cls:"ДАВС", sub:"Аммонийн давс", p1:"NH₄⁺", p2:"NO₃⁻", name:"Аммонийн нитрат (бордоо)", color:"#34d399", note:"Металл биш NH₄⁺ катионтой давс. Шүлттэй халаахад NH₃↑ ялгаруулна." }
+    ];
+    function updateLab0() {
+      const idx = Number(document.getElementById("lab0-sel").value);
+      const d = LAB0_DATA[idx];
+      const cv = document.getElementById("canvas-lab0"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = d.color; ctx.beginPath(); ctx.roundRect(180, 16, 160, 28, 14); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 13px Inter"; ctx.textAlign = "center";
+      ctx.fillText(d.cls, 260, 35);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 12px Inter";
+      ctx.fillText(d.sub, 260, 62);
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = d.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(160, 78, 200, 52, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 24px ui-monospace";
+      ctx.fillText(d.f, 260, 112);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(210, 130); ctx.lineTo(135, 162); ctx.moveTo(310, 130); ctx.lineTo(385, 162); ctx.stroke();
+      ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.roundRect(45, 164, 180, 44, 10); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(295, 164, 180, 44, 10); ctx.fill();
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "800 15px ui-monospace"; ctx.fillText(d.p1, 135, 192);
+      ctx.fillStyle = "#fda4af"; ctx.fillText(d.p2, 385, 192);
+      ctx.fillStyle = "#fde047"; ctx.font = "800 13px Inter";
+      ctx.fillText("📖 Нэршил: " + d.name, 260, 234);
+      document.getElementById("lab0-note").innerHTML = `<b>${d.f} (${d.name}):</b> ${d.note}`;
+    }
+
+    // ======================== LAB A: REACTION TRAFFIC LIGHT ========================
+    const LABA_RULES = {
+      "CaO+H2O": { ok:true, eq:"CaO + H₂O → Ca(OH)₂", msg:"Шүлтийн/газрын шүлтийн оксид устай урвалд орж шүлт үүсгэнэ (+дулаан)." },
+      "CaO+HCl": { ok:true, eq:"CaO + 2HCl → CaCl₂ + H₂O", msg:"Суурийн оксид + Хүчил → Давс + Ус." },
+      "CaO+NaOH": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Хоёулаа суурилаг шинжтэй тул урвалд ордоггүй!" },
+      "CaO+CO2": { ok:true, eq:"CaO + CO₂ → CaCO₃", msg:"Суурийн оксид + Хүчлийн оксид → Давс." },
+      "CaO+heat": { ok:false, eq:"ЗАДРАХГҮЙ", msg:"CaO нь маш тогтвортой оксид (хайлах цэг ~2572°C)." },
+      "CuO+H2O": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"CuO усанд уусаж устай урвалд ордоггүй (Cu(OH)₂ шууд гарахгүй!)." },
+      "CuO+HCl": { ok:true, eq:"CuO + 2HCl → CuCl₂ + H₂O", msg:"Хар CuO хүчилд уусаж ногоон/цэнхэр CuCl₂ уусмал үүсгэнэ." },
+      "CuO+NaOH": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"CuO амфотер биш (зөвхөн суурийн оксид) тул NaOH-тай урвалдахгүй." },
+      "CuO+CO2": { ok:false, eq:"ЭНГИЙН НӨХЦӨЛД ЯВАГДАХГҮЙ", msg:"Идэвх багатай суурийн оксид CO₂-той шууд карбонат үүсгэдэггүй." },
+      "CuO+heat": { ok:false, eq:"ЗАДРАХГҮЙ (т < 1000°C)", msg:"Хэт өндөр (>1000°C) биш бол тогтвортой." },
+      "SO3+H2O": { ok:true, eq:"SO₃ + H₂O → H₂SO₄", msg:"Хүчлийн оксид + Ус → Хүхрийн хүчил." },
+      "SO3+HCl": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Хоёулаа хүчиллэг шинжтэй тул урвалдахгүй!" },
+      "SO3+NaOH": { ok:true, eq:"SO₃ + 2NaOH → Na₂SO₄ + H₂O", msg:"Хүчлийн оксид + Шүлт → Давс + Ус." },
+      "SO3+CO2": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Хоёулаа хүчлийн оксид тул урвалдахгүй." },
+      "SO3+heat": { ok:false, eq:"ӨНДӨР ТЕМП-Т SO₂+O₂", msg:"Ердийн халаалтад урвалжгүй." },
+      "SiO2+H2O": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Элс (SiO₂) усанд уусдаггүй, устай урвалд ордоггүй!" },
+      "SiO2+HCl": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"SiO₂ хүчлийн оксид тул HCl-тай урвалдахгүй (зөвхөн HF-т уусна)." },
+      "SiO2+NaOH": { ok:true, eq:"SiO₂ + 2NaOH (хайлах) → Na₂SiO₃ + H₂O", msg:"Хүчлийн оксид тул хүчтэй шүлттэй халааж хайлуулахад силикат давс үүсгэнэ." },
+      "SiO2+CO2": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Хоёулаа хүчлийн оксид." },
+      "SiO2+heat": { ok:false, eq:"ХАЙЛАХГҮЙ (1710°C)", msg:"Маш бат бөх атомын тортой." },
+      "Al2O3+H2O": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Al₂O₃ усанд уусдаггүй (корунд)." },
+      "Al2O3+HCl": { ok:true, eq:"Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O", msg:"Амфотер оксид хүчилтэй урвалдахдаа суурь болно." },
+      "Al2O3+NaOH": { ok:true, eq:"Al₂O₃ + 2NaOH + 3H₂O → 2Na[Al(OH)₄]", msg:"Амфотер оксид шүлттэй урвалдахдаа хүчил шинж үзүүлж комплекс үүсгэнэ!" },
+      "Al2O3+CO2": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Сул хүчлийн оксид CO₂-той урвалдахгүй." },
+      "Al2O3+heat": { ok:false, eq:"ЗАДРАХГҮЙ (2072°C)", msg:"Маш өндөр температурт л хайлна." },
+      "CO+H2O": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ (ердийн)", msg:"CO давс үүсгэдэггүй оксид." },
+      "CO+HCl": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Давс үүсгэдэггүй оксид хүчилтэй урвалдахгүй." },
+      "CO+NaOH": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ (ердийн)", msg:"Ердийн нөхцөлд шүлттэй урвалдахгүй." },
+      "CO+CO2": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Урвалд орохгүй." },
+      "CO+heat": { ok:false, eq:"ЗАДРАХГҮЙ", msg:"Агааргүй орчинд задрахгүй." },
+      "NaOH+H2O": { ok:false, eq:"УУСАХ (физик процесс)", msg:"Шүлт усанд сайн уусаж Na⁺ + OH⁻ ион үүсгэнэ, шинэ бодис үүсэхгүй." },
+      "NaOH+HCl": { ok:true, eq:"NaOH + HCl → NaCl + H₂O", msg:"Саармагжих урвал: H⁺ + OH⁻ → H₂O." },
+      "NaOH+NaOH": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Ижил бодис." },
+      "NaOH+CO2": { ok:true, eq:"2NaOH + CO₂ → Na₂CO₃ + H₂O", msg:"Шүлт + Хүчлийн оксид → Давс + Ус." },
+      "NaOH+heat": { ok:false, eq:"ЗАДРАХГҮЙ", msg:"Шүлт (NaOH, KOH) халаахад задрахгүй, зөвхөн хайлна!" },
+      "Cu(OH)2+H2O": { ok:false, eq:"УУСАХГҮЙ / УРВАЛГҮЙ", msg:"Усанд огт уусдаггүй суурь." },
+      "Cu(OH)2+HCl": { ok:true, eq:"Cu(OH)₂ + 2HCl → CuCl₂ + 2H₂O", msg:"Уусдаггүй суурь хүчилд уусаж давс + ус үүсгэнэ." },
+      "Cu(OH)2+NaOH": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Cu(OH)₂ амфотер биш тул NaOH-д уусахгүй." },
+      "Cu(OH)2+CO2": { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Уусаагүй тунадас CO₂-той шууд урвалд ордоггүй." },
+      "Cu(OH)2+heat": { ok:true, eq:"Cu(OH)₂ (t°) → CuO (хар) + H₂O", msg:"Уусдаггүй бүх суурь халаахад оксид + ус болж задарна!" }
+    };
+    function updateLabA() {
+      const r1 = document.getElementById("laba-r1").value, r2 = document.getElementById("laba-r2").value;
+      const res = LABA_RULES[r1 + "+" + r2] || { ok:false, eq:"УРВАЛ ЯВАГДАХГҮЙ", msg:"Энэ хоёр бодис хоорондоо урвалд орохгүй." };
+      const cv = document.getElementById("canvas-labA"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = res.ok ? "#10b981" : "#f43f5e";
+      ctx.beginPath(); ctx.arc(95, 115, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 28px Inter"; ctx.textAlign = "center";
+      ctx.fillText(res.ok ? "✓" : "✕", 95, 125);
+      ctx.font = "800 11px Inter"; ctx.fillStyle = res.ok ? "#6ee7b7" : "#fda4af";
+      ctx.fillText(res.ok ? "УРВАЛ ЯВАГДАНА" : "ЯВАГДАХГҮЙ", 95, 182);
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = res.ok ? "#10b981" : "#f43f5e"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(170, 50, 325, 130, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 12px Inter";
+      ctx.fillText(`Сонгосон хос: ${r1} + ${r2 === "heat" ? "t°" : r2}`, 332, 80);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 15px ui-monospace";
+      ctx.fillText(res.eq, 332, 122);
+      ctx.fillStyle = res.ok ? "#34d399" : "#fb7185"; ctx.font = "700 11px Inter";
+      ctx.fillText(res.ok ? "Эсрэг шинж эсвэл задрал биеллээ" : "Ижил шинж эсвэл үл уусах хориг", 332, 155);
+      document.getElementById("laba-note").innerHTML = `<b>Тайлбар:</b> ${res.msg}`;
+    }
+
+    // ======================== LAB B: ION EXCHANGE & METAL-ACID ========================
+    const LABB_DATA = [
+      { eq:"Zn + 2HCl → ZnCl₂ + H₂↑", type:"Хий ялгарах (↑)", liq:"#38bdf8", bubbles:true, ppt:false, pptCol:"", msg:"Zn идэвхийн эгнээнд H-ийн өмнө орших тул H₂↑ хий ялгаруулна." },
+      { eq:"Cu + HCl → УРВАЛ ЯВАГДАХГҮЙ", type:"Урвалгүй", liq:"#64748b", bubbles:false, ppt:false, pptCol:"", msg:"Зэс H-ийн ард орших тул шингэрүүлсэн HCl-аас H₂ түрж чадахгүй!" },
+      { eq:"Cu + 4HNO₃(конц) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O", type:"Бор хий (NO₂↑) + Хөх уусмал", liq:"#0284c7", bubbles:true, ppt:false, pptCol:"", msg:"Конц. HNO₃ хүчтэй исэлдүүлэгч тул зэсийг уусгаж бор NO₂↑ ялгаруулна." },
+      { eq:"BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl", type:"Цагаан тунадас (↓)", liq:"#94a3b8", bubbles:false, ppt:true, pptCol:"#f8fafc", msg:"Ba²⁺ + SO₄²⁻ → BaSO₄↓ (хүчилд ч уусдаггүй цагаан тунадас)." },
+      { eq:"Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑", type:"Хий ялгарах (CO₂↑)", liq:"#cbd5e1", bubbles:true, ppt:false, pptCol:"", msg:"Сул, тогтворгүй H₂CO₃ үүсэж тэр дороо H₂O + CO₂↑ болон задарна." },
+      { eq:"NaOH + HCl → NaCl + H₂O", type:"Ус үүсэх (Саармагжих)", liq:"#a7f3d0", bubbles:false, ppt:false, pptCol:"", msg:"H⁺ + OH⁻ → H₂O сул электролит ус үүссэн тул урвал явагдана." },
+      { eq:"KCl + NaNO₃ → УРВАЛ ЯВАГДАХГҮЙ", type:"Урвалгүй (зөвхөн холимог)", liq:"#475569", bubbles:false, ppt:false, pptCol:"", msg:"KNO₃, NaCl хоёулаа уусдаг, хий ч ус ч үүсэхгүй тул урвал явагдахгүй!" },
+      { eq:"Fe + CuSO₄ → FeSO₄ + Cu↓", type:"Улаан зэс суух (Халах)", liq:"#10b981", bubbles:false, ppt:true, pptCol:"#ea580c", msg:"Идэвхтэй Fe нь Cu-г давснаас нь түрж, улаан зэс сууж уусмал ногоорно." }
+    ];
+    function updateLabB() {
+      const d = LABB_DATA[Number(document.getElementById("labb-sel").value)];
+      const cv = document.getElementById("canvas-labB"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = d.liq; ctx.globalAlpha = 0.45; ctx.fillRect(65, 105, 110, 100); ctx.globalAlpha = 1;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.strokeRect(65, 65, 110, 140);
+      if (d.ppt) { ctx.fillStyle = d.pptCol; ctx.fillRect(68, 185, 104, 17); }
+      if (d.bubbles) {
+        ctx.fillStyle = "#fde047";
+        [[90,170],[115,150],[140,165],[105,125],[130,118]].forEach(([x,y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fill();
+        });
+      }
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 13px Inter"; ctx.textAlign = "left";
+      ctx.fillText("Үзэгдэл: " + d.type, 205, 95);
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "800 14px ui-monospace";
+      ctx.fillText(d.eq, 205, 135);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "600 11px Inter";
+      ctx.fillText("Нөхцөл: ↓ Тунадас / ↑ Хий / H₂O / Идэвх", 205, 175);
+      document.getElementById("labb-note").innerHTML = `<b>Дүгнэлт:</b> ${d.msg}`;
+    }
+
+    // ======================== LAB C: GENETIC CHAINS ========================
+    const LABC_CHAINS = [
+      {
+        nodes: ["Ca", "CaO", "Ca(OH)₂", "CaCO₃"],
+        steps: [
+          { eq:"2Ca + O₂ → 2CaO", cond:"+O₂ (шатаах)", msg:"Металл + Хүчилтөрөгч → Суурийн оксид." },
+          { eq:"CaO + H₂O → Ca(OH)₂", cond:"+H₂O (шохой унтраах)", msg:"Шүлтийн/газрын шүлтийн оксид устай шууд урвалд орж шүлт үүсгэнэ." },
+          { eq:"Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O", cond:"+CO₂", msg:"Шүлт + Хүчлийн оксид → Уусдаггүй карбонат давс." },
+          { eq:"CaCO₃ (t°) → CaO + CO₂↑", cond:"t° (шатаах, буцах)", msg:"Карбонат халаахад эргээд CaO + CO₂ болж задарна (шохойн чулууны эргэлт)." }
+        ]
+      },
+      {
+        nodes: ["Cu", "CuO", "CuCl₂", "Cu(OH)₂", "CuO"],
+        steps: [
+          { eq:"2Cu + O₂ (t°) → 2CuO", cond:"+O₂, t°", msg:"Идэвх багатай зэсийг халаахад хар өнгийн CuO үүснэ." },
+          { eq:"CuO + 2HCl → CuCl₂ + H₂O", cond:"+HCl", msg:"CuO устай урвалдахгүй тул заавал хүчлээр уусгаж давс болгоно!" },
+          { eq:"CuCl₂ + 2NaOH → Cu(OH)₂↓ + 2NaCl", cond:"+NaOH", msg:"Уусдаг давс + Шүлт → Цэнхэр Cu(OH)₂ тунадас." },
+          { eq:"Cu(OH)₂ (t°) → CuO + H₂O", cond:"t° (халаах)", msg:"Уусдаггүй суурь халаахад хар CuO + ус болж задарна." }
+        ]
+      },
+      {
+        nodes: ["S", "SO₂", "SO₃", "H₂SO₄", "BaSO₄"],
+        steps: [
+          { eq:"S + O₂ → SO₂↑", cond:"+O₂ (шатаах)", msg:"Металл биш + O₂ → Хүчлийн оксид (SO₂)." },
+          { eq:"2SO₂ + O₂ ⇌ 2SO₃", cond:"+O₂, V₂O₅, 450°C", msg:"Контакт аргаар SO₂-ийг SO₃ хүртэл исэлдүүлнэ." },
+          { eq:"SO₃ + H₂O → H₂SO₄", cond:"+H₂O", msg:"Хүчлийн оксид + Ус → Хүхрийн хүчил." },
+          { eq:"H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl", cond:"+BaCl₂", msg:"SO₄²⁻ ионыг Ba²⁺-ээр цагаан тунадас болгон давс авна." }
+        ]
+      },
+      {
+        nodes: ["Al", "Al₂O₃", "AlCl₃", "Al(OH)₃", "Na[Al(OH)₄]"],
+        steps: [
+          { eq:"4Al + 3O₂ → 2Al₂O₃", cond:"+O₂", msg:"Хөнгөн цагаан исэлдэж амфотер Al₂O₃ үүсгэнэ." },
+          { eq:"Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O", cond:"+HCl", msg:"Амфотер оксид хүчилтэй урвалд орж AlCl₃ давс үүсгэнэ." },
+          { eq:"AlCl₃ + 3NaOH → Al(OH)₃↓ + 3NaCl", cond:"+3NaOH (хэмжээтэй)", msg:"Цагаан амфотер тунадас Al(OH)₃ бууна." },
+          { eq:"Al(OH)₃ + NaOH → Na[Al(OH)₄]", cond:"+NaOH (илүүдэл)", msg:"Амфотер гидроксид илүүдэл шүлтэд уусаж комплекс давс үүсгэнэ!" }
+        ]
+      }
+    ];
+    let labCStep = 0;
+    function updateLabC() {
+      const chIdx = Number(document.getElementById("labc-chain").value);
+      const ch = LABC_CHAINS[chIdx];
+      const st = ch.steps[labCStep];
+      const cv = document.getElementById("canvas-labC"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      const n = ch.nodes.length, stepX = (cv.width - 70) / (n - 1);
+      for (let i = 0; i < n; i++) {
+        const x = 35 + i * stepX, y = 78;
+        if (i < n - 1) {
+          const active = (i === labCStep);
+          ctx.strokeStyle = active ? "#34d399" : "#475569";
+          ctx.lineWidth = active ? 3.5 : 2;
+          ctx.beginPath(); ctx.moveTo(x + 28, y); ctx.lineTo(x + stepX - 28, y); ctx.stroke();
+          ctx.fillStyle = active ? "#34d399" : "#64748b";
+          ctx.font = "800 10px Inter"; ctx.textAlign = "center";
+          ctx.fillText("Шат " + (i + 1), x + stepX / 2, y - 10);
+        }
+        const isHot = (i === labCStep || i === labCStep + 1);
+        ctx.fillStyle = isHot ? "#4f46e5" : "#1e293b";
+        ctx.strokeStyle = isHot ? "#818cf8" : "#475569"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x - 36, y - 20, 72, 40, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 11px ui-monospace"; ctx.textAlign = "center";
+        ctx.fillText(ch.nodes[i], x, y + 4);
+      }
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.roundRect(24, 128, 472, 76, 12); ctx.fill();
+      ctx.fillStyle = "#fde047"; ctx.font = "800 12px Inter"; ctx.textAlign = "center";
+      ctx.fillText(`Идэвхтэй шат ${labCStep + 1}: ${st.cond}`, 260, 152);
+      ctx.fillStyle = "#34d399"; ctx.font = "900 15px ui-monospace";
+      ctx.fillText(st.eq, 260, 182);
+      document.querySelectorAll(".labc-step").forEach(b => {
+        const act = Number(b.dataset.step) === labCStep;
+        b.classList.toggle("bg-indigo-600", act); b.classList.toggle("text-white", act);
+        b.classList.toggle("bg-slate-200", !act); b.classList.toggle("text-slate-700", !act);
+      });
+      document.getElementById("labc-note").innerHTML = `<b>Шат ${labCStep + 1} тайлбар:</b> ${st.msg}`;
+    }
+
+    // ======================== LAB D: EQUATION BALANCER ========================
+    const LABD_EQS = [
+      { names:["Fe₂O₃","HCl","FeCl₃","H₂O"], ans:[1,6,2,3], elems:["Fe","O","H","Cl"],
+         L:[[2,0,0,0],[3,0,0,0],[0,1,0,0],[0,1,0,0]], R:[[0,0,1,0],[0,0,0,1],[0,0,0,2],[0,0,3,0]] },
+      { names:["Al","H₂SO₄","Al₂(SO₄)₃","H₂"], ans:[2,3,1,3], elems:["Al","H","S","O"],
+         L:[[1,0,0,0],[0,2,0,0],[0,1,0,0],[0,4,0,0]], R:[[0,0,2,0],[0,0,0,2],[0,0,3,0],[0,0,12,0]] },
+      { names:["P₂O₅","NaOH","Na₃PO₄","H₂O"], ans:[1,6,2,3], elems:["P","Na","O","H"],
+         L:[[2,0,0,0],[0,1,0,0],[5,1,0,0],[0,1,0,0]], R:[[0,0,1,0],[0,0,3,0],[0,0,4,1],[0,0,0,2]] },
+      { names:["Ca(OH)₂","H₃PO₄","Ca₃(PO₄)₂","H₂O"], ans:[3,2,1,6], elems:["Ca","P","H","O"],
+         L:[[1,0,0,0],[0,1,0,0],[2,3,0,0],[2,4,0,0]], R:[[0,0,3,0],[0,0,2,0],[0,0,0,2],[0,0,8,1]] },
+      { names:["Fe(OH)₃","H₂SO₄","Fe₂(SO₄)₃","H₂O"], ans:[2,3,1,6], elems:["Fe","S","H","O"],
+         L:[[1,0,0,0],[0,1,0,0],[3,2,0,0],[3,4,0,0]], R:[[0,0,2,0],[0,0,3,0],[0,0,0,2],[0,0,12,1]] }
+    ];
+    function updateLabD() {
+      const eq = LABD_EQS[Number(document.getElementById("labd-eq").value)];
+      const c = [0,1,2,3].map(i => {
+        document.getElementById("ld-n" + i).textContent = eq.names[i];
+        const v = Number(document.getElementById("ld-c" + i).value);
+        document.getElementById("ld-v" + i).textContent = v;
+        return v;
+      });
+      const lCnt = eq.L.map(row => row.reduce((s, m, j) => s + m * c[j], 0));
+      const rCnt = eq.R.map(row => row.reduce((s, m, j) => s + m * c[j], 0));
+      const balanced = lCnt.every((v, i) => v === rCnt[i]);
+      const cv = document.getElementById("canvas-labD"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = balanced ? "#34d399" : "#f8fafc";
+      ctx.font = "800 14px ui-monospace"; ctx.textAlign = "center";
+      ctx.fillText(`${c[0]}${eq.names[0]} + ${c[1]}${eq.names[1]} → ${c[2]}${eq.names[2]} + ${c[3]}${eq.names[3]}`, 260, 34);
+      eq.elems.forEach((el, i) => {
+        const y = 66 + i * 28, ok = lCnt[i] === rCnt[i];
+        ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.roundRect(40, y - 16, 440, 22, 6); ctx.fill();
+        ctx.fillStyle = ok ? "#34d399" : "#fb7185";
+        ctx.font = "800 12px Inter"; ctx.textAlign = "left";
+        ctx.fillText(`${el}: Зүүн = ${lCnt[i]}`, 65, y);
+        ctx.textAlign = "center"; ctx.fillText(ok ? "==" : "≠", 260, y);
+        ctx.textAlign = "right"; ctx.fillText(`Баруун = ${rCnt[i]}`, 455, y);
+      });
+      const note = document.getElementById("labd-note");
+      if (balanced) {
+        note.className = "text-xs text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 font-extrabold";
+        note.innerHTML = `⚖️ ТЭНЦЛЭЭ! Коэффициентийн нийлбэр = ${c.reduce((a,b)=>a+b,0)} (Зөв шийд: ${eq.ans.join(" + ")} = ${eq.ans.reduce((a,b)=>a+b,0)}).`;
+      } else {
+        note.className = "text-xs text-rose-900 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-semibold";
+        note.innerHTML = `Атомын тоо зөрүүтэй байна. Зүүн ба Баруун талыг тэнцүү болтол гулсагчийг тааруулна уу.`;
+      }
+    }
+
+    // ======================== TEST ENGINE (EXACT SAME AS PREVIOUS MODULES) ========================
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const q = QUESTION_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return { ...q, id: `p1-${s.slot}`, title: `Даалгавар ${s.slot}` };
+      });
+    }
+
+    function updateTestCounter() {
+      const p1Done = getActivePart1().filter(q => testState.responses[q.id]?.confidence).length;
+      const p2Done = OPEN_CFGS.filter(c => testState.open[c.key]?.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1Done + p2Done} / ${TOTAL_TASKS}`;
+    }
+
+    function renderConfidenceBar(id, container, onPick) {
+      container.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2"><div class="text-xs font-extrabold text-amber-950">Хариултаа илгээхдээ хэр итгэлтэй байсан бэ? (Заавал сонгоно уу)</div><div class="flex flex-wrap gap-2"><button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">🟢 Сайн мэдэж байна</button><button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold">🟡 Эргэлзэж байна</button><button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">🔴 Огт мэдэхгүй байна</button></div></div>`;
+      container.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => onPick(b.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">${item.title}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">Бүлэг ${item.sub} • ${item.pts} оноо</span>
+              <span class="text-[10px] font-bold text-slate-400">СҮДШ ${item.sudsh}</span>
+            </div>
+            <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+          btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+          btn.addEventListener("click", () => {
+            if (testState.responses[item.id]?.submitted) return;
+            tempSel = oIdx;
+            grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+              b.classList.toggle("bg-indigo-600", k === oIdx);
+              b.classList.toggle("text-white", k === oIdx);
+              b.classList.toggle("border-indigo-600", k === oIdx);
+            });
+          });
+          grid.appendChild(btn);
+        });
+        body.appendChild(grid);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+          const isCorrect = tempSel === item.ans;
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function normAns(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, "").replace(/,/g, ".");
+    }
+    function checkOpenInput(userVal, inp) {
+      if (inp.tol > 0) {
+        const u = parseFloat(normAns(userVal)), t = parseFloat(inp.ans);
+        return !isNaN(u) && Math.abs(u - t) <= inp.tol;
+      }
+      return normAns(userVal) === normAns(inp.ans);
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      OPEN_CFGS.forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.variant === vNum) || OPEN_BANK[cfg.key][0];
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title} — ${item.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.body}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.inputs.map(inp => `<div><label class="text-[11px] font-bold">${inp.label}</label><input id="${cfg.key}-${inp.id}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < item.inputs.length; i++) {
+            const inp = item.inputs[i];
+            const v = document.getElementById(`${cfg.key}-${inp.id}`).value.trim();
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (checkOpenInput(v, inp)) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = TOTAL_MAX_SCORE;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+          else matrix.mastered.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Оксид, Суурь, Хүчил, Давсны ангилал ба Генетикийн холбооны сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-3-0-angilal-genetik", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    function resetOpenState() {
+      OPEN_CFGS.forEach(c => { testState.open[c.key] = { submitted: false, earned: 0, confidence: null, sub: c.sub }; });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+
+      document.getElementById("lab0-sel").addEventListener("change", updateLab0);
+      document.getElementById("laba-r1").addEventListener("change", updateLabA);
+      document.getElementById("laba-r2").addEventListener("change", updateLabA);
+      document.getElementById("labb-sel").addEventListener("change", updateLabB);
+      document.getElementById("labc-chain").addEventListener("change", () => { labCStep = 0; updateLabC(); });
+      document.querySelectorAll(".labc-step").forEach(b => b.addEventListener("click", () => { labCStep = Number(b.dataset.step); updateLabC(); }));
+      document.getElementById("labd-eq").addEventListener("change", () => {
+        [0,1,2,3].forEach(i => document.getElementById("ld-c" + i).value = 1);
+        updateLabD();
+      });
+      [0,1,2,3].forEach(i => document.getElementById("ld-c" + i).addEventListener("input", updateLabD));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = v);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = Math.floor(Math.random() * 10) + 1);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 270 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD();
+      renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

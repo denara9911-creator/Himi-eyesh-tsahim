@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 2.2: Химийн кинетик — Урвалын хурд ба Механизм</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">2. Физик хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 8.5, 10.1.3, 11.4.4, 12.3–12.4л</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Химийн кинетик — Урвалын хурд, Эрэмбэ ба Механизм</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1: ОНОЛ & ВИРТУАЛ ЛАБ -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (VIII–X анги): Хүчин зүйлс &amp; Лаб</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Дундаж, Агшны хурд &amp; Стехиометр</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Больцманы муруй &amp; Катализ</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Хурдны хууль, Эрэмбэ &amp; t₁/₂</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Механизм &amp; Энергийн профиль</button>
+    </div>
+
+    <!-- SUB 0: VIII-X АНГИ -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">0. Суурь (VIII–X анги): Урвалын хурдад нөлөөлөх хүчин зүйлс ба Мөргөлдөлтийн онол</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">Хими VIII х.89–104 • Хими X х.43–52</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-900">⚡ Мөргөлдөлтийн онол</div>
+            <p class="text-slate-700">Молекулууд <b>1) E ≥ E_a</b> хангалттай энергитэй, <b>2) Зөв чиглэлтэй</b> мөргөлдвөл урвал явагдана.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1">
+            <div class="font-extrabold text-indigo-900">🌡️ Вант-Гоффийн дүрэм</div>
+            <p class="text-slate-700">T-г 10°C өсгөхөд хурд γ = 2–4 дахин өснө: <b>v₂ / v₁ = γ^(ΔT/10)</b>, хугацаа <b>t₂ = t₁ / γ^(ΔT/10)</b>.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-900">🧪 Туршилтын хэмжилт</div>
+            <p class="text-slate-700">• Хийн тариураар V(CO₂, H₂)<br>• Жингээр массын бууралт<br>• Тунадас ('X' тэмдэг далдлах) v ∝ 1/t</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">🔬 Виртуал лаб 0: Мөргөлдөөний &amp; Урвалын хурдны симулятор</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div><label class="font-bold">Концентраци (бөөмийн тоо): <b id="lab0-c-lbl">1x</b></label><input id="lab0-c" type="range" min="1" max="3" step="1" value="1" class="w-full accent-indigo-600" /></div>
+              <div><label class="font-bold">Температур (T): <b id="lab0-t-lbl">293</b> K (20°C)</label><input id="lab0-t" type="range" min="293" max="343" step="10" value="293" class="w-full accent-rose-600" /></div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer"><input id="lab0-powder" type="checkbox" class="accent-amber-600" /> Хатуу бодисыг нунтаглах (талбай↑)</label>
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer"><input id="lab0-cat" type="checkbox" class="accent-emerald-600" /> Катализатор нэмэх (E_a↓)</label>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900 text-white flex justify-between items-center">
+                <span>Харьцангуй хурд (γ=2):</span>
+                <b id="lab0-rate" class="text-emerald-400 text-sm">1.0×</b>
+              </div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-lab0" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+              <div class="text-[11px] text-slate-300 mt-1">Цэнхэр + Улбар шар мөргөлдөхөд ашигтай нь <span class="text-emerald-400 font-bold">ногоон оч</span> болно</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB A: XI АНГИ -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">A. Дундаж, Агшны, Анхны хурд ба Стехиометрийн харьцаа</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">СҮДШ 11.4.4 / Хими XI</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div>• <b>Дундаж хурд:</b> v̄ = |ΔC| / Δt [моль/(л·с)].</div>
+            <div>• <b>Агшны хурд (v_t):</b> Тухайн t цэгт татсан <b>шүргэгч шулууны налалт</b>.</div>
+            <div>• <b>Анхны хурд (v₀):</b> t = 0 эгшин дээрх шүргэгчийн хурд (хамгийн их).</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1">
+            <div class="font-extrabold text-indigo-900">⚖️ Стехиометрийн харьцаа (aA + bB → cC):</div>
+            <div><b>v(A)/a = v(B)/b = v(C)/c</b></div>
+            <div>Жишээ нь N₂ + 3H₂ → 2NH₃: хэрэв v(H₂)=0.6 М/с бол v(NH₃)=(2/3)×0.6=0.4 М/с.</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">📈 Виртуал лаб A: Концентраци–Хугацааны муруй ба Шүргэгчийн налалт</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-3 bg-white p-4 rounded-2xl border border-slate-200">
+              <div><label class="font-bold">Хугацаа (t): <b id="laba-t-lbl">15</b> с</label><input id="laba-t" type="range" min="0" max="50" step="5" value="15" class="w-full accent-indigo-600" /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                  <div class="text-[10px] font-bold text-sky-700">Тухайн цэг [A]</div>
+                  <div id="laba-c-val" class="text-sm font-extrabold text-sky-950">0.54 М</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                  <div class="text-[10px] font-bold text-rose-700">Агшны хурд (шүргэгч)</div>
+                  <div id="laba-v-inst" class="text-sm font-extrabold text-rose-950">0.022 М/с</div>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-[10px] font-bold text-amber-800">0–t завсрын дундаж хурд (огтлогч)</div>
+                <div id="laba-v-avg" class="text-sm font-extrabold text-amber-950">0.031 М/с</div>
+              </div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-laba" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB B: XI-XII АНГИ БОЛЬЦМАН & КАТАЛИЗ -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">B. Максвелл–Больцманы тархалт ба Гомоген/Гетероген катализ</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200">СҮДШ 11.8.1б, 11.8.2, 12.4л</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><label class="font-bold">Температур (T): <b id="mb-t-lbl">300</b> K</label><input id="mb-t" type="range" min="250" max="500" step="50" value="300" class="w-full accent-rose-600" /></div>
+            <div><label class="font-bold">Идэвхжилийн энерги (E_a): <b id="mb-ea-lbl">160</b></label><input id="mb-ea" type="range" min="110" max="200" step="10" value="160" class="w-full accent-amber-600" /></div>
+            <label class="flex items-center gap-2 font-bold cursor-pointer pt-1"><input id="mb-cat" type="checkbox" class="accent-emerald-600" /> Катализатор нэмэх (E_a-г зүүн тийш зөөнө)</label>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 space-y-1">
+              <div>• <b>Гомоген катализ (ижил фаз):</b> SO₂ + O₂ (<b>NOₓ</b> хий); I⁻ + S₂O₈²⁻ (<b>Fe³⁺/Fe²⁺</b> ион).</div>
+              <div>• <b>Гетероген катализ (өөр фаз):</b> Габер N₂+3H₂ (<b>хатуу Fe</b>); Контакт (<b>V₂O₅</b>); яндан (<b>Pt/Pd/Rh</b>).</div>
+              <div>• <b>Биокатализ:</b> Энзим (уураг) — өндөр өвөрмөц чанартай.</div>
+            </div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <canvas id="canvas-mb" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            <div class="text-[11px] text-slate-300 mt-1">Шар босоо шугамын баруун тал = урвалд орох <b>ашигтай молекулын хувь</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB C: XII АНГИ ХУРДНЫ ХУУЛЬ, ЭРЭМБЭ, t1/2 -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">C. Хурдны хууль (v = k[A]^m[B]^n), 0, 1, 2-р эрэмбэ &amp; t₁/₂</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">СҮДШ 12.4б–и</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><b>0-р эрэмбэ (v = k):</b><br>• k нэгж: моль/(л·с)<br>• Шулуун: [A] vs t (налалт -k)<br>• t₁/₂ = [A]₀ / (2k)</div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200"><b>1-р эрэмбэ (v = k[A]):</b><br>• k нэгж: с⁻¹<br>• Шулуун: ln[A] vs t (налалт -k)<br>• <b>t₁/₂ = 0.693/k (ТОГТМОЛ!)</b></div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200"><b>2-р эрэмбэ (v = k[A]²):</b><br>• k нэгж: л/(моль·с)<br>• Шулуун: 1/[A] vs t (налалт +k)<br>• t₁/₂ = 1 / (k[A]₀) (уртасна)</div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">⏳ Виртуал лаб C: 0, 1, 2-р эрэмбийн муруй ба Хагас задралын үе (t₁/₂)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div class="flex gap-2">
+                <button type="button" data-ord="0" class="ord-btn flex-1 py-1.5 rounded-xl font-extrabold border border-slate-300 bg-slate-100">0-р эрэмбэ</button>
+                <button type="button" data-ord="1" class="ord-btn flex-1 py-1.5 rounded-xl font-extrabold border border-indigo-600 bg-indigo-600 text-white">1-р эрэмбэ</button>
+                <button type="button" data-ord="2" class="ord-btn flex-1 py-1.5 rounded-xl font-extrabold border border-slate-300 bg-slate-100">2-р эрэмбэ</button>
+              </div>
+              <div><label class="font-bold">Анхны [A]₀: <b id="labc-a0-lbl">1.0</b> М</label><input id="labc-a0" type="range" min="0.4" max="1.6" step="0.2" value="1.0" class="w-full accent-indigo-600" /></div>
+              <div id="labc-info" class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-semibold">1-р эрэмбэ: t₁/₂ = 10 с тогтмол! (10 с → 0.5 М, 20 с → 0.25 М)</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-labc" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB D: XII АНГИ МЕХАНИЗМ & ЭНЕРГИЙН ПРОФИЛЬ -->
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">D. Олон шаттай механизм, Хурдыг тодорхойлогч шат &amp; Энергийн профиль</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">СҮДШ 12.3.2</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div>• <b>Удаан шат (Rate-Determining Step):</b> Хамгийн өндөр E_a-тай шат нийт хурдны хуулийг тодорхойлно.</div>
+            <div>• <b>Интермедиат:</b> Дунд шатанд үүсээд дараагийн шатанд зарцуулагдана (хонхорхой).</div>
+            <div>• <b>Катализатор:</b> Эхэнд орж сүүлд сэргэнэ.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-900">⚙️ Хурдан эргэх эхний шат:</div>
+            <div>Шат 1 (хурдан, эргэх): 2NO ⇌ N₂O₂</div>
+            <div>Шат 2 (удаан): N₂O₂ + O₂ → 2NO₂</div>
+            <div>[N₂O₂] = K[NO]² тул эцсийн хурд: <b>v = k[NO]²[O₂]</b>!</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">⛰️ Виртуал лаб D: 2 шаттай Энергийн профиль (Оргил 1 vs Оргил 2)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div class="flex gap-2">
+                <button type="button" id="labd-s1" class="flex-1 py-1.5 rounded-xl font-extrabold border border-indigo-600 bg-indigo-600 text-white">1-р шат удаан</button>
+                <button type="button" id="labd-s2" class="flex-1 py-1.5 rounded-xl font-extrabold border border-slate-300 bg-slate-100">2-р шат удаан</button>
+              </div>
+              <label class="flex items-center gap-2 font-bold cursor-pointer"><input id="labd-cat" type="checkbox" class="accent-emerald-600" /> Катализатор нэмэх (Оргилыг намсгах)</label>
+              <div id="labd-info" class="p-2.5 rounded-xl bg-slate-100 text-slate-800 font-semibold">1-р шатны оргил өндөр (E_a1 > E_a2) тул 1-р шат хурдыг тодорхойлно.</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-labd" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 ЖИШИГ БАГЦ -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишиг бодлого ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Вант-Гофф:</b> ΔT = 30°C, γ=2 → хурд 2³ = 8 дахин өсөж, хугацаа 8 дахин багасна.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Стехиометр:</b> N₂+3H₂→2NH₃ үед v(NH₃) = (2/3)v(H₂).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Агшны хурд:</b> График дээрх шүргэгчийн налалт |ΔC/Δt|, t=0 үед v₀.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Больцманы муруй:</b> T өсөхөд нийт талбай хэвээр, оргил баруун тийш намсана.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Катализатор:</b> E_a-г зүүн тийш зөөнө, ΔH ба тэнцвэрийн гарцыг өөрчлөхгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Гомоген vs Гетероген:</b> NOₓ ба Fe³⁺ (гомоген); Fe, V₂O₅, Pt (гетероген).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Анхны хурдны арга:</b> [A] 2× → v 4× бол m = 2; [B] 2× → v 1× бол n = 0.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Хагас задралын үе:</b> 1-р эрэмбэд t₁/₂ = 0.693/k (тогтмол); 2-р эрэмбэд уртасна.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. Механизм:</b> Удаан шатны урвалжийн коэффициент = хурдны хуулийн зэрэг.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. k-ийн нэгж:</b> 0-р: М/с; 1-р: с⁻¹; 2-р: л/(моль·с); 3-р: л²/(моль²·с).</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх (27 даалгавар) ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2: ЭЕШ ЖИШИГ ТЕСТ -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Химийн кинетик — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (22 даалгавар = 49 оноо) + 2-р хэсэг Задгай (5×4 = 20 оноо) = <b>Нийт 69 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 27</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 220 сонгох + 50 задгай (нийт 270 даалгаврын сан):</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-indigo-950">2-Р ХЭСЭГ. ЗАДГАЙ ДААЛГАВАР (5 даалгавар × 4 = 20 оноо • тус бүр 10 хувилбартай)</h3>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">СҮДШ 8.5–12.4</span>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg transition">📊 Дүн гаргах &amp; Сурах бичгийн зөвлөмж харах</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3: АНАЛИЗ & ДҮН -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Гүйцэтгэлийн анализ ба ЭЕШ-ийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">VIII–XII ангийн сэдэв тус бүрийн эзэмшилт ба итгэлцлийн матриц</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-600" id="ana-total-score">0 / 69</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="ana-branches-grid"></div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Өөрийн үнэлгээний матриц</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="ana-confidence-grid"></div>
+      </div>
+
+      <div id="ana-recommendation" class="rounded-2xl p-4 border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600" id="teacher-sync-status">Багшийн систем рүү дүн илгээхэд бэлэн.</span>
+        <button type="button" id="btn-send-teacher" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">📤 Багшид дүн илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTION_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Дараах хүчин зүйлсээс аль нь ХИМИЙН УРВАЛЫН ХУРДЫГ НЭМЭГДҮҮЛЭХГҮЙ вэ?", "opts": ["Температур өсгөх", "Урвалжийн концентрацийг ихэсгэх", "Хатуу бодисыг бүхэл том хэсэг болгох", "Тохирох катализатор нэмэх", "Хатуу бодисыг нунтаглах"], "ans": 2, "explain": "Нунтаглахад гадаргуугийн талбай өсөж хурд нэмэгдэнэ, харин том хэсэг болговол буурна."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Аль нөхцөлд цайр (Zn) давсны хүчилтэй (HCl) ХАМГИЙН ХУРДАН урвалд орох вэ?", "opts": ["Бүхэл Zn + 0.5 М HCl, 20°C", "Нунтаг Zn + 2.0 М HCl, 40°C", "Тууз Zn + 1.0 М HCl, 20°C", "Нунтаг Zn + 0.5 М HCl, 20°C", "Бүхэл Zn + 2.0 М HCl, 10°C"], "ans": 1, "explain": "Нунтаг (талбай их) + 2.0 М (концентраци их) + 40°C (температур өндөр)."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Модны үртэс бүхэл гуалингаас хамаагүй хурдан шатдаг нь ямар хүчин зүйлтэй холбоотой вэ?", "opts": ["Катализаторын нөлөө", "Хувийн гадаргуугийн талбай ихэссэнээр хүчилтөрөгчтэй мөргөлдөх талбай өснө", "Температурын бууралт", "Урвалын энтальпийн өөрчлөлт", "Даралт буурах"], "ans": 1, "explain": "Хатуу бодисыг жижиглэхэд гадаргуугийн талбай эрс өсдөг."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Хийн урвалын даралтыг ихэсгэхэд урвалын хурд өсдөгийн шалтгаан юу вэ?", "opts": ["Температур буурдаг", "Идэвхжлийн энерги багасдаг", "Хийн молекулууд шахагдаж нэгж эзэлхүүн дэх концентраци өсдөг", "Молекулын масс өсдөг", "Урвал эндотерм болдог"], "ans": 2, "explain": "Даралт ихсэх нь концентрацийг ихэсгэхтэй адил мөргөлдөлтийг олшруулна."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Хүнсний бүтээгдэхүүнийг хөргөгчинд хадгалахад муудах процесс удааширдаг шалтгаан аль нь вэ?", "opts": ["Температур буурахад молекулын кинетик энерги ба ашигтай мөргөлдөлт багасна", "Хөргөгчинд катализатор байдаг", "Хүнсний масс багасна", "Идэвхжлийн энерги өснө", "Даралт ихсэнэ"], "ans": 0, "explain": "Температур буурахад химийн урвалын хурд багасдаг."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Нүүрсний уурхайд нүүрсний нарийн тоос агаартай холилдоход яагаад амархан дэлбэрдэг вэ?", "opts": ["Нүүрс нь шингэн бодис", "Маш жижиг ширхэгтэй тул хүрэлцэх гадаргуугийн талбай асар их", "Устай урвалд ордог", "Катализатор агуулдаг", "Идэвхжлийн энерги тэг болдог"], "ans": 1, "explain": "Гадаргуугийн талбай асар их тул шаталт агшин зуур явагдана."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Урвалд орох уусмалын концентрацийг 2 дахин шингэлбэл (ус нэмбэл) урвалын хурд яах вэ?", "opts": ["Өснө", "Өөрчлөгдөхгүй", "Буурна (нэгж эзэлхүүн дэх жижиг хэсгийн тоо цөөрнө)", "Хоёр дахин өснө", "Тэг болно"], "ans": 2, "explain": "Шингэлэхэд концентраци багасаж мөргөлдөх давтамж буурна."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Мраморын (CaCO₃) үйрмэг ба том чулууны аль нь 1 М HCl-той ижил температурт хурдан урвалд орох вэ?", "opts": ["Том чулуу", "Хурд ижил", "Үйрмэг (гадаргуугийн талбай их)", "Аль нь ч урвалд орохгүй", "Том чулуу 2 дахин хурдан"], "ans": 2, "explain": "Жижиг ширхэг буюу үйрмэг нь илүү их гадаргуутай."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Урвалын хурдыг зориудаар УДААШРУУЛДАГ бодисыг юу гэж нэрлэдэг вэ?", "opts": ["Катализатор", "Промотор", "Энзим", "Ингибитор (саатуулагч)", "Реагент"], "ans": 3, "explain": "Ингибитор нь урвалын хурдыг сааруулдаг бодис."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ I)", "q": "Дараах арга хэмжээнүүдийн аль нь зэврэлтийн (төмөр зэврэх) урвалыг ХУРДАСГАХ вэ?", "opts": ["Будах", "Тослох", "Чийгтэй, давстай, дулаан орчинд байлгах", "Хуурай газар хадгалах", "Агааргүй битүүмжлэх"], "ans": 2, "explain": "Температур ба электролит (давс) нь зэврэлтийг хурдасгана."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "CaCO₃(хат) + 2HCl(уус) → CaCl₂ + H₂O + CO₂↑ урвалын хурдыг туршилтаар хэмжихэд хамгийн тохиромжтой арга аль нь вэ?", "opts": ["Ялгарах CO₂ хийн эзэлхүүн эсвэл савны массын бууралтыг хугацаагаар хэмжих", "Зөвхөн рН хэмжих", "Уусмалын хайлах цэгийг хэмжих", "Гэрэл тусгах", "Шүүлтүүрээр шүүх"], "ans": 0, "explain": "Хий ялгардаг тул хийн тариур ашиглах эсвэл электрон жингээр массын алдагдлыг хэмжинэ."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Na₂S₂O₃ + 2HCl → 2NaCl + SO₂ + H₂O + S↓ урвалын хурдыг хэмжихэд яагаад колбын доор зурсан 'X' тэмдгийг ашигладаг вэ?", "opts": ["Хийн даралт хэмжих гэж", "Үүсэх хүхрийн (S) тунадас уусмалыг булингартуулж 'X' тэмдэг харагдахгүй болох хугацааг хэмждэг", "Температур хэмжих гэж", "Масс хэмжих гэж", "Өнгө цайрахыг харах гэж"], "ans": 1, "explain": "Коллоид хүхэр тунадасжиж булингартах хугацаагаар (v ∝ 1/t) хурдыг тооцдог."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Хийн тариураар (gas syringe) Mg + 2HCl → MgCl₂ + H₂↑ урвалын хурдыг хэмжихэд график дээр ямар үзүүлэлт тогтмол болоход урвал дууссаныг мэдэх вэ?", "opts": ["Тариурын эзэлхүүн тэг болоход", "Ялгарсан H₂ хийн эзэлхүүн нэмэгдэхээ больж хэвтээ шулуун болоход", "Температур 0°C болоход", "Масс өсөхөд", "Даралт тэг болоход"], "ans": 1, "explain": "Хий ялгарч дуусмагц муруй хэвтээ болдог."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Нээлттэй колбонд явагдаж буй CaCO₃ + HCl урвалыг электрон жин дээр тавьж хэмжихэд савны нийт масс яагаад буурдаг вэ?", "opts": ["Кальци ууршдаг", "Ялгарсан CO₂ хий агаарт дэгдэн гардаг", "Ус хөлддөг", "Хүчил шингээгддэг", "Жин эвдэрдэг"], "ans": 1, "explain": "Хий гарч одсоноор массын алдагдал үүснэ."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "I₂ + CH₃COCH₃ → CH₃COCH₂I + HI урвалын хурдыг өнгөөр нь хэмжихэд ямар багаж хэрэглэх вэ?", "opts": ["Хийн тариур", "Колориметр / Спектрофотометр (бор хүрэн өнгө бүдгэрэх хурдыг хэмжинэ)", "Термометр", "Барометр", "Магнит хутгуур"], "ans": 1, "explain": "Өнгөт бодисын концентрацийн өөрчлөлтийг гэрэл шингээлтээр хэмжинэ."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Урвалд орох хугацаа t = 25 с үед харьцангуй хурдыг ямар томьёогоор илэрхийлдэг вэ?", "opts": ["1 / t = 0.04 с⁻¹", "t² = 625", "25 × 10", "t / 2 = 12.5", "√t = 5"], "ans": 0, "explain": "Урвал дуусах хугацаа бага байх тусам хурд их (v ∝ 1/t)."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Mg тууз ба HCl урвалын график дээр t = 0–10 с завсар 20 мл, t = 10–20 с завсар 10 мл хий ялгарчээ. Урвалын хурд яагаад удааширсан бэ?", "opts": ["Катализатор дууссан", "HCl-ийн концентраци ба Mg-ийн гадаргуу багассан тул", "H₂ хий буцаж ууссан", "Температур 100°C хүрсэн", "Жин өөрчлөгдсөн"], "ans": 1, "explain": "Урвалжийн концентраци буурснаар мөргөлдөлт цөөрнө."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Өнгөгүй хоёр уусмал холиход тунгалаг хий ялгардаг бол хурдыг хэмжих хамгийн оновчтой арга аль нь вэ?", "opts": ["Колориметр", "Хийн тариур ашиглан эзэлхүүнийг хугацаанаас хамааруулан хэмжих", "Тунадасны өнгө харах", "Хайлах цэг хэмжих", "Шүүлтүүрийн цаас жинлэх"], "ans": 1, "explain": "Өнгө өөрчлөгдөхгүй, тунадасгүй үед хийн эзэлхүүнийг хэмжинэ."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "H₂O₂ задарч O₂ ялгарах урвалд (2H₂O₂ → 2H₂O + O₂↑) MnO₂ нунтаг нэмэхэд ямар өөрчлөлт ажиглагдах вэ?", "opts": ["O₂ огт ялгарахгүй", "O₂ хий хамаагүй хурдан ялгарах боловч эцсийн нийт O₂-ийн эзэлхүүн өөрчлөгдөхгүй", "Нийт O₂ 2 дахин ихсэнэ", "MnO₂ бүрэн уусна", "Уусмал хөлдөнө"], "ans": 1, "explain": "MnO₂ бол катализатор: хурдыг өсгөнө, эцсийн гарцыг өөрчлөхгүй."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.5 / 10.1.3 (ГТ II)", "q": "Урвал дуусахад нийт 48 мл H₂ ялгарсан. Хэрэв илүүдэл Mg ба адил эзэлхүүнтэй, гэхдээ 2 дахин өндөр концентрацитай HCl авбал нийт хэдэн мл H₂ ялгарах вэ?", "opts": ["24 мл", "48 мл", "96 мл (хязгаарлагч HCl 2 дахин их тул 2 дахин их хий үүснэ)", "12 мл", "60 мл"], "ans": 2, "explain": "Mg илүүдэл тул HCl-ийн моль 2 дахин ихэсвэл ялгарах H₂ 2 дахин их буюу 96 мл болно."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Вант-Гоффийн дүрмээр температурын коэффициент γ = 2 үед температурыг 20°C-аас 50°C хүртэл өсгөвөл урвалын хурд хэд дахин өсөх вэ?", "opts": ["6 дахин", "8 дахин", "4 дахин", "16 дахин", "3 дахин"], "ans": 1, "explain": "ΔT = 50 - 20 = 30°C → n = 30/10 = 3 → 2³ = 8 дахин."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "γ = 3 үед температурыг 10°C-аас 30°C болгон өсгөвөл урвалын хурд хэд дахин нэмэгдэх вэ?", "opts": ["6 дахин", "9 дахин", "3 дахин", "27 дахин", "12 дахин"], "ans": 1, "explain": "ΔT = 20°C → 3² = 9 дахин."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "20°C температурт урвал 40 минутад дуусдаг. γ = 2 бол 40°C-д уг урвал хэдэн минутад дуусах вэ?", "opts": ["20 мин", "10 мин", "5 мин", "160 мин", "80 мин"], "ans": 1, "explain": "ΔT = 20°C → хурд 2² = 4 дахин өснө → хугацаа 40 / 4 = 10 мин."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Температурыг 30°C-аар өсгөхөд урвалын хурд 27 дахин өссөн бол температурын коэффициент γ хэд вэ?", "opts": ["2", "3", "9", "4", "2.7"], "ans": 1, "explain": "γ^(30/10) = γ³ = 27 → γ = 3."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Температурыг 40°C-аас 20°C болгон БУУРУУЛБАЛ (γ = 2) урвалын хурд яах вэ?", "opts": ["2 дахин буурна", "4 дахин буурна", "4 дахин өснө", "8 дахин буурна", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "20°C буурахад 2² = 4 дахин удааширна."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "50°C температурт 3 минутад дуусдаг урвал (γ = 2) 30°C температурт хэдэн минутад дуусах вэ?", "opts": ["6 мин", "12 мин", "9 мин", "24 мин", "1.5 мин"], "ans": 1, "explain": "20°C буурахад хурд 4 дахин багасна → хугацаа 3 × 4 = 12 мин."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "γ = 4 үед температурыг 20°C-аар нэмэгдүүлэхэд урвалын хурд хэд дахин өсөх вэ?", "opts": ["8 дахин", "16 дахин", "4 дахин", "64 дахин", "12 дахин"], "ans": 1, "explain": "4^(20/10) = 4² = 16 дахин."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Температурыг 10°C-аас 50°C хүртэл өсгөхөд урвалын хурд 16 дахин нэмэгджээ. γ хэд вэ?", "opts": ["2", "3", "4", "1.6", "8"], "ans": 0, "explain": "ΔT = 40°C → γ⁴ = 16 → γ = 2."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "γ = 2.5 үед температурыг 20°C-аар өсгөвөл урвалын хурд хэд дахин өсөх вэ?", "opts": ["5 дахин", "6.25 дахин", "2.5 дахин", "12.5 дахин", "10 дахин"], "ans": 1, "explain": "2.5² = 6.25 дахин."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.1.3 (ГТ II)", "q": "Хоёр урвалын A нь 20°C-д 80 с, B нь 40°C-д 20 с-д дуусдаг (γ=2). Ижил 40°C-д аль нь хурдан бэ?", "opts": ["B хурдан", "Хоёулаа ижил хурдтай (A нь 40°C-д 80/4 = 20 с болно)", "A 4 дахин хурдан", "B 2 дахин хурдан", "Тодорхойлох боломжгүй"], "ans": 1, "explain": "A нь 40°C-д 80/2² = 20 с-д дуусах тул B-тэй яг ижил."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Мөргөлдөлтийн онолоор химийн урвал явагдах ('ашигтай мөргөлдөлт' болох) зайлшгүй 2 нөхцөл аль нь вэ?", "opts": ["Өндөр масс ба удаан хурд", "Хангалттай энерги (E ≥ E_a) ба орон зайн зөв чиглэл", "Зөвхөн шингэн төлөв ба гэрэл", "Зөвхөн катализатор ба даралт", "Масс тэнцүү байх"], "ans": 1, "explain": "Молекулууд E_a босгыг давсан энергитэй бөгөөд орон зайд зөв чиглэлээр мөргөлдөх ёстой."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Яагаад агаарт байгаа бүх N₂ ба O₂ молекулууд секундэд тэрбум удаа мөргөлддөг ч өрөөний температурт урвалд ордоггүй вэ?", "opts": ["Тэд огт мөргөлддөггүй", "Өрөөний температурт тэдний энерги идэвхжилийн энерги (E_a)-ээс хамаагүй бага байдаг", "Концентраци хэт их", "Даралт хэт өндөр", "Орон зай байхгүй"], "ans": 1, "explain": "N₂-ийн гурвалсан холбоог таслах E_a маш өндөр тул ашигтай мөргөлдөлт болдоггүй."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Мөргөлдөлтийн онолоор концентраци ихэсгэхэд урвалын хурд яагаад өсдөг вэ?", "opts": ["E_a буурдаг", "Нэгж эзэлхүүн дэх молекулын тоо олширч мөргөлдөлтийн давтамж өснө", "Температур автоматаар өснө", "Молекулууд томорно", "Урвалын ΔH сөрөг болно"], "ans": 1, "explain": "Илүү олон молекул = нэгж хугацаанд илүү олон мөргөлдөлт."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Температур өсөхөд урвалын хурд огцом нэмэгддэгийн ГОЛ шалтгаан юу вэ?", "opts": ["Мөргөлдөөний тоо ихэсдэг нь гол нь биш, харин E ≥ E_a энергитэй молекулын тоо ОГЦОМ өсдөг", "E_a багасдаг", "Молекулын масс өсдөг", "Эзэлхүүн багасдаг", "Катализатор үүсдэг"], "ans": 0, "explain": "Ашигтай энергитэй молекулын эзлэх хувь экспоненциалаар өснө."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Идэвхжилийн энерги (E_a) гэж юу вэ?", "opts": ["Урвалаас ялгарах нийт дулаан", "Химийн урвал явагдахад молекулуудын даван туулах шаардлагатай хамгийн бага энергийн босго", "Бүтээгдэхүүний энтальпи", "Катализаторын масс", "Савны дотоод энерги"], "ans": 1, "explain": "Эх бодисыг шилжилтийн төлөвт хүргэх энергийн саад."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Хэрэв хоёр урвалын E_a1 = 40 кЖ/моль, E_a2 = 120 кЖ/моль бол ижил температурт аль урвал нь илүү хурдан явах вэ?", "opts": ["Хоёр дахь урвал", "Эхний урвал (босго бага тул давах молекул олон)", "Хурд ижил", "Аль нь ч явахгүй", "Температураас хамаарахгүй"], "ans": 1, "explain": "E_a бага байх тусам урвал хурдан явагдана."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Молекулууд хангалттай энергитэй (E ≥ E_a) мөргөлдсөн ч урвал явахгүй байх тохиолдол бий. Энэ юунаас болдог вэ?", "opts": ["Орон зайн буруу чиглэл (стерик хүчин зүйл)", "Массын дутагдал", "Шилэн савны нөлөө", "Таталцлын хүч", "Гэрлийн дутагдал"], "ans": 0, "explain": "Зөвхөн энерги бус, холбоо үүсэх хэсгүүд өөд өөдөөсөө чиглэсэн байх ёстой."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Урвалын явцад эх бодисууд завсрын тогтворгүй, хамгийн их энергитэй байдалд ордог. Үүнийг юу гэдэг вэ?", "opts": ["Эцсийн бүтээгдэхүүн", "Шилжилтийн төлөв буюу идэвхжсэн комплекс", "Катализатор", "Кристалл тор", "Ингибитор"], "ans": 1, "explain": "Энергийн диаграммын оргил цэг дээрх төлөв."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Хатуу бодисыг уусмалд оруулахад яагаад урвал хатуу-хатуу холимгоос хамаагүй хурдан явдаг вэ?", "opts": ["Уусгахад жижиг хэсгүүд (ион/молекул) чөлөөтэй хөдөлж мөргөлдөх боломж эрс нэмэгддэг", "E_a тэг болдог", "Температур 100°C болдог", "Даралт 100 атм болдог", "Ус бүх урвалыг катализолдог"], "ans": 0, "explain": "Уусмалд жижиг хэсгүүд молекул түвшинд жигд тарж чөлөөтэй мөргөлдөнө."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.5 / 11.8.1в (ГТ I)", "q": "Идэвхжилийн энерги E_a нь 0-ээс бага байж болох уу?", "opts": ["Тийм, үргэлж сөрөг", "Үгүй, энергийн саад учраас E_a ≥ 0 байна", "Тийм, экзотерм урвалд сөрөг", "Зөвхөн хийн урвалд сөрөг", "Температур бага үед сөрөг"], "ans": 1, "explain": "Экзотерм байсан ч урвал эхлүүлэх саад E_a эерэг байна."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "20 секундын дотор урвалжийн концентраци 1.0 М-аас 0.4 М болж буурсан бол урвалын дундаж хурд хэд вэ?", "opts": ["0.05 М/с", "0.03 М/с", "0.02 М/с", "0.06 М/с", "0.30 М/с"], "ans": 1, "explain": "v̄ = (1.0 - 0.4) / 20 = 0.6 / 20 = 0.03 М/с."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "Урвалын эхэнд бүтээгдэхүүний концентраци 0 М байснаа 25 с-д 0.75 М болов. Дундаж хурд хэд вэ?", "opts": ["0.02 М/с", "0.03 М/с", "0.04 М/с", "0.05 М/с", "0.30 М/с"], "ans": 1, "explain": "v̄ = (0.75 - 0) / 25 = 0.03 М/с."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "10 с-д A бодисын концентраци 0.8 М-аас 0.3 М болж буурсан бол дундаж хурд хэд вэ?", "opts": ["0.08 М/с", "0.05 М/с", "0.03 М/с", "0.50 М/с", "0.11 М/с"], "ans": 1, "explain": "(0.8 - 0.3) / 10 = 0.05 М/с."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "Дундаж хурд v̄ = 0.04 моль/(л·с) бол 50 секундын хугацаанд концентраци хэдэн моль/л-ээр өөрчлөгдөх вэ?", "opts": ["0.8 М", "2.0 М", "0.2 М", "1.25 М", "4.0 М"], "ans": 1, "explain": "ΔC = v̄ × Δt = 0.04 × 50 = 2.0 М."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "2 л эзэлхүүнтэй саванд 40 с-ийн дотор 1.6 моль бүтээгдэхүүн үүссэн бол урвалын дундаж хурдыг моль/(л·с)-аар ол.", "opts": ["0.04", "0.02 моль/(л·с)", "0.08", "0.01", "0.16"], "ans": 1, "explain": "ΔC = 1.6 моль / 2 л = 0.8 М; v̄ = 0.8 / 40 = 0.02 М/с."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "Химийн урвалын хурдны стандарт СИ/лабораторийн нэгж аль нь вэ?", "opts": ["моль/л", "моль/(л·с)", "г/моль", "кЖ/моль", "л/с"], "ans": 1, "explain": "Нэгж эзэлхүүнд нэгж хугацаанд өөрчлөгдөх молийн тоо: моль/(л·с) буюу М/с."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "t₁ = 10 с үед [A] = 0.65 М, t₂ = 30 с үед [A] = 0.25 М байв. 10–30 с завсар дахь дундаж хурд хэд вэ?", "opts": ["0.01 М/с", "0.02 М/с", "0.04 М/с", "0.025 М/с", "0.03 М/с"], "ans": 1, "explain": "ΔC = 0.65 - 0.25 = 0.40 М; Δt = 20 с → 0.40/20 = 0.02 М/с."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "500 мл (0.5 л) уусмалд 10 с-д 0.1 моль бодис зарцуулагдсан бол дундаж хурд хэд вэ?", "opts": ["0.01 М/с", "0.02 М/с", "0.005 М/с", "0.05 М/с", "0.2 М/с"], "ans": 1, "explain": "ΔC = 0.1 / 0.5 = 0.2 М → v̄ = 0.2 / 10 = 0.02 М/с."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "Минутанд 0.6 М/мин хурдтай явагдах урвалын хурд секундэд хэдэн М/с байх вэ?", "opts": ["0.1 М/с", "0.01 М/с", "36 М/с", "0.06 М/с", "0.001 М/с"], "ans": 1, "explain": "0.6 / 60 = 0.01 М/с."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ II)", "q": "Яагаад урвалын дундаж хурдны томьёонд урвалжийн хувьд хасах тэмдэг (v = -Δ[A]/Δt) тавьдаг вэ?", "opts": ["Хурд сөрөг байдаг тул", "Урвалжийн концентраци буурч Δ[A] < 0 гарах тул хурдыг эерэг тоо болгохын тулд", "Δt сөрөг тул", "Бүтээгдэхүүн багасдаг тул", "Тооцоог хялбарчлах гэж"], "ans": 1, "explain": "Урвалын хурд үргэлж эерэг (> 0) хэмжигдэхүүн байна."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "2A + B → 3C урвалд B-ийн зарцуулагдах хурд 0.20 М/с бол C үүсэх хурд хэд вэ?", "opts": ["0.20 М/с", "0.60 М/с", "0.40 М/с", "0.10 М/с", "0.30 М/с"], "ans": 1, "explain": "v(C)/3 = v(B)/1 → v(C) = 3 × 0.20 = 0.60 М/с."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "N₂ + 3H₂ → 2NH₃ урвалд H₂-ийн зарцуулагдах хурд 0.60 М/мин бол NH₃ үүсэх хурд хэд вэ?", "opts": ["0.60 М/мин", "0.40 М/мин", "0.90 М/мин", "0.20 М/мин", "1.20 М/мин"], "ans": 1, "explain": "v(NH₃) = (2/3) × 0.60 = 0.40 М/мин."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "4NH₃ + 5O₂ → 4NO + 6H₂O урвалд O₂-ийн хурд 0.50 М/с бол NO үүсэх хурд хэд вэ?", "opts": ["0.50 М/с", "0.40 М/с", "0.60 М/с", "0.25 М/с", "1.00 М/с"], "ans": 1, "explain": "v(NO) = (4/5) × 0.50 = 0.40 М/с."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "2SO₂ + O₂ → 2SO₃ урвалд SO₃ үүсэх хурд 0.08 М/с бол O₂ зарцуулагдах хурд хэд вэ?", "opts": ["0.08 М/с", "0.04 М/с", "0.16 М/с", "0.02 М/с", "0.12 М/с"], "ans": 1, "explain": "v(O₂) = 0.08 / 2 = 0.04 М/с."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "2N₂O₅ → 4NO₂ + O₂ урвалд NO₂ үүсэх хурд 0.12 М/с бол N₂O₅ задрах хурд хэд вэ?", "opts": ["0.12 М/с", "0.06 М/с", "0.24 М/с", "0.03 М/с", "0.48 М/с"], "ans": 1, "explain": "v(N₂O₅) = (2/4) × 0.12 = 0.06 М/с."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "2H₂O₂ → 2H₂O + O₂ урвалд H₂O₂ задрах хурд 0.04 М/с бол O₂ үүсэх хурд хэд вэ?", "opts": ["0.04 М/с", "0.02 М/с", "0.08 М/с", "0.01 М/с", "0.12 М/с"], "ans": 1, "explain": "v(O₂) = 0.04 / 2 = 0.02 М/с."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "A + 2B → 3C + D урвалд аль бодисын концентрацийн өөрчлөлтийн хурд ХАМГИЙН ИХ байх вэ?", "opts": ["A", "C (коэффициент хамгийн их: 3)", "B", "D", "Бүгд тэнцүү"], "ans": 1, "explain": "Стехиометрийн коэффициент их байх тусам тухайн бодисын үүсэх/зарцуулагдах хурд их."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂ урвалд SO₂ үүсэх хурд 0.8 М/с бол O₂ зарцуулагдах хурд хэд вэ?", "opts": ["0.8 М/с", "1.1 М/с", "0.4 М/с", "1.6 М/с", "0.55 М/с"], "ans": 1, "explain": "v(O₂) = (11/8) × 0.8 = 1.1 М/с."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "2CO + O₂ → 2CO₂ урвалд 10 с-ийн дотор CO₂-ийн концентраци 0.6 М-аар өссөн бол O₂-ийн зарцуулагдах дундаж хурд хэд вэ?", "opts": ["0.06 М/с", "0.03 М/с", "0.12 М/с", "0.30 М/с", "0.02 М/с"], "ans": 1, "explain": "v(CO₂)=0.6/10=0.06 → v(O₂)=0.06/2=0.03 М/с."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "aA + bB → cC урвалд v(A) = 0.3 М/с, v(B) = 0.6 М/с, v(C) = 0.9 М/с бол a:b:c харьцаа хэд вэ?", "opts": ["1:1:1", "1:2:3", "3:2:1", "2:3:1", "1:3:2"], "ans": 1, "explain": "0.3 : 0.6 : 0.9 = 1 : 2 : 3."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Зурагт үзүүлсэн [A]–t муруйн t = t₁ цэг дээрх АГШНЫ ХУРДЫГ (v_t1) хэрхэн тодорхойлох вэ?", "opts": ["t₁ дээрх концентрацийг t₁-д хуваана", "t₁ цэгт татсан шүргэгч шулууны налалтын модулиар (|ΔC/Δt|) олно", "Муруйн доорх талбайгаар олно", "Хэвтээ шугам татна", "Эцсийн концентрацийг хасна"], "ans": 1, "explain": "Агшны хурд нь тухайн цэгт татсан шүргэгч шулууны налалт юм.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Зураг дээрх шар тасархай шулуун (t = 0 цэг дэх шүргэгч) юуг илэрхийлэх вэ?", "opts": ["Тэнцвэрийн хурд", "Анхны хурд v₀ (урвалын хамгийн их хурдтай эхлэх эгшин)", "Дундаж хурд", "Төгсгөлийн хурд", "Хамгийн бага хурд"], "ans": 1, "explain": "t=0 цэгт урвалжийн концентраци хамгийн их тул анхны хурд v₀ хамгийн их байна.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Яагаад урвал явагдах тусам муруйн налалт аажмаар хэвтээ (тэг) болдог вэ?", "opts": ["Температур тэг болдог", "Урвалжийн концентраци буурч мөргөлдөх давтамж багассаар урвал зогсох буюу тэнцвэрт орно", "Катализатор задардаг", "E_a хязгааргүй ихэсдэг", "Бүтээгдэхүүн ууршдаг"], "ans": 1, "explain": "Концентраци дуусах эсвэл тэнцвэрт ороход шүргэгч хэвтээ болно.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Шүргэгч шулуун нь C = 0.8 М цэгээс t = 40 с цэг рүү бууж тэнхлэгийг огтолсон бол тухайн агшны хурд хэд вэ?", "opts": ["0.04 М/с", "0.02 М/с", "0.08 М/с", "0.32 М/с", "0.01 М/с"], "ans": 1, "explain": "|ΔC / Δt| = (0.8 - 0) / (40 - 0) = 0.02 М/с.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Яагаад хурдны хуулийг тодорхойлоход дундаж хурднаас илүү АНХНЫ ХУРДЫГ (v₀) ашигладаг вэ?", "opts": ["Тооцоход амар тул", "t = 0 үед бүх урвалжийн концентраци яг мэдэгдэж байх ба буцах урвал хараахан эхлээгүй байна", "График хэрэггүй тул", "Температур өндөр тул", "Катализаторгүй тул"], "ans": 1, "explain": "Анхны эгшинд зөвхөн шулуун урвал явж концентраци тодорхой байна."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Бүтээгдэхүүн [C]–t муруйн хэлбэр ямар байх вэ?", "opts": ["Дээрээс доош буурсан муруй", "Эхлэлээс (0,0) дээш огцом өсөж, сүүлдээ аажмаар хэвтээ болох муруй", "Босоо шулуун", "Тэгш өнцөгт", "Синусоид"], "ans": 1, "explain": "Бүтээгдэхүүн эхэндээ хурдан үүсэж, урвал дуусахад тогтворжино."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Шүргэгч шулуун босоо байх тусам урвалын хурд ямар байх вэ?", "opts": ["Их (огцом налалт = өндөр хурд)", "Бага", "Тэг", "Сөрөг", "Тодорхойгүй"], "ans": 0, "explain": "Налалт их байх тусам ΔC/Δt их.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "t = 20 с цэг дээрх шүргэгч нь C-тэнхлэгийг 0.6 М дээр, t-тэнхлэгийг 60 с дээр огтолсон бол агшны хурд хэд вэ?", "opts": ["0.03 М/с", "0.01 М/с", "0.02 М/с", "0.10 М/с", "0.005 М/с"], "ans": 1, "explain": "0.6 / 60 = 0.01 М/с."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Урвалжийн концентраци 0.6 М-аас 15 секундэд 0.3 М, дараагийн 15 секундэд 0.15 М болжээ. Эхний ба дараагийн 15 с-ийн дундаж хурдыг жиш.", "opts": ["Эхнийх 2 дахин их (0.02 vs 0.01 М/с)", "Тэнцүү", "Хоёр дахь нь 2 дахин их", "Эхнийх 4 дахин их", "Тэг болно"], "ans": 0, "explain": "0.3/15 = 0.02 М/с; 0.15/15 = 0.01 М/с."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.4.3.1 (ГТ III)", "q": "Хэрэв туршилт №2 дээр температур эсвэл концентрацийг илүү өндөр авбал t=0 цэг дээрх шүргэгч яаж өөрчлөгдөх вэ?", "opts": ["Илүү хэвтээ болно", "Илүү огцом (босоо тал руугаа) болно", "Өөрчлөгдөхгүй", "Сөрөг болно", "Зөвхөн баруун тийш шилжинэ"], "ans": 1, "explain": "Хурд өссөнөөр муруй эхэндээ илүү эгц бууна.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 35 24 Q 90 78 280 102\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"24\" x2=\"115\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><line x1=\"95\" y1=\"44\" x2=\"225\" y2=\"108\" stroke=\"#fb7185\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"64\" r=\"3.5\" fill=\"#fb7185\"/><text x=\"12\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">C</text><text x=\"285\" y=\"120\" fill=\"#cbd5e1\" font-size=\"9\">t</text><text x=\"80\" y=\"34\" fill=\"#fde047\" font-size=\"9\">v₀ (t=0)</text><text x=\"145\" y=\"62\" fill=\"#fca5a5\" font-size=\"9\">Шүргэгч (t₁)</text></svg>"}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Зураг дээрх Максвелл-Больцманы муруйд температурыг T₁-ээс T₂ болгон өсгөхөд муруйн оргил яагаад баруун тийш шилжиж намсдаг вэ?", "opts": ["Молекулууд устдаг", "Нийт молекулын тоо (муруйн талбай) хэвээр боловч дундаж энерги өссөнөөр E ≥ E_a хэсэг олширно", "E_a багасдаг", "ΔH өөрчлөгддөг", "Хурд тэг болдог"], "ans": 1, "explain": "Талбай тогтмол тул өргөсөж сунахын хэрээр оргил нь намсах ёстой.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Максвелл-Больцманы тархалтын муруйн доорх НИЙТ ТАЛБАЙ юуг илэрхийлдэг вэ?", "opts": ["Идэвхжлийн энерги", "Систем дэх нийт молекулын тоо", "Температур", "Хурдны тогтмол", "Энтальпи"], "ans": 1, "explain": "Талбай нь нийт бөөмийн тоог илэрхийлнэ.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Яагаад Максвелл-Больцманы муруй заавал координатын эхлэл (0, 0) цэгээс эхэлдэг вэ?", "opts": ["Температур 0 K учраас", "Тэг кинетик энергитэй молекул (бараг) байхгүй тул", "Бүх молекул зогсож байдаг", "E_a = 0 учраас", "Талбай тэг байдаг"], "ans": 1, "explain": "Энерги E=0 үед молекулын тоо 0.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Босоо E_a шугамын БАРУУН ТАЛД орших муруйн доорх талбай юуг харуулдаг вэ?", "opts": ["Урвалд орох чадваргүй молекул", "Урвалд орох хангалттай энергитэй (E ≥ E_a) ашигтай молекулын хувь", "Зөвхөн катализатор", "Шилжилтийн төлөв", "Хөдөлгөөнгүй молекул"], "ans": 1, "explain": "E ≥ E_a энергитэй молекулууд л урвалд орж чадна.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Температурыг 10°C-аар өсгөхөд урвалын хурд 2 дахин өсдөг. Үүнд ашигтай мөргөлдөлтийн тоо өсөх үү эсвэл нийт мөргөлдөөний тоо юу?", "opts": ["Нийт мөргөлдөөн 2 дахин өснө", "Нийт мөргөлдөөн ~2% л өсдөг, харин E ≥ E_a энергитэй молекулын талбай 2 дахин өсдөг", "Нийт мөргөлдөөн багасна", "E_a 2 дахин буурна", "Талбай 2 дахин томорно"], "ans": 1, "explain": "Температурын гол нөлөө нь E ≥ E_a босгыг давах молекулын эзлэх хувийг өсгөх явдал.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Больцманы муруй дээр T₁ ба T₂ муруйг харьцуулахад аль нь илүү өндөр ба нарийхан оргилтой вэ?", "opts": ["Хүйтэн температур буюу T₁", "Халуун температур буюу T₂", "Яг ижил өндөртэй", "T₂ босоо шулуун", "T₁ оргилгүй"], "ans": 0, "explain": "Бага температурт молекулуудын энерги бага цэгт төвлөрч өндөр нарийн оргил үүсгэнэ.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "E_a босоо шугамын ЗҮҮН ТАЛД байгаа молекулуудын энерги ямар байх вэ?", "opts": ["E > E_a", "E < E_a (идэвхжилийн энергид хүрээгүй)", "E = ∞", "Сөрөг энерги", "Зөвхөн потенциал энерги"], "ans": 1, "explain": "Зүүн талын молекулууд мөргөлдсөн ч урвалд орохгүй.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Хэрэв хийн системд илүү олон молекул нэмж (концентраци өсгөж) температурыг тогтмол баривал Больцманы муруй яах вэ?", "opts": ["Баруун тийш шилжинэ", "Ижил E дээрх оргилын өндөр ба нийт талбай пропорционалаар ӨСНӨ, E_a байрлал хэвээр", "Оргил намсана", "E_a зүүн тийш шилжинэ", "Эхлэлээс гарахгүй"], "ans": 1, "explain": "Молекулын тоо өссөнөөр талбай томорно, гэхдээ хамгийн магадлалтай энергийн байрлал (T тогтмол) өөрчлөгдөхгүй."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Катализатор нэмэхэд T₁ муруй яаж өөрчлөгдөх вэ?", "opts": ["Муруй дээшилнэ", "Муруй огт өөрчлөгдөхгүй", "Муруй баруун тийш шилжинэ", "Муруй арилна", "Талбай багасна"], "ans": 1, "explain": "Катализатор нь молекулуудын кинетик энергийн тархалтыг өөрчлөхгүй, зөвхөн E_a шугамыг зүүн тийш зөөнө.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.1б (ГТ III)", "q": "Ашигтай молекулын хувь МАШ ИХ байхын тулд ямар хоёр нөхцөл сайн бэ?", "opts": ["Өндөр T ба өндөр E_a", "Өндөр T ба бага E_a (катализатортой)", "Бага T ба өндөр E_a", "Бага T ба бага E_a", "Вакуум"], "ans": 1, "explain": "Өндөр температур муруйг баруун тийш, катализатор E_a-г зүүн тийш шилжүүлнэ.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"98\" x2=\"295\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 30 98 Q 80 15 140 62 T 270 95\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/><path d=\"M 30 98 Q 105 38 175 68 T 288 89\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-dasharray=\"4\"/><line x1=\"205\" y1=\"20\" x2=\"205\" y2=\"98\" stroke=\"#fbbf24\" stroke-width=\"1.8\"/><text x=\"208\" y=\"28\" fill=\"#fde047\" font-size=\"9\">E_a</text><text x=\"82\" y=\"24\" fill=\"#7dd3fc\" font-size=\"9\">T₁</text><text x=\"142\" y=\"45\" fill=\"#fca5a5\" font-size=\"9\">T₂ &gt; T₁</text><text x=\"220\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">Энерги (E)</text></svg>"}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Катализатор урвалын хурдыг хэрхэн нэмэгдүүлдэг вэ?", "opts": ["Температур өсгөж", "Идэвхжилийн энерги (E_a) багатай өөр механизмаар явуулж", "ΔH-г өөрчилж", "Бүтээгдэхүүний гарцыг өсгөж", "Молекулыг халааж"], "ans": 1, "explain": "Катализатор нь бага E_a-тай өөр зам (механизм) нээж өгдөг."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Катализатор нэмэхэд урвалын ΔH (энтальпийн өөрчлөлт) яах вэ?", "opts": ["Өснө", "Буурна", "ӨӨРЧЛӨГДӨХГҮЙ (эх бодис ба бүтээгдэхүүний энергийн түвшин хэвээр)", "Тэг болно", "Эсрэг тэмдэгтэй болно"], "ans": 2, "explain": "ΔH = H(бүт) - H(эх) тул катализатор зөвхөн оргилыг намсгана."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Эргэх урвалд катализатор нэмэхэд шулуун ба буцах урвалын хурд яах вэ?", "opts": ["Зөвхөн шулуун хурдасна", "Хоёуланг нь ИЖИЛ ХЭМЖЭЭГЭЭР хурдасгаж тэнцвэрт хурдан хүргэнэ", "Зөвхөн буцах хурдасна", "Тэнцвэрийг баруун тийш шилжүүлнэ", "Гарцыг 100% болгоно"], "ans": 1, "explain": "Катализатор тэнцвэрийн байрлал ба K_c-г өөрчлөхгүй."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Шулуун урвалын E_a = 150 кЖ, ΔH = -30 кЖ. Катализатор нэмэхэд E_a 90 кЖ болсон бол катализатортой үеийн БУЦАХ урвалын E_a' хэд вэ?", "opts": ["90 кЖ", "120 кЖ", "60 кЖ", "180 кЖ", "150 кЖ"], "ans": 1, "explain": "Экзотерм тул E_a(буцах) = E_a(шулуун) + |ΔH| = 90 + 30 = 120 кЖ."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Катализатор урвалын төгсгөлд ямар байдалтай үлддэг вэ?", "opts": ["Бүрэн зарцуулагдана", "Масс ба химийн найрлагаараа өөрчлөгдөлгүй буцаж сэргэнэ", "Давс болж хувирна", "Ууршиж алга болно", "Хүчил болно"], "ans": 1, "explain": "Дунд шатанд урвалд орсон ч сүүлийн шатанд буцаж сэргэнэ."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Максвелл-Больцманы график дээр катализаторын нөлөөг хэрхэн дүрсэлдэг вэ?", "opts": ["Шинэ өндөр муруй зурна", "E_a шугамыг зүүн тийш (бага энерги рүү) E_a(кат) болгон шилжүүлнэ", "E_a шугамыг баруун тийш шилжүүлнэ", "Тэнхлэгийг устгана", "Муруйг доошлуулна"], "ans": 1, "explain": "E_a(кат) < E_a тул зүүн тийш шилжсэнээр баруун талын талбай томорно."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Нэг шаттай урвалыг катализатортой явуулахад энергийн диаграмм ихэвчлэн яаж өөрчлөгддөг вэ?", "opts": ["Нэг өндөр оргилын оронд намхан 2 оргилтой (завсрын комплекс үүсэх) зам болдог", "Оргил улам өндөр болно", "Шулуун хэвтээ шугам болно", "Энерги 0 болно", "Бүтээгдэхүүн дээшилнэ"], "ans": 0, "explain": "Өөр механизм гэдэг нь намхан E_a-тай завсрын шатууд юм."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Хэрэв урвал катализаторгүйгээр огт явахгүй шахам удаан байвал энэ юунаас болдог вэ?", "opts": ["ΔH эерэг тул", "E_a хэт өндөр тул", "Бүтээгдэхүүн хий тул", "Сав шилэн тул", "Масс их тул"], "ans": 1, "explain": "Өндөр E_a саадыг катализатороор намсгаж өгдөг."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Автокатализ гэж юу вэ?", "opts": ["Машины яндангийн катализатор", "Урвалын явцад үүссэн БҮТЭЭГДЭХҮҮН өөрөө уг урвалыг хурдасгах үзэгдэл (ж.нь Mn²⁺)", "Цахилгаан катализ", "Гэрлээр хурдасгах", "Биокатализ"], "ans": 1, "explain": "KMnO₄ + H₂C₂O₄ урвалд үүсэх Mn²⁺ ион өөрөө катализатор болдог."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.8.2а,б (ГТ III)", "q": "Аль нь катализаторын үүрэг БИШ вэ?", "opts": ["E_a-г бууруулах", "Урвалын хурдыг нэмэгдүүлэх", "Тэнцвэрт хүрэх хугацааг богиносгох", "Тэнцвэрийн тогтмол K_c-г ихэсгэх", "Өөр механизмаар явуулах"], "ans": 3, "explain": "Катализатор K_c буюу тэнцвэрийн гарцыг огт өөрчилдөггүй."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Гомоген катализ гэж юуг хэлэх вэ?", "opts": ["Катализатор ба урвалжууд ӨӨР фазад орших", "Катализатор ба урвалжууд ИЖИЛ фазад (жишээ нь бүгд хий эсвэл бүгд уусмалд) орших", "Зөвхөн хатуу металл ашиглах", "Зөвхөн амьд эсэд явагдах", "Температур 1000°C байх"], "ans": 1, "explain": "Ижил агрегат төлөв буюу нэг фазад явагдах катализ."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Агаар мандалд SO₂ хий NO₂/NO хийн оролцоотой SO₃ болж исэлддэг: 1) SO₂ + NO₂ → SO₃ + NO; 2) 2NO + O₂ → 2NO₂. Энд NOₓ ямар катализатор вэ?", "opts": ["Гетероген катализатор", "Гомоген катализатор (бүгд хийн фазад оршино)", "Ингибитор", "Энзим", "Катализатор биш"], "ans": 1, "explain": "SO₂, O₂, NO₂ бүгд хий тул гомоген катализ (хүчиллэг борооны шалтгаан!)."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Усан уусмалд S₂O₈²⁻ + 2I⁻ → 2SO₄²⁻ + I₂ урвал маш удаан явдаг. Яагаад гэвэл?", "opts": ["Хий ялгардаг тул", "Хоёр СӨРӨГ цэнэгтэй ион хоорондоо түлхэлцдэг тул E_a өндөр", "I₂ уусдаггүй тул", "Ус саад болдог", "Хүчил дутдаг"], "ans": 1, "explain": "Сөрөг цэнэгтэй ионуудын электростатик түлхэлцэл."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "S₂O₈²⁻ + 2I⁻ урвалд Fe³⁺ эсвэл Fe²⁺ ион нэмэхэд яагаад хурд эрс өсдөг вэ? (12.4л)", "opts": ["Fe нь хатуу тунадас үүсгэдэг", "Эсрэг цэнэгтэй Fe³⁺/Fe²⁺ ионууд I⁻ болон S₂O₈²⁻-той ээлжлэн таталцаж бага E_a-тай 2 шатаар урвалд ордог", "Уусмалыг халаадаг", "pH-ийг 14 болгодог", "H₂ ялгаруулдаг"], "ans": 1, "explain": "2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ ба 2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Дараах жишээнүүдээс аль нь ГОМОГЕН КАТАЛИЗ биш вэ?", "opts": ["SO₂ + O₂ дээрх NO хий", "S₂O₈²⁻ + I⁻ дээрх Fe²⁺/Fe³⁺ ион", "Эфиржих урвал дахь H⁺ (H₂SO₄) ион", "Габерын процесст хатуу төмөр (Fe) ашиглах", "Озон задралд Cl· радикал оролцох"], "ans": 3, "explain": "Хатуу Fe ба хийн N₂, H₂ нь өөр фаз тул ГЕТЕРОГЕН катализ."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Стратосферт озоныг (O₃) задалдаг Cl· (хлорын радикал): Cl· + O₃ → ClO· + O₂; ClO· + O → Cl· + O₂. Энд Cl· ба ClO· юу вэ?", "opts": ["Cl· = катализатор, ClO· = интермедиат", "Cl· = интермедиат, ClO· = катализатор", "Хоёулаа эх бодис", "Хоёулаа бүтээгдэхүүн", "Ингибитор"], "ans": 0, "explain": "Cl· эхэнд орж сүүлд сэргэсэн (катализатор), ClO· дунд үүсээд зарцуулагдсан (интермедиат)."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Шилжилтийн металлын ионууд (Fe³⁺, Cu²⁺, Mn²⁺) яагаад сайн гомоген катализатор болдог вэ?", "opts": ["Атомын радиус асар том тул", "Хялбархан өөрчлөгдөх ОЛОН исэлдэлтийн зэрэгтэй тул электрон зөөвөрлөж чаддаг", "Өнгөгүй тул", "Хөнгөн тул", "Инерт тул"], "ans": 1, "explain": "Fe³⁺ ⇌ Fe²⁺ мэт хувьсах исэлдэлтийн зэрэг гол үүрэгтэй."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Эфирийн гидролиз болон эфиржих урвалд концентрацитай H₂SO₄ (H⁺ ион) нэмэхэд ямар катализ явагдах вэ?", "opts": ["Гетероген", "Гомоген хүчлийн катализ (бүгд шингэн уусмалд)", "Ферментатив", "Автокатализ", "Сөрөг катализ"], "ans": 1, "explain": "Уусмал дахь H⁺ ба шингэн органик бодис нэг фаз үүсгэнэ."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻ ба 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ урвалын аль ч шат нь анхны S₂O₈²⁻ + 2I⁻-оос хурдан байдгийн учир юу вэ?", "opts": ["Эерэг ион (Fe²⁺/Fe³⁺) сөрөг ионтой ТАТАЛЦАХ тул E_a бага", "Температур өндөр", "Fe нь хатуу металл", "I⁻ ууршдаг", "SO₄²⁻ хүчтэй хүчил"], "ans": 0, "explain": "Эсрэг цэнэгт ионууд түлхэлцэхгүй тул амархан мөргөлдөнө."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л (ГТ II)", "q": "Гомоген катализын сул тал юу вэ?", "opts": ["Хэт удаан", "Урвалын дараа бүтээгдэхүүнээс катализаторыг ялгаж салгахад (шүүх боломжгүй) хүндрэлтэй", "Зөвхөн 0°C-д явагддаг", "ΔH-г өөрчилдөг", "Хүчилтөрөгчгүй явдаггүй"], "ans": 1, "explain": "Нэг фазад ууссан тул шүүж салгах аргагүй, нэрэх зэрэг зардал их шаардана."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Аммиак гарган авах Габерын процесст (N₂ + 3H₂ ⇌ 2NH₃) ямар гетероген катализатор ашигладаг вэ?", "opts": ["V₂O₅", "Сүвэрхэг нунтаг төмөр (Fe)", "Платин (Pt)", "Никель (Ni)", "Хөнгөнцагааны оксид"], "ans": 1, "explain": "Габерын процессийн сонгодог катализатор нь нарийн нунтагласан төмөр (Fe)."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Гетероген катализын урвал явагдах зөв дараалал аль нь вэ?", "opts": ["Десорбци → Адсорбци → Урвал", "Адсорбци (гадаргууд наалдах) → Гадаргуу дээрх урвал (холбоо сулрах) → Десорбци (салах)", "Урвал → Хайлах → Адсорбци", "Уусах → Хөлдөх → Десорбци", "Иончлол → Десорбци"], "ans": 1, "explain": "Адсорбци → Идэвхтэй төв дээр урвал → Бүтээгдэхүүн десорбци хийх."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Автомашины яндангийн каталитик хувиргагчид (Pt, Pd, Rh) ямар хорт хийг хоргүй болгодог вэ? (12.4л)", "opts": ["O₂ ба H₂O", "CO, NOₓ болон шатаагүй нүүрсустөрөгчийг CO₂, N₂, H₂O болгодог", "He ба Ar", "SO₂-ийг H₂S болгодог", "NH₃-ийг N₂O болгодог"], "ans": 1, "explain": "2CO + 2NO → 2CO₂ + N₂."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Контактийн аргаар хүхрийн хүчил үйлдвэрлэхэд (2SO₂ + O₂ ⇌ 2SO₃) ямар гетероген катализатор хэрэглэдэг вэ?", "opts": ["Төмөр (Fe)", "Ванадийн (V) оксид (V₂O₅)", "MnO₂", "ZnO", "CuSO₄"], "ans": 1, "explain": "Контактийн процесст хатуу V₂O₅ ашигладаг."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Гетероген катализаторыг яагаад нарийн нунтаглах буюу зөгийн үүр шиг сүвэрхэг бүтэцтэй хийдэг вэ?", "opts": ["Хямд тул", "Идэвхтэй гадаргуугийн талбайг асар их болгож адсорбцийг нэмэгдүүлэхийн тулд", "Өнгө оруулах гэж", "Хүнд болгох гэж", "Хайлах цэгийг бууруулах гэж"], "ans": 1, "explain": "Идэвхтэй төвийн тоо гадаргуугийн талбайгаас шууд хамаарна."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Хар тугалгатай (Pb) бензин хэрэглэхэд яагаад яндангийн Pt/Pd катализатор ажиллахаа больдог вэ?", "opts": ["Бензин ууршдаг", "Хар тугалга катализаторын идэвхтэй төвүүдэд хүчтэй адсорбцлогдож 'хордуулдаг' (poisoning)", "Температур 0°C болдог", "Pt хайлдаг", "O₂ дутдаг"], "ans": 1, "explain": "Хордуулагч бодис идэвхтэй төвийг бөглөж урвалжийг наалдуулахгүй болгодог."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Энзим (фермент) гэж юу вэ? (11.8.2в*)", "opts": ["Хүнд металлын оксид", "Амьд организмд урвалыг биеийн температурт маш өндөр сонгомол чанартай хурдасгадаг уургийн катализатор", "Органик бус давс", "Хүчтэй хүчил", "Радиоактив изотоп"], "ans": 1, "explain": "Түлхүүр ба цоож мэт өндөр өвөрмөц үйлчлэлтэй биокатализатор."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Энзимийг хэт халаахад (ж.нь > 60°C) эсвэл рН-ийг огцом өөрчлөхөд яагаад хурд огцом тэг болдог вэ?", "opts": ["Субстрат дуусна", "Уургийн 3D бүтэц эвдэрч (денатураци) идэвхтэй төв хэлбэрээ алдана", "E_a тэг болно", "Ус буцална", "Давс үүснэ"], "ans": 1, "explain": "Денатураци болж энзим ажиллах чадвараа алдана."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Алкенуудыг устөрөгчжүүлэх (ургамлын тосыг хатуу маргарин болгох) урвалд ямар гетероген катализатор хэрэглэдэг вэ?", "opts": ["H₂SO₄", "Никель (Ni) эсвэл Pt", "NaOH", "FeCl₃", "KMnO₄"], "ans": 1, "explain": "C=C + H₂ → C-C урвалд хатуу Ni катализатор."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.4л / 11.8.2в (ГТ II)", "q": "Аж үйлдвэрт гетероген катализ яагаад гомоген катализаас илүү өргөн ашиглагддаг вэ?", "opts": ["E_a-г илүү бууруулдаг", "Бүтээгдэхүүнээс (хий/шингэнээс хатууг) шүүж ялгаж дахин ашиглахад маш хялбар", "Зөвхөн өндөр даралтад ажилладаг", "Ус шаарддаггүй", "Огт хорддоггүй"], "ans": 1, "explain": "Өөр фазад оршдог тул ялгаж дахин ашиглахад хялбар."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Хүснэгтийн өгөгдлөөс A + B → C урвалын хурдны хуулийг (v = k[A]^m[B]^n) тогтооно уу.", "opts": ["v = k[A][B]", "v = k[A][B]²", "v = k[A]²[B]", "v = k[B]²", "v = k[A]²[B]²"], "ans": 1, "explain": "[A] 2× → v 2× (m=1); [B] 2× → v 4× (n=2).", "table": "<table class=\"w-full text-[11px] border border-slate-300 text-center bg-white rounded-lg overflow-hidden\"><thead class=\"bg-slate-100 font-bold\"><tr><th class=\"p-1.5 border\">Туршилт</th><th class=\"p-1.5 border\">[A] (М)</th><th class=\"p-1.5 border\">[B] (М)</th><th class=\"p-1.5 border\">v₀ (М/с)</th></tr></thead><tbody><tr><td class=\"p-1.5 border\">1</td><td class=\"p-1.5 border\">0.10</td><td class=\"p-1.5 border\">0.10</td><td class=\"p-1.5 border\">0.002</td></tr><tr><td class=\"p-1.5 border\">2</td><td class=\"p-1.5 border\">0.20</td><td class=\"p-1.5 border\">0.10</td><td class=\"p-1.5 border\">0.004</td></tr><tr><td class=\"p-1.5 border\">3</td><td class=\"p-1.5 border\">0.10</td><td class=\"p-1.5 border\">0.20</td><td class=\"p-1.5 border\">0.008</td></tr></tbody></table>"}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.1, [B]=0.1, v=0.01; Туршилт 2: [A]=0.2, [B]=0.1, v=0.04; Туршилт 3: [A]=0.2, [B]=0.3, v=0.04. Хурдны хууль аль нь вэ?", "opts": ["v = k[A][B]", "v = k[A]² (B-ээр 0-р эрэмбэ)", "v = k[A]²[B]", "v = k[B]²", "v = k[A][B]³"], "ans": 1, "explain": "[A] 2× → v 4× (m=2); [B] 3× → v өөрчлөгдөөгүй (n=0)."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [X]=0.2, [Y]=0.1, v=0.005; Туршилт 2: [X]=0.4, [Y]=0.1, v=0.005; Туршилт 3: [X]=0.4, [Y]=0.2, v=0.010. Хурдны хууль?", "opts": ["v = k[X][Y]", "v = k[Y]", "v = k[X]²", "v = k[X][Y]²", "v = k"], "ans": 1, "explain": "[X] 2× → v 1× (m=0); [Y] 2× → v 2× (n=1)."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.1, [B]=0.2, v=0.02; Туршилт 2: [A]=0.3, [B]=0.2, v=0.18; Туршилт 3: [A]=0.1, [B]=0.4, v=0.04. Хурдны хууль?", "opts": ["v = k[A][B]", "v = k[A]²[B]", "v = k[A][B]²", "v = k[A]³[B]", "v = k[A]²[B]²"], "ans": 1, "explain": "[A] 3× → v 9× (m=2); [B] 2× → v 2× (n=1)."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.5, [B]=0.5, v=0.10; Туршилт 2: [A]=1.0, [B]=0.5, v=0.20; Туршилт 3: [A]=0.5, [B]=1.5, v=0.30. Ерөнхий эрэмбэ хэд вэ?", "opts": ["1", "2 (v = k[A][B])", "3", "0", "4"], "ans": 1, "explain": "m=1, n=1 тул ерөнхий эрэмбэ 1+1=2."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [NO]=0.1, [O₂]=0.1, v=0.01; Туршилт 2: [NO]=0.2, [O₂]=0.1, v=0.04; Туршилт 3: [NO]=0.2, [O₂]=0.2, v=0.08. Хурдны хууль?", "opts": ["v = k[NO][O₂]", "v = k[NO]²[O₂]", "v = k[NO][O₂]²", "v = k[NO]²[O₂]²", "v = k[O₂]²"], "ans": 1, "explain": "NO: 2× → 4× (m=2); O₂: 2× → 2× (n=1)."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.2, [B]=0.2, v=0.04; Туршилт 2: [A]=0.4, [B]=0.2, v=0.16; Туршилт 3: [A]=0.2, [B]=0.4, v=0.16. Ерөнхий эрэмбэ хэд вэ?", "opts": ["2", "4 (v = k[A]²[B]²)", "3", "1", "0"], "ans": 1, "explain": "m=2, n=2 → 2+2=4."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.1, [B]=0.1, v=0.003; Туршилт 2: [A]=0.2, [B]=0.2, v=0.012; Туршилт 3: [A]=0.2, [B]=0.1, v=0.006. Хурдны хууль?", "opts": ["v = k[A]²", "v = k[A][B]", "v = k[A][B]²", "v = k[B]²", "v = k"], "ans": 1, "explain": "1 ба 3-аас: [A] 2× → v 2× (m=1). 3 ба 2-оос: [B] 2× → v 2× (n=1)."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.1, v=0.02; Туршилт 2: [A]=0.3, v=0.02; Туршилт 3: [A]=0.5, v=0.02. Хурдны хууль ба ерөнхий эрэмбэ?", "opts": ["1-р эрэмбэ", "0-р эрэмбэ (v = k)", "2-р эрэмбэ", "3-р эрэмбэ", "Тодорхойгүй"], "ans": 1, "explain": "Концентрацаас хамаарахгүй тул 0-р эрэмбэ."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4б,в (ГТ IV)", "q": "Туршилт 1: [A]=0.1, [B]=0.1, v=0.005; Туршилт 2: [A]=0.2, [B]=0.1, v=0.010; Туршилт 3: [A]=0.1, [B]=0.3, v=0.045. Хэрэв [A]=0.2, [B]=0.2 бол v хэд вэ?", "opts": ["0.020", "0.040 М/с (v = k[A][B]²)", "0.010", "0.080", "0.030"], "ans": 1, "explain": "m=1, n=2 → v = 0.005 × 2¹ × 2² = 0.040."}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A][B]² урвалд [A]=0.1 М, [B]=0.1 М үед v₀ = 0.002 М/с бол k хэд вэ?", "opts": ["0.2", "2.0 л²/(моль²·с)", "0.02", "20", "0.002"], "ans": 1, "explain": "k = 0.002 / (0.1 × 0.1²) = 0.002 / 0.001 = 2.0."}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A]² урвалд [A]=0.2 М үед v₀ = 0.016 М/с бол k хэд вэ?", "opts": ["0.08", "0.4 л/(моль·с)", "0.8", "4.0", "0.04"], "ans": 1, "explain": "k = 0.016 / 0.2² = 0.016 / 0.04 = 0.4."}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A] 1-р эрэмбийн урвалд [A]=0.5 М үед v₀ = 0.025 М/с бол k хэд вэ?", "opts": ["0.0125", "0.05 с⁻¹", "0.5", "20", "0.005"], "ans": 1, "explain": "k = 0.025 / 0.5 = 0.05 с⁻¹."}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A][B] урвалд [A]=0.2 М, [B]=0.3 М үед v₀ = 0.012 М/с бол k хэд вэ?", "opts": ["0.02", "0.2 л/(моль·с)", "2.0", "0.6", "5.0"], "ans": 1, "explain": "k = 0.012 / (0.2 × 0.3) = 0.012 / 0.06 = 0.2."}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "0-р эрэмбийн урвалын (v = k) [A]=0.4 М үед v₀ = 0.008 М/с бол [A]=0.1 М болоход v хэд байх вэ?", "opts": ["0.002 М/с", "0.008 М/с (k = 0.008 М/с тогтмол)", "0.004 М/с", "0.032 М/с", "0.001 М/с"], "ans": 1, "explain": "0-р эрэмбэд v = k нь концентрацаас үл хамаарна."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A]²[B] урвалд k = 5.0 л²/(моль²·с), [A]=0.2 М, [B]=0.1 М бол v₀ хэд вэ?", "opts": ["0.10 М/с", "0.02 М/с", "0.04 М/с", "0.20 М/с", "0.002 М/с"], "ans": 1, "explain": "v = 5.0 × (0.2)² × 0.1 = 5.0 × 0.04 × 0.1 = 0.02 М/с."}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "Туршилтаар v = k[X]² урвалын [X]=0.5 М үед v = 0.10 М/с. Тэгвэл [X]=1.0 М үед v хэд болох вэ?", "opts": ["0.20 М/с", "0.40 М/с", "0.80 М/с", "0.10 М/с", "0.25 М/с"], "ans": 1, "explain": "[X] 2× өсөхөд 2² = 4× өснө → 0.10 × 4 = 0.40 М/с."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "v = k[A][B]² урвалд k = 10 л²/(моль²·с). [A]=0.1 М, [B]=0.2 М үед v хэд вэ?", "opts": ["0.20 М/с", "0.04 М/с", "0.02 М/с", "0.40 М/с", "0.08 М/с"], "ans": 1, "explain": "v = 10 × 0.1 × (0.2)² = 1.0 × 0.04 = 0.04 М/с."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "Хэрэв урвалын хурдны тогтмол k = 0.02 с⁻¹ ба [A]=0.5 М бол 10 секундэд (хэрэв хурд тогтмол гэж үзвэл биш: анхны хурд) v₀ хэд вэ?", "opts": ["0.04 М/с", "0.01 М/с", "0.02 М/с", "0.10 М/с", "0.004 М/с"], "ans": 1, "explain": "k-ийн нэгж с⁻¹ тул 1-р эрэмбэ → v₀ = 0.02 × 0.5 = 0.01 М/с."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4в (ГТ IV)", "q": "A + 2B → C урвалд v = k[A]²[B]⁰, k = 3.0. [A]=0.1 М, [B]=5.0 М үед v хэд вэ?", "opts": ["0.15 М/с", "0.03 М/с", "0.30 М/с", "1.50 М/с", "0.003 М/с"], "ans": 1, "explain": "[B]⁰ = 1 тул v = 3.0 × (0.1)² = 0.03 М/с."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "1-р эрэмбийн урвалын (v = k[A]) хурдны тогтмол k-ийн нэгж аль нь вэ?", "opts": ["моль/(л·с)", "с⁻¹", "л/(моль·с)", "л²/(моль²·с)", "моль/л"], "ans": 1, "explain": "М/с = k · М → k = с⁻¹."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "2-р эрэмбийн урвалын (v = k[A]² эсвэл v = k[A][B]) k-ийн нэгж аль нь вэ?", "opts": ["с⁻¹", "л/(моль·с)", "моль/(л·с)", "л²/(моль²·с)", "моль"], "ans": 1, "explain": "М/с = k · М² → k = 1/(М·с) = л/(моль·с)."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "3-р эрэмбийн урвалын (v = k[A]²[B]) k-ийн нэгж аль нь вэ?", "opts": ["л/(моль·с)", "л²/(моль²·с)", "с⁻¹", "моль/(л·с)", "л³/(моль³·с)"], "ans": 1, "explain": "М/с = k · М³ → k = М⁻²·с⁻¹ = л²/(моль²·с)."}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "0-р эрэмбийн урвалын (v = k) хурдны тогтмол k-ийн нэгж аль нь вэ?", "opts": ["с⁻¹", "моль/(л·с)", "л/(моль·с)", "нэгжгүй", "моль"], "ans": 1, "explain": "v = k тул k нь хурдтай ижил нэгжтэй."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Хурдны тогтмол k-ийн утга ямар хүчин зүйлсээс ХАМААРДАГ вэ?", "opts": ["Зөвхөн концентрациас", "Зөвхөн температур ба катализатораас (бодисын мөн чанараас)", "Савны эзэлхүүнээс", "Хийн даралтаас", "Урвалын хугацаанаас"], "ans": 1, "explain": "Аррениусын тэгшитгэлээр k = A·e^(-Ea/RT) тул зөвхөн T ба E_a (катализатор)-аас хамаарна."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Урвалын явцад эх бодисын концентраци буурахад хурд буурдаг. Энэ үед хурдны тогтмол k яах вэ? (T тогтмол)", "opts": ["Бас буурна", "ӨӨРЧЛӨГДӨХГҮЙ (тогтмол байна)", "Өснө", "Тэг болно", "Хоёр дахин багасна"], "ans": 1, "explain": "k нь концентрацаас хамаардаггүй тогтмол."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Урвалд тохирох катализатор нэмэхэд хурдны тогтмол k яах вэ?", "opts": ["Буурна", "ӨСНӨ (E_a буурснаар k өснө)", "Өөрчлөгдөхгүй", "Тэг болно", "Сөрөг болно"], "ans": 1, "explain": "E_a багасах тул e^(-Ea/RT) өсөж k томорно."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Туршилтад k = 0.045 л/(моль·с) гэж өгөгдсөн бол урвалын ерөнхий эрэмбэ хэд вэ?", "opts": ["0-р", "2-р эрэмбэ", "1-р", "3-р", "4-р"], "ans": 1, "explain": "л/(моль·с) = М⁻¹·с⁻¹ нь 2-р эрэмбийн нэгж."}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Температурыг өсгөхөд Аррениусын тэгшитгэл k = A·e^(-Ea/RT)-ийн утга яах вэ?", "opts": ["Багасна", "Экспоненциалаар ӨСНӨ", "Шугаман буурна", "Тогтмол байна", "Тэг болно"], "ans": 1, "explain": "T өсөхөд -Ea/RT нь тэг рүү дөхөж e^(-Ea/RT) өснө."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б (ГТ III)", "q": "Хэрэв k-ийн нэгж л³/(моль³·мин) бол ерөнхий эрэмбэ хэд вэ?", "opts": ["3", "4-р эрэмбэ", "2", "1", "5"], "ans": 1, "explain": "n-р эрэмбийн k-ийн нэгж нь М^(1-n)·t⁻¹ тул 1-n = -3 → n = 4."}, {"slot": 15, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "v = k[A][B]² урвалд [A]-г 2 дахин өсгөж, [B]-г 2 дахин багасгавал хурд яах вэ?", "opts": ["Өөрчлөгдөхгүй", "2 дахин буурна (2 × 0.5² = 0.5)", "2 дахин өснө", "4 дахин буурна", "4 дахин өснө"], "ans": 1, "explain": "2 × (1/2)² = 2 × 1/4 = 0.5 дахин буюу 2 дахин буурна."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "Хийн холимгийн савны эзэлхүүнийг 2 дахин БАГАСГАХАД (шахахад) v = k[A][B] урвалын хурд хэд дахин өсөх вэ?", "opts": ["2 дахин", "4 дахин", "8 дахин", "Өөрчлөгдөхгүй", "16 дахин"], "ans": 1, "explain": "V/2 → [A] ба [B] тус бүр 2 дахин өснө → 2 × 2 = 4 дахин."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "v = k[A]² урвалын савны эзэлхүүнийг 3 дахин ИХЭСГЭВЭЛ хурд хэд дахин буурах вэ?", "opts": ["3 дахин", "9 дахин", "27 дахин", "6 дахин", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "V 3× ихсэхэд [A] 3× багасна → (1/3)² = 1/9."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "2NO + 2H₂ → N₂ + 2H₂O урвалын хурд v = k[NO]²[H₂]. Хоёр бодисын концентрацийг тус бүр 3 дахин өсгөвөл хурд хэд дахин өсөх вэ?", "opts": ["9 дахин", "27 дахин", "81 дахин", "6 дахин", "12 дахин"], "ans": 1, "explain": "3² × 3 = 9 × 3 = 27 дахин."}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "v = k[A]²[B]⁰ урвалд [B]-ийн концентрацийг 5 дахин ихэсгэвэл хурд яах вэ?", "opts": ["5 дахин өснө", "Өөрчлөгдөхгүй", "25 дахин өснө", "5 дахин буурна", "0 болно"], "ans": 1, "explain": "[B] 0-р эрэмбэтэй тул хурдад огт нөлөөлөхгүй."}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "Хийн урвалын даралтыг 2 дахин ихэсгэхэд хурд 8 дахин өссөн бол урвалын ерөнхий эрэмбэ хэд вэ?", "opts": ["1", "3 (2³ = 8)", "2", "4", "0"], "ans": 1, "explain": "Даралт 2× → бүх хийн концентраци 2× → 2^n = 8 → n = 3."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "v = k[A][B]² урвалын эзэлхүүнийг 2 дахин багасгавал хурд хэд дахин өсөх вэ?", "opts": ["4 дахин", "8 дахин", "2 дахин", "16 дахин", "6 дахин"], "ans": 1, "explain": "2¹ × 2² = 8 дахин."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "Концентрацийг 4 дахин өсгөхөд хурд 2 дахин өссөн бол уг бодисоор хэддүгээр эрэмбэ вэ?", "opts": ["2", "0.5 буюу 1/2 эрэмбэ (4^0.5 = 2)", "1", "4", "0"], "ans": 1, "explain": "4^m = 2 → m = 0.5 (бутархай эрэмбэ байж болно!)."}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "v = k[A]²[B] урвалд [A]-г 2 дахин багасгаж, [B]-г 4 дахин өсгөвөл хурд яах вэ?", "opts": ["2 дахин өснө", "Өөрчлөгдөхгүй ((1/2)² × 4 = 1)", "2 дахин буурна", "4 дахин өснө", "8 дахин өснө"], "ans": 1, "explain": "(0.5)² × 4 = 0.25 × 4 = 1."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4б,ж (ГТ III)", "q": "Нэгэн урвалд A-г 2 дахин өсгөхөд хурд 4 дахин өсдөг. Хэрэв [A]-г 5 дахин өсгөвөл хурд хэд дахин өсөх вэ?", "opts": ["10 дахин", "25 дахин", "5 дахин", "20 дахин", "125 дахин"], "ans": 1, "explain": "A-аар 2-р эрэмбэ тул 5² = 25 дахин."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "0-р эрэмбийн урвалын (v = k) [A]–t (концентраци–хугацаа) график ямар хэлбэртэй байдаг вэ?", "opts": ["Экспоненциал буурах муруй", "Сөрөг налалттай (-k) ШУЛУУН шугам", "Хэвтээ шулуун", "Дээш өсөх парабол", "Гипербол"], "ans": 1, "explain": "[A] = [A]₀ - kt тул шулуун шугамаар жигд буурна."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "Хурд–концентрацийн (v vs [A]) график дээр хэвтээ шулуун гарч байвал A бодисоор хэддүгээр эрэмбэ вэ?", "opts": ["0-р эрэмбэ", "1-р эрэмбэ", "2-р эрэмбэ", "3-р эрэмбэ", "-1-р эрэмбэ"], "ans": 0, "explain": "v нь [A]-аас хамаарахгүй тогтмол (хэвтээ шулуун) бол 0-р эрэмбэ."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "Хурд–концентрацийн (v vs [A]) график координатын эхлэлээс гарсан ШУЛУУН шугам байвал хэддүгээр эрэмбэ вэ?", "opts": ["0-р", "1-р эрэмбэ (v = k[A])", "2-р", "3-р", "0.5-р"], "ans": 1, "explain": "v ба [A] шууд пропорциональ → 1-р эрэмбэ."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "ln[A]–t (логарифм концентраци ба хугацаа) хамаарал СӨРӨГ налалттай (-k) шулуун шугам гарвал урвал хэддүгээр эрэмбэ вэ?", "opts": ["0-р", "1-р эрэмбэ", "2-р", "3-р", "Тодорхойгүй"], "ans": 1, "explain": "ln[A] = ln[A]₀ - kt нь 1-р эрэмбийн интеграл хурдны хууль."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "1/[A]–t хамаарал ЭЕРЭГ налалттай (+k) шулуун шугам гарвал урвал хэддүгээр эрэмбэ вэ?", "opts": ["0-р", "2-р эрэмбэ", "1-р", "3-р", "-1-р"], "ans": 1, "explain": "1/[A] = 1/[A]₀ + kt нь 2-р эрэмбийн шулуун шугамын тэгшитгэл."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "v vs [A] график дээр парабол (муруй дээш огцом өсөх) гарсан ч v vs [A]² график шулуун гарч байвал хэддүгээр эрэмбэ вэ?", "opts": ["1-р", "2-р эрэмбэ", "0-р", "3-р", "0.5-р"], "ans": 1, "explain": "v ∝ [A]² шугаман хамаарал тул 2-р эрэмбэ."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "1-р эрэмбийн урвалын [A]–t график ямар хэлбэртэй ба түүний дараалсан t₁/₂ үеүд ямар байх вэ?", "opts": ["Шулуун шугам", "Экспоненциал буурах муруй ба t₁/₂ нь тогтмол байна", "Тэгш өнцөгт", "Хэвтээ шулуун", "Өсөх муруй"], "ans": 1, "explain": "Концентраци экспоненциалаар буурч, тэнцүү хугацаанд 2 дахин багасна."}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "0-р эрэмбийн урвалын [A]–t шулуун шугамын налалт нь юутай тэнцүү вэ?", "opts": ["-k (сөрөг хурдны тогтмол)", "+k", "1/k", "ln2 / k", "-1/(2k)"], "ans": 0, "explain": "[A] = [A]₀ - kt тул налалт нь -k."}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "1-р эрэмбийн ln[A]–t шулуун шугамын налалт -0.05 с⁻¹ бол k хэд вэ?", "opts": ["0.05 с⁻¹", "-0.05 с⁻¹", "20 с⁻¹", "0.025 с⁻¹", "0.10 с⁻¹"], "ans": 0, "explain": "Налалт = -k тул k = 0.05 с⁻¹ (k үргэлж эерэг!)."}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4г (ГТ III)", "q": "Аль график нь 0-р, 1-р, 2-р эрэмбийн АЛЬ АЛИНД нь бүтээгдэхүүн–хугацааны (бус) биш харин uрвалжийн хувьд шулуун шугам болдоггүй вэ?", "opts": ["ln[A] vs t (2-р эрэмбэд муруй)", "t vs T", "[A] vs t (1-р эрэмбэд муруй)", "v vs [A] (0-р эрэмбэд хэвтээ шулуун)", "Бүгд зөв"], "ans": 2, "explain": "[A] vs t нь зөвхөн 0-р эрэмбэд шулуун, харин 1 ба 2-р эрэмбэд муруй байна."}, {"slot": 17, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "1-р эрэмбийн урвалын хагас задралын үе (t₁/₂ = 20 мин) анхны концентрацийг 2 дахин өсгөхөд яах вэ?", "opts": ["2 дахин уртасна", "Огт ӨӨРЧЛӨГДӨХГҮЙ (20 мин хэвээр)", "2 дахин богиносоно", "4 дахин уртасна", "10 мин болно"], "ans": 1, "explain": "1-р эрэмбэд t₁/₂ = 0.693/k нь [A]₀-аас огт хамаарахгүй!"}, {"slot": 17, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "1-р эрэмбийн задралын t₁/₂ = 10 минут. 0.8 М бодис 30 минутын дараа хэдэн М болох вэ?", "opts": ["0.4 М", "0.1 М", "0.2 М", "0.05 М", "0.3 М"], "ans": 1, "explain": "30 мин = 3 хагас үе → 0.8 → 0.4 → 0.2 → 0.1 М."}, {"slot": 17, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "1-р эрэмбийн урвалын k = 0.0693 с⁻¹ бол хагас задралын үе t₁/₂ хэдэн секунд вэ? (ln2 ≈ 0.693)", "opts": ["5 с", "10 с", "20 с", "100 с", "1 с"], "ans": 1, "explain": "t₁/₂ = 0.693 / 0.0693 = 10 с."}, {"slot": 17, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "1-р эрэмбийн урвалаар анхны бодисын 75% нь 40 минутад урвалд орсон бол t₁/₂ хэд вэ?", "opts": ["10 мин", "20 мин (25% үлдсэн нь 2 хагас үе)", "30 мин", "40 мин", "15 мин"], "ans": 1, "explain": "75% зарцуулагдаад 25% (1/4 = (1/2)²) үлдсэн тул 2 t₁/₂ = 40 → t₁/₂ = 20 мин."}, {"slot": 17, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "Анх 1.6 М байсан бодис 1-р эрэмбээр 15 мин-д 0.4 М болов. Хагас задралын үе хэд вэ?", "opts": ["5 мин", "7.5 мин", "10 мин", "15 мин", "3.75 мин"], "ans": 1, "explain": "1.6 → 0.8 → 0.4 (2 хагас үе = 15 мин) → t₁/₂ = 7.5 мин."}, {"slot": 17, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "1-р эрэмбийн урвалын t₁/₂ = 69.3 с бол хурдны тогтмол k хэд вэ?", "opts": ["0.1 с⁻¹", "0.01 с⁻¹", "1.0 с⁻¹", "0.001 с⁻¹", "10 с⁻¹"], "ans": 1, "explain": "k = 0.693 / 69.3 = 0.01 с⁻¹."}, {"slot": 17, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "Анхны концентраци 100%-аас 12.5% болтол буурахад хэдэн хагас задралын үе өнгөрөх вэ?", "opts": ["2", "3", "4", "8", "1.5"], "ans": 1, "explain": "100 → 50 → 25 → 12.5% буюу 3 хагас үе."}, {"slot": 17, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "Эмийн бодис хүний биед 1-р эрэмбээр задардаг, t₁/₂ = 4 цаг. 12 цагийн дараа анхны тунгийн хэдэн хувь үлдэх вэ?", "opts": ["25%", "12.5%", "6.25%", "50%", "33.3%"], "ans": 1, "explain": "12 / 4 = 3 хагас үе → 100 / 2³ = 12.5%."}, {"slot": 17, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "80 г радиоактив эсвэл 1-р эрэмбийн задралд ордог бодис 4 хагас задралын үеийн дараа хэдэн грамм үлдэх вэ?", "opts": ["10 г", "5 г", "20 г", "2.5 г", "40 г"], "ans": 1, "explain": "80 / 2⁴ = 80 / 16 = 5 г."}, {"slot": 17, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.4з,и (ГТ III)", "q": "Анхны концентраци 87.5% зарцуулагдахад 60 секунд шаардагдсан бол t₁/₂ хэд вэ?", "opts": ["15 с", "20 с (12.5% үлдэхэд 3 хагас үе)", "30 с", "10 с", "40 с"], "ans": 1, "explain": "100 - 87.5 = 12.5% үлдсэн (3 хагас үе) → 60 / 3 = 20 с."}, {"slot": 18, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "Концентраци–хугацааны график дээр дараалсан хоёр хагас задралын үе тэнцүү (t₁ = t₂ = 25 с) гарвал урвалын эрэмбэ хэд вэ?", "opts": ["0-р", "1-р эрэмбэ", "2-р", "3-р", "Тодорхойгүй"], "ans": 1, "explain": "Зөвхөн 1-р эрэмбийн урвалд t₁/₂ анхны концентрацаас хамаарахгүй тогтмол байна."}, {"slot": 18, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "2-р эрэмбийн урвалд концентраци багасах тусам дараалсан хагас задралын үе яах вэ?", "opts": ["Тогтмол байна", "2 дахин УРТАСНА (t₁/₂ = 1/(k[A]₀))", "2 дахин богиносоно", "Тэг болно", "Сөрөг болно"], "ans": 1, "explain": "Концентраци 2 дахин багасахад 2-р эрэмбийн t₁/₂ = 1/(k[A]₀) нь 2 дахин уртасна!"}, {"slot": 18, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "0-р эрэмбийн урвалд (t₁/₂ = [A]₀ / (2k)) анхны концентрацийг 2 дахин багасгавал хагас задралын үе яах вэ?", "opts": ["Тогтмол байна", "2 дахин БОГИНОСОНО", "2 дахин уртасна", "4 дахин уртасна", "Тэг болно"], "ans": 1, "explain": "0-р эрэмбэд t₁/₂ нь [A]₀-аас шууд хамаарна."}, {"slot": 18, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "Анх 1.0 М бодис 10 с-д 0.5 М, дараагийн 20 с-д 0.25 М болжээ. Энэ урвал хэддүгээр эрэмбэ вэ?", "opts": ["0-р", "2-р эрэмбэ (дараагийн хагас үе 2 дахин уртассан)", "1-р", "3-р", "Тодорхойгүй"], "ans": 1, "explain": "t₁ = 10 с, t₂ = 20 с = 2×t₁ тул 2-р эрэмбэ!"}, {"slot": 18, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "Анх 1.0 М бодис 10 с-д 0.5 М, дараагийн 5 с-д 0.25 М болжээ. Энэ урвал хэддүгээр эрэмбэ вэ?", "opts": ["0-р эрэмбэ (дараагийн хагас үе 2 дахин богиноссон)", "1-р", "2-р", "3-р", "Тодорхойгүй"], "ans": 0, "explain": "Хурд тогтмол (0.05 М/с) тул 0.5→0.25 болоход ердөө 5 с орно → 0-р эрэмбэ!"}, {"slot": 18, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "2-р эрэмбийн урвалд k = 0.5 л/(моль·с) ба [A]₀ = 0.4 М бол эхний хагас задралын үе t₁/₂ хэд вэ?", "opts": ["2.5 с", "5.0 с (1 / (0.5 × 0.4))", "10 с", "1.25 с", "0.2 с"], "ans": 1, "explain": "t₁/₂ = 1 / (k[A]₀) = 1 / (0.5 × 0.4) = 1 / 0.2 = 5.0 с."}, {"slot": 18, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "0-р эрэмбийн урвалд k = 0.02 М/с, [A]₀ = 0.8 М бол эхний хагас задралын үе t₁/₂ хэд вэ?", "opts": ["40 с", "20 с ([A]₀ / (2k))", "10 с", "80 с", "5 с"], "ans": 1, "explain": "t₁/₂ = 0.8 / (2 × 0.02) = 0.8 / 0.04 = 20 с."}, {"slot": 18, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "0-р эрэмбийн урвал 0.8 М-аас k = 0.02 М/с хурдтай бүрэн дуусахад (0 М болоход) нийт хэдэн секунд шаардагдах вэ?", "opts": ["20 с", "40 с ([A]₀ / k)", "80 с", "10 с", "Төгсгөлгүй"], "ans": 1, "explain": "0-р эрэмбийн урвал тодорхой хугацаанд бүрэн дуусна: t = 0.8 / 0.02 = 40 с."}, {"slot": 18, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "Яагаад 1-р ба 2-р эрэмбийн урвал онолын хувьд хэзээ ч яг 100% дуусдаггүй (хязгааргүй дөхдөг) вэ?", "opts": ["Урвал буцдаг", "Концентраци багасах тусам хурд 0 рүү дөхөж удааширсаар байдаг", "Катализатор дуусдаг", "Температур 0 болдог", "Даралт тэг болдог"], "ans": 1, "explain": "Экспоненциал/гипербол бууралт нь 0-д асимптотоор дөхнө."}, {"slot": 18, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.4з,и (ГТ IV)", "q": "1-р эрэмбийн урвалд 100°C-д t₁/₂ = 12 мин, 110°C-д (γ=2) t₁/₂ хэдэн минут болох вэ?", "opts": ["24 мин", "6 мин (урд хурд 2 дахин өсөх тул t₁/₂ 2 дахин богиносоно)", "12 мин", "3 мин", "4 мин"], "ans": 1, "explain": "T 10°C өсөхөд k 2 дахин өснө → t₁/₂ = 0.693/(2k) = 6 мин."}, {"slot": 19, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "2NO₂ + F₂ → 2NO₂F урвалын туршилтын хурдны хууль v = k[NO₂][F₂]. Аль механизм үүнтэй НИЙЦЭХ вэ?", "opts": ["Шат 1 (удаан): NO₂ + F₂ → NO₂F + F; Шат 2 (хурдан): NO₂ + F → NO₂F", "Нэг шатаар: 2NO₂ + F₂ → 2NO₂F", "Шат 1 (удаан): 2NO₂ → N₂O₄", "Шат 1 (удаан): F₂ → 2F", "Шат 1 (удаан): 2NO₂ + 2F → 2NO₂F"], "ans": 0, "explain": "Хурдыг тодорхойлогч (удаан) 1-р шатанд 1 NO₂ ба 1 F₂ мөргөлдөж байгаа тул v = k[NO₂][F₂]."}, {"slot": 19, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Олон шаттай урвалын нийт хурдыг ямар шат тодорхойлдог вэ?", "opts": ["Хамгийн хурдан шат", "Хамгийн УДААН шат (хамгийн өндөр E_a-тай, 'хүзүүвч' шат)", "Сүүлийн шат үргэлж", "Анхны шат үргэлж", "Эндотерм шат"], "ans": 1, "explain": "Хамгийн удаан шат (Rate-Determining Step) нийт урвалын хурдыг хязгаарлана."}, {"slot": 19, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "H₂O₂ + 2I⁻ + 2H⁺ → I₂ + 2H₂O урвалын хурдны хууль v = k[H₂O₂][I⁻]. Энэ урвал яагаад 1 шатаар явагддаггүй нь батлагдах вэ?", "opts": ["Үе шатгүй", "Стехиометрийн коэффициент (1, 2, 2) ба хурдны хуулийн зэрэг (1, 1, 0) хоёр зөрж байна", "Катализаторгүй тул", "H⁺ илүүдэл тул", "Ус шингэн тул"], "ans": 1, "explain": "Хэрэв 1 шат байсан бол [H₂O₂][I⁻]²[H⁺]² байх ёстой байв."}, {"slot": 19, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1 (удаан): NO₂ + NO₂ → NO₃ + NO; Шат 2 (хурдан): NO₃ + CO → NO₂ + CO₂. Энэ механизмын хурдны хууль аль нь вэ?", "opts": ["v = k[NO₂][CO]", "v = k[NO₂]²", "v = k[CO]", "v = k[NO₂]²[CO]", "v = k[NO₃][CO]"], "ans": 1, "explain": "Удаан шатанд 2 ширхэг NO₂ мөргөлдөж буй тул v = k[NO₂]²."}, {"slot": 19, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "N₂O₅ задрах урвал: 2N₂O₅ → 4NO₂ + O₂, туршилтын хурдны хууль v = k[N₂O₅]. Хурдыг тодорхойлогч шатанд хэдэн N₂O₅ молекул оролцох вэ?", "opts": ["2", "1 молекул (N₂O₅ → NO₂ + NO₃)", "3", "4", "0"], "ans": 1, "explain": "1-р эрэмбийн тул удаан шат мономолекуляр байна."}, {"slot": 19, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1 (удаан): A + B → X; Шат 2 (хурдан): X + B → C. Нийт урвалын тэгшитгэл ба хурдны хууль аль нь вэ?", "opts": ["A + B → C; v = k[A][B]", "A + 2B → C; v = k[A][B]", "A + 2B → C; v = k[A][B]²", "2A + B → C; v = k[X][B]", "A + B → X; v = k[B]²"], "ans": 1, "explain": "Шат 1 + Шат 2 = A + 2B → C; харин удаан 1-р шатнаас v = k[A][B]."}, {"slot": 19, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Хурдны хуулийг зөвхөн ямар аргаар тогтоож болох вэ?", "opts": ["Тэгшитгэлийн коэффициент хараад", "Зөвхөн ТУРШИЛТААР хэмжиж", "Үелэх хүснэгтээс", "ΔH-аас", "Молийн массаас"], "ans": 1, "explain": "Олон шаттай урвалын зэргийг зөвхөн туршилтаар тогтооно."}, {"slot": 19, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1 (удаан): O₃ → O₂ + O; Шат 2 (хурдан): O₃ + O → 2O₂. Нийт урвал ба хурдны хууль аль нь вэ?", "opts": ["2O₃ → 3O₂; v = k[O₃]", "2O₃ → 3O₂; v = k[O₃]²", "O₃ → O₂; v = k[O]", "2O₃ → 3O₂; v = k[O₃][O]", "3O₃ → 2O₂; v = k"], "ans": 0, "explain": "Шат 1+2 → 2O₃ → 3O₂. Удаан 1-р шатанд ганц O₃ задардаг тул v = k[O₃]."}, {"slot": 19, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Нэг урвалын тэгшитгэл 2A + B → C, харин туршилтын хурдны хууль v = k[A][B]. Дараах дүгнэлтүүдээс аль нь ЗӨВ вэ?", "opts": ["Урвал 1 шатаар явдаг", "Урвал олон шатаар явдаг бөгөөд удаан шатанд 1A ба 1B оролцоно", "A нь катализатор", "C нь интермедиат", "B илүүдэл байна"], "ans": 1, "explain": "Стехиометр ≠ хурдны зэрэг тул заавал олон шаттай."}, {"slot": 19, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Хэрэв урвал ЗӨВХӨН 1 элементар шатаар (2A + B → C) явагддаг бол хурдны хууль нь ямар байх ёстой вэ?", "opts": ["v = k[A][B]", "v = k[A]²[B]", "v = k[A]", "v = k[B]", "v = k[C]"], "ans": 1, "explain": "Элементар урвалын хувьд коэффициентүүд зэрэгт шууд орно."}, {"slot": 20, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Завсрын бүтээгдэхүүн (интермедиат) ба катализатор хоёрын гол ялгаа юу вэ?", "opts": ["Ялгаа байхгүй", "Интермедиат дунд шатанд үүсээд дараагийн шатанд зарцуулагдана; катализатор эхэнд орж сүүлд сэргэдэг", "Катализатор төгсгөлд устдаг", "Интермедиат эхний шатанд урвалж болдог", "Хоёулаа бүтээгдэхүүн"], "ans": 1, "explain": "Механизм доторх орших байрлалаар нь ялгана."}, {"slot": 20, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Шат 1: H₂O₂ + I⁻ → H₂O + IO⁻; Шат 2: IO⁻ + H₂O₂ → H₂O + O₂ + I⁻. Энд I⁻ ба IO⁻ юу вэ?", "opts": ["I⁻ = интермедиат, IO⁻ = катализатор", "I⁻ = катализатор, IO⁻ = интермедиат", "Хоёулаа катализатор", "Хоёулаа интермедиат", "Хоёулаа эцсийн бүтээгдэхүүн"], "ans": 1, "explain": "I⁻ эхэнд орж төгсгөлд буцаж гарсан тул катализатор; IO⁻ дунд үүсээд зарцуулагдсан тул интермедиат."}, {"slot": 20, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Шат 1: NO₂ + NO₂ → NO₃ + NO; Шат 2: NO₃ + CO → NO₂ + CO₂. Энд NO₃ ямар үүрэгтэй вэ?", "opts": ["Катализатор", "Интермедиат (завсрын бүтээгдэхүүн)", "Эх бодис", "Эцсийн бүтээгдэхүүн", "Ингибитор"], "ans": 1, "explain": "NO₃ 1-р шатанд үүсээд 2-р шатанд зарцуулагдсан тул нийт тэгшитгэлд бичигдэхгүй — интермедиат."}, {"slot": 20, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Шат 1: 2NO + Cl₂ → 2NOCl₂ (буруу биш: NO + Cl₂ → NOCl₂); Шат 2: NOCl₂ + NO → 2NOCl. NOCl₂ нь юу вэ?", "opts": ["Катализатор", "Интермедиат", "Эцсийн бүтээгдэхүүн", "Уусгагч", "Хүчил"], "ans": 1, "explain": "Шат 1-д үүсэж Шат 2-т зарцуулагдсан тул интермедиат."}, {"slot": 20, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Яагаад интермедиат болон катализаторын аль нь ч НИЙТ УРВАЛЫН ТЭГШИТГЭЛД бичигддэггүй вэ?", "opts": ["Тэд массгүй", "Шатнуудыг нэмэхэд хоёр талд байгаа тул хураагдаж устдаг", "Тэд хий тул", "Тогтмол биш тул", "Огт урвалд ордоггүй тул"], "ans": 1, "explain": "Баруун ба зүүн талд ижил тоотой байдаг тул нийлбэр тэгшитгэлээс хасагдана."}, {"slot": 20, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Шат 1: Ce⁴⁺ + Mn²⁺ → Ce³⁺ + Mn³⁺; Шат 2: Ce⁴⁺ + Mn³⁺ → Ce³⁺ + Mn⁴⁺; Шат 3: Mn⁴⁺ + Tl⁺ → Mn²⁺ + Tl³⁺. Энд катализатор аль нь вэ?", "opts": ["Ce⁴⁺", "Mn²⁺ (эхэнд орж 3-р шатанд сэргэсэн)", "Mn³⁺", "Tl⁺", "Mn⁴⁺"], "ans": 1, "explain": "Mn²⁺ эхэлж ороод төгсгөлд буцаж гарсан; харин Mn³⁺, Mn⁴⁺ бол интермедиатууд."}, {"slot": 20, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Дээрх 6-р бодлогын механизмаар нийт урвалын тэгшитгэлийг ол.", "opts": ["2Ce⁴⁺ + Tl⁺ → 2Ce³⁺ + Tl³⁺", "Ce⁴⁺ + Mn²⁺ → Ce³⁺ + Mn⁴⁺", "Mn²⁺ + Tl⁺ → Mn⁴⁺ + Tl³⁺", "2Ce⁴⁺ + 2Tl⁺ → 2Ce³⁺ + 2Tl³⁺", "Ce⁴⁺ + Tl⁺ → Ce³⁺ + Tl³⁺"], "ans": 0, "explain": "Бүх 3 шатыг нэмэхэд Mn²⁺, Mn³⁺, Mn⁴⁺ хураагдаж 2Ce⁴⁺ + Tl⁺ → 2Ce³⁺ + Tl³⁺ үлдэнэ."}, {"slot": 20, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Шат 1: A + K → AK; Шат 2: AK + B → AB + K. Энд K ба AK тус бүр юу вэ?", "opts": ["K = интермедиат, AK = катализатор", "K = катализатор, AK = интермедиат", "Хоёулаа бүтээгдэхүүн", "K = ингибитор", "AK = эцсийн бүтээгдэхүүн"], "ans": 1, "explain": "K катализатор, AK завсрын комплекс (интермедиат)."}, {"slot": 20, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Хурдны хуульд ЗАВСРЫН БҮТЭЭГДЭХҮҮНИЙ (интермедиатын) концентраци орж болох уу?", "opts": ["Тийм, үргэлж байх ёстой", "Үгүй, эцсийн хурдны хуульд зөвхөн эх бодис ба катализаторын концентраци л байх ёстой", "Тийм, бүтээгдэхүүн орно", "Зөвхөн хий үед", "Зөвхөн 0°C-д"], "ans": 1, "explain": "Интермедиат тогтворгүй тул концентрацийг нь хэмжих хэцүү, эх бодисоор илэрхийлж орлуулна."}, {"slot": 20, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.3.2 (ГТ III)", "q": "Хэрэв катализатор K нь 1-р удаан шатанд оролцвол (A + K → AK) туршилтын хурдны хууль ямар байх вэ?", "opts": ["v = k[A]", "v = k[A][K] (урвалын хурд катализаторын концентрацаас хамаарна!)", "v = k[AK]", "v = k", "v = k[K]²"], "ans": 1, "explain": "Гомоген катализатор удаан шатанд орвол хурдны хуульд [K] ордог."}, {"slot": 21, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Зурагт үзүүлсэн энергийн диаграммаас энэ урвал нийт хэдэн шатаар явагдаж байгаа ба аль шат нь ХУРДЫГ ТОДОРХОЙЛОХ вэ?", "opts": ["1 шат", "2 шатаар, 1-р шат нь удаан (Оргил 1 илүү өндөр E_a1 > E_a2)", "2 шатаар, 2-р шат удаан", "3 шатаар", "4 шатаар"], "ans": 1, "explain": "2 оргил = 2 шат. Эхний оргилын саад хамаагүй өндөр тул 1-р шат удаан.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 21, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Диаграмм дээрх хоёр оргилын хоорондох 'Хонхорхой' (local minimum) нь ямар жижиг хэсгийг илэрхийлдэг вэ?", "opts": ["Шилжилтийн төлөв", "Завсрын бүтээгдэхүүн буюу интермедиат", "Катализатор", "Эцсийн бүтээгдэхүүн", "Эх бодис"], "ans": 1, "explain": "Хонхорхой нь харьцангуй тогтвортой интермедиатын энергийн түвшин.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 21, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Диаграммаас харахад нийт урвал экзотерм үү эсвэл эндотерм үү?", "opts": ["Эндотерм (ΔH > 0)", "Экзотерм (Бүтээгдэхүүний энерги Эх бодисынхоос намхан тул ΔH < 0)", "ΔH = 0", "Тодорхойлох боломжгүй", "Хоёулаа биш"], "ans": 1, "explain": "Бүтээгдэхүүн доор байрласан тул ΔH < 0.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 21, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Диаграмм дээр хэдэн шилжилтийн төлөв (transition state) байгаа вэ?", "opts": ["1", "2 (Оргил 1 ба Оргил 2)", "3", "0", "4"], "ans": 1, "explain": "Элементар шат бүрийн оройд нэг шилжилтийн төлөв оршино.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 21, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Хэрэв 2-р шатны оргил 1-р шатны оргилоос ӨНДӨР байсан бол аль шат нь урвалын хурдыг тодорхойлох байсан бэ?", "opts": ["1-р шат", "2-р шат (хамгийн өндөр энергийн саадыг давах нь удаан)", "Хоёулаа биш", "Зөвхөн ΔH", "Тодорхойгүй"], "ans": 1, "explain": "Хамгийн өндөр нийт энергийн саадтай шат нь удаан шат."}, {"slot": 21, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1-ийн E_a1 = 80 кЖ, ΔH₁ = +20 кЖ; Шат 2-ын E_a2 = 30 кЖ, ΔH₂ = -60 кЖ бол нийт урвалын ΔH хэд вэ?", "opts": ["-40 кЖ (+20 + (-60))", "+110 кЖ", "-80 кЖ", "+40 кЖ", "-20 кЖ"], "ans": 0, "explain": "Гессийн хуулиар ΔH(нийт) = ΔH₁ + ΔH₂ = 20 - 60 = -40 кЖ."}, {"slot": 21, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Дээрх 6-р бодлогын 2 шаттай урвалын Эх бодисын түвшнээс Оргил 2 хүртэлх өндөр хэдэн кЖ вэ? (ΔH₁=+20, E_a2=30)", "opts": ["50 кЖ (20 + 30 < 80 тул 1-р шат удаан!)", "80 кЖ", "110 кЖ", "30 кЖ", "10 кЖ"], "ans": 0, "explain": "Эх бодисоос Оргил 2 хүртэл 20 + 30 = 50 кЖ, харин Оргил 1 нь 80 кЖ тул 1-р шат удаан."}, {"slot": 21, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шилжилтийн төлөв ба интермедиатын аль нь тусгаарлаж (ажиглаж) болох бодис вэ?", "opts": ["Шилжилтийн төлөв", "Интермедиат (хонхорхойд түр хугацаанд оршдог тул)", "Аль нь ч биш", "Хоёулаа амархан", "Зөвхөн оргил 1"], "ans": 1, "explain": "Шилжилтийн төлөв нь ~10⁻¹³ с л оршдог, харин интермедиатыг спектроскопоор бүртгэж болно.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 21, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Хэрэв урвалын энергийн диаграмм 3 оргилтой бол нийт хэдэн шат ба хэдэн интермедиаттай вэ?", "opts": ["3 шат, 2 интермедиат", "3 шат, 3 интермедиат", "2 шат, 3 интермедиат", "4 шат, 2 интермедиат", "3 шат, 1 интермедиат"], "ans": 0, "explain": "n оргилтой бол n шат, (n-1) хонхорхой буюу (n-1) интермедиат байна."}, {"slot": 21, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Катализатор нэмэхэд 1-р шатны оргилыг намсгаж чадвал диаграмм яах вэ?", "opts": ["Эх ба бүтээгдэхүүний түвшин өөрчлөгдөхгүй, Оргил 1 намсаж урвал хурдасна", "Бүтээгдэхүүн доошилно", "Эх бодис дээшилнэ", "Оргил 1 улам өндөр болно", "Шулуун болно"], "ans": 0, "explain": "Катализатор зөвхөн идэвхжилийн саадыг бууруулна.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"30\" y1=\"108\" x2=\"295\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 40 75 Q 75 18 115 62 Q 145 92 175 62 Q 210 35 245 90 L 285 90\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"42\" y=\"88\" fill=\"#cbd5e1\" font-size=\"8\">Эх</text><text x=\"82\" y=\"26\" fill=\"#fb7185\" font-size=\"8\">Оргил 1</text><text x=\"128\" y=\"88\" fill=\"#fde047\" font-size=\"8\">Хонхорхой</text><text x=\"195\" y=\"42\" fill=\"#7dd3fc\" font-size=\"8\">Оргил 2</text><text x=\"255\" y=\"102\" fill=\"#34d399\" font-size=\"8\">Бүтээгдэхүүн</text></svg>"}, {"slot": 22, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "2NO + O₂ → 2NO₂ урвалын хурдны хууль v = k[NO]²[O₂]. Механизм: Шат 1 (хурдан, эргэх): 2NO ⇌ N₂O₂; Шат 2 (удаан): N₂O₂ + O₂ → 2NO₂. Энэ механизм зөв үү?", "opts": ["Үгүй, 2-р шатанд NO байхгүй", "Тийм, 1-р шатнаас [N₂O₂] = K[NO]² тул 2-р шатанд орлуулбал v = k'[NO]²[O₂] гарна", "Зөвхөн 1-р эрэмбэ гарна", "O₂ 2-р эрэмбэ гарна", "N₂O₂ катализатор"], "ans": 1, "explain": "Удаан шатанд орсон интермедиатыг хурдан тэнцвэрийн шатнаас орлуулдаг!"}, {"slot": 22, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Элементар нэг шаттай урвал A + 2B → C-ийн молекул чанар (молекулярность) хэд вэ?", "opts": ["1 (мономолекуляр)", "3 (термолекуляр)", "2 (бимолекуляр)", "0", "4"], "ans": 1, "explain": "Нэг шатанд 1 A + 2 B = 3 бөөм зэрэг мөргөлдөх тул термолекуляр."}, {"slot": 22, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Яагаад термолекуляр (3 молекул зэрэг мөргөлдөх) элементар шат байгальд маш ХОВОР тохиолддог вэ?", "opts": ["3 молекул эерэг цэнэгтэй тул", "3 молекул яг нэг цэгт, нэг эгшинд, зөв чиглэлтэй мөргөлдөх магадлал туйлын бага", "E_a сөрөг тул", "Температур бага тул", "Хурд хэт их тул"], "ans": 1, "explain": "3 биеийн зэрэг мөргөлдөх статистик магадлал өчүүхэн бага."}, {"slot": 22, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1 (хурдан, эргэх): A₂ ⇌ 2A; Шат 2 (удаан): A + B → AB. Энэ механизмын туршилтын хурдны хууль ямар байх вэ?", "opts": ["v = k[A₂][B]", "v = k[A₂]^(1/2) [B] (учир нь [A] = √(K[A₂]))", "v = k[A₂]²[B]", "v = k[B]", "v = k[A][B]"], "ans": 1, "explain": "K = [A]²/[A₂] → [A] = K^(1/2)[A₂]^(1/2) → v = k'[A₂]^(1/2)[B]!"}, {"slot": 22, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "2NO₂Cl → 2NO₂ + Cl₂ урвалын механизм: Шат 1 (удаан): NO₂Cl → NO₂ + Cl; Шат 2 (хурдан): NO₂Cl + Cl → NO₂ + Cl₂. 1-р шатны молекул чанар хэд вэ?", "opts": ["Бимолекуляр (2)", "Мономолекуляр (1)", "Термолекуляр (3)", "0", "4"], "ans": 1, "explain": "1-р шатанд ганц NO₂Cl молекул задарч буй тул мономолекуляр (1)."}, {"slot": 22, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Шат 1 (хурдан, эргэх): Br₂ ⇌ 2Br; Шат 2 (удаан): H₂ + Br → HBr + H; Шат 3 (хурдан): H + Br₂ → HBr + Br. Энэ урвалын H₂-оорх эрэмбэ хэд вэ?", "opts": ["0", "1 (удаан шатанд 1 H₂ оролцоно)", "2", "1/2", "3"], "ans": 1, "explain": "Удаан шатанд ганц H₂ ордог тул [H₂]¹ буюу 1-р эрэмбэ."}, {"slot": 22, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Дээрх 6-р бодлогын (H₂ + Br₂ → 2HBr) урвалд Br₂-оорх эрэмбэ эхэн үед хэд гарах вэ? (Шат 1: [Br] ∝ [Br₂]^(1/2))", "opts": ["1", "0.5 (1/2 эрэмбэ)", "2", "0", "1.5"], "ans": 1, "explain": "v = k₂[H₂][Br] = k'[H₂][Br₂]^(1/2)!"}, {"slot": 22, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Урвалын эрэмбэ ба молекул чанар хоёрын ялгаа юу вэ?", "opts": ["Яг ижил зүйл", "Эрэмбэ нь туршилтын хурдны хуулийн зэрэг (0, бутархай байж болно); молекул чанар нь элементар шатны бөөмийн тоо (үргэлж 1, 2, 3 бүхэл тоо)", "Молекул чанар 0 байж болно", "Эрэмбэ үргэлж бүхэл тоо", "Аль нь ч туршилтаар олдохгүй"], "ans": 1, "explain": "Маш чухал онолын ялгаа!"}, {"slot": 22, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Хэрэв 2O₃ → 3O₂ урвалын хурдны хууль v = k[O₃]²[O₂]⁻¹ (буюу хүчилтөрөгч удаашруулдаг) бол шалтгаан нь юу вэ?", "opts": ["Шат 1: O₃ ⇌ O₂ + O (хурдан эргэх); Шат 2: O + O₃ → 2O₂ (удаан)", "O₂ катализатор", "1 шаттай урвал", "O₃ задардаггүй", "Температур буурсан"], "ans": 0, "explain": "K = [O₂][O]/[O₃] → [O] = K[O₃]/[O₂] → v = k'[O₃]²/[O₂]!"}, {"slot": 22, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.2 (ГТ IV)", "q": "Нэг урвалд ΔH < 0, гэхдээ өрөөний температурт урвал явахгүй байвал энэ нь юугаар тайлбарлагдах вэ?", "opts": ["Термодинамикаар боломжтой ч КИНЕТИК саад (өндөр E_a) маш их тул удаан байна", "Энтропи тэг", "Урвал эндотерм", "Катализатор хэт их", "Даралт 1 атм"], "ans": 0, "explain": "Термодинамик (ΔG, ΔH) боломжийг заадаг бол Кинетик (E_a) хурдыг заадаг."}];
+    const OPEN_BANK = {"open-2-1": [{"v": 1, "text": "2SO₂ + O₂ → 2SO₃ урвалд 20 секундын дотор [SO₃] нь 0-ээс 0.8 М болж өсөв (T = 20°C, γ = 2).<br>а) SO₃ үүсэх дундаж хурд, М/с (a=___). б) O₂ зарцуулагдах дундаж хурд, М/с (b=___). в) 20 с-д зарцуулагдсан O₂-ийн концентраци, М (c=___). г) Температурыг 40°C болговол хурд хэд дахин өсөх вэ? (d=___).", "labels": ["a (v SO₃)", "b (v O₂)", "c (ΔO₂)", "d (40°C×)"], "ans": ["0.04", "0.02", "0.4", "4"], "exp": "v(SO₃)=0.8/20=0.04; v(O₂)=0.02; ΔO₂=0.4; ΔT=20°C → 2²=4 дахин."}, {"v": 2, "text": "N₂ + 3H₂ → 2NH₃ урвалд 10 секундын дотор [N₂] нь 0.5 М-аас 0.3 М болж буурав.<br>а) Δ[N₂], М (a=___). б) N₂-ийн дундаж хурд, М/с (b=___). в) H₂-ийн зарцуулагдах дундаж хурд, М/с (c=___). г) NH₃-ийн үүсэх дундаж хурд, М/с (d=___).", "labels": ["a (ΔN₂)", "b (v N₂)", "c (v H₂)", "d (v NH₃)"], "ans": ["0.2", "0.02", "0.06", "0.04"], "exp": "0.2 М; 0.02 М/с; 3×0.02=0.06 М/с; 2×0.02=0.04 М/с."}, {"v": 3, "text": "Вант-Гоффийн дүрэм: γ = 2 үед 20°C-д урвал 32 минутад дуусдаг.<br>а) 30°C-д хурд хэд дахин өсөх вэ? (a=___). б) 30°C-д хэдэн минутад дуусах вэ? (b=___). в) 40°C-д хэдэн минутад дуусах вэ? (c=___). г) 50°C-д хэдэн минутад дуусах вэ? (d=___).", "labels": ["a (30°C×)", "b (30°C мин)", "c (40°C мин)", "d (50°C мин)"], "ans": ["2", "16", "8", "4"], "exp": "2 дахин, 16 мин, 8 мин, 4 мин."}, {"v": 4, "text": "4NH₃ + 5O₂ → 4NO + 6H₂O урвалд NO үүсэх дундаж хурд 0.4 М/с байв (10 с турш).<br>а) NH₃ зарцуулагдах хурд, М/с (a=___). б) O₂ зарцуулагдах хурд, М/с (b=___). в) H₂O үүсэх хурд, М/с (c=___). г) 10 с-д үүссэн H₂O-ийн ΔC, М (d=___).", "labels": ["a (v NH₃)", "b (v O₂)", "c (v H₂O)", "d (ΔH₂O)"], "ans": ["0.4", "0.5", "0.6", "6"], "exp": "0.4; (5/4)×0.4=0.5; (6/4)×0.4=0.6; 0.6×10=6 М."}, {"v": 5, "text": "γ = 3 үед 10°C-д урвал 81 минутад дуусдаг.<br>а) 20°C-д хурд хэд дахин өсөх вэ? (a=___). б) 20°C-д хэдэн минутад дуусах вэ? (b=___). в) 30°C-д хэдэн минутад дуусах вэ? (c=___). г) 40°C-д хэдэн минутад дуусах вэ? (d=___).", "labels": ["a (20°C×)", "b (20°C мин)", "c (30°C мин)", "d (40°C мин)"], "ans": ["3", "27", "9", "3"], "exp": "3 дахин; 81/3=27; 27/3=9; 9/3=3 мин."}, {"v": 6, "text": "2N₂O₅ → 4NO₂ + O₂ урвалд 25 с-д [O₂] 0-ээс 0.5 М болсон.<br>а) v(O₂), М/с (a=___). б) v(N₂O₅), М/с (b=___). в) v(NO₂), М/с (c=___). г) 25 с-д үүссэн NO₂-ийн ΔC, М (d=___).", "labels": ["a (v O₂)", "b (v N₂O₅)", "c (v NO₂)", "d (ΔNO₂)"], "ans": ["0.02", "0.04", "0.08", "2"], "exp": "0.5/25=0.02; 2×0.02=0.04; 4×0.02=0.08; 0.08×25=2 М."}, {"v": 7, "text": "2 л саванд 2A + B → 3C урвал 20 с явагдаж 0.8 моль A зарцуулагдав.<br>а) Δ[A], М (a=___). б) v(A), М/с (b=___). в) v(B), М/с (c=___). г) v(C), М/с (d=___).", "labels": ["a (ΔA)", "b (v A)", "c (v B)", "d (v C)"], "ans": ["0.4", "0.02", "0.01", "0.03"], "exp": "0.8/2=0.4 М; 0.4/20=0.02; 0.01; 0.03."}, {"v": 8, "text": "Код (1=Өснө, 2=Буурна, 3=Өөрчлөгдөхгүй):<br>а) Хатуу CaCO₃-ийг нунтаглахад HCl-той урвалдах хурд (a=___). б) Усыг хөлдөөгчинд хийхэд урвалын хурд (b=___). в) Савны эзэлхүүнийг 2 дахин багасгахад хийн урвалын хурд (c=___). г) Ижил концентрацитай 2 дахин их эзэлхүүн HCl нэмэхэд (том саванд) анхны хурд (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["1", "2", "1", "3"], "exp": "1 (талбай↑), 2 (T↓), 1 (даралт↑), 3 (концентраци хэвээр!)."}, {"v": 9, "text": "Температурыг 15°C-аас 45°C болгон өсгөхөд хурд 64 дахин өсөв.<br>а) ΔT, °C (a=___). б) ΔT/10 утга (b=___). в) Температурын коэффициент γ (c=___). г) Хэрэв 15°C-д v = 0.01 М/с бол 25°C-д v, М/с (d=___).", "labels": ["a (ΔT)", "b (ΔT/10)", "c (γ)", "d (v 25°C)"], "ans": ["30", "3", "4", "0.04"], "exp": "30°C; 3; γ³=64 → γ=4; 0.01×4=0.04."}, {"v": 10, "text": "H₂ + I₂ → 2HI урвалд 40 с-д [HI] 0-ээс 1.6 М болов.<br>а) v(HI), М/с (a=___). б) v(H₂), М/с (b=___). в) v(I₂), М/с (c=___). г) Хэрэв анх [H₂]=1.2 М байсан бол 40 с-д үлдсэн [H₂], М (d=___).", "labels": ["a (v HI)", "b (v H₂)", "c (v I₂)", "d (үлд [H₂])"], "ans": ["0.04", "0.02", "0.02", "0.4"], "exp": "1.6/40=0.04; 0.02; 0.02; 1.2 - 0.8 = 0.4 М."}], "open-2-2": [{"v": 1, "text": "Урвалын шулуун E_a = 120 кЖ, ΔH = -40 кЖ. Катализатор E_a-г 45 кЖ-аар бууруулав.<br>а) Катализаторгүй үеийн буцах E_a, кЖ (e=___). б) Катализатортой үеийн шулуун E_a, кЖ (f=___). в) Катализатортой үеийн буцах E_a, кЖ (g=___). г) Катализатортой үеийн ΔH, кЖ (h=___).", "labels": ["e (буцах)", "f (кат ш)", "g (кат б)", "h (ΔH)"], "ans": ["160", "75", "115", "-40"], "exp": "120+40=160; 120-45=75; 75+40=115; ΔH=-40 өөрчлөгдөхгүй."}, {"v": 2, "text": "Код (1=Гомоген катализ, 2=Гетероген катализ, 3=Энзим):<br>а) N₂ + 3H₂ (хатуу Fe дээр) (e=___). б) 2SO₂ + O₂ (хийн NO оролцоотой) (f=___). в) I⁻ + S₂O₈²⁻ (усан уусмалд Fe³⁺) (g=___). г) Сахароз задрах (сахараза) (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["2", "1", "1", "3"], "exp": "2, 1, 1, 3."}, {"v": 3, "text": "Эндотерм урвалын ΔH = +50 кЖ, буцах урвалын E_a = 70 кЖ. Катализатор нэмэхэд буцах E_a = 40 кЖ болов.<br>а) Катализаторгүй шулуун E_a, кЖ (e=___). б) Катализатортой шулуун E_a, кЖ (f=___). в) E_a буурсан хэмжээ, кЖ (g=___). г) Катализатортой үеийн ΔH, кЖ (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["120", "90", "30", "50"], "exp": "50+70=120; 50+40=90; 120-90=30; +50 (50 гэж бичнэ)."}, {"v": 4, "text": "Код (1=Өснө, 2=Буурна, 3=Өөрчлөгдөхгүй):<br>а) T өсөхөд k (e=___). б) Катализатор нэмэхэд E_a (f=___). в) Катализатор нэмэхэд ΔH (g=___). г) Катализатор нэмэхэд Больцманы муруйн нийт талбай (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "3"], "exp": "1, 2, 3, 3."}, {"v": 5, "text": "Катализаторгүй үед шулуун E_a = 100 кЖ, буцах E_a = 140 кЖ. Катализатор шулуун E_a-г 60 кЖ болгов.<br>а) Урвалын ΔH, кЖ (e=___). б) Катализатортой буцах E_a, кЖ (f=___). в) E_a буурсан зөрүү, кЖ (g=___). г) Катализатор тэнцвэрийн гарцыг өсгөх үү? (1=Тийм, 0=Үгүй) (h=___).", "labels": ["e (ΔH)", "f (буцах')", "g (ΔEa)", "h (гарц)"], "ans": ["-40", "100", "40", "0"], "exp": "100-140=-40; 60+40=100; 100-60=40; 0."}, {"v": 6, "text": "Максвелл-Больцманы тархалт ба Катализ (1=Тийм, 0=Үгүй):<br>а) T өсөхөд муруйн оргил өндөрсөх үү? (e=___). б) T өсөхөд оргил баруун тийш шилжих үү? (f=___). в) Катализатор E_a шугамыг зүүн тийш зөөх үү? (g=___). г) Катализатор тэнцвэрийн тогтмол K_c-г өсгөх үү? (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["0", "1", "1", "0"], "exp": "0 (намсана), 1, 1, 0."}, {"v": 7, "text": "Харьцуулж тоон хариу бич (1=Габер Fe, 2=Контакт V₂O₅, 3=Яндан Pt/Pd/Rh, 4=I⁻+S₂O₈²⁻ дахь Fe³⁺):<br>а) Гомоген катализатор аль нь вэ? (e=___). б) SO₂ → SO₃ үйлдвэрлэлд аль нь вэ? (f=___). в) N₂ + 3H₂ → 2NH₃ үйлдвэрлэлд аль нь вэ? (g=___). г) CO + NO → CO₂ + N₂-т аль нь вэ? (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["4", "2", "1", "3"], "exp": "4, 2, 1, 3."}, {"v": 8, "text": "Эндотерм урвалын ΔH = +35 кЖ, шулуун E_a = 95 кЖ.<br>а) Буцах урвалын E_a, кЖ (e=___). б) Хэрэв катализатор E_a-г 25 кЖ-аар бууруулбал шинэ шулуун E_a, кЖ (f=___). в) Шинэ буцах E_a, кЖ (g=___). г) Эндотерм урвалд шулуун E_a нь ΔH-аас бага байж болох уу? (1=Тийм, 0=Үгүй) (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["60", "70", "35", "0"], "exp": "95-35=60; 95-25=70; 70-35=35; 0 (E_a ≥ ΔH үргэлж!)."}, {"v": 9, "text": "2H₂O₂ → 2H₂O + O₂ урвалын E_a = 75 кЖ. MnO₂ катализатортай E_a = 58 кЖ, каталаза энзимтэй E_a = 8 кЖ.<br>а) MnO₂ нь E_a-г хэдэн кЖ-аар бууруулсан бэ? (e=___). б) Каталаза нь E_a-г хэдэн кЖ-аар бууруулсан бэ? (f=___). в) MnO₂ нь гетероген(2) уу, гомоген(1) уу? (g=___). г) Энзим хэт халахад денатураци болох уу? (1=Тийм, 0=Үгүй) (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["17", "67", "2", "1"], "exp": "75-58=17; 75-8=67; 2; 1."}, {"v": 10, "text": "Урвал ΔH = -80 кЖ, катализаторгүй E_a = 150 кЖ, катализатортой E_a = 90 кЖ.<br>а) Буцах E_a (катализаторгүй), кЖ (e=___). б) Буцах E_a (катализатортой), кЖ (f=___). в) E_a буурсан хэмжээ, кЖ (g=___). г) Катализатортой үеийн ΔH (хэрэв тооны урд хасахтай бол '-80' бич) (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["230", "170", "60", "-80"], "exp": "150+80=230; 90+80=170; 60; -80."}], "open-2-3": [{"v": 1, "text": "A + B → C урвалын туршилтын өгөгдөл: Т1: [A]=0.1, [B]=0.1, v₀=0.002; Т2: [A]=0.2, [B]=0.1, v₀=0.004; Т3: [A]=0.1, [B]=0.2, v₀=0.008.<br>а) A бодисоор эрэмбэ m (i=___). б) B бодисоор эрэмбэ n (j=___). в) Ерөнхий эрэмбэ (k=___). г) Хурдны тогтмол k-ийн тоон утга (l=___).", "labels": ["i (m)", "j (n)", "k (эрэмбэ)", "l (k утга)"], "ans": ["1", "2", "3", "2"], "exp": "m=1; n=2; нийт 3; k = 0.002/(0.1×0.01) = 2."}, {"v": 2, "text": "2NO + O₂ → 2NO₂: Т1: [NO]=0.1, [O₂]=0.1, v₀=0.01; Т2: [NO]=0.2, [O₂]=0.1, v₀=0.04; Т3: [NO]=0.2, [O₂]=0.2, v₀=0.08.<br>а) NO-оор эрэмбэ (i=___). б) O₂-оор эрэмбэ (j=___). в) k утга (k=___). г) [NO]=0.3, [O₂]=0.1 үед v₀ (l=___).", "labels": ["i (NO)", "j (O₂)", "k (k утга)", "l (шинэ v)"], "ans": ["2", "1", "10", "0.09"], "exp": "m=2; n=1; k=0.01/(0.01×0.1)=10; v=10×0.09×0.1=0.09."}, {"v": 3, "text": "v = k[A][B]² урвалд анх [A]=0.2, [B]=0.5, k=4.<br>а) Анхны хурд v₀ (i=___). б) [A]-г 2 дахин өсгөхөд шинэ v (j=___). в) [B]-г 2 дахин өсгөхөд (анхнаас) шинэ v (k=___). г) Ерөнхий эрэмбэ (l=___).", "labels": ["i (v₀)", "j (2[A])", "k (2[B])", "l (эрэмбэ)"], "ans": ["0.2", "0.4", "0.8", "3"], "exp": "4×0.2×0.25=0.2; 0.4; 0.8; 3."}, {"v": 4, "text": "X + Y → Z: Т1: [X]=0.2, [Y]=0.1, v₀=0.005; Т2: [X]=0.4, [Y]=0.1, v₀=0.005; Т3: [X]=0.4, [Y]=0.2, v₀=0.010.<br>а) X-ээр эрэмбэ (i=___). б) Y-ээр эрэмбэ (j=___). в) k утга (k=___). г) [X]=0.5, [Y]=0.6 үед v₀ (l=___).", "labels": ["i", "j", "k (k утга)", "l (v₀)"], "ans": ["0", "1", "0.05", "0.03"], "exp": "m=0; n=1; k=0.005/0.1=0.05; v=0.05×0.6=0.03."}, {"v": 5, "text": "A + B → C: Т1: [A]=0.1, [B]=0.2, v₀=0.02; Т2: [A]=0.3, [B]=0.2, v₀=0.18; Т3: [A]=0.1, [B]=0.4, v₀=0.04.<br>а) m (i=___). б) n (j=___). в) Ерөнхий эрэмбэ (k=___). г) k утга (l=___).", "labels": ["i (m)", "j (n)", "k (эрэмбэ)", "l (k утга)"], "ans": ["2", "1", "3", "10"], "exp": "m=2; n=1; нийт 3; k=0.02/(0.01×0.2)=10."}, {"v": 6, "text": "2A + 2B → C урвалын хурд v = k[A]²[B]², k = 5.<br>а) Ерөнхий эрэмбэ (i=___). б) [A]=0.1, [B]=0.2 үед v₀ (j=___). в) Савны эзэлхүүнийг 2 дахин багасгавал хурд хэд дахин өсөх вэ? (k=___). г) [A]-г 2× өсгөж [B]-г 2× багасгавал хурд хэд дахин өөрчлөгдөх вэ? (l=___).", "labels": ["i", "j", "k (V/2×)", "l (өөрчлөлт)"], "ans": ["4", "0.002", "16", "1"], "exp": "4; 5×0.01×0.04=0.002; 2⁴=16; 2²×0.5²=1."}, {"v": 7, "text": "Т1: [A]=0.5, [B]=0.5, v=0.10; Т2: [A]=1.0, [B]=0.5, v=0.20; Т3: [A]=0.5, [B]=1.5, v=0.30.<br>а) m (i=___). б) n (j=___). в) Ерөнхий эрэмбэ (k=___). г) k утга (l=___).", "labels": ["i", "j", "k", "l (k утга)"], "ans": ["1", "1", "2", "0.4"], "exp": "m=1, n=1, эрэмбэ=2, k=0.10/(0.5×0.5)=0.4."}, {"v": 8, "text": "Т1: [A]=0.2, [B]=0.2, v=0.04; Т2: [A]=0.4, [B]=0.2, v=0.16; Т3: [A]=0.2, [B]=0.6, v=0.04.<br>а) m (i=___). б) n (j=___). в) k утга (k=___). г) [A]=0.5, [B]=0.1 үед v (l=___).", "labels": ["i", "j", "k (k утга)", "l (v)"], "ans": ["2", "0", "1", "0.25"], "exp": "m=2, n=0; k=0.04/0.04=1; v=1×0.25=0.25."}, {"v": 9, "text": "k-ийн нэгжээр эрэмбэ тогтоо (0, 1, 2, 3 гэж бич):<br>а) с⁻¹ (i=___). б) л/(моль·с) (j=___). в) моль/(л·с) (k=___). г) л²/(моль²·с) (l=___).", "labels": ["i", "j", "k", "l"], "ans": ["1", "2", "0", "3"], "exp": "1, 2, 0, 3."}, {"v": 10, "text": "v = k[A]²[B] урвалд [A]=0.2, [B]=0.5 үед v₀ = 0.04 М/с.<br>а) k утга (i=___). б) Хэрэв [A] ба [B]-г хоёуланг нь 2 дахин өсгөвөл v хэд дахин өсөх вэ? (j=___). в) Шинэ v утга, М/с (k=___). г) Эзэлхүүнийг 2 дахин ихэсгэвэл анхны хурд хэд дахин буурах вэ? (l=___).", "labels": ["i (k)", "j (×)", "k (шинэ v)", "l (бууралт)"], "ans": ["2", "8", "0.32", "8"], "exp": "k=0.04/(0.04×0.5)=2; 2³=8; 0.04×8=0.32; 8."}], "open-2-4": [{"v": 1, "text": "1-р эрэмбийн урвалын k = 0.03465 с⁻¹ (ln2 = 0.693). Анх [A]₀ = 0.8 М.<br>а) t₁/₂, с (m=___). б) 20 с-ийн дараа [A], М (n=___). в) 40 с-ийн дараа [A], М (o=___). г) 60 с-ийн дараа [A], М (p=___).", "labels": ["m (t₁/₂)", "n (20с)", "o (40с)", "p (60с)"], "ans": ["20", "0.4", "0.2", "0.1"], "exp": "t₁/₂ = 0.693/0.03465 = 20 с; 0.4; 0.2; 0.1."}, {"v": 2, "text": "График таних код (1=0-р эрэмбэ, 2=1-р эрэмбэ, 3=2-р эрэмбэ):<br>а) [A]–t график нь шулуун шугам (m=___). б) ln[A]–t график нь шулуун шугам (n=___). в) 1/[A]–t график нь шулуун шугам (o=___). г) Дараалсан t₁/₂ нь тогтмол (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "2", "3", "2"], "exp": "1, 2, 3, 2."}, {"v": 3, "text": "Анх 2.0 М бодис 1-р эрэмбээр 30 минутад 0.25 М болов.<br>а) Нийт хэдэн хагас задралын үе өнгөрсөн бэ? (m=___). б) t₁/₂, мин (n=___). в) 10 минутын дараах [A], М (o=___). г) 20 минутын дараах [A], М (p=___).", "labels": ["m (үе)", "n (t₁/₂)", "o (10мин)", "p (20мин)"], "ans": ["3", "10", "1", "0.5"], "exp": "2→1→0.5→0.25 (3 үе); t₁/₂=10 мин; 1.0 М; 0.5 М."}, {"v": 4, "text": "2-р эрэмбийн урвалд k = 0.25 л/(моль·с), [A]₀ = 0.4 М.<br>а) Эхний хагас задралын үе t₁/₂, с (m=___). б) 10 с-ийн дараа [A], М (n=___). в) Хоёр дахь хагас задралын үе (0.2→0.1 М болох), с (o=___). г) 30 с-ийн дараа [A], М (p=___).", "labels": ["m (t₁/₂)", "n (10с)", "o (2-р үе)", "p (30с)"], "ans": ["10", "0.2", "20", "0.1"], "exp": "1/(0.25×0.4)=10 с; 0.2 М; 2-р үе 2×10=20 с; 10+20=30 с-д 0.1 М."}, {"v": 5, "text": "0-р эрэмбийн урвалд k = 0.04 М/с, [A]₀ = 0.8 М.<br>а) Анхны хурд v₀, М/с (m=___). б) Эхний t₁/₂, с (n=___). в) Урвал бүрэн дуусах (0 М болох) нийт хугацаа, с (o=___). г) 15 с-ийн дараа үлдэх [A], М (p=___).", "labels": ["m (v₀)", "n (t₁/₂)", "o (бүрэн)", "p (15с)"], "ans": ["0.04", "10", "20", "0.2"], "exp": "0.04; 0.8/(2×0.04)=10 с; 0.8/0.04=20 с; 0.8 - 0.04×15 = 0.2 М."}, {"v": 6, "text": "1-р эрэмбийн урвалд t₁/₂ = 15 с. Анх [A]₀ = 1.6 М.<br>а) 15 с-д [A], М (m=___). б) 30 с-д [A], М (n=___). в) 60 с-д [A], М (o=___). г) 45 с-д зарцуулагдсан хувь, % (p=___).", "labels": ["m (15с)", "n (30с)", "o (60с)", "p (45с %)"], "ans": ["0.8", "0.4", "0.1", "87.5"], "exp": "0.8; 0.4; 0.1; 3 үед 12.5% үлдэнэ → 87.5% зарцуулагдана."}, {"v": 7, "text": "1-р эрэмбийн урвалаар 160 г бодис 24 цагийн дотор 20 г болтлоо задарчээ.<br>а) Хэдэн хагас задралын үе өнгөрсөн бэ? (m=___). б) t₁/₂, цаг (n=___). в) 16 цагийн дараа хэдэн грамм үлдэх вэ? (o=___). г) 32 цагийн дараа хэдэн грамм үлдэх вэ? (p=___).", "labels": ["m (үе)", "n (t₁/₂)", "o (16ц)", "p (32ц)"], "ans": ["3", "8", "40", "10"], "exp": "160→80→40→20 (3 үе); 24/3=8 ц; 16 ц→40 г; 32 ц→10 г."}, {"v": 8, "text": "Дараалсан концентрацийн хэмжилт: t=0 үед 0.8 М; t=10 с үед 0.4 М; t=20 с үед 0.2 М.<br>а) Эхний t₁/₂, с (m=___). б) Хоёр дахь t₁/₂, с (n=___). в) Энэ урвалын эрэмбэ (0, 1, 2 гэж бич) (o=___). г) t=30 с үед [A], М (p=___).", "labels": ["m", "n", "o (эрэмбэ)", "p (30с)"], "ans": ["10", "10", "1", "0.1"], "exp": "10 с; 10 с; тогтмол тул 1-р эрэмбэ; 0.1 М."}, {"v": 9, "text": "ln[A]–t графикийн шулуун шугамын тэгшитгэл: ln[A] = -0.02t + 0.<br>а) Урвалын эрэмбэ (m=___). б) k утга, с⁻¹ (n=___). в) Анхны концентраци [A]₀ (e⁰ = 1), М (o=___). г) t₁/₂ (ln2=0.693), с (p=___).", "labels": ["m", "n (k)", "o ([A]₀)", "p (t₁/₂)"], "ans": ["1", "0.02", "1", "34.65"], "exp": "1; 0.02; 1; 0.693/0.02=34.65 с."}, {"v": 10, "text": "1/[A]–t шулуун шугам нь t=0 үед 2.0 М⁻¹, t=25 с үед 7.0 М⁻¹ утгатай байв.<br>а) Урвалын эрэмбэ (m=___). б) Анхны концентраци [A]₀ = 1/2.0, М (n=___). в) Шулууны налалт буюу k, л/(моль·с) (o=___). г) Эхний t₁/₂ = 1/(k[A]₀), с (p=___).", "labels": ["m", "n ([A]₀)", "o (k)", "p (t₁/₂)"], "ans": ["2", "0.5", "0.2", "10"], "exp": "2; 1/2=0.5; (7-2)/25=0.2; 1/(0.2×0.5)=10 с."}], "open-2-5": [{"v": 1, "text": "Шат 1 (удаан): NO₂ + NO₂ → NO₃ + NO; Шат 2 (хурдан): NO₃ + CO → NO₂ + CO₂.<br>а) Хурдны хууль дахь [NO₂]-ийн зэрэг (q=___). б) [CO]-ийн зэрэг (r=___). в) Нийт урвал NO₂ + CO → NO + CO₂ дахь CO₂ коэффициент (s=___). г) Хэрэв 1-р шатны E_a = 130 кЖ, 2-р шатны E_a = 40 кЖ бол удаан шат аль нь вэ? (1 эсвэл 2) (t=___).", "labels": ["q (NO₂)", "r (CO)", "s (CO₂)", "t (шат)"], "ans": ["2", "0", "1", "1"], "exp": "2, 0, 1, 1."}, {"v": 2, "text": "Шат 1 (удаан): H₂O₂ + I⁻ → H₂O + IO⁻; Шат 2 (хурдан): IO⁻ + H₂O₂ → H₂O + O₂ + I⁻.<br>а) [H₂O₂]-ийн зэрэг (q=___). б) [I⁻]-ийн зэрэг (r=___). в) Нийт урвал 2H₂O₂ → 2H₂O + O₂ дахь H₂O₂ коэффициент (s=___). г) I⁻ нь интермедиат(1) уу, катализатор(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "2", "2"], "exp": "1, 1, 2, 2 (I⁻ буцаж сэргэсэн тул катализатор)."}, {"v": 3, "text": "Шат 1 (удаан): A + B → X; Шат 2 (хурдан): X + B → C.<br>а) [A]-аар эрэмбэ (q=___). б) [B]-ээр эрэмбэ (r=___). в) Нийт урвал A + nB → C дахь n (s=___). г) X нь катализатор(1) уу, интермедиат(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "2", "2"], "exp": "1, 1, 2, 2."}, {"v": 4, "text": "2NO₂ + F₂ → 2NO₂F: Шат 1 (удаан): NO₂ + F₂ → NO₂F + F; Шат 2 (хурдан): NO₂ + F → NO₂F.<br>а) [NO₂]-оор эрэмбэ (q=___). б) [F₂]-оор эрэмбэ (r=___). в) Нийт эрэмбэ (s=___). г) F нь катализатор(1) уу, интермедиат(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "2", "2"], "exp": "1, 1, 2, 2."}, {"v": 5, "text": "Шат 1 (хурдан, эргэх): 2NO ⇌ N₂O₂; Шат 2 (удаан): N₂O₂ + O₂ → 2NO₂.<br>а) Туршилтын хурдны хууль дахь [NO]-ийн зэрэг (q=___). б) [O₂]-ийн зэрэг (r=___). в) Ерөнхий эрэмбэ (s=___). г) N₂O₂ нь катализатор(1) уу, интермедиат(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["2", "1", "3", "2"], "exp": "[N₂O₂] = K[NO]² → v = k'[NO]²[O₂] тул 2, 1, 3, 2."}, {"v": 6, "text": "Шат 1 (удаан): O₃ → O₂ + O; Шат 2 (хурдан): O₃ + O → 2O₂.<br>а) [O₃]-ийн зэрэг (q=___). б) 1-р шатны молекул чанар (r=___). в) Нийт урвалын O₂-ийн коэффициент (s=___). г) O атом нь катализатор(1) уу, интермедиат(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "3", "2"], "exp": "v=k[O₃], мономолекуляр (1), 2O₃→3O₂ (3), O интермедиат (2)."}, {"v": 7, "text": "Энергийн диаграмм 3 оргилтой бөгөөд 2-р оргил нь хамгийн өндөр.<br>а) Урвал нийт хэдэн шаттай вэ? (q=___). б) Хэдэн интермедиат үүсэх вэ? (r=___). в) Хэдэн шилжилтийн төлөв байх вэ? (s=___). г) Хурдыг тодорхойлогч шат аль нь вэ? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["3", "2", "3", "2"], "exp": "3 шат, 2 хонхорхой (интермедиат), 3 оргил, 2-р шат удаан."}, {"v": 8, "text": "Шат 1 (удаан): Cl· + O₃ → ClO· + O₂; Шат 2 (хурдан): ClO· + O → Cl· + O₂.<br>а) [O₃]-ийн зэрэг (q=___). б) [Cl·]-ийн зэрэг (r=___). в) Cl· нь катализатор(1) уу, интермедиат(2) уу? (s=___). г) ClO· нь катализатор(1) уу, интермедиат(2) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "1", "2"], "exp": "1, 1, 1 (Cl· сэргэсэн), 2 (ClO· интермедиат)."}, {"v": 9, "text": "Шат 1 (удаан): NO₂Cl → NO₂ + Cl; Шат 2 (хурдан): NO₂Cl + Cl → NO₂ + Cl₂.<br>а) [NO₂Cl]-ийн зэрэг (q=___). б) 1-р шатны молекул чанар (r=___). в) 2-р шатны молекул чанар (s=___). г) Cl нь интермедиат(2) уу, катализатор(1) уу? (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "1", "2", "2"], "exp": "1, 1 (мономолекуляр), 2 (бимолекуляр), 2."}, {"v": 10, "text": "Код (1=Зөв, 0=Буруу):<br>а) Удаан шатанд ороогүй бодис хурдны хуульд орохгүй (q=___). б) Элементар урвалын молекул чанар 0 байж болно (r=___). в) Интермедиатын концентраци эцсийн хурдны хуульд байх ёсгүй (s=___). г) 2 шаттай урвалын диаграммд 2 оргил, 1 хонхорхой байна (t=___).", "labels": ["q", "r", "s", "t"], "ans": ["1", "0", "1", "1"], "exp": "1, 0, 1, 1."}]};
+    const TOTAL_MAX_SCORE = 69;
+    const TOTAL_TASKS = 27;
+
+    const SUB_NAMES = {
+      "0": "0. Суурь (VIII–X): Хүчин зүйлс & Вант-Гофф",
+      A: "A. Дундаж, Агшны хурд & Стехиометр",
+      B: "B. Больцманы муруй & Катализ",
+      C: "C. Хурдны хууль, Эрэмбэ & t₁/₂",
+      D: "D. Механизм & Энергийн профиль"
+    };
+
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими VIII (III бүлэг: 3.2. Урвалын хурд, х. 89–104) ба Хими X (II бүлэг: 2.1, х. 43–52)", note: "Гадаргуу, концентраци, T, катализатор, туршилтын арга ба Вант-Гофф." },
+      A: { book: "Хими XI (СҮДШ 11.4.4 / 11.4.3.1)", note: "Дундаж, агшны (шүргэгчийн налалт), анхны хурд ба стехиометрийн харьцаа." },
+      B: { book: "Хими XI–XII (СҮДШ 11.8.1б, 11.8.2, 12.4л)", note: "Больцманы муруй, гомоген (NOₓ, Fe³⁺) ба гетероген (Fe, V₂O₅, Pt) катализ." },
+      C: { book: "Хими XII (СҮДШ 12.4б–и)", note: "Хурдны хууль, 0, 1, 2-р эрэмбийн график, k-ийн нэгж ба t₁/₂ тооцоо." },
+      D: { book: "Хими XII (СҮДШ 12.3.2)", note: "Удаан шат, хурдан эргэх шат, интермедиат vs катализатор, энергийн профиль." }
+    };
+
+    const OPEN_CFGS = [
+      { key: "open-2-1", title: "2.1 (4 оноо — Вант-Гофф & Стехиометрийн хурд, Бүлэг 0/A)", sub: "0", prefix: ["a", "b", "c", "d"] },
+      { key: "open-2-2", title: "2.2 (4 оноо — Энергийн профиль & Катализ, Бүлэг B)", sub: "B", prefix: ["e", "f", "g", "h"] },
+      { key: "open-2-3", title: "2.3 (4 оноо — Хурдны хууль & k тооцоо, Бүлэг C)", sub: "C", prefix: ["i", "j", "k", "l"] },
+      { key: "open-2-4", title: "2.4 (4 оноо — Эрэмбийн график & t₁/₂, Бүлэг C)", sub: "C", prefix: ["m", "n", "o", "p"] },
+      { key: "open-2-5", title: "2.5 (4 оноо — Механизм & Удаан шат, Бүлэг D)", sub: "D", prefix: ["q", "r", "s", "t"] }
+    ];
+
+    let activeSlots = Array.from({ length: 22 }, (_, i) => ({ slot: i + 1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1, "open-2-3": 1, "open-2-4": 1, "open-2-5": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "0" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "B" },
+        "open-2-3": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-4": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-5": { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function switchMainTab(tab) {
+      ["learn", "test", "analysis"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        const b = document.getElementById(`tab-btn-${k}`);
+        b.classList.toggle("tab-main-active", k === tab);
+        b.classList.toggle("bg-slate-100", k !== tab);
+        b.classList.toggle("text-slate-700", k !== tab);
+      });
+      if (tab === "analysis") renderAnalysis();
+      if (tab === "learn") { updateLabA(); updateMBLab(); updateLabC(); updateLabD(); }
+    }
+
+    function switchSubTab(sub) {
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        const active = btn.dataset.sub === sub;
+        btn.classList.toggle("sub-pill-active", active);
+        btn.classList.toggle("bg-slate-100", !active);
+        btn.classList.toggle("text-slate-700", !active);
+      });
+      document.querySelectorAll(".sub-panel").forEach(p => p.classList.toggle("hidden", p.id !== `sub-panel-${sub}`));
+      if (sub === "A") updateLabA();
+      if (sub === "B") updateMBLab();
+      if (sub === "C") updateLabC();
+      if (sub === "D") updateLabD();
+    }
+
+    // --- LAB 0: Particle Collision Animation ---
+    let lab0Particles = [];
+    let lab0Sparks = [];
+    function initLab0Particles() {
+      const mult = Number(document.getElementById("lab0-c").value);
+      const total = mult * 14;
+      lab0Particles = [];
+      for (let i = 0; i < total; i++) {
+        lab0Particles.push({
+          x: 20 + Math.random() * 280,
+          y: 20 + Math.random() * 135,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: (Math.random() - 0.5) * 2.4,
+          type: i % 2 === 0 ? "A" : "B"
+        });
+      }
+      updateLab0Stats();
+    }
+    function updateLab0Stats() {
+      const c = Number(document.getElementById("lab0-c").value);
+      const t = Number(document.getElementById("lab0-t").value);
+      const pow = document.getElementById("lab0-powder").checked;
+      const cat = document.getElementById("lab0-cat").checked;
+      document.getElementById("lab0-c-lbl").textContent = `${c}x`;
+      document.getElementById("lab0-t-lbl").textContent = `${t} K (${t - 273}°C)`;
+      const rate = c * Math.pow(2, (t - 293) / 10) * (pow ? 2.5 : 1) * (cat ? 3 : 1);
+      document.getElementById("lab0-rate").textContent = `${rate.toFixed(1)}×`;
+    }
+    function tickLab0() {
+      const canvas = document.getElementById("canvas-lab0");
+      if (canvas && !document.getElementById("sub-panel-0").classList.contains("hidden") && !document.getElementById("panel-learn").classList.contains("hidden")) {
+        const ctx = canvas.getContext("2d");
+        const t = Number(document.getElementById("lab0-t").value);
+        const speedMult = 0.7 + (t - 293) / 40;
+        const pow = document.getElementById("lab0-powder").checked;
+        const cat = document.getElementById("lab0-cat").checked;
+        ctx.clearRect(0, 0, 320, 175);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, 320, 175);
+
+        // Solid block / powder at bottom if enabled
+        ctx.fillStyle = "#64748b";
+        if (pow) {
+          for (let x = 25; x < 295; x += 18) ctx.fillRect(x, 158, 10, 10);
+        } else {
+          ctx.fillRect(110, 148, 100, 20);
+        }
+
+        for (let i = 0; i < lab0Particles.length; i++) {
+          const p = lab0Particles[i];
+          p.x += p.vx * speedMult;
+          p.y += p.vy * speedMult;
+          if (p.x < 8 || p.x > 312) p.vx *= -1;
+          if (p.y < 8 || p.y > 145) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.type === "A" ? "#38bdf8" : "#fb923c";
+          ctx.fill();
+        }
+        // Check collisions
+        const prob = Math.min(0.9, 0.08 * speedMult * (cat ? 2.5 : 1));
+        for (let i = 0; i < lab0Particles.length; i++) {
+          for (let j = i + 1; j < lab0Particles.length; j++) {
+            const p1 = lab0Particles[i], p2 = lab0Particles[j];
+            if (p1.type !== p2.type && Math.hypot(p1.x - p2.x, p1.y - p2.y) < 10 && Math.random() < prob) {
+              lab0Sparks.push({ x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2, life: 10 });
+            }
+          }
+        }
+        lab0Sparks = lab0Sparks.filter(s => s.life > 0);
+        lab0Sparks.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(52, 211, 153, ${s.life / 10})`;
+          ctx.fill();
+          s.life--;
+        });
+      }
+      requestAnimationFrame(tickLab0);
+    }
+
+    // --- LAB A: Concentration-Time & Tangent Slope ---
+    function updateLabA() {
+      const t = Number(document.getElementById("laba-t").value);
+      document.getElementById("laba-t-lbl").textContent = t;
+      const k = 0.04;
+      const c0 = 1.0;
+      const c = c0 * Math.exp(-k * t);
+      const vInst = k * c;
+      const vAvg = t === 0 ? vInst : (c0 - c) / t;
+      document.getElementById("laba-c-val").textContent = `${c.toFixed(2)} М`;
+      document.getElementById("laba-v-inst").textContent = `${vInst.toFixed(3)} М/с`;
+      document.getElementById("laba-v-avg").textContent = `${vAvg.toFixed(3)} М/с`;
+
+      const ctx = document.getElementById("canvas-laba").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(35, 15); ctx.lineTo(35, 150); ctx.lineTo(300, 150); ctx.stroke();
+
+      const mapX = (tt) => 35 + (tt / 60) * 255;
+      const mapY = (cc) => 150 - cc * 125;
+
+      // Curve [A](t)
+      ctx.beginPath(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+      for (let tt = 0; tt <= 60; tt += 1) {
+        const x = mapX(tt), y = mapY(c0 * Math.exp(-k * tt));
+        if (tt === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Secant (average 0..t)
+      if (t > 0) {
+        ctx.beginPath(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.moveTo(mapX(0), mapY(c0)); ctx.lineTo(mapX(t), mapY(c)); ctx.stroke(); ctx.setLineDash([]);
+      }
+
+      // Tangent at t
+      const dtSpan = 12;
+      const t1 = Math.max(0, t - dtSpan), t2 = Math.min(60, t + dtSpan);
+      const c1 = c - vInst * (t1 - t), c2 = c - vInst * (t2 - t);
+      ctx.beginPath(); ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 2;
+      ctx.moveTo(mapX(t1), mapY(c1)); ctx.lineTo(mapX(t2), mapY(c2)); ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(mapX(t), mapY(c), 4.5, 0, Math.PI * 2); ctx.fillStyle = "#fb7185"; ctx.fill();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "10px Inter";
+      ctx.fillText("[A]", 10, 25); ctx.fillText("t (с)", 275, 166);
+    }
+
+    // --- LAB B: Maxwell-Boltzmann ---
+    function updateMBLab() {
+      const T = Number(document.getElementById("mb-t").value);
+      const baseEa = Number(document.getElementById("mb-ea").value);
+      const cat = document.getElementById("mb-cat").checked;
+      const Ea = cat ? Math.max(85, baseEa - 40) : baseEa;
+      document.getElementById("mb-t-lbl").textContent = T;
+      document.getElementById("mb-ea-lbl").textContent = Ea + (cat ? " (кат.)" : "");
+
+      const ctx = document.getElementById("canvas-mb").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(28, 15); ctx.lineTo(28, 150); ctx.lineTo(300, 150); ctx.stroke();
+
+      const scale = T / 300;
+      const curveY = (x) => {
+        const u = (x - 28) / (38 * scale);
+        return 150 - Math.min(130, 145 * Math.pow(u, 1.4) * Math.exp(-u * 0.9) / Math.pow(scale, 0.45));
+      };
+
+      // Shade E >= Ea area
+      ctx.beginPath();
+      ctx.moveTo(Ea + 28, 150);
+      for (let x = Ea + 28; x <= 295; x += 2) ctx.lineTo(x, curveY(x));
+      ctx.lineTo(295, 150); ctx.closePath();
+      ctx.fillStyle = cat ? "rgba(52, 211, 153, 0.35)" : "rgba(251, 113, 133, 0.35)";
+      ctx.fill();
+
+      ctx.beginPath(); ctx.strokeStyle = T > 350 ? "#fb7185" : "#38bdf8"; ctx.lineWidth = 2.5;
+      for (let x = 28; x <= 295; x += 2) {
+        const y = curveY(x);
+        if (x === 28) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      const ex = Ea + 28;
+      ctx.beginPath(); ctx.strokeStyle = cat ? "#34d399" : "#fbbf24"; ctx.lineWidth = 2;
+      ctx.moveTo(ex, 22); ctx.lineTo(ex, 150); ctx.stroke();
+      ctx.fillStyle = cat ? "#6ee7b7" : "#fde047"; ctx.font = "10px Inter";
+      ctx.fillText(cat ? "E_a (кат.)" : "E_a", ex + 4, 30);
+    }
+
+    // --- LAB C: 0, 1, 2 Order & t1/2 ---
+    let labCOrder = 1;
+    function updateLabC() {
+      const a0 = Number(document.getElementById("labc-a0").value);
+      document.getElementById("labc-a0-lbl").textContent = a0.toFixed(1);
+      const ctx = document.getElementById("canvas-labc").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(35, 15); ctx.lineTo(35, 150); ctx.lineTo(300, 150); ctx.stroke();
+
+      const mapX = (t) => 35 + (t / 40) * 255;
+      const mapY = (c) => 150 - (Math.max(0, c) / 1.6) * 125;
+
+      let t1 = 0, t2 = 0, info = "";
+      ctx.beginPath(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+      if (labCOrder === 0) {
+        const k0 = 0.035;
+        for (let t = 0; t <= 40; t += 0.5) {
+          const c = Math.max(0, a0 - k0 * t);
+          if (t === 0) ctx.moveTo(mapX(t), mapY(c)); else ctx.lineTo(mapX(t), mapY(c));
+        }
+        t1 = a0 / (2 * k0); t2 = t1 / 2;
+        info = `0-р эрэмбэ: Шулуун шугам! 1-р t₁/₂ = ${t1.toFixed(1)} с, 2-р t₁/₂ = ${t2.toFixed(1)} с (богиносно).`;
+      } else if (labCOrder === 1) {
+        const k1 = 0.0693;
+        for (let t = 0; t <= 40; t += 0.5) {
+          const c = a0 * Math.exp(-k1 * t);
+          if (t === 0) ctx.moveTo(mapX(t), mapY(c)); else ctx.lineTo(mapX(t), mapY(c));
+        }
+        t1 = 10; t2 = 10;
+        info = `1-р эрэмбэ: t₁/₂ = 10.0 с ТОГТМОЛ! (${a0.toFixed(1)} → ${(a0/2).toFixed(2)} → ${(a0/4).toFixed(2)} М).`;
+      } else {
+        const k2 = 0.1;
+        for (let t = 0; t <= 40; t += 0.5) {
+          const c = a0 / (1 + a0 * k2 * t);
+          if (t === 0) ctx.moveTo(mapX(t), mapY(c)); else ctx.lineTo(mapX(t), mapY(c));
+        }
+        t1 = 1 / (k2 * a0); t2 = 2 * t1;
+        info = `2-р эрэмбэ: 1-р t₁/₂ = ${t1.toFixed(1)} с, 2-р t₁/₂ = ${t2.toFixed(1)} с (2 дахин уртасна!).`;
+      }
+      ctx.stroke();
+      document.getElementById("labc-info").textContent = info;
+
+      // Mark t1/2
+      if (t1 <= 40) {
+        ctx.beginPath(); ctx.arc(mapX(t1), mapY(a0 / 2), 4, 0, Math.PI * 2); ctx.fillStyle = "#fbbf24"; ctx.fill();
+        ctx.fillStyle = "#fde047"; ctx.font = "9px Inter"; ctx.fillText("t₁/₂", mapX(t1) + 4, mapY(a0 / 2) - 4);
+      }
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "10px Inter";
+      ctx.fillText("[A]", 10, 25); ctx.fillText("t (с)", 275, 166);
+    }
+
+    // --- LAB D: 2-Step Mechanism Energy Profile ---
+    let labDSlow = 1;
+    function updateLabD() {
+      const cat = document.getElementById("labd-cat").checked;
+      const ctx = document.getElementById("canvas-labd").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(28, 15); ctx.lineTo(28, 150); ctx.lineTo(300, 150); ctx.stroke();
+
+      const p1 = (labDSlow === 1 ? 26 : 62) + (cat ? 22 : 0);
+      const p2 = (labDSlow === 2 ? 26 : 62) + (cat ? 22 : 0);
+
+      ctx.beginPath(); ctx.strokeStyle = cat ? "#34d399" : "#38bdf8"; ctx.lineWidth = 2.5;
+      ctx.moveTo(40, 105);
+      ctx.quadraticCurveTo(85, p1, 130, 82);
+      ctx.quadraticCurveTo(155, 112, 180, 82);
+      ctx.quadraticCurveTo(220, p2, 260, 128);
+      ctx.lineTo(290, 128);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fca5a5"; ctx.font = "9px Inter";
+      ctx.fillText("Оргил 1", 72, Math.max(22, p1 + 8));
+      ctx.fillText("Оргил 2", 205, Math.max(22, p2 + 8));
+      ctx.fillStyle = "#fde047"; ctx.fillText("Интермедиат", 125, 118);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillText("Эх", 40, 120); ctx.fillText("Бүтээгдэхүүн", 242, 142);
+
+      document.getElementById("labd-info").textContent =
+        (labDSlow === 1 ? "1-р шатны оргил өндөр (удаан шат) → 1-р шат хурдыг тодорхойлно." : "2-р шатны оргил өндөр (удаан шат) → 2-р шат хурдыг тодорхойлно.") +
+        (cat ? " Катализатор оргилыг намсгасан ч ΔH өөрчлөгдөөгүй." : "");
+    }
+
+    // --- TEST ENGINE ---
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const q = QUESTION_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return { ...q, id: `p1-${s.slot}`, title: `Даалгавар ${s.slot}` };
+      });
+    }
+
+    function updateTestCounter() {
+      const p1Done = getActivePart1().filter(q => testState.responses[q.id]?.confidence).length;
+      const p2Done = OPEN_CFGS.filter(c => testState.open[c.key]?.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1Done + p2Done} / ${TOTAL_TASKS}`;
+    }
+
+    function renderConfidenceBar(id, container, onPick) {
+      container.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2"><div class="text-xs font-extrabold text-amber-950">Хариултаа илгээхдээ хэр итгэлтэй байсан бэ? (Заавал сонгоно уу)</div><div class="flex flex-wrap gap-2"><button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">🟢 Сайн мэдэж байна</button><button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold">🟡 Эргэлзэж байна</button><button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">🔴 Огт мэдэхгүй байна</button></div></div>`;
+      container.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => onPick(b.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">${item.title}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">Бүлэг ${item.sub} • ${item.pts} оноо</span>
+              <span class="text-[10px] font-bold text-slate-400">СҮДШ ${item.sudsh}</span>
+            </div>
+            <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          ${item.table ? `<div class="py-1 overflow-x-auto">${item.table}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+          btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+          btn.addEventListener("click", () => {
+            if (testState.responses[item.id]?.submitted) return;
+            tempSel = oIdx;
+            grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+              b.classList.toggle("bg-indigo-600", k === oIdx);
+              b.classList.toggle("text-white", k === oIdx);
+              b.classList.toggle("border-indigo-600", k === oIdx);
+            });
+          });
+          grid.appendChild(btn);
+        });
+        body.appendChild(grid);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+          const isCorrect = tempSel === item.ans;
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      OPEN_CFGS.forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = TOTAL_MAX_SCORE;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+          else matrix.mastered.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Химийн кинетикийн VIII–XII ангийн бүх сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-2-2-kinetik", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    function resetOpenState() {
+      OPEN_CFGS.forEach(c => { testState.open[c.key] = { submitted: false, earned: 0, confidence: null, sub: c.sub }; });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+
+      // Lab 0 listeners
+      document.getElementById("lab0-c").addEventListener("input", initLab0Particles);
+      ["lab0-t", "lab0-powder", "lab0-cat"].forEach(id => document.getElementById(id).addEventListener("input", updateLab0Stats));
+      initLab0Particles();
+      requestAnimationFrame(tickLab0);
+
+      // Lab A listener
+      document.getElementById("laba-t").addEventListener("input", updateLabA);
+
+      // Lab B listeners
+      ["mb-t", "mb-ea", "mb-cat"].forEach(id => document.getElementById(id).addEventListener("input", updateMBLab));
+
+      // Lab C listeners
+      document.querySelectorAll(".ord-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          labCOrder = Number(btn.dataset.ord);
+          document.querySelectorAll(".ord-btn").forEach(b => {
+            const act = Number(b.dataset.ord) === labCOrder;
+            b.classList.toggle("bg-indigo-600", act);
+            b.classList.toggle("text-white", act);
+            b.classList.toggle("border-indigo-600", act);
+            b.classList.toggle("bg-slate-100", !act);
+          });
+          updateLabC();
+        });
+      });
+      document.getElementById("labc-a0").addEventListener("input", updateLabC);
+
+      // Lab D listeners
+      document.getElementById("labd-s1").addEventListener("click", () => {
+        labDSlow = 1;
+        document.getElementById("labd-s1").className = "flex-1 py-1.5 rounded-xl font-extrabold border border-indigo-600 bg-indigo-600 text-white";
+        document.getElementById("labd-s2").className = "flex-1 py-1.5 rounded-xl font-extrabold border border-slate-300 bg-slate-100";
+        updateLabD();
+      });
+      document.getElementById("labd-s2").addEventListener("click", () => {
+        labDSlow = 2;
+        document.getElementById("labd-s2").className = "flex-1 py-1.5 rounded-xl font-extrabold border border-indigo-600 bg-indigo-600 text-white";
+        document.getElementById("labd-s1").className = "flex-1 py-1.5 rounded-xl font-extrabold border border-slate-300 bg-slate-100";
+        updateLabD();
+      });
+      document.getElementById("labd-cat").addEventListener("input", updateLabD);
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = v);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = Math.floor(Math.random() * 10) + 1);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 270 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateLabA(); updateMBLab(); updateLabC(); updateLabD();
+      renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

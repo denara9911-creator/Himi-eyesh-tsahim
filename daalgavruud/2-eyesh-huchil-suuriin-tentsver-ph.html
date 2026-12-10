@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 2.4: Уусмалын ионы тэнцвэр — pH, Буфер, K_sp</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">2. Физик хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 6.3, 9.7, 12.2.1, 12.2.2</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Хүчил-Суурийн тэнцвэр (pH), Буфер ба Уусах чанарын үржвэр (K_sp)</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1 -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (6–9 анги): pH хуваарь &amp; Брөнстед</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Хүчтэй/Сул хүчил, K_a &amp; pH</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Титрлэлтийн муруй &amp; Гидролиз</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Буфер уусмал &amp; Цусны pH</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Уусах чанарын үржвэр (K_sp)</button>
+    </div>
+
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">0. pH хуваарь, Индикатор ба Брөнстед–Лоурийн онол</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><b>Брөнстед-Лоури:</b> Хүчил = H⁺ донор, Суурь = H⁺ акцептор.</div>
+            <div><label class="font-bold">Уусмалын pH сонгох: <b id="ph-val-lbl">7</b></label><input id="ph-slider" type="range" min="0" max="14" step="1" value="7" class="w-full accent-indigo-600" /></div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 font-bold" id="ph-info-out"></div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-4 text-white text-xs space-y-2">
+            <div class="font-extrabold text-cyan-300">Индикаторуудын өнгө:</div>
+            <div>• <b>Лакмус:</b> Улаан (&lt;5) | Нил ягаан (7) | Хөх (&gt;8)</div>
+            <div>• <b>Метилоранж:</b> Улаан (&lt;3.1) | Улбар (3.1–4.4) | Шар (&gt;4.4)</div>
+            <div>• <b>Фенолфталеин:</b> Өнгөгүй (&lt;8.2) | Улаан ягаан (&gt;8.2)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">A. Хүчтэй ба Сул хүчил/суурийн pH, K_w, K_a, pK_a</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200"><b>Хүчтэй хүчил/суурь:</b> Бүрэн иончилогдоно. pH = −lg[H⁺]; pOH = −lg[OH⁻]; <b>pH + pOH = 14</b> (25°C).</div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200"><b>Сул хүчил (HA):</b> K_a = [H⁺][A⁻]/[HA] тул <b>[H⁺] = √(K_a · C)</b>; pK_a = −lg K_a (pK_a бага бол хүчтэй!).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">B. Давсны гидролиз ба Титрлэлтийн муруй</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5">
+            <select id="titr-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+              <option value="ss">Хүчтэй хүчил (HCl) + Хүчтэй шүлт (NaOH) → pH_экв = 7</option>
+              <option value="ws">Сул хүчил (CH₃COOH) + Хүчтэй шүлт (NaOH) → pH_экв ≈ 8.8 (Фенолфталеин)</option>
+              <option value="sw">Хүчтэй хүчил (HCl) + Сул суурь (NH₃) → pH_экв ≈ 5.3 (Метилоранж)</option>
+            </select>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 font-semibold" id="titr-desc"></div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-3 text-center">
+            <canvas id="canvas-titr" width="280" height="160" class="mx-auto"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">C. Буфер уусмал (Хендерсон–Хассельбальх)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+          <div class="space-y-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div><b>pH = pK_a + lg([Давс] / [Хүчил])</b> (pK_a = 4.76)</div>
+            <div><label class="font-bold">[CH₃COONa] давс: <b id="buf-s-lbl">0.1</b> М</label><input id="buf-s" type="range" min="0.1" max="1.0" step="0.1" value="0.1" class="w-full accent-indigo-600" /></div>
+            <div><label class="font-bold">[CH₃COOH] хүчил: <b id="buf-a-lbl">0.1</b> М</label><input id="buf-a" type="range" min="0.1" max="1.0" step="0.1" value="0.1" class="w-full accent-rose-600" /></div>
+            <div class="p-3 rounded-xl bg-white border border-indigo-200 font-extrabold text-indigo-900" id="buf-out"></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+            <div class="font-extrabold text-rose-900">🩸 Цусны буфер (12.3.2а)</div>
+            <p>Хүний цусанд <b>H₂CO₃ / HCO₃⁻</b> буфер pH-ийг 7.35–7.45 хооронд тогтвортой барина. Хүчил нэмэгдэхэд HCO₃⁻ + H⁺ → H₂CO₃ болж саармагжуулна.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-900">D. Уусах чанарын үржвэр (K_sp) ба Хажуугийн ионы нөлөө</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><b>📐 K_sp томьёо:</b><br>• AB (AgCl): K_sp = s²<br>• AB₂ (CaF₂): K_sp = 4s³<br>• AB₃ (Al(OH)₃): K_sp = 27s⁴</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><b>🧪 Тунадас ба Хажуугийн ион:</b><br><b>Q_sp &gt; K_sp</b> бол тунадас бууна! Ижил ион (ж.нь AgCl дээр NaCl) нэмэхэд уусах чанар эрс <b>буурна</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишээ ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. pH + pOH = 14:</b> 0.01 М NaOH → pOH=2 → pH=12.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. 2 суурьт:</b> 0.005 М H₂SO₄ → [H⁺]=0.01 → pH=2.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Шингэлэлт:</b> 10 дахин шингэлэхэд хүчлийн pH +1, шүлтийн pH −1.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Сул хүчил:</b> [H⁺] = √(K_a·C); pK_a бага бол хүчтэй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Гидролиз:</b> NH₄Cl (pH&lt;7), NaCl (pH=7), CH₃COONa (pH&gt;7).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Индикатор:</b> Сул хүчил+NaOH → Фенолфталеин; HCl+NH₃ → Метилоранж.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Хагас эквивалент:</b> [HA] = [A⁻] үед pH = pK_a.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Буфер:</b> pH = pK_a + lg([Давс]/[Хүчил]); шингэлэхэд өөрчлөгдөхгүй.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. K_sp:</b> AB=s², AB₂=4s³, AB₃=27s⁴; Q_sp &gt; K_sp тунадас бууна.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Хажуугийн ион:</b> 0.1 М NaCl дахь [Ag⁺] = K_sp / 0.1.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2 -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Уусмалын ионы тэнцвэр — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (10 даалгавар = 23 оноо) + 2-р хэсэг Задгай (2×4 = 8 оноо) = <b>Нийт 31 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 12</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 100 сонгох/нөхөх + 20 задгай хувилбарын сан:</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 8 оноо (2.1 ба 2.2 тус бүр 4 нүд × 1 оноо • 10 хувилбартай)</h3>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3 -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Мэдлэгийн анализ ба Сурах бичгийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Авсан оноо ба итгэлтэй байдлын үнэлгээнд суурилсан зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 31</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдлын матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">📤 Багшид дүн ба анализ илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FULL_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "25°C-д цэвэр ус болон саармаг уусмалын pH утга хэдтэй тэнцүү вэ?", "opts": ["0", "7", "14", "1", "10"], "ans": 1, "explain": "25°C-д [H⁺] = [OH⁻] = 10⁻⁷ М тул pH = 7."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "Фенолфталеин индикатор шүлтлэг орчинд (pH > 8.2) ямар өнгөтэй болдог вэ?", "opts": ["Өнгөгүй", "Улаан ягаан (бөөрөлзгөнө)", "Шар", "Хөх", "Улбар шар"], "ans": 1, "explain": "Фенолфталеин хүчилд өнгөгүй, шүлтэд улаан ягаан болно."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "Брөнстед–Лоурийн онолоор ХҮЧИЛ гэж юуг хэлэх вэ?", "opts": ["Электроны хос өгөгч", "Протон (H⁺) өгөгч буюу донор", "Протон (H⁺) авагч буюу акцептор", "Усанд OH⁻ ялгаруулагч", "Исэлдүүлэгч"], "ans": 1, "explain": "Брөнстед-Лоурийн хүчил = H⁺ донор, суурь = H⁺ акцептор."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺ урвалд CH₃COOH ба CH₃COO⁻ хосыг юу гэж нэрлэдэг вэ?", "opts": ["Изомер", "Хосмог хүчил ба хосмог суурь", "Изотоп", "Буфер биш", "Катализатор"], "ans": 1, "explain": "Протоноор ялгаатай хосыг хосмог хүчил-суурь гэнэ."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "Улаан лакмусын цаасыг NaOH уусмалд дүрвэл ямар өнгөтэй болох вэ?", "opts": ["Улаан хэвээр", "Хөх", "Шар", "Өнгөгүй", "Ногоон"], "ans": 1, "explain": "Шүлтэд лакмус хөх өнгөтэй болно."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "Метилоранж индикатор хүчиллэг орчинд (pH < 3.1) ямар өнгөтэй байдаг вэ?", "opts": ["Шар", "Улаан / ягаан", "Хөх", "Өнгөгүй", "Ногоон"], "ans": 1, "explain": "Метилоранж хүчилд улаан, саармаг/шүлтэд шар."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ урвалд ус (H₂O) ямар үүрэг гүйцэтгэж байна вэ?", "opts": ["Суурь (H⁺ авагч)", "Брөнстедийн хүчил (NH₃-д H⁺ өгч байна)", "Катализатор", "Уусгагч биш", "Исэлдүүлэгч"], "ans": 1, "explain": "H₂O нь H⁺-ээ NH₃-д өгч OH⁻ болсон тул хүчил."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "HCO₃⁻ ионы хосмог хүчил болон хосмог суурийг зөв бич.", "opts": ["H₂CO₃ (хосмог хүчил) ба CO₃²⁻ (хосмог суурь)", "CO₂ ба OH⁻", "H₂O ба H⁺", "H₂CO₃ ба OH⁻", "CO₃²⁻ ба H₃O⁺"], "ans": 0, "explain": "HCO₃⁻ + H⁺ → H₂CO₃; HCO₃⁻ - H⁺ → CO₃²⁻."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "pH = 2 байх уусмал нь pH = 4 байх уусмалаас H⁺ ионы концентрацаараа хэд дахин их вэ?", "opts": ["2 дахин", "100 дахин (10²)", "10 дахин", "1000 дахин", "20 дахин"], "ans": 1, "explain": "pH 1 нэгж буурахад [H⁺] 10 дахин өснө → 2 нэгж = 100 дахин."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "6.3 / 9.7 (ГТ I)", "q": "Амфотер (амфипротик) буюу протон өгч ч, авч ч чаддаг жижиг хэсэг аль нь вэ?", "opts": ["Cl⁻", "H₂O ба HCO₃⁻", "NH₄⁺", "CH₄", "Na⁺"], "ans": 1, "explain": "Ус ба гидрокарбонат ион хоёулаа амфипротик."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.01 М концентрацитай HCl уусмалын pH утга хэд вэ?", "opts": ["1", "2", "12", "0.01", "4"], "ans": 1, "explain": "[H⁺] = 10⁻² М → pH = -lg(10⁻²) = 2."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.001 М концентрацитай NaOH уусмалын pH утга хэд вэ? (25°C, K_w = 10⁻¹⁴)", "opts": ["3", "11 (pOH = 3 → pH = 14 - 3)", "13", "10", "4"], "ans": 1, "explain": "[OH⁻] = 10⁻³ → pOH = 3 → pH = 14 - 3 = 11."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.005 М концентрацитай H₂SO₄ (бүрэн диссоциацлагдсан гэж үзвэл) уусмалын pH хэд вэ?", "opts": ["2.3", "2 (2 × 0.005 = 0.01 = 10⁻² М H⁺)", "3", "12", "1"], "ans": 1, "explain": "2 суурьт хүчил тул [H⁺] = 2×0.005 = 0.01 = 10⁻² → pH = 2."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.05 М Ba(OH)₂ уусмалын pH хэд вэ? (Ba(OH)₂ → Ba²⁺ + 2OH⁻)", "opts": ["1", "13 (2 × 0.05 = 0.1 = 10⁻¹ М OH⁻ → pOH = 1)", "12", "11", "2"], "ans": 1, "explain": "[OH⁻] = 0.1 → pOH = 1 → pH = 13."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "pH = 3 байх 100 мл HCl уусмалыг 1000 мл болтол усаар шингэлэхэд шинэ pH хэд болох вэ?", "opts": ["3", "4 (концентраци 10 дахин буурна)", "5", "2", "3.5"], "ans": 1, "explain": "10 дахин шингэлэхэд [H⁺] = 10⁻⁴ → pH = 4."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "pH = 12 байх 100 мл NaOH уусмалыг 1000 мл болтол шингэлбэл шинэ pH хэд болох вэ?", "opts": ["13", "11", "10", "12", "7"], "ans": 1, "explain": "[OH⁻] 10⁻² → 10⁻³ болно → pOH = 3 → pH = 11."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "Хэрэв уусмалд [H⁺] = 10⁻⁵ М бол [OH⁻] концентраци хэд вэ? (K_w = 10⁻¹⁴)", "opts": ["10⁻⁵ М", "10⁻⁹ М", "10⁻¹⁴ М", "10⁻⁷ М", "10⁻² М"], "ans": 1, "explain": "[OH⁻] = 10⁻¹⁴ / 10⁻⁵ = 10⁻⁹ М."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.1 М HCl (pH=1) уусмалын pH-г 3 болгохын тулд эзэлхүүнийг нь хэд дахин ихэсгэж шингэлэх вэ?", "opts": ["3 дахин", "100 дахин (10^(3-1))", "10 дахин", "1000 дахин", "2 дахин"], "ans": 1, "explain": "ΔpH = 2 → 10² = 100 дахин шингэлнэ."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "0.1 М HCl ба 0.1 М CH₃COOH уусмалуудын аль нь БАГА pH-тэй (илүү хүчиллэг) вэ?", "opts": ["CH₃COOH", "HCl (бүрэн иончилогддог тул [H⁺] = 0.1 М)", "Яг ижил", "Аль нь ч биш", "CH₃COOH илүү"], "ans": 1, "explain": "Хүчтэй хүчил бүрэн диссоциацлагдана."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.3.1а,б (ГТ II)", "q": "Цэвэр усны ионы үржвэр K_w температур өсөхөд (эндотерм диссоциаци) яах вэ?", "opts": ["Буурна", "Өснө (саармаг усны pH 7-оос бага зэрэг буурна)", "Өөрчлөгдөхгүй", "Тэг болно", "14 болно"], "ans": 1, "explain": "H₂O ⇌ H⁺ + OH⁻ эндотерм тул халаахад K_w өснө."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "0.1 М цууны хүчил (CH₃COOH, K_a = 1.0×10⁻⁵) уусмалын [H⁺] ба pH хэд вэ?", "opts": ["10⁻² М, pH=2", "10⁻³ М, pH=3 ([H⁺] = √(K_a·C) = √(10⁻⁶))", "10⁻⁵ М, pH=5", "10⁻¹ М, pH=1", "10⁻⁴ М, pH=4"], "ans": 1, "explain": "[H⁺] = √(10⁻⁵ × 0.1) = √10⁻⁶ = 10⁻³ М → pH = 3."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "Дараах сул хүчлүүдээс K_a утгаараа ХАМГИЙН ХҮЧТЭЙ сул хүчил аль нь вэ?", "opts": ["HCN (K_a = 6.2×10⁻¹⁰)", "HCOOH (K_a = 1.8×10⁻⁴)", "CH₃COOH (K_a = 1.8×10⁻⁵)", "HF (K_a = 6.8×10⁻⁴)", "H₂CO₃ (K_a = 4.3×10⁻⁷)"], "ans": 3, "explain": "K_a хамгийн их (pK_a хамгийн бага) нь хамгийн хүчтэй → HF."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "Хүчлийн pK_a = 4.76 бол диссоциацийн тогтмол K_a хэдтэй тэнцүү вэ?", "opts": ["10^4.76", "10^-4.76 (K_a = 10^-pKa)", "4.76", "-4.76", "1/4.76"], "ans": 1, "explain": "pK_a = -lg K_a тул K_a = 10^-pKa."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "0.01 М сул хүчил HA-ийн K_a = 1.0×10⁻⁶ бол pH хэд вэ?", "opts": ["2", "4 ([H⁺] = √(10⁻⁶ × 10⁻²) = 10⁻⁴)", "6", "3", "5"], "ans": 1, "explain": "√10⁻⁸ = 10⁻⁴ → pH = 4."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "Хэрэв 0.1 М сул хүчил HA-ийн pH = 3 бол түүний K_a тогтмол хэд вэ?", "opts": ["10⁻³", "10⁻⁵ ((10⁻³)² / 0.1)", "10⁻⁶", "10⁻⁴", "10⁻²"], "ans": 1, "explain": "K_a = [H⁺]² / C = 10⁻⁶ / 0.1 = 10⁻⁵."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "0.1 М сул хүчил HA нь 1% диссоциацлагдсан бол [H⁺] ба pH хэд вэ?", "opts": ["0.1 М, pH=1", "0.001 М, pH=3", "0.01 М, pH=2", "0.0001 М, pH=4", "0.05 М"], "ans": 1, "explain": "[H⁺] = 0.1 × 0.01 = 10⁻³ → pH = 3."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "pK_a утга БАГА байх тусам хүчил ямар байх вэ?", "opts": ["Илүү сул", "Илүү хүчтэй (K_a их)", "Саармаг", "Шүлтлэг", "Уусдаггүй"], "ans": 1, "explain": "Жишээ нь HCl (pK_a ≈ -7) ≫ CH₃COOH (pK_a = 4.76)."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "0.4 М сул хүчил (K_a = 2.5×10⁻⁶)-ийн [H⁺] хэд вэ?", "opts": ["10⁻⁵ М", "10⁻³ М (√(10⁻⁵) биш: 2.5×0.4 = 1.0 → √(10⁻⁵)? 0.4×2.5×10⁻⁵ = 10⁻⁵; 0.1×10⁻⁵ биш: 0.4 × 2.5×10⁻⁶ = 10⁻⁶ → 10⁻³)", "10⁻² М", "10⁻⁴ М", "10⁻⁶ М"], "ans": 1, "explain": "√(0.4 × 2.5×10⁻⁶) = √(10⁻⁶) = 10⁻³ М."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "Сул хүчлийг усаар шингэлэхэд түүний диссоциацийн зэрэг (α) яах вэ?", "opts": ["Буурна", "Өснө (Оствальдын шингэлэлтийн хууль)", "Өөрчлөгдөхгүй", "Тэг болно", "100% болно"], "ans": 1, "explain": "Шингэлэхэд иончлол нэмэгдэнэ."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.3.1б (ГТ IV)", "q": "Тэнцүү 0.1 М концентрацитай HCl ба CH₃COOH-ийг бүрэн саармагжуулахад аль нь ИЛҮҮ ИХ NaOH шаардах вэ?", "opts": ["HCl их", "Яг ТЭНЦҮҮ хэмжээний NaOH шаардана (нийт моль адил)", "CH₃COOH их", "CH₃COOH урвалд орохгүй", "HCl 2 дахин их"], "ans": 1, "explain": "Саармагжуулах үед сул хүчил ч бүрэн урвалд ордог тул адил хэмжээний NaOH орно!"}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Зурагт сул хүчил (CH₃COOH)-ийг хүчтэй шүлт (NaOH)-аар титрлэсэн муруй харуулав. Эквивалент цэгт pH=8.8 тул аль индикатор тохирох вэ?", "opts": ["Метилоранж (3.1–4.4)", "Фенолфталеин (8.2–10.0)", "Метил улаан (4.2–6.3)", "Аль нь ч биш", "Тимол хөх зөвхөн хүчилд"], "ans": 1, "explain": "Эгц үсрэлтийн муж (7–11) дотор фенолфталеины өнгө солигдох муж багтдаг.", "svg": "<svg viewBox=\"0 0 320 120\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 45 78 Q 145 72 165 55 L 165 25 Q 170 20 275 18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><circle cx=\"165\" cy=\"40\" r=\"4\" fill=\"#fb7185\"/><text x=\"175\" y=\"43\" fill=\"#fca5a5\" font-size=\"9\">Эквивалент pH=8.8</text><text x=\"165\" y=\"112\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">25 мл NaOH</text><text x=\"15\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">pH</text></svg>"}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Хүчтэй хүчил (HCl)-ийг сул суурь (NH₃)-аар титрлэхэд эквивалент цэгийн pH ямар байх ба аль индикатор тохирох вэ?", "opts": ["pH > 7, фенолфталеин", "pH < 7 (~5.3), метилоранж / метил улаан", "pH = 7", "pH = 12", "Индикатор хэрэггүй"], "ans": 1, "explain": "Үүсэх NH₄Cl давс гидролизд орж хүчиллэг орчин үүсгэнэ → pH < 7 → Метилоранж."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Хүчтэй хүчил (HCl) + Хүчтэй шүлт (NaOH) титрлэхэд эквивалент цэг дээр pH хэд байх вэ?", "opts": ["pH < 7", "pH = 7 (энд метилоранж ба фенолфталеин хоёулаа тохирно)", "pH > 7", "pH = 14", "pH = 0"], "ans": 1, "explain": "Эгц үсрэлт 3–11 хүртэл урт тул аль ч индикатор тохирно."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Дараах давсуудаас аль нь усанд уусахдаа ХҮЧИЛЛЭГ орчин (pH < 7) үүсгэх вэ?", "opts": ["NaCl", "CH₃COONa", "NH₄Cl ба AlCl₃", "K₂CO₃", "Na₂SO₄"], "ans": 2, "explain": "Сул суурь + хүчтэй хүчлийн давс (NH₄⁺ гидролиз → H₃O⁺)."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Na₂CO₃ ба CH₃COONa давсны усан уусмалын орчин ямар байх вэ?", "opts": ["Хүчиллэг (pH < 7)", "Шүлтлэг (pH > 7 — анион нь устай урвалд орж OH⁻ үүсгэнэ)", "Саармаг (pH = 7)", "Хөлдүү", "pH = 1"], "ans": 1, "explain": "Сул хүчил + хүчтэй суурийн давс шүлтлэг орчинтой."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "KNO₃ ба Na₂SO₄ давсуудын усан уусмал яагаад СААРМАГ (pH = 7) байдаг вэ?", "opts": ["Уусдаггүй тул", "Хүчтэй хүчил ба хүчтэй сууриас үүссэн тул ионууд гидролизд ордоггүй", "Хий ялгаруулдаг", "Индикатортой", "Тэнцвэргүй"], "ans": 1, "explain": "Гидролиз явагдахгүй."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Сул хүчлийг сул сууриар (CH₃COOH + NH₃) титрлэхэд яагаад ердийн индикатороор цэгийг тогтоох хэцүү байдаг вэ?", "opts": ["Урвал явахгүй", "Титрлэлтийн муруй дээр ЭГЦ ҮСРЭЛТ байхгүй (аажим өөрчлөгдөнө)", "Тунадас бууна", "pH = 14 болно", "Шил хагарна"], "ans": 1, "explain": "Хоёр тал сул тул эгц үсрэлт үүсэхгүй."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "Зураг дээрх титрлэлтийн эхэнд (0 мл NaOH үед) pH яагаад 1 биш ~2.9 орчим эхэлсэн бэ?", "opts": ["Шүлт нэмсэн тул", "CH₃COOH нь сул хүчил (хэсэгчлэн иончилогддог) тул", "Ус бохир", "Температур өндөр", "Эзэлхүүн их"], "ans": 1, "explain": "Сул хүчлийн анхны [H⁺] бага.", "svg": "<svg viewBox=\"0 0 320 120\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"35\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"15\" x2=\"35\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 45 78 Q 145 72 165 55 L 165 25 Q 170 20 275 18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><circle cx=\"165\" cy=\"40\" r=\"4\" fill=\"#fb7185\"/><text x=\"175\" y=\"43\" fill=\"#fca5a5\" font-size=\"9\">Эквивалент pH=8.8</text><text x=\"165\" y=\"112\" fill=\"#e2e8f0\" font-size=\"9\" text-anchor=\"middle\">25 мл NaOH</text><text x=\"15\" y=\"25\" fill=\"#cbd5e1\" font-size=\"9\">pH</text></svg>"}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "CH₃COOH + NaOH титрлэлтийн хагас эквивалентын цэгт (12.5 мл NaOH нэмэхэд) pH нь юутай тэнцүү байдаг вэ?", "opts": ["7", "pK_a (учир нь [HA] = [A⁻] болж pH = pK_a + lg1 = pK_a)", "14", "0", "pK_w"], "ans": 1, "explain": "Хагас саармагжих цэг дээр pH = pK_a!"}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1в,г (ГТ III)", "q": "FeCl₃-ийн усан уусмал яагаад хүчиллэг (pH < 7) байдаг вэ?", "opts": ["Cl⁻ гидролизд орно", "[Fe(H₂O)₆]³⁺ өндөр цэнэгтэй катион устай урвалд орж H⁺ ялгаруулна", "Fe нь металл биш", "Cl₂ ялгарна", "Шүлт үүснэ"], "ans": 1, "explain": "Жижиг, +3 цэнэгтэй катион усыг гидролизд оруулна."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "Хүчиллэг буфер уусмал ямар хоёр бодисоос тогтдог вэ?", "opts": ["Хүчтэй хүчил + давс (HCl + NaCl)", "Сул хүчил + түүний давс буюу хосмог суурь (ж.нь CH₃COOH + CH₃COONa)", "Хүчтэй суурь + хүчтэй хүчил", "Зөвхөн цэвэр ус", "Хүчтэй суурь + давс"], "ans": 1, "explain": "Сул хүчил/суурь ба түүний хосмог ионыг агуулсан давс."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "CH₃COOH (0.1 М) ба CH₃COONa (0.1 М) буфер уусмалын pH хэд вэ? (pK_a = 4.76)", "opts": ["7.00", "4.76 (pH = pK_a + lg(0.1/0.1))", "2.88", "9.24", "1.00"], "ans": 1, "explain": "[Давс] = [Хүчил] үед lg(1) = 0 тул pH = pK_a."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "Хүний цусны pH-г (7.35–7.45) тогтвортой барьдаг хамгийн гол буфер систем аль нь вэ? (12.3.2а)", "opts": ["HCl / NaCl", "H₂CO₃ / HCO₃⁻ (гидрокарбонатын буфер)", "NaOH / KOH", "HNO₃ / NO₃⁻", "H₂SO₄ / SO₄²⁻"], "ans": 1, "explain": "Цусны плазм дахь H₂CO₃ / HCO₃⁻ буфер."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "CH₃COOH / CH₃COO⁻ буфер уусмал руу бага зэрэг хүчтэй хүчил (H⁺) нэмэхэд pH яагаад бараг өөрчлөгдөхгүй вэ?", "opts": ["Ус саармагжуулна", "Буфер дахь CH₃COO⁻ суурь нь нэмсэн H⁺-ийг барьж сул CH₃COOH үүсгэнэ", "CH₃COOH задарна", "Na⁺ урвалд орно", "Хий ялгарна"], "ans": 1, "explain": "CH₃COO⁻ + H⁺ → CH₃COOH."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "0.1 М HA (pK_a = 5.0) ба 1.0 М NaA агуулсан буфер уусмалын pH хэд вэ?", "opts": ["5.0", "6.0 (5.0 + lg(1.0 / 0.1) = 5 + 1)", "4.0", "7.0", "5.5"], "ans": 1, "explain": "pH = 5.0 + lg(10) = 6.0."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "1.0 М HA (pK_a = 5.0) ба 0.1 М NaA буфер уусмалын pH хэд вэ?", "opts": ["5.0", "4.0 (5.0 + lg(0.1 / 1.0) = 5 - 1)", "6.0", "3.0", "7.0"], "ans": 1, "explain": "pH = 5.0 + lg(0.1) = 4.0."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "Буфер уусмалыг усаар 2 дахин шингэлбэл (бага зэрэг) түүний pH яах вэ?", "opts": ["2 дахин өснө", "Бараг ӨӨРЧЛӨГДӨХГҮЙ ([Давс]/[Хүчил] харьцаа хэвээр үлдэнэ)", "7 болно", "2 дахин буурна", "Тэг болно"], "ans": 1, "explain": "Харьцаа өөрчлөгдөхгүй тул pH тогтмол!"}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "Аль холимгоор ШҮЛТЛЭГ БУФЕР (pH > 7) бэлтгэж болох вэ?", "opts": ["NaOH + NaCl", "NH₃·H₂O (сул суурь) + NH₄Cl (давс)", "HCl + NH₄Cl", "CH₃COOH + HCl", "KOH + KNO₃"], "ans": 1, "explain": "Сул суурь NH₃ ба түүний давс NH₄Cl."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "CH₃COOH / CH₃COO⁻ буфер дээр бага зэрэг NaOH (OH⁻) нэмэхэд аль бүрэлдэхүүн нь түүнийг саармагжуулах вэ?", "opts": ["CH₃COO⁻", "CH₃COOH (CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O)", "Na⁺", "H₂O", "Явахгүй"], "ans": 1, "explain": "Сул хүчил нь OH⁻-ийг барина."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.3.2а,б (ГТ IV)", "q": "Буфер уусмалын багтаамж хамгийн их байх нөхцөл аль нь вэ?", "opts": ["[Давс] ≫ [Хүчил]", "[Давс] = [Хүчил] буюу pH = pK_a үед", "[Хүчил] = 0", "[Давс] = 0", "Концентраци 0.0001 М үед"], "ans": 1, "explain": "pH = pK_a орчимд ±1 нэгжид хамгийн сайн ажиллана."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "AgCl(хат) ⇌ Ag⁺ + Cl⁻ уусмалын уусах чанар s = 1.0×10⁻⁵ М бол K_sp(AgCl) хэд вэ?", "opts": ["1.0×10⁻⁵", "1.0×10⁻¹⁰ (s²)", "2.0×10⁻⁵", "1.0×10⁻¹⁵", "0.5×10⁻¹⁰"], "ans": 1, "explain": "K_sp = [Ag⁺][Cl⁻] = s × s = s² = 10⁻¹⁰."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "K_sp(BaSO₄) = 1.0×10⁻¹⁰ бол BaSO₄-ийн цэвэр усан дахь молийн уусах чанар (s, моль/л) хэд вэ?", "opts": ["1.0×10⁻¹⁰", "1.0×10⁻⁵ М (√K_sp)", "1.0×10⁻²⁰", "5.0×10⁻⁶", "1.0×10⁻⁴"], "ans": 1, "explain": "s = √(10⁻¹⁰) = 10⁻⁵ М."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "CaF₂(хат) ⇌ Ca²⁺ + 2F⁻ давсны K_sp ба уусах чанар s хоорондын зөв хамаарал аль нь вэ?", "opts": ["K_sp = s²", "K_sp = 4s³ (s × (2s)²)", "K_sp = 2s²", "K_sp = s³", "K_sp = 27s⁴"], "ans": 1, "explain": "[Ca²⁺]=s, [F⁻]=2s → K_sp = s·(2s)² = 4s³."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "AgCl-ийн ханасан уусмал дээр 0.1 М NaCl нэмэхэд AgCl-ийн уусах чанар яах вэ? (12.3.3в)", "opts": ["Өснө", "БУУРНА (хажуугийн Cl⁻ ионы нөлөөгөөр тэнцвэр зүүн тийш шилжинэ)", "Өөрчлөгдөхгүй", "100% уусна", "Хий ялгарна"], "ans": 1, "explain": "Хажуугийн ионы нөлөөгөөр уусах чанар эрс буурна."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "K_sp(AgCl) = 1.0×10⁻¹⁰. 0.1 М NaCl уусмал дахь Ag⁺-ийн концентраци буюу AgCl-ийн уусах чанар хэд вэ?", "opts": ["1.0×10⁻⁵ М", "1.0×10⁻⁹ М (10⁻¹⁰ / 0.1)", "1.0×10⁻¹¹ М", "0.1 М", "1.0×10⁻⁶ М"], "ans": 1, "explain": "[Ag⁺] = K_sp / [Cl⁻] = 10⁻¹⁰ / 0.1 = 10⁻⁹ М."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "Ямар нөхцөлд хоёр уусмалыг холиход ТУНАДАС БУУХ вэ?", "opts": ["Q_sp < K_sp", "Q_sp > K_sp (ионы үржвэр K_sp-ээс хэтэрвэл)", "Q_sp = 0", "K_sp = 1", "T өндөр үед"], "ans": 1, "explain": "Хэт ханасан буюу Q_sp > K_sp үед тунадас үүснэ."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "Дараах муу уусдаг давсуудаас аль нь ХАМГИЙН МУУ УУСДАГ (хамгийн бага уусах чанартай) вэ?", "opts": ["AgCl (K_sp=1.8×10⁻¹⁰)", "AgBr (K_sp=5.0×10⁻¹³)", "AgI (K_sp=8.5×10⁻¹⁷)", "PbCl₂ (K_sp=1.6×10⁻⁵)", "CaSO₄ (K_sp=2.4×10⁻⁵)"], "ans": 2, "explain": "Ижил AB төрлийн давснаас K_sp хамгийн бага нь хамгийн муу уусна → AgI."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "Al(OH)₃(хат) ⇌ Al³⁺ + 3OH⁻ давсны K_sp ба s-ийн холбоо аль нь вэ?", "opts": ["4s³", "27s⁴ (s × (3s)³)", "9s⁴", "s⁴", "3s³"], "ans": 1, "explain": "s × (3s)³ = 27s⁴."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "K_sp утга зөвхөн юунаас хамаардаг вэ?", "opts": ["Хажуугийн ион", "Температур ба давсны мөн чанараас", "pH-аас", "Эзэлхүүнээс", "Хугацаанаас"], "ans": 1, "explain": "K_sp нь тэнцвэрийн тогтмол тул зөвхөн T-ээс хамаарна."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.3.3 (ГТ IV)", "q": "Барийн сульфат (BaSO₄) ходоодны рентген зураг авахад хортой Ba²⁺ байсан ч уухад аюулгүй байдаг нь ямар учиртай вэ?", "opts": ["Хоргүй металл", "K_sp маш бага (10⁻¹⁰) тул ходоодонд бараг уусдаггүй, Ba²⁺ ялгарахгүй", "Шүлтлэг", "Амархан ууршдаг", "Хий болдог"], "ans": 1, "explain": "Уусах чанар маш бага тул хорт ион үүсэхгүй."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "pH = 1 ба pH = 3 уусмалуудыг харьцуулбал pH = 1-д [H⁺] хэд дахин их вэ?", "opts": ["3 дахин", "100 дахин", "20 дахин", "10 дахин", "1000 дахин"], "ans": 1, "explain": "10^(3-1) = 100."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "0.01 М HNO₃ (25°C)-ийн pOH утга хэд вэ?", "opts": ["2", "12 (pH=2 → pOH=14-2)", "10", "4", "7"], "ans": 1, "explain": "pH+pOH = 14."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Сул суурь NH₃-ийн K_b = 1.0×10⁻⁵, концентраци C = 0.1 М бол [OH⁻] ба pH хэд вэ?", "opts": ["pH=3", "pH=11 ([OH⁻]=10⁻³ → pOH=3 → pH=11)", "pH=9", "pH=13", "pH=5"], "ans": 1, "explain": "[OH⁻]=√(10⁻⁶)=10⁻³ → pOH=3 → pH=11."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Шүлтлэг буферын pOH-ийг олоход ашигладаг тэгшитгэл аль нь вэ?", "opts": ["pOH = pK_b + lg([давс]/[суурь])", "pH = pK_b", "pOH = 14", "pH = 7", "K_w = 0"], "ans": 0, "explain": "Сул суурийн буфер."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "K_a × K_b = K_w (хосмог хүчил-суурийн хувьд). Хэрэв CH₃COOH-ийн K_a = 1.8×10⁻⁵ бол CH₃COO⁻-ийн K_b ойролцоогоор хэд вэ?", "opts": ["1.8×10⁻⁵", "5.6×10⁻¹⁰ (10⁻¹⁴ / 1.8×10⁻⁵)", "10⁻¹⁴", "10⁻⁷", "1.8×10⁹"], "ans": 1, "explain": "K_b = K_w / K_a."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Усанд уусахдаа pH > 7 байх давсыг сонго.", "opts": ["NH₄NO₃", "K₂CO₃", "CuSO₄", "FeCl₃", "NaCl"], "ans": 1, "explain": "K⁺ (хүчтэй) + CO₃²⁻ (сул) → шүлтлэг."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Аль уусмал нь БУФЕР болж ЧАДАХГҮЙ вэ?", "opts": ["CH₃COOH + CH₃COONa", "NH₃ + NH₄Cl", "HCl + NaCl (хүчтэй хүчил буфер үүсгэхгүй)", "NaH₂PO₄ + Na₂HPO₄", "H₂CO₃ + NaHCO₃"], "ans": 2, "explain": "Буферт заавал сул хүчил эсвэл сул суурь байх ёстой."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Ag₂CrO₄(хат) ⇌ 2Ag⁺ + CrO₄²⁻ давсны K_sp ба s-ийн хамаарал аль нь вэ?", "opts": ["s²", "4s³", "27s⁴", "s³", "2s²"], "ans": 1, "explain": "(2s)²·s = 4s³."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "CaCO₃-ийн уусах чанар аль уусмалд ХАМГИЙН БАГА байх вэ?", "opts": ["Цэвэр ус", "0.1 М Na₂CO₃ (хажуугийн CO₃²⁻ ион)", "0.1 М HCl (хүчилд уусана)", "0.1 М HNO₃", "0.01 М HCl"], "ans": 1, "explain": "CO₃²⁻ хажуугийн ион уусалтыг бууруулна."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.3.1 / 12.3.2 (ГТ II)", "q": "Хэрэв pH = 4.5 бол уусмалын орчин ямар вэ?", "opts": ["Шүлтлэг", "Хүчиллэг (pH < 7)", "Саармаг", "Их шүлтлэг", "Тодорхойгүй"], "ans": 1, "explain": "pH < 7 тул хүчиллэг."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "0.1 М HCl-аас 10 мл + 0.1 М NaOH-аас 10 мл холиход үүсэх уусмалын pH хэд вэ?", "opts": ["1", "7 (яг саармагжина)", "13", "4", "10"], "ans": 1, "explain": "Бүрэн саармагжиж үүссэн NaCl гидролизд орохгүй тул pH=7."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "0.2 М HCl-аас 50 мл + 0.1 М NaOH-аас 50 мл холиход илүү үлдэх [H⁺] ба pH ойролцоогоор хэд вэ?", "opts": ["pH = 7", "0.05 М H⁺ → pH ≈ 1.3", "pH = 12", "pH = 1", "pH = 3"], "ans": 1, "explain": "n(H⁺)=10 ммоль, n(OH⁻)=5 ммоль → 5 ммоль / 100 мл = 0.05 М → -lg(0.05)=1.3."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "Сул хүчлийн pK_a = 4.76 бол 10 мл 0.1 М CH₃COOH дээр 5 мл 0.1 М NaOH нэмэхэд pH хэд болох вэ?", "opts": ["7.00", "4.76 (хагас саармагжилт тул [HA]=[A⁻])", "1.00", "9.00", "2.88"], "ans": 1, "explain": "Хагас эквивалентын цэгт pH = pK_a = 4.76."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "Саармаг (pH=7) уусмалд 25°C үед аль нь үнэн бэ?", "opts": ["[H⁺] = 0", "[H⁺] = [OH⁻] = 10⁻⁷ М", "[OH⁻] = 1", "pOH = 0", "K_w = 0"], "ans": 1, "explain": "pH = pOH = 7."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "Хүчиллэг борооны pH ихэвчлэн 5.6-аас бага байдаг. Энэ нь цэвэр усны pH=7-оос хэд орчим дахин хүчиллэг вэ? (pH=5 үед)", "opts": ["2 дахин", "100 дахин (10^(7-5))", "10 дахин", "1000 дахин", "5 дахин"], "ans": 1, "explain": "pH=5 vs pH=7 → 100 дахин."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "Хүчил-суурийн индикатор нь өөрөө ямар бодис байдаг вэ?", "opts": ["Хүчтэй давс", "Хүчиллэг ба суурилаг хэлбэр нь өөр өнгөтэй СУЛ ОРГАНИК ХҮЧИЛ/СУУРЬ", "Металл", "Инертийн хий", "Хүчтэй шүлт"], "ans": 1, "explain": "HIn ⇌ H⁺ + In⁻ (өөр өөр өнгөтэй)."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "NaHSO₄ уусмал ямар орчинтой вэ?", "opts": ["Шүлтлэг", "Хүчиллэг (HSO₄⁻ ⇌ H⁺ + SO₄²⁻ иончилогдоно)", "Саармаг", "pH = 14", "Буфер"], "ans": 1, "explain": "HSO₄⁻ протон өгч чадах тул хүчиллэг."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "0.1 М KCN уусмалын pH 7-оос ямар байх вэ? (HCN сул хүчил)", "opts": ["pH < 7", "pH > 7 (CN⁻ + H₂O ⇌ HCN + OH⁻)", "pH = 7", "pH = 1", "pH = 0"], "ans": 1, "explain": "Сул хүчлийн давс тул шүлтлэг."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "Хоёр уусмал холиход Ag⁺ ба Cl⁻-ийн концентраци тус бүр 10⁻⁴ М болов. K_sp(AgCl)=10⁻¹⁰ бол тунадас буух уу?", "opts": ["Үгүй", "Тийм (Q_sp = 10⁻⁸ > K_sp = 10⁻¹⁰)", "Ууршина", "Өнгөгүй хий гарна", "Тэнцвэрт"], "ans": 1, "explain": "10⁻⁸ > 10⁻¹⁰ тул тунадас бууна!"}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.3.1 / 12.3.3 (ГТ III)", "q": "pH = 14 байх уусмалын [OH⁻] концентраци хэд вэ?", "opts": ["10⁻¹⁴ М", "1.0 М (pOH = 0 → 10⁰ = 1 М)", "0.1 М", "10⁻⁷ М", "14 М"], "ans": 1, "explain": "pOH = 0 → [OH⁻] = 1 М."}, {"slot": 9, "variant": 1, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "0.001 М HCl уусмалын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "3", "explain": "-lg(10⁻³) = 3."}, {"slot": 9, "variant": 2, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "0.01 М NaOH уусмалын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "12", "explain": "pOH = 2 → pH = 14 - 2 = 12."}, {"slot": 9, "variant": 3, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "pH = 5 байх уусмалын pOH утга хэд вэ? (Тоогоор бичнэ үү)", "ans": "9", "explain": "14 - 5 = 9."}, {"slot": 9, "variant": 4, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "0.1 М CH₃COOH (K_a = 10⁻⁵) уусмалын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "3", "explain": "[H⁺] = √(10⁻⁶) = 10⁻³ → pH = 3."}, {"slot": 9, "variant": 5, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "HA (pK_a = 4.8) ба NaA тэнцүү концентрацитай буферын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "4.8", "explain": "pH = pK_a = 4.8."}, {"slot": 9, "variant": 6, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "pH = 2 уусмалыг 100 дахин шингэлэхэд шинэ pH хэд болох вэ? (Тоогоор бичнэ үү)", "ans": "4", "explain": "2 + 2 = 4."}, {"slot": 9, "variant": 7, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "0.05 М Ba(OH)₂ уусмалын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "13", "explain": "[OH⁻] = 0.1 = 10⁻¹ → pOH=1 → pH=13."}, {"slot": 9, "variant": 8, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "K_sp(AB) = 10⁻⁸ бол AB давсны уусах чанар s = 10⁻ˣ М дахь x хэд вэ? (Тоогоор бичнэ үү)", "ans": "4", "explain": "√(10⁻⁸) = 10⁻⁴ → x = 4."}, {"slot": 9, "variant": 9, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "0.005 М H₂SO₄ уусмалын pH хэд вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "[H⁺] = 0.01 = 10⁻² → pH = 2."}, {"slot": 9, "variant": 10, "type": "fill", "sub": "A", "pts": 2, "sudsh": "12.3.1 (Нөхөх)", "q": "pH = 4 ба pH = 6 уусмалын [H⁺] концентрацийн харьцаа хэд вэ? (Тоогоор бичнэ үү)", "ans": "100", "explain": "10^(6-4) = 100."}, {"slot": 10, "variant": 1, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) NaCl", "opts": ["pH = 7 (Саармаг)", "pH < 7 (Хүчиллэг)", "pH > 7 (Шүлтлэг)", "pH = 14"], "ans": 0}, {"left": "2) NH₄Cl", "opts": ["pH = 7 (Саармаг)", "pH < 7 (Хүчиллэг)", "pH > 7 (Шүлтлэг)", "pH = 14"], "ans": 1}, {"left": "3) CH₃COONa", "opts": ["pH = 7 (Саармаг)", "pH < 7 (Хүчиллэг)", "pH > 7 (Шүлтлэг)", "pH = 14"], "ans": 2}], "explain": "Давсны гидролиз."}, {"slot": 10, "variant": 2, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) HCl + NaOH", "opts": ["pH_экв = 7", "Фенолфталеин (pH>7)", "Метилоранж (pH<7)", "Индикаторгүй"], "ans": 0}, {"left": "2) CH₃COOH + NaOH", "opts": ["pH_экв = 7", "Фенолфталеин (pH>7)", "Метилоранж (pH<7)", "Индикаторгүй"], "ans": 1}, {"left": "3) HCl + NH₃", "opts": ["pH_экв = 7", "Фенолфталеин (pH>7)", "Метилоранж (pH<7)", "Индикаторгүй"], "ans": 2}], "explain": "Титрлэлт ба Индикатор."}, {"slot": 10, "variant": 3, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) pH = -lg[H⁺]", "opts": ["Устөрөгчийн илтгэгч", "Усны ионы үржвэр", "Буфер тэгшитгэл", "Уусах үржвэр"], "ans": 0}, {"left": "2) K_w = 10⁻¹⁴", "opts": ["Устөрөгчийн илтгэгч", "Усны ионы үржвэр", "Буфер тэгшитгэл", "Уусах үржвэр"], "ans": 1}, {"left": "3) pH = pK_a + lg([A⁻]/[HA])", "opts": ["Устөрөгчийн илтгэгч", "Усны ионы үржвэр", "Буфер тэгшитгэл", "Уусах үржвэр"], "ans": 2}], "explain": "Томьёонууд."}, {"slot": 10, "variant": 4, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) AB давс (AgCl)", "opts": ["K_sp = s²", "K_sp = 4s³", "K_sp = 27s⁴", "K_sp = s³"], "ans": 0}, {"left": "2) AB₂ давс (CaF₂)", "opts": ["K_sp = s²", "K_sp = 4s³", "K_sp = 27s⁴", "K_sp = s³"], "ans": 1}, {"left": "3) AB₃ давс (Al(OH)₃)", "opts": ["K_sp = s²", "K_sp = 4s³", "K_sp = 27s⁴", "K_sp = s³"], "ans": 2}], "explain": "K_sp томьёонууд."}, {"slot": 10, "variant": 5, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) H⁺ донор", "opts": ["Брөнстедийн хүчил", "Брөнстедийн суурь", "Амфипротик", "Буфер"], "ans": 0}, {"left": "2) H⁺ акцептор", "opts": ["Брөнстедийн хүчил", "Брөнстедийн суурь", "Амфипротик", "Буфер"], "ans": 1}, {"left": "3) H₂O, HCO₃⁻", "opts": ["Брөнстедийн хүчил", "Брөнстедийн суурь", "Амфипротик", "Буфер"], "ans": 2}], "explain": "Брөнстед-Лоури."}, {"slot": 10, "variant": 6, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) Q_sp > K_sp", "opts": ["Тунадас бууна", "Ханасан тэнцвэрт уусмал", "Ханаагүй (уусана)", "Гидролиз"], "ans": 0}, {"left": "2) Q_sp = K_sp", "opts": ["Тунадас бууна", "Ханасан тэнцвэрт уусмал", "Ханаагүй (уусана)", "Гидролиз"], "ans": 1}, {"left": "3) Q_sp < K_sp", "opts": ["Тунадас бууна", "Ханасан тэнцвэрт уусмал", "Ханаагүй (уусана)", "Гидролиз"], "ans": 2}], "explain": "Тунадас үүсэх нөхцөл."}, {"slot": 10, "variant": 7, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) H₂CO₃ / HCO₃⁻", "opts": ["Цусны буфер", "Шүлтлэг буфер", "Буфер биш", "Индикатор"], "ans": 0}, {"left": "2) NH₃ / NH₄Cl", "opts": ["Цусны буфер", "Шүлтлэг буфер", "Буфер биш", "Индикатор"], "ans": 1}, {"left": "3) HCl / NaCl", "opts": ["Цусны буфер", "Шүлтлэг буфер", "Буфер биш", "Индикатор"], "ans": 2}], "explain": "Буфер систем."}, {"slot": 10, "variant": 8, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) AgCl + NaCl нэмэх", "opts": ["Уусах чанар буурна", "Уусаж CO₂ гарна", "Хүчтэй сул хүчил", "Саармагжина"], "ans": 0}, {"left": "2) CaCO₃ + HCl нэмэх", "opts": ["Уусах чанар буурна", "Уусаж CO₂ гарна", "Хүчтэй сул хүчил", "Саармагжина"], "ans": 1}, {"left": "3) Бага pK_a", "opts": ["Уусах чанар буурна", "Уусаж CO₂ гарна", "Хүчтэй сул хүчил", "Саармагжина"], "ans": 2}], "explain": "Хажуугийн ион."}, {"slot": 10, "variant": 9, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) pH = 1", "opts": ["[H⁺] = 0.1 М", "[H⁺] = 10⁻⁷ М", "[OH⁻] = 0.1 М", "[H⁺] = 1 М"], "ans": 0}, {"left": "2) pH = 7", "opts": ["[H⁺] = 0.1 М", "[H⁺] = 10⁻⁷ М", "[OH⁻] = 0.1 М", "[H⁺] = 1 М"], "ans": 1}, {"left": "3) pH = 13", "opts": ["[H⁺] = 0.1 М", "[H⁺] = 10⁻⁷ М", "[OH⁻] = 0.1 М", "[H⁺] = 1 М"], "ans": 2}], "explain": "Концентраци."}, {"slot": 10, "variant": 10, "type": "match", "sub": "D", "pts": 3, "sudsh": "12.3 (Харгалзуулах)", "q": "Зүүн талын ойлголт бүрт тохирох хариуг харгалзуулна уу.", "pairs": [{"left": "1) Фенолфталеин (шүлт)", "opts": ["Улаан ягаан", "Улаан", "Хөх", "Ногоон"], "ans": 0}, {"left": "2) Метилоранж (хүчил)", "opts": ["Улаан ягаан", "Улаан", "Хөх", "Ногоон"], "ans": 1}, {"left": "3) Лакмус (шүлт)", "opts": ["Улаан ягаан", "Улаан", "Хөх", "Ногоон"], "ans": 2}], "explain": "Индикаторын өнгө."}];
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "25°C-д 0.1 М сул хүчил CH₃COOH (K_a = 1.0×10⁻⁵) уусмал өгөгдөв.<br>а) pK_a утга (a=___). б) Уусмал дахь [H⁺] = 10⁻ˣ М дахь x (b=___). в) Уусмалын pH (c=___). г) Хэрэв үүн дээр 0.1 М CH₃COONa нэмж тэнцүү концентрацитай буфер хийвэл буферын pH (d=___).", "labels": ["a (pK_a)", "b (x)", "c (pH)", "d (буфер pH)"], "ans": ["5", "3", "3", "5"], "exp": "pK_a=5; √(10⁻⁶)=10⁻³ → x=3, pH=3; буфер pH=pK_a=5."}, {"v": 2, "text": "0.01 М HCl (хүчтэй хүчил) уусмал өгөгдөв (25°C).<br>а) Уусмалын pH (a=___). б) Уусмалын pOH (b=___). в) Энэ уусмалыг 100 дахин шингэлэхэд гарах шинэ pH (c=___). г) 100 мл 0.01 М HCl-ийг 0.01 М NaOH-аар саармагжуулахад шаардагдах эзэлхүүн, мл (d=___).", "labels": ["a (pH)", "b (pOH)", "c (шинэ pH)", "d (мл NaOH)"], "ans": ["2", "12", "4", "100"], "exp": "2, 12, 4, 100."}, {"v": 3, "text": "Буфер уусмал: 0.1 М HA (pK_a = 4.0) ба 1.0 М NaA.<br>а) [NaA]/[HA] харьцаа (a=___). б) lg([NaA]/[HA]) утга (b=___). в) Буфер уусмалын pH (c=___). г) Хэрэв [NaA] = 0.1 М болгож өөрчилбөл шинэ pH хэд болох вэ? (d=___).", "labels": ["a (харьцаа)", "b (lg)", "c (pH)", "d (шинэ pH)"], "ans": ["10", "1", "5", "4"], "exp": "10, 1, 5, 4."}, {"v": 4, "text": "0.005 М H₂SO₄ (бүрэн иончилогдсон) уусмал өгөгдөв.<br>а) [H⁺] концентраци, моль/л (a=___). б) Уусмалын pH (b=___). в) Уусмалын pOH (c=___). г) 200 мл энэ уусмалд агуулагдах H⁺-ийн ммоль (d=___).", "labels": ["a ([H⁺])", "b (pH)", "c (pOH)", "d (ммоль)"], "ans": ["0.01", "2", "12", "2"], "exp": "0.01, 2, 12, 200×0.01=2."}, {"v": 5, "text": "0.1 М NH₃·H₂O (сул суурь, K_b = 1.0×10⁻⁵) уусмал өгөгдөв.<br>а) pK_b утга (a=___). б) [OH⁻] = √(K_b·C) = 10⁻ˣ дахь x (b=___). в) pOH утга (c=___). г) pH утга (d=___).", "labels": ["a (pK_b)", "b (x)", "c (pOH)", "d (pH)"], "ans": ["5", "3", "3", "11"], "exp": "5, 3, 3, 14-3=11."}, {"v": 6, "text": "0.05 М Ba(OH)₂ уусмал өгөгдөв.<br>а) [OH⁻] концентраци, М (a=___). б) pOH утга (b=___). в) pH утга (c=___). г) 100 мл Ba(OH)₂-ийг саармагжуулах 0.1 М HCl-ийн эзэлхүүн, мл (d=___).", "labels": ["a ([OH⁻])", "b (pOH)", "c (pH)", "d (мл HCl)"], "ans": ["0.1", "1", "13", "100"], "exp": "0.1, 1, 13, 100."}, {"v": 7, "text": "25°C-д pH = 3 байх 100 мл HCl ба pH = 11 байх 100 мл NaOH холив.<br>а) HCl дахь [H⁺], М (a=___). б) NaOH дахь [OH⁻], М (b=___). в) Холимогт илүү үлдэх ион байгаа юу? (0=Саармаг, 1=H⁺, 2=OH⁻) (c=___). г) Холимгийн pH (d=___).", "labels": ["a ([H⁺])", "b ([OH⁻])", "c (илүүдэл)", "d (pH)"], "ans": ["0.001", "0.001", "0", "7"], "exp": "0.001, 0.001, 0 (яг тэнцүү!), 7."}, {"v": 8, "text": "0.01 М сул хүчил HB (K_a = 1.0×10⁻⁶) өгөгдөв.<br>а) pK_a утга (a=___). б) [H⁺] = 10⁻ˣ М дахь x (b=___). в) Уусмалын pH (c=___). г) 0.01 М HB + 0.01 М NaB буферын pH (d=___).", "labels": ["a (pK_a)", "b (x)", "c (pH)", "d (буфер)"], "ans": ["6", "4", "4", "6"], "exp": "6, √10⁻⁸=10⁻⁴ → 4, 4, 6."}, {"v": 9, "text": "1.0 М CH₃COOH (pK_a = 4.76) ба 0.1 М CH₃COONa буфер өгөгдөв.<br>а) [Давс]/[Хүчил] харьцаа (a=___). б) lg харьцаа (b=___). в) Буферын pH (c=___). г) pH + pOH нийлбэр (25°C) (d=___).", "labels": ["a", "b", "c (pH)", "d (нийлбэр)"], "ans": ["0.1", "-1", "3.76", "14"], "exp": "0.1, -1, 3.76, 14."}, {"v": 10, "text": "25 мл 0.2 М CH₃COOH-ийг 0.2 М NaOH-аар титрлэв (pK_a = 4.76).<br>а) Эквивалент цэгт шаардагдах NaOH эзэлхүүн, мл (a=___). б) Хагас эквивалентын цэг дээрх NaOH эзэлхүүн, мл (b=___). в) Хагас эквивалентын цэг дээрх pH (c=___). г) Эквивалент цэгт pH > 7(1) үү эсвэл pH < 7(2) үү? (d=___).", "labels": ["a (V экв)", "b (V хагас)", "c (pH хагас)", "d (1 эсвэл 2)"], "ans": ["25", "12.5", "4.76", "1"], "exp": "25, 12.5, 4.76, 1."}],
+      "open-2-2": [{"v": 1, "text": "AgCl-ийн K_sp = 1.0×10⁻¹⁰ (25°C).<br>а) Цэвэр усан дахь уусах чанар s = 10⁻ˣ дахь x (e=___). б) 0.1 М NaCl уусмал дахь [Cl⁻], М (f=___). в) 0.1 М NaCl уусмал дахь [Ag⁺] = 10⁻ʸ дахь y (g=___). г) Хажуугийн ион нэмэхэд уусах чанар өсөх(1) үү, буурах(2) уу? (h=___).", "labels": ["e (x)", "f ([Cl⁻])", "g (y)", "h (1 эсвэл 2)"], "ans": ["5", "0.1", "9", "2"], "exp": "5, 0.1, 10⁻¹⁰/0.1=10⁻⁹ → 9, 2."}, {"v": 2, "text": "CaF₂ (K_sp = 4×10⁻¹²) давсны уусах чанар:<br>а) K_sp = n·s³ дахь n тоо (e=___). б) Цэвэр усан дахь s = 10⁻ˣ М дахь x (f=___; 4s³=4×10⁻¹² → s=10⁻⁴). в) [F⁻] = 2s, М (g=___; 0.0002). г) CaF₂ уусмалд NaF нэмбэл тэнцвэр зүүн(1) тийш үү, баруун(2) тийш шилжих үү? (h=___).", "labels": ["e (n)", "f (x)", "g ([F⁻])", "h (чиглэл)"], "ans": ["4", "4", "0.0002", "1"], "exp": "4, 4, 0.0002, 1."}, {"v": 3, "text": "Давсны уусмалын орчин ба индикатор код (1=Хүчиллэг/Метилоранж, 2=Саармаг/7, 3=Шүлтлэг/Фенолфталеин):<br>а) NH₄Cl (e=___). б) NaCl (f=___). в) K₂CO₃ (g=___). г) CH₃COONa (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "3"], "exp": "1, 2, 3, 3."}, {"v": 4, "text": "BaSO₄-ийн K_sp = 1.0×10⁻¹⁰.<br>а) Цэвэр усан дахь уусах чанар s = 10⁻ˣ дахь x (e=___). б) 0.01 М Na₂SO₄ уусмал дахь [SO₄²⁻], М (f=___). в) 0.01 М Na₂SO₄-т байх [Ba²⁺] = 10⁻ʸ дахь y (g=___). г) 10⁻⁴ М BaCl₂ ба 10⁻⁴ М Na₂SO₄ холиход тунадас буух уу? (1=Тийм, 0=Үгүй) (h=___).", "labels": ["e (x)", "f ([SO₄²⁻])", "g (y)", "h (тунадас)"], "ans": ["5", "0.01", "8", "1"], "exp": "5, 0.01, 10⁻¹⁰/10⁻²=10⁻⁸ → 8, Q=10⁻⁸ > 10⁻¹⁰ тул 1."}, {"v": 5, "text": "Код (1=Зөв, 0=Буруу):<br>а) Буфер шингэлэхэд pH бараг өөрчлөгдөхгүй (e=___). б) CH₃COOH + NaOH титрлэлтэд метилоранж тохиромжтой (f=___). в) Цусны буфер нь H₂CO₃/HCO₃⁻ (g=___). г) Хажуугийн ионы нөлөө уусах чанарыг өсгөнө (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "0", "1", "0"], "exp": "1, 0, 1, 0."}, {"v": 6, "text": "AB₂ төрлийн давсны уусах чанар s = 1.0×10⁻³ М.<br>а) [A²⁺], М (e=___). б) [B⁻], М (f=___). в) K_sp = 4s³ = n×10⁻⁹ дахь n (g=___). г) Энэ давс AB₂ уу(2) эсвэл AB уу(1)? (h=___).", "labels": ["e", "f", "g (n)", "h"], "ans": ["0.001", "0.002", "4", "2"], "exp": "0.001, 0.002, 4, 2."}, {"v": 7, "text": "Брөнстед-Лоури: H₂PO₄⁻ ионыг шинжил.<br>а) H₂PO₄⁻ + H⁺ → HₓPO₄ дахь x (хосмог хүчил) (e=___). б) H₂PO₄⁻ - H⁺ → HPO₄ʸ⁻ дахь y (хосмог суурь цэнэг) (f=___). в) Ус амфипротик уу? (1=Тийм, 0=Үгүй) (g=___). г) pH=7 уусмалд pOH хэд вэ? (h=___).", "labels": ["e (x)", "f (y)", "g", "h (pOH)"], "ans": ["3", "2", "1", "7"], "exp": "H₃PO₄ (3), HPO₄²⁻ (2), 1, 7."}, {"v": 8, "text": "K_sp(MX) = 1.0×10⁻¹².<br>а) s = 10⁻ˣ дахь x (e=___). б) 0.01 М NaX уусмал дахь [M⁺] = 10⁻ʸ дахь y (f=___). в) Хэрэв [M⁺]=10⁻⁷, [X⁻]=10⁻⁷ бол Q_sp = 10⁻ᶻ дахь z (g=___). г) Энэ үед тунадас буух уу? (1=Тийм, 0=Үгүй) (h=___).", "labels": ["e (x)", "f (y)", "g (z)", "h"], "ans": ["6", "10", "14", "0"], "exp": "6, 10, 14 (Q=10⁻¹⁴ < 10⁻¹² тул буухгүй → 0)."}, {"v": 9, "text": "Код (1=Шүлтлэг буфер, 2=Хүчиллэг буфер, 3=Буфер биш):<br>а) NH₃ + NH₄Cl (e=___). б) CH₃COOH + CH₃COONa (f=___). в) HNO₃ + KNO₃ (g=___). г) H₂CO₃ + NaHCO₃ (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "2"], "exp": "1, 2, 3, 2."}, {"v": 10, "text": "K_w = 10⁻¹⁴ (25°C).<br>а) [H⁺] = 10⁻⁴ бол pH (e=___). б) [OH⁻] = 10⁻ˣ дахь x (f=___). в) pH = 4 нь pH = 6-аас хэд дахин хүчиллэг вэ? (g=___). г) pH + pOH (h=___).", "labels": ["e (pH)", "f (x)", "g (дахин)", "h (нийлбэр)"], "ans": ["4", "10", "100", "14"], "exp": "4, 10, 100, 14."}]
+    };
+    const SUB_NAMES = {
+      "0": "0. Суурь (6–9 анги): pH хуваарь & Брөнстед",
+      "A": "A. Хүчтэй/Сул хүчил, K_a & pH",
+      "B": "B. Титрлэлтийн муруй & Гидролиз",
+      "C": "C. Буфер уусмал & Цусны pH",
+      "D": "D. Уусах чанарын үржвэр (K_sp)"
+    };
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими IX (IV бүлэг, 4.3. Хүчил, суурь)", note: "Индикаторууд, саармагжих урвал ба Брөнстед-Лоурийн онол." },
+      "A": { book: "Хими XII / ЭЕШ (Хүчил, суурийн pH, K_a, pK_a, 12.3.1)", note: "pH = -lg[H⁺], pH+pOH=14 ба сул хүчлийн [H⁺]=√(K_a·C)." },
+      "B": { book: "Хими XII / ЭЕШ (Титрлэлтийн муруй & Индикатор, 12.3.1в,г)", note: "Давсны гидролиз болон индикатор сонгох дүрэм." },
+      "C": { book: "Хими XII / ЭЕШ (Буфер уусмал ба Цусны pH, 12.3.2)", note: "Хендерсон-Хассельбальх ба цусны бикарбонатын буфер." },
+      "D": { book: "Хими XII / ЭЕШ (Уусах чанарын үржвэр K_sp, 12.3.3)", note: "K_sp, Q_sp харьцуулалт ба хажуугийн ионы нөлөө." }
+    };
+
+    let activeSlots = Array.from({length: 10}, (_, i) => ({ slot: i+1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "A" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return Object.assign({}, m, { id: "q" + s.slot, title: m.sudsh });
+      });
+    }
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        btn.classList.toggle("tab-main-active", t === name);
+        btn.classList.toggle("bg-slate-100", t !== name);
+        btn.classList.toggle("text-slate-700", t !== name);
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const act = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", act);
+        b.classList.toggle("bg-slate-100", !act);
+        b.classList.toggle("text-slate-700", !act);
+      });
+      if (sub === "B") updateTitrLab();
+      if (sub === "C") updateBufLab();
+    }
+
+    function updatePhLab() {
+      const ph = Number(document.getElementById("ph-slider").value);
+      document.getElementById("ph-val-lbl").textContent = ph;
+      const env = ph < 7 ? "Хүчиллэг орчин ([H⁺] > [OH⁻])" : (ph === 7 ? "Саармаг орчин ([H⁺] = [OH⁻])" : "Шүлтлэг орчин ([OH⁻] > [H⁺])");
+      document.getElementById("ph-info-out").textContent = `${env} • [H⁺] = 10⁻${ph} М • pOH = ${14 - ph}`;
+    }
+
+    function updateTitrLab() {
+      const t = document.getElementById("titr-type").value;
+      const map = {
+        ss: { txt: "Эгц үсрэлт pH 3–11 тул фенолфталеин, метилоранж аль аль нь тохирно.", eqY: 80, startY: 130, endY: 25 },
+        ws: { txt: "Эквивалент pH ≈ 8.8 тул зөвхөн Фенолфталеин (8.2–10.0) тохирно!", eqY: 62, startY: 112, endY: 25 },
+        sw: { txt: "Эквивалент pH ≈ 5.3 тул Метилоранж (3.1–4.4) тохирно!", eqY: 96, startY: 130, endY: 50 }
+      }[t];
+      document.getElementById("titr-desc").textContent = map.txt;
+      const c = document.getElementById("canvas-titr");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(30, 15); ctx.lineTo(30, 140); ctx.lineTo(260, 140); ctx.stroke();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(40, map.startY);
+      ctx.lineTo(135, map.startY - 12);
+      ctx.lineTo(145, map.endY + 12);
+      ctx.lineTo(250, map.endY);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(140, map.eqY, 5, 0, Math.PI*2); ctx.fillStyle = "#fb7185"; ctx.fill();
+    }
+
+    function updateBufLab() {
+      const s = Number(document.getElementById("buf-s").value);
+      const a = Number(document.getElementById("buf-a").value);
+      document.getElementById("buf-s-lbl").textContent = s.toFixed(1);
+      document.getElementById("buf-a-lbl").textContent = a.toFixed(1);
+      const ph = (4.76 + Math.log10(s / a)).toFixed(2);
+      document.getElementById("buf-out").textContent = `Буфер уусмалын pH = ${ph}`;
+    }
+
+    function updateTestCounter() {
+      const p1 = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const p2 = Object.values(testState.open).filter(o => o.submitted && o.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1 + p2} / 12`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ?</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => onSelect(btn.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">${item.sudsh} • ${item.pts} оноо</span>
+              <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim().replace(",", ".");
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, k) => Number(s.value) === item.pairs[k].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — pH, Сул хүчил & Буфер, Бүлэг A & C)", sub: "A", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — K_sp & Хажуугийн ионы нөлөө, Бүлэг D)", sub: "D", prefix: ["e", "f", "g", "h"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 31;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Уусмалын ионы тэнцвэр (pH, Буфер, K_sp) сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-2-4-ph-tentsver", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+      document.getElementById("ph-slider").addEventListener("input", updatePhLab);
+      document.getElementById("titr-type").addEventListener("change", updateTitrLab);
+      ["buf-s", "buf-a"].forEach(id => document.getElementById(id).addEventListener("input", updateBufLab));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants = { "open-2-1": v, "open-2-2": v };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "A" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants = { "open-2-1": Math.floor(Math.random()*10)+1, "open-2-2": Math.floor(Math.random()*10)+1 };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "A" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 120 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updatePhLab(); updateTitrLab(); updateBufLab(); renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

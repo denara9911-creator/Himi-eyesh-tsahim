@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 2.5: Исэлдэх-ангижрах урвал ба Цахилгаан хими</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">2. Физик хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 8.3, 10.2.3, 12.1.2–12.1.4</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Исэлдэх-ангижрах урвал ба Цахилгаан хими (Электрохими)</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1 -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь (VIII–X): ИХ &amp; Идэвхийн эгнээ</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Хагас урвалын баланс</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. SHE &amp; Стандарт потенциал E°</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Гальваник хэлхээ &amp; Түлшний элемент</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Электролиз &amp; Фарадейн хууль</button>
+    </div>
+
+    <!-- SUB 0 -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">0. Суурь (VIII–X анги): Исэлдэлтийн зэрэг ба Металлын идэвхийн эгнээ</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">Хими VIII х.72 • Хими X х.61–71</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+            <div class="font-extrabold text-sky-900">🔢 Исэлдэлтийн зэрэг (ИХ)</div>
+            <p class="text-slate-700">Дан бодис = <b>0</b>; F = <b>-1</b>; O = <b>-2</b> (H₂O₂-д -1, OF₂-д +2); H = <b>+1</b> (гидридэд -1).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1">
+            <div class="font-extrabold text-indigo-900">⚡ Исэлдэх vs Ангижрах</div>
+            <p class="text-slate-700"><b>Ангижруулагч:</b> e⁻ өгч <b>исэлдэнэ</b> (ИХ↑).<br><b>Исэлдүүлэгч:</b> e⁻ авч <b>ангижирна</b> (ИХ↓).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-900">🧲 Идэвхийн эгнээ</div>
+            <p class="text-slate-700"><b>K &gt; Na &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; H &gt; Cu &gt; Ag &gt; Au</b><br>Зүүн талын металл баруун талын ионоо түрнэ!</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">🧪 Виртуал лаб 0: Металл + Давсны уусмал (Халах урвал)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div><label class="font-bold">Дүрэх металл:</label>
+                <select id="lab0-met" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-slate-300 font-bold">
+                  <option value="Zn">Цайр (Zn)</option><option value="Fe">Төмөр (Fe)</option><option value="Cu">Зэс (Cu)</option><option value="Ag">Мөнгө (Ag)</option>
+                </select>
+              </div>
+              <div><label class="font-bold">Давсны уусмал:</label>
+                <select id="lab0-sol" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-slate-300 font-bold">
+                  <option value="CuSO4">CuSO₄ (цэнхэр)</option><option value="AgNO3">AgNO₃ (өнгөгүй)</option><option value="FeSO4">FeSO₄ (цайвар ногоон)</option><option value="ZnSO4">ZnSO₄ (өнгөгүй)</option>
+                </select>
+              </div>
+              <div id="lab0-info" class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">Zn + CuSO₄ → ZnSO₄ + Cu↓ (Урвал явагдана!)</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-lab0" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB A -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">A. Хагас урвалын баланс (Хүчиллэг ба Шүлтлэг орчин)</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">СҮДШ 12.2.1е</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div><b>1)</b> Үндсэн атомыг тэнцүүл</div>
+            <div><b>2)</b> Хүчилтөрөгчийг (O) <b>H₂O</b>-оор, устөрөгчийг (H) <b>H⁺</b>-аар тэнцүүл</div>
+            <div><b>3)</b> Цэнэгийг <b>e⁻</b>-ээр тэнцүүл → алдсан, авсан e⁻-ийг тэнцүү болгож нэм!</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+            <div>• <b>MnO₄⁻ (ягаан) + 8H⁺ + 5e⁻ → Mn²⁺ (өнгөгүй) + 4H₂O</b></div>
+            <div>• <b>Cr₂O₇²⁻ (улбар) + 14H⁺ + 6e⁻ → 2Cr³⁺ (ногоон) + 7H₂O</b></div>
+            <div>• <b>C₂O₄²⁻ → 2CO₂ + 2e⁻</b>; <b>H₂O₂ → O₂ + 2H⁺ + 2e⁻</b></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">⚖️ Виртуал лаб A: Хагас урвал ба Электрон шилжилтийн симулятор</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rxn="mnfe" class="rxn-btn flex-1 py-1.5 px-2 rounded-xl font-extrabold border border-indigo-600 bg-indigo-600 text-white">MnO₄⁻ + Fe²⁺</button>
+                <button type="button" data-rxn="cri" class="rxn-btn flex-1 py-1.5 px-2 rounded-xl font-extrabold border border-slate-300 bg-slate-100">Cr₂O₇²⁻ + I⁻</button>
+                <button type="button" data-rxn="mnox" class="rxn-btn flex-1 py-1.5 px-2 rounded-xl font-extrabold border border-slate-300 bg-slate-100">MnO₄⁻ + C₂O₄²⁻</button>
+              </div>
+              <div id="laba-info" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 font-semibold space-y-1"></div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-laba" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB B -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">B. Стандарт устөрөгчийн электрод (SHE) &amp; Стандарт потенциал E°</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200">СҮДШ 12.2.1а–в,ж</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div>• <b>SHE:</b> 2H⁺(1M) + 2e⁻ ⇌ H₂(100кПа), 298 K, Pt электрод, <b>E° = 0.00 В</b>.</div>
+            <div>• <b>E° их (+):</b> Хүчтэй исэлдүүлэгч (F₂ = +2.87 В, Ag⁺ = +0.80 В).</div>
+            <div>• <b>E° бага (-):</b> Хүчтэй ангижруулагч (Mg = -2.37 В, Zn = -0.76 В).</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-900">⚡ Концентрацийн нөлөө (12.2.1ж):</div>
+            <div>Mⁿ⁺ + ne⁻ ⇌ M тэнцвэрт [Mⁿ⁺] багасахад тэнцвэр зүүн шилжиж <b>E буурна</b> (илүү сөрөг болно). Хагас урвалыг тоогоор үржүүлэхэд <b>E° өөрчлөгдөхгүй!</b></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">🔌 Виртуал лаб B: SHE-тэй харьцуулан электродын потенциал (E) хэмжих</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div><label class="font-bold">Электрод сонгох:</label>
+                <select id="labb-el" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-slate-300 font-bold">
+                  <option value="Mg">Mg | Mg²⁺ (E° = -2.37 В)</option>
+                  <option value="Zn" selected>Zn | Zn²⁺ (E° = -0.76 В)</option>
+                  <option value="Fe">Fe | Fe²⁺ (E° = -0.44 В)</option>
+                  <option value="Cu">Cu | Cu²⁺ (E° = +0.34 В)</option>
+                  <option value="Ag">Ag | Ag⁺ (E° = +0.80 В)</option>
+                </select>
+              </div>
+              <div><label class="font-bold">Ионы концентраци [Mⁿ⁺]: <b id="labb-c-lbl">1.00</b> М</label><input id="labb-c" type="range" min="-2" max="0" step="0.5" value="0" class="w-full accent-indigo-600" /></div>
+              <div id="labb-info" class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 font-bold">E = -0.76 В (Zn нь АНОД → e⁻ SHE рүү урсана)</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-labb" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB C -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">C. Гальваник хэлхээний ЭХХ, Аяндаа явах чанар &amp; Түлшний элемент</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">СҮДШ 12.2.1г–з</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1">
+            <div>• <b>E°_хэлхээ = E°_катод - E°_анод</b> (E° &gt; 0 бол аяндаа явагдана, ΔG° = -nFE° &lt; 0).</div>
+            <div>• <b>Давсны гүүр (KNO₃):</b> Анион (NO₃⁻) Анод руу, катион (K⁺) Катод руу нүүнэ.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-900">🚀 H₂/O₂ Түлшний элемент &amp; Li-ion:</div>
+            <div>2H₂ + O₂ → 2H₂O (E° = 1.23 В). Хорт хаягдалгүй цэвэр ус! Li-ion нь бага масст өндөр хүчдэл гаргана.</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">🔋 Виртуал лаб C: Гальваник хэлхээ угсрагч ба Вольтметр</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="font-bold">Электрод 1:</label>
+                  <select id="labc-e1" class="w-full mt-1 px-2 py-1.5 rounded-xl border border-slate-300 font-bold">
+                    <option value="Mg">Mg (-2.37 В)</option><option value="Zn" selected>Zn (-0.76 В)</option><option value="Fe">Fe (-0.44 В)</option><option value="Cu">Cu (+0.34 В)</option><option value="Ag">Ag (+0.80 В)</option>
+                  </select>
+                </div>
+                <div><label class="font-bold">Электрод 2:</label>
+                  <select id="labc-e2" class="w-full mt-1 px-2 py-1.5 rounded-xl border border-slate-300 font-bold">
+                    <option value="Mg">Mg (-2.37 В)</option><option value="Zn">Zn (-0.76 В)</option><option value="Fe">Fe (-0.44 В)</option><option value="Cu" selected>Cu (+0.34 В)</option><option value="Ag">Ag (+0.80 В)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="labc-info" class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold">E°_хэлхээ = 1.10 В • Анод: Zn → Катод: Cu</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-labc" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUB D -->
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">D. Хайлмал ба Усан уусмалын электролиз, Фарадейн хууль &amp; N_A</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">СҮДШ 12.2.2а–г</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+            <div>• <b>Катод (-):</b> Ag⁺ &gt; Cu²⁺ &gt; H⁺/H₂O (H₂↑) &gt; Na⁺, K⁺, Al³⁺ (уснаас суухгүй!).</div>
+            <div>• <b>Анод (+):</b> Идэвхтэй анод (Cu) уусна; Pt бол I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; H₂O (O₂↑) &gt; SO₄²⁻, NO₃⁻.</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-900">⚡ Фарадейн хууль &amp; N_A:</div>
+            <div><b>Q = I · t</b> | <b>n(e⁻) = Q / 96500</b> | <b>m = (M · I · t) / (n · F)</b> | <b>N_A = F / e</b></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">⚡ Виртуал лаб D: Электролизийн ванн ба Фарадейн тооцоолуур</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5 bg-white p-4 rounded-2xl border border-slate-200">
+              <div><label class="font-bold">Электролит ба Электрод:</label>
+                <select id="labd-sys" class="w-full mt-1 px-3 py-1.5 rounded-xl border border-slate-300 font-bold">
+                  <option value="nacl_m">Хайлмал NaCl (Pt)</option>
+                  <option value="nacl_aq" selected>Конц. усан NaCl (Pt)</option>
+                  <option value="cuso4_pt">Усан CuSO₄ (Pt анод)</option>
+                  <option value="cuso4_cu">Усан CuSO₄ (Cu анод)</option>
+                  <option value="h2so4_aq">Усан H₂SO₄ / Na₂SO₄ (Pt)</option>
+                </select>
+              </div>
+              <div><label class="font-bold">Гүйдэл (I): <b id="labd-i-lbl">9.65</b> А | Хугацаа (t): 1000 с (0.1 F)</label><input id="labd-i" type="range" min="1.93" max="19.3" step="1.93" value="9.65" class="w-full accent-indigo-600" /></div>
+              <div id="labd-info" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold">Катод: H₂ (1.12 л) | Анод: Cl₂ (1.12 л) | Уусмалд: NaOH</div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-3 text-center">
+              <canvas id="canvas-labd" width="320" height="175" class="mx-auto rounded-xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 ЖИШИГ БАГЦ -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+      <h3 class="text-base font-extrabold text-slate-900">📘 ЭЕШ-ийн 10 төрлийн жишиг бодлого ба тогтоох гол зүйлс</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Онцгой ИХ:</b> H₂O₂ (-1), NaH (-1), OF₂ (+2), NH₄NO₃ (-3 ба +5).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Хагас урвал:</b> MnO₄⁻+8H⁺+5e⁻ → Mn²⁺+4H₂O; Cr₂O₇²⁻+14H⁺+6e⁻ → 2Cr³⁺+7H₂O.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. Орчин vs Исэлдүүлэгч:</b> 2KMnO₄+16HCl-д зөвхөн 10 HCl исэлдэнэ!</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. SHE стандарт:</b> 1.0 М H⁺, 100 кПа H₂, 298 K, Pt, E° = 0.00 В.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. E° дүрэм:</b> Тэгшитгэл үржүүлэхэд E° өөрчлөгдөхгүй; эргүүлбэл тэмдэг солигдоно.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Гальваник ЭХХ:</b> E°_хэлхээ = E°_катод - E°_анод &gt; 0 бол аяндаа явагдана.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. Усан электролиз:</b> K, Na, Al уусмалаас буухгүй (H₂); SO₄²⁻, NO₃⁻ исэлдэхгүй (O₂).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Идэвхтэй анод:</b> CuSO₄ + Cu анод → анод уусаж катод дээр цэвэр Cu сууна.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. Фарадейн хууль:</b> Q = I·t, 1 F = 96,500 Кл/моль, m = M·I·t / (n·F).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Авогадро тоо:</b> N_A = F / e (1.602×10⁻¹⁹ Кл).</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх (27 даалгавар) ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2 -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Исэлдэх-ангижрах ба Цахилгаан хими — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (22 даалгавар = 49 оноо) + 2-р хэсэг Задгай (5×4 = 20 оноо) = <b>Нийт 69 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 27</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 220 сонгох + 50 задгай (нийт 270 даалгаврын сан):</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-indigo-950">2-Р ХЭСЭГ. ЗАДГАЙ ДААЛГАВАР (5 даалгавар × 4 = 20 оноо • тус бүр 10 хувилбартай)</h3>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">СҮДШ 12.2.1–12.2.2</span>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg transition">📊 Дүн гаргах &amp; Сурах бичгийн зөвлөмж харах</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3 -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Гүйцэтгэлийн анализ ба ЭЕШ-ийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">VIII–XII ангийн сэдэв тус бүрийн эзэмшилт ба итгэлцлийн матриц</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-600" id="ana-total-score">0 / 69</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="ana-branches-grid"></div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Өөрийн үнэлгээний матриц</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="ana-confidence-grid"></div>
+      </div>
+
+      <div id="ana-recommendation" class="rounded-2xl p-4 border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600" id="teacher-sync-status">Багшийн систем рүү дүн илгээхэд бэлэн.</span>
+        <button type="button" id="btn-send-teacher" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">📤 Багшид дүн илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTION_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "KMnO₄ нэгдэл дэх марганец (Mn)-ийн исэлдэлтийн зэрэг хэд вэ?", "opts": ["+2", "+4", "+6", "+7", "+5"], "ans": 3, "explain": "K(+1) + Mn + 4×(-2) = 0 → Mn = +7."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "K₂Cr₂O₇ нэгдэл дэх хром (Cr)-ийн исэлдэлтийн зэрэг хэд вэ?", "opts": ["+3", "+6", "+7", "+4", "+2"], "ans": 1, "explain": "2×(+1) + 2×Cr + 7×(-2) = 0 → 2Cr = +12 → Cr = +6."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "NH₄NO₃ давс дахь азотын (N) хоёр атомын исэлдэлтийн зэрэг тус бүр хэд вэ?", "opts": ["-3 ба +3", "-3 ба +5", "+1 ба +5", "0 ба +5", "-2 ба +4"], "ans": 1, "explain": "NH₄⁺ ионд N = -3; NO₃⁻ ионд N = +5."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "H₂O₂ (устөрөгчийн хэт исэл) ба Na₂O₂ дахь хүчилтөрөгчийн исэлдэлтийн зэрэг хэд вэ?", "opts": ["-2", "-1 (пероксид)", "0", "+2", "-0.5"], "ans": 1, "explain": "Пероксид нэгдэлд O = -1 байна."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "OF₂ нэгдэл дэх хүчилтөрөгч (O)-ийн исэлдэлтийн зэрэг хэд вэ?", "opts": ["-2", "-1", "+2 (фтор хамгийн цахилгаан сөрөг тул F = -1)", "+1", "0"], "ans": 2, "explain": "F үргэлж -1 тул O + 2(-1) = 0 → O = +2."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "NaH ба CaH₂ гидридүүд дэх устөрөгч (H)-ийн исэлдэлтийн зэрэг хэд вэ?", "opts": ["+1", "-1 (металлын гидрид)", "0", "+2", "-2"], "ans": 1, "explain": "Металлын гидридэд H нь цахилгаан сөрөг чанар их тул -1 байна."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "S₂O₈²⁻ (пероксодисульфат) биш, энгийн S₂O₃²⁻ (тиосульфат) ион дахь хүхрийн дундаж исэлдэлтийн зэрэг хэд вэ?", "opts": ["+6", "+2", "+4", "-2", "+3"], "ans": 1, "explain": "2S + 3(-2) = -2 → 2S = +4 → S = +2."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Fe₃O₄ (соронзон төмрийн гүр) дэх төмрийн дундаж исэлдэлтийн зэрэг ба бодит найрлага аль нь вэ?", "opts": ["+2.67 (FeO · Fe₂O₃ буюу Fe²⁺ ба Fe³⁺ холимог)", "+3", "+2", "+4", "+1.5"], "ans": 0, "explain": "3Fe + 4(-2) = 0 → +8/3 ≈ +2.67."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Дараах бодисуудаас аль нэгдэлд нь хлор (Cl) +5 исэлдэлтийн зэрэгтэй вэ?", "opts": ["NaCl", "NaClO", "KClO₃", "KClO₄", "Cl₂"], "ans": 2, "explain": "K(+1) + Cl + 3(-2) = 0 → Cl = +5."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Дан бодис (Cl₂, Fe, O₂, S₈) дахь атомын исэлдэлтийн зэрэг үргэлж хэд байдаг вэ?", "opts": ["+1", "-1", "0", "+2", "Валенттай тэнцүү"], "ans": 2, "explain": "Дан бодисын атомын исэлдэлтийн зэрэг 0 байна."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Исэлдэх-ангижрах урвалд ЭЛЕКТРОН АЛДАЖ исэлдэлтийн зэрэг нь ӨСӨЖ байгаа бодисыг юу гэдэг вэ?", "opts": ["Исэлдүүлэгч", "Ангижруулагч (өөрөө исэлдэнэ)", "Катализатор", "Индикатор", "Амфотер"], "ans": 1, "explain": "Ангижруулагч электрон өгч (алдаж) өөрөө исэлдэнэ."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Zn + CuSO₄ → ZnSO₄ + Cu урвалд аль бодис нь ИСЭЛДҮҮЛЭГЧ болсон бэ?", "opts": ["Zn", "Cu²⁺ (CuSO₄ — электрон авч Cu⁰ болж ангижирсан)", "SO₄²⁻", "Zn²⁺", "H₂O"], "ans": 1, "explain": "Cu²⁺ + 2e⁻ → Cu⁰ тул Cu²⁺ нь исэлдүүлэгч."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Дараах процессуудын аль нь ИСЭЛДЭХ хагас урвал вэ?", "opts": ["Fe³⁺ + e⁻ → Fe²⁺", "Fe²⁺ → Fe³⁺ + e⁻", "Cl₂ + 2e⁻ → 2Cl⁻", "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O", "Cu²⁺ + 2e⁻ → Cu"], "ans": 1, "explain": "Электрон алдаж исэлдэлтийн зэрэг өсөх (+2 → +3) процесс нь исэлдэх урвал."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Яагаад KMnO₄ зөвхөн ИСЭЛДҮҮЛЭГЧ болж чаддаг, харин ангижруулагч болдоггүй вэ?", "opts": ["Өнгөгүй тул", "Mn нь хамгийн дээд (+7) исэлдэхүйн хэмтэй тул зөвхөн электрон авч чадна", "Mn нь -7 цэнэгтэй", "Усанд уусдаггүй", "Хий тул"], "ans": 1, "explain": "Хамгийн дээд зэрэгтэй элемент цааш электрон алдах боломжгүй."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "H₂S дахь хүхэр (-2) ямар шинж үзүүлж чадах вэ?", "opts": ["Зөвхөн исэлдүүлэгч", "Зөвхөн ангижруулагч (хамгийн доод -2 зэрэгтэй тул зөвхөн e⁻ алдана)", "Хоёуланг нь", "Аль нь ч биш", "Зөвхөн хүчил"], "ans": 1, "explain": "S⁻² хамгийн доод зэрэг тул зөвхөн электрон өгч 0, +4, +6 руу исэлдэнэ."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "SO₂ (S = +4) ба H₂O₂ (O = -1) яагаад исэлдүүлэгч Ч болдог, ангижруулагч Ч болдог вэ?", "opts": ["Тэд хий тул", "Дунд (завсрын) исэлдэлтийн зэрэгтэй тул электрон авч ч, өгч ч чадна", "Өнгөгүй тул", "Хүчтэй хүчил тул", "Катализатор тул"], "ans": 1, "explain": "S(+4) нь +6 руу исэлдэж, 0/-2 руу ангижирч чадна."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Дараах урвалуудаас аль нь исэлдэх-ангижрах урвал БИШ вэ?", "opts": ["2Na + Cl₂ → 2NaCl", "CaCO₃ → CaO + CO₂", "Zn + 2HCl → ZnCl₂ + H₂", "4NH₃ + 5O₂ → 4NO + 6H₂O", "2H₂O₂ → 2H₂O + O₂"], "ans": 1, "explain": "CaCO₃ → CaO + CO₂ урвалд бүх элементийн исэлдэлтийн зэрэг (+2, +4, -2) өөрчлөгдөөгүй!"}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O урвалыг ямар төрлийн исэлдэх-ангижрах урвал гэдэг вэ?", "opts": ["Задрах урвал", "Диспропорцлох (өөрөө исэлдэж өөрөө ангижрах) урвал", "Нэгдэх урвал", "Саармагжих урвал", "Гидролиз"], "ans": 1, "explain": "Cl₂⁰ нэгэн зэрэг Cl⁻ (-1) ба Cl⁺ (+1) болсон."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "2KMnO₄ + 5H₂O₂ + 3H₂SO₄ → K₂SO₄ + 2MnSO₄ + 5O₂↑ + 8H₂O урвалд H₂O₂ ямар үүрэг гүйцэтгэсэн бэ?", "opts": ["Исэлдүүлэгч", "Ангижруулагч (O⁻¹ → O₂⁰ болж исэлдсэн)", "Катализатор", "Орчин", "Индикатор"], "ans": 1, "explain": "KMnO₄ хүчтэй исэлдүүлэгчийн дэргэд H₂O₂ ангижруулагч болж O₂ ялгаруулна."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "8.3 / 10.2.3 (ГТ I)", "q": "Саармагжих урвал (HCl + NaOH → NaCl + H₂O) яагаад исэлдэх-ангижрах урвал биш вэ?", "opts": ["Хий гараагүй тул", "Аль ч атомын исэлдэлтийн зэрэг өөрчлөгдөөгүй", "Хурдан тул", "Ус үүссэн тул", "Экзотерм тул"], "ans": 1, "explain": "Ионы солилцооны урвалд исэлдэлтийн зэрэг хэвээр үлдэнэ."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Металлын идэвхийн эгнээнд зэс (Cu) нь устөрөгчийн (H₂) БАРУУН талд оршдог. Тэгвэл Cu шингэрүүлсэн HCl-той урвалд орох уу?", "opts": ["Тийм, H₂ ялгаруулна", "Үгүй, Cu нь H₂-оос идэвх муу тул шингэрүүлсэн HCl, H₂SO₄-өөс H₂ түрж чадахгүй", "Тийм, CuCl₂ үүсгэнэ", "Зөвхөн хүйтэнд орно", "Дэлбэрнэ"], "ans": 1, "explain": "Устөрөгчийн баруун талын металлууд (Cu, Ag, Au, Pt) шингэрүүлсэн хүчлээс H₂ ялгаруулдаггүй."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Цайр (Zn) металлыг CuSO₄-ийн цэнхэр уусмалд дүрэхэд ямар өөрчлөлт гарах вэ?", "opts": ["Урвал явахгүй", "Уусмалын цэнхэр өнгө бүдгэрч, Zn дээр улаан хүрэн зэс (Cu) сууна", "Цэнхэр өнгө улам тодорно", "H₂ хий ялгарна", "Зэс уусна"], "ans": 1, "explain": "Zn + Cu²⁺ → Zn²⁺ + Cu (Zn нь Cu-аас идэвхтэй)."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Төмөр (Fe) хадаасыг аль давсны уусмалд хийхэд урвал ОГТ ЯВАХГҮЙ вэ?", "opts": ["CuSO₄", "AgNO₃", "ZnSO₄ (учир нь Zn нь Fe-ээс идэвхтэй!)", "Pb(NO₃)₂", "CuCl₂"], "ans": 2, "explain": "Идэвх багатай Fe нь идэвх ихтэй Zn-ийг давснаас нь түрж чадахгүй."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Натри (Na) металлыг CuSO₄ уусмалд хийхэд яагаад цэвэр зэс (Cu) биш, харин H₂ хий ба Cu(OH)₂ цэнхэр тунадас үүсдэг вэ?", "opts": ["Na зэстэй урвалд ордоггүй", "Идэвхтэй Na металл эхлээд УСТАЙ урвалд орж NaOH + H₂↑ үүсгээд, дараа нь NaOH нь CuSO₄-той тунадас буулгана", "Cu нь Na-аас идэвхтэй", "Температур бага", "Na уусдаггүй"], "ans": 1, "explain": "Шүлтийн ба газрын шүлтийн металлууд усан уусмалд эхлээд устай урвалд ордог!"}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Дараах металлуудаас аль нь давснаас бүх бусад 4 металлыг түрж гаргаж чадах ХАМГИЙН ИДЭВХТЭЙ нь вэ?", "opts": ["Fe", "Cu", "Mg", "Ag", "Zn"], "ans": 2, "explain": "Идэвхийн эгнээ: Mg > Zn > Fe > H > Cu > Ag."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "X, Y, Z гурван металл: X нь YCl₂-оос Y-ийг түрнэ; Z нь XCl₂-той урвалд орохгүй ба YCl₂-той урвалд орохгүй. Идэвх буурах дараалал аль нь вэ?", "opts": ["Z > Y > X", "X > Y > Z", "Y > X > Z", "X > Z > Y", "Z > X > Y"], "ans": 1, "explain": "X > Y, мөн Z хамгийн сул тул X > Y > Z."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Мөнгө (Ag) металл ямар уусмалтай халах урвалд орох вэ?", "opts": ["Cu(NO₃)₂", "ZnSO₄", "AuCl₃ (Алт нь Ag-аас идэвх муу!)", "FeSO₄", "HCl"], "ans": 2, "explain": "Ag нь Au-аас идэвхтэй тул Au³⁺-ийг ангижруулж чадна."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Галогены идэвхийн эгнээ (F₂ > Cl₂ > Br₂ > I₂)-ээр аль урвал явагдах вэ?", "opts": ["I₂ + 2KBr → 2KI + Br₂", "Cl₂ + 2KBr → 2KCl + Br₂", "Br₂ + 2KCl → 2KBr + Cl₂", "I₂ + 2KCl → 2KI + Cl₂", "Cl₂ + 2KF → 2KCl + F₂"], "ans": 1, "explain": "Илүү идэвхтэй Cl₂ нь Br⁻-ийг исэлдүүлж Br₂ гаргана."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Цэвэр алтыг (Au) байгалиас дан (чөлөөт) хэлбэрээр олборлодог шалтгаан юу вэ?", "opts": ["Хүнд металл тул", "Хамгийн бага химийн идэвхтэй тул агаар, ус, хүчилтэй урвалд ордоггүй", "Шар өнгөтэй тул", "Усанд уусдаггүй тул", "Өндөр температурт хайлдаг"], "ans": 1, "explain": "Идэвхийн эгнээний хамгийн төгсгөлд оршдог."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "8.3.1 / 10.2.3 (ГТ II)", "q": "Зэс (Cu) нь ямар хүчилтэй урвалд орж NO эсвэл NO₂ хий ялгаруулдаг вэ?", "opts": ["Шингэрүүлсэн HCl", "Азотын хүчил (HNO₃) ба халуун конц. H₂SO₄ (хүчтэй исэлдүүлэгч хүчлүүд)", "CH₃COOH", "H₂CO₃", "Шингэрүүлсэн H₂SO₄"], "ans": 1, "explain": "HNO₃ нь H⁺-аар биш, NO₃⁻-аар исэлдүүлдэг тул Cu-тай урвалд орно."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "Хүчиллэг орчинд MnO₄⁻ → Mn²⁺ хагас урвалыг тэнцүүлэхэд зүүн талд хэдэн H⁺ ба хэдэн e⁻ нэмэгдэх вэ?", "opts": ["4H⁺, 3e⁻", "8H⁺, 5e⁻ (MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O)", "8H⁺, 7e⁻", "4H⁺, 5e⁻", "10H⁺, 5e⁻"], "ans": 1, "explain": "4 O-г тэнцүүлэхэд 4H₂O → 8H⁺ хэрэгтэй; цэнэг (+7) → (+2) тул 5e⁻."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "Хүчиллэг орчинд Cr₂O₇²⁻ → 2Cr³⁺ хагас урвалыг тэнцүүлэхэд хэдэн H⁺ ба хэдэн e⁻ орох вэ?", "opts": ["7H⁺, 3e⁻", "14H⁺, 6e⁻ (Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O)", "14H⁺, 3e⁻", "7H⁺, 6e⁻", "6H⁺, 6e⁻"], "ans": 1, "explain": "7 O → 7H₂O → 14H⁺; 2×(+6) → 2×(+3) тул 6e⁻."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O урвалд 1 моль MnO₄⁻ хэдэн моль Fe²⁺-ийг исэлдүүлэх вэ?", "opts": ["1 моль", "5 моль (Mn 5e⁻ авч, Fe²⁺ бүр 1e⁻ өгнө)", "3 моль", "2 моль", "8 моль"], "ans": 1, "explain": "Электроны баланс: 1 × 5 = 5 × 1."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "Хүчиллэг орчинд Cr₂O₇²⁻ + Fe²⁺ → Cr³⁺ + Fe³⁺ урвалыг тэнцүүлэхэд 1 моль Cr₂O₇²⁻-тай хэдэн моль Fe²⁺ урвалд орох вэ?", "opts": ["3 моль", "6 моль (Cr₂O₇²⁻ 6e⁻ авна, Fe²⁺ бүр 1e⁻ өгнө)", "2 моль", "5 моль", "14 моль"], "ans": 1, "explain": "6e⁻ шилжих тул 6 моль Fe²⁺ хэрэгтэй."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "C₂O₄²⁻ → 2CO₂ хагас урвалыг тэнцүүлэхэд баруун талд хэдэн электрон (e⁻) бичигдэх вэ?", "opts": ["1e⁻", "2e⁻ (C нь +3-аас +4 болж 2 атом нийт 2e⁻ алдана)", "4e⁻", "6e⁻", "0e⁻"], "ans": 1, "explain": "Цэнэг зүүн талд -2, баруун талд 0 → 2e⁻ баруун талд."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O урвалыг титрлэх үед ямар ӨНГӨНИЙ ХУВИРАЛ эквивалент цэгийг илтгэдэг вэ?", "opts": ["Шар → Хөх", "Ягаан өнгөтэй MnO₄⁻ нь өнгөгүй Mn²⁺ болсоор илүүдэл 1 дусал нэмэхэд цайвар ягаан өнгө тогтоно", "Улаан → Ногоон", "Тунадас бууна", "Хар болно"], "ans": 1, "explain": "KMnO₄ өөрөө индикатор (автоиндикатор) болдог!"}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "Хүчиллэг орчинд Cr₂O₇²⁻ (улбар шар) нь ангижрахад ямар өнгөтэй Cr³⁺ ион үүсэх вэ?", "opts": ["Өнгөгүй", "Ногоон", "Ягаан", "Хөх", "Улаан"], "ans": 1, "explain": "Улбар шар Cr₂O₇²⁻ → Ногоон Cr³⁺."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "Шүлтлэг орчинд (OH⁻ илүүдэл) KMnO₄ нь ангижрахдаа ямар бодис үүсгэдэг вэ?", "opts": ["Mn²⁺ (өнгөгүй)", "MnO₄²⁻ (ногоон, хүчтэй шүлтэд) эсвэл MnO₂↓ (бор тунадас, саармаг/сул шүлтэд)", "Mn⁰", "Mn₂O₇", "MnCl₂"], "ans": 1, "explain": "Хүчиллэгт Mn²⁺, саармагт MnO₂↓, хүчтэй шүлтэд MnO₄²⁻."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "NO₃⁻ + 4H⁺ + ne⁻ → NO + 2H₂O хагас урвал дахь n электроны тоо хэд вэ?", "opts": ["2", "3 (+5-аас +2 болсон)", "5", "4", "1"], "ans": 1, "explain": "Цэнэг: (-1) + (+4) - n = 0 → n = 3."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ III)", "q": "a Cu + b HNO₃(шинг) → c Cu(NO₃)₂ + d NO + e H₂O тэгшитгэлийн a, d коэффициентүүдийг ол.", "opts": ["a=1, d=2", "a=3, d=2 (3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O)", "a=2, d=3", "a=1, d=1", "a=3, d=4"], "ans": 1, "explain": "Cu 2e⁻ алдана, N(+5→+2) 3e⁻ авна → 3 Cu ба 2 NO."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Стандарт устөрөгчийн электрод (SHE)-ийн стандарт электродын потенциал E° ямар утгатай гэж тохирсон байдаг вэ?", "opts": ["+1.00 В", "0.00 В (бүх температур/298 K-д жишиг цэг)", "-0.76 В", "+0.34 В", "9.65 В"], "ans": 1, "explain": "Бүх электродын E°-г SHE-тэй харьцуулж хэмждэг."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Стандарт устөрөгчийн электрод (SHE) ажиллах стандарт нөхцөл аль нь вэ? (12.2.1б)", "opts": ["0.1 М HCl, 1 атм, 0°C", "1.0 М [H⁺] уусмал, 100 кПа (1 атм) H₂ хий, 298 K (25°C), платин (Pt) электрод", "1.0 М NaOH, 298 K", "10 М H₂SO₄, 373 K", "Цэвэр ус, зэс электрод"], "ans": 1, "explain": "1.0 М H⁺, 100 кПа H₂, 298 K, харлуулсан платин (Pt) электрод."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "SHE-д яагаад устөрөгч хийг цахилгаан хэлхээнд оруулахын тулд ПЛАТИН (Pt) ашигладаг вэ?", "opts": ["Хямд тул", "Инерт (урвалд орохгүй), цахилгаан сайн дамжуулж H₂/H⁺ тэнцвэрийг гадаргуу дээрээ катализолдог", "Усанд уусдаг", "Устөрөгчтэй нэгддэг", "Хайлдаг"], "ans": 1, "explain": "Харлуулсан Pt-ийн гадаргуу H₂-ийг адсорбцлож электроны солилцоог хурдасгана."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Хэрэв хийн буюу уусмалын хэлхээнд Fe³⁺/Fe²⁺ гэх мэт хоёр ион хоёулаа уусмалд байвал ямар электрод дүрдэг вэ?", "opts": ["Төмөр (Fe)", "Инерт платин (Pt) эсвэл бал чулуун электрод", "Цайр (Zn)", "Магни (Mg)", "Натри (Na)"], "ans": 1, "explain": "Металл хатуу фаз байхгүй тул инерт Pt электрод хэрэглэнэ."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Zn²⁺/Zn хагас хэлхээг SHE-тэй холбоход вольтметр -0.76 В (Zn нь анод) заажээ. Электронууд хаанаас хаашаа урсах вэ?", "opts": ["SHE-ээс Zn рүү", "Zn электродоос гадаад хэлхээгээр SHE рүү (Zn → SHE)", "Уусмал дундуур", "Урсахгүй", "Зөвхөн давсны гүүрээр"], "ans": 1, "explain": "Илүү сөрөг потенциалтай Zn электрон алдаж (анод) SHE рүү дамжуулна."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Cu²⁺/Cu хагас хэлхээг SHE-тэй холбоход E° = +0.34 В (Cu нь катод). SHE дээр ямар процесс явагдах вэ?", "opts": ["2H⁺ + 2e⁻ → H₂", "H₂ → 2H⁺ + 2e⁻ (SHE нь анод болж исэлдэнэ)", "Cu → Cu²⁺ + 2e⁻", "Pt уусна", "O₂ ялгарна"], "ans": 1, "explain": "Cu²⁺ нь H⁺-аас хүчтэй исэлдүүлэгч тул H₂-ийг исэлдүүлнэ."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Стандарт электродын потенциал (E°) хэмжихэд давсны гүүр (жишээ нь KNO₃) ямар үүрэгтэй вэ?", "opts": ["Хүчдэлийг 2 дахин өсгөнө", "Хоёр хагас хэлхээг холбож ионыг чөлөөтэй зөөвөрлөн цахилгаан саармаг байдлыг хадгална", "Уусмалуудыг холино", "Температурыг барина", "H₂ хий ялгаруулна"], "ans": 1, "explain": "Хэлхээг битүүлж уусмалын цэнэгийн тэнцвэрийг хангана."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Яагаад давсны гүүрэнд KCl биш KNO₃ ихэвчлэн ашигладаг вэ? (жишээ нь Ag⁺-тай хэлхээнд)", "opts": ["KNO₃ хямд", "NO₃⁻ нь Ag⁺, Pb²⁺ зэрэг катионуудтай тунадас үүсгэхгүй (харин Cl⁻ нь AgCl↓ үүсгэнэ!)", "KNO₃ хүчил", "KCl дамжуулдаггүй", "KNO₃ хий"], "ans": 1, "explain": "Тунадас ба хөндлөнгийн урвалаас зайлсхийхийн тулд KNO₃ эсвэл NH₄NO₃ авдаг."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Стандарт нөхцөлд бүх ионы концентраци хэдэн моль/л байх ёстой вэ?", "opts": ["0.1 М", "1.0 М", "2.0 М", "10⁻⁷ М", "0.01 М"], "ans": 1, "explain": "1.0 моль/дм³ (1.0 М)."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1а,б (ГТ II)", "q": "Zn²⁺/Zn болон SHE-ийн нийлмэл хэлхээний стандарт тэмдэглэгээ аль нь вэ?", "opts": ["Pt | H₂ | H⁺ || Zn²⁺ | Zn", "Zn(хат) | Zn²⁺(1M) || H⁺(1M) | H₂(100кПа) | Pt(хат)", "Zn²⁺ | Zn || Pt | H₂", "H⁺ | H₂ || Zn | Zn²⁺", "Zn | Cu || H⁺ | H₂"], "ans": 1, "explain": "Зүүн талд Анод (исэлдэх), дунд нь || (давсны гүүр), баруун талд Катод (ангижрах) бичнэ."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(F₂/F⁻) = +2.87 В, E°(Cl₂/Cl⁻) = +1.36 В, E°(Br₂/Br⁻) = +1.07 В, E°(I₂/I⁻) = +0.54 В. Хамгийн ХҮЧТЭЙ ИСЭЛДҮҮЛЭГЧ аль нь вэ?", "opts": ["I₂", "F₂ (E° хамгийн их эерэг тул электрон татах чадвар хамгийн их)", "F⁻", "I⁻", "Cl₂"], "ans": 1, "explain": "E° эерэг бөгөөд их байх тусам зүүн талын хэлбэр (F₂) хамгийн хүчтэй исэлдүүлэгч."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Дээрх өгөгдлөөс хамгийн ХҮЧТЭЙ АНГИЖРУУЛАГЧ ион аль нь вэ?", "opts": ["F⁻", "I⁻ (E° хамгийн бага тул электроноо амархан өгнө)", "Cl⁻", "Br⁻", "F₂"], "ans": 1, "explain": "E° бага байх тусам баруун талын хэлбэр (I⁻) хамгийн хүчтэй ангижруулагч!"}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Mg²⁺/Mg) = -2.37 В, E°(Zn²⁺/Zn) = -0.76 В, E°(Cu²⁺/Cu) = +0.34 В, E°(Ag⁺/Ag) = +0.80 В. Хамгийн хүчтэй ангижруулагч металл?", "opts": ["Ag", "Mg (E° хамгийн сөрөг)", "Cu", "Zn", "Ag⁺"], "ans": 1, "explain": "Хамгийн их сөрөг E°-тэй металл электрон алдах чадвараар хамгийн их."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Дээрх 3-р бодлогын өгөгдлөөс аль ион нь хамгийн хүчтэй ИСЭЛДҮҮЛЭГЧ вэ?", "opts": ["Mg²⁺", "Ag⁺ (E° = +0.80 В хамгийн их)", "Cu²⁺", "Zn²⁺", "Mg"], "ans": 1, "explain": "Ag⁺ амархан электрон авч Ag⁰ болно."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Хэрэв E°(Fe³⁺/Fe²⁺) = +0.77 В ба E°(I₂/I⁻) = +0.54 В бол Fe³⁺ нь I⁻-ийг I₂ болгон исэлдүүлж чадах уу?", "opts": ["Үгүй", "Тийм (E°(Fe³⁺/Fe²⁺) > E°(I₂/I⁻) тул E°_хэлхээ = 0.77 - 0.54 = +0.23 В > 0)", "Тэнцүү", "Зөвхөн 100°C-д", "Fe²⁺ нь I₂-ийг исэлдүүлнэ"], "ans": 1, "explain": "Исэлдүүлэгчийн E° нь ангижруулагчийн E°-оос их байвал урвал явагдана!"}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Хэрэв E°(Fe³⁺/Fe²⁺) = +0.77 В ба E°(Br₂/Br⁻) = +1.07 В бол Fe³⁺ нь Br⁻-ийг исэлдүүлж чадах уу?", "opts": ["Тийм", "Үгүй (0.77 < 1.07; харин эсрэгээрээ Br₂ нь Fe²⁺-ийг исэлдүүлж чадна!)", "Зөвхөн усанд", "Тэнцүү", "Хий гарна"], "ans": 1, "explain": "E°_хэлхээ = 0.77 - 1.07 = -0.30 В < 0 тул аяндаа явахгүй."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(MnO₄⁻/Mn²⁺) = +1.51 В, E°(Cl₂/Cl⁻) = +1.36 В. Яагаад KMnO₄ дээр конц. HCl нэмэхэд хортой Cl₂ хий ялгардаг вэ?", "opts": ["HCl хүчтэй хүчил", "1.51 В > 1.36 В тул MnO₄⁻ нь Cl⁻-ийг Cl₂ болгон исэлдүүлдэг", "Mn²⁺ хий тул", "H₂ ялгарна", "Ус задарна"], "ans": 1, "explain": "Тиймээс перманганатаар титрлэхэд HCl биш H₂SO₄-ээр хүчиллэгжүүлдэг!"}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Дараах ионуудаас аль нь E° = +0.34 В тул 1 М [Cu²⁺] уусмалаас концентрацийг 0.01 М болгон бууруулбал E(Cu²⁺/Cu) потенциал яах вэ? (12.2.1ж)", "opts": ["Өснө", "Буурна ([Cu²⁺] багасахад Cu²⁺ + 2e⁻ ⇌ Cu тэнцвэр зүүн тийш шилжинэ)", "Өөрчлөгдөхгүй", "Тэг болно", "Хоёр дахин өснө"], "ans": 1, "explain": "Ле Шательегийн зарчмаар [Cu²⁺]↓ → ангижрах хандлага↓ → E буурна!"}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Хэрэв Zn²⁺ + 2e⁻ ⇌ Zn хагас хэлхээнд [Zn²⁺]-ийг 1.0 М-аас 0.01 М болгон бууруулбал E(Zn²⁺/Zn) потенциал яах вэ?", "opts": ["Илүү сөрөг болж БУУРНА (зүүн тийш шилжин Zn исэлдэх хандлага нэмэгдэнэ)", "Өснө (+0.76 В болно)", "Өөрчлөгдөхгүй", "0 болно", "Сөрөг биш болно"], "ans": 0, "explain": "Бүтээгдэхүүн [Zn²⁺] багасахад Zn исэлдэж гарах нь амар болно → E илүү сөрөг болно."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Галогенуудын исэлдүүлэх идэвх бүлгийн дагуу доошлоход яагаад буурдаг вэ? (F₂ > Cl₂ > Br₂ > I₂)", "opts": ["Масс өсдөг", "Атомын радиус томорч, халхлалт ихсэснээр гаднаас электрон татах чадвар буурна", "Хайлах цэг өсдөг", "Валентын электрон өсдөг", "Даралт буурдаг"], "ans": 1, "explain": "Цөм гаднах электроноос холдож e⁻ татах чадвар суларна."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Зурагт үзүүлсэн Даниэл–Якобийн гальваник хэлхээний стандарт цахилгаан хөдөлгөгч хүч (E°_хэлхээ) хэд вэ?", "opts": ["0.42 В", "1.10 В (+0.34 - (-0.76))", "-1.10 В", "-0.42 В", "0.76 В"], "ans": 1, "explain": "E°_хэлхээ = E°_катод - E°_анод = +0.34 - (-0.76) = +1.10 В.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"35\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"200\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"52\" y=\"34\" width=\"14\" height=\"60\" fill=\"#94a3b8\"/><rect x=\"254\" y=\"34\" width=\"14\" height=\"60\" fill=\"#d97706\"/><path d=\"M 95 62 L 95 36 L 225 36 L 225 62\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"6\"/><polyline points=\"59,34 59,16 145,16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><polyline points=\"175,16 261,16 261,34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"16\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"160\" y=\"20\" fill=\"#fde047\" font-size=\"9\" text-anchor=\"middle\">V</text><text x=\"59\" y=\"123\" fill=\"#cbd5e1\" font-size=\"8.5\" text-anchor=\"middle\">Zn | Zn²⁺ (-0.76V)</text><text x=\"261\" y=\"123\" fill=\"#fbbf24\" font-size=\"8.5\" text-anchor=\"middle\">Cu²⁺ | Cu (+0.34V)</text><text x=\"160\" y=\"50\" fill=\"#fde047\" font-size=\"8\" text-anchor=\"middle\">Давсны гүүр</text></svg>"}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Дээрх хэлхээнд аль электрод нь АНОД бөгөөд ажиллах явцад масс нь яах вэ?", "opts": ["Cu — масс нь өснө", "Zn — исэлдэж уусмалд орох тул масс нь БАГАСНА", "Zn — масс нь өснө", "Cu — масс нь багасна", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "Анод дээр Zn → Zn²⁺ + 2e⁻ явагдаж Zn хавтан нимгэрнэ.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"35\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"200\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"52\" y=\"34\" width=\"14\" height=\"60\" fill=\"#94a3b8\"/><rect x=\"254\" y=\"34\" width=\"14\" height=\"60\" fill=\"#d97706\"/><path d=\"M 95 62 L 95 36 L 225 36 L 225 62\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"6\"/><polyline points=\"59,34 59,16 145,16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><polyline points=\"175,16 261,16 261,34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"16\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"160\" y=\"20\" fill=\"#fde047\" font-size=\"9\" text-anchor=\"middle\">V</text><text x=\"59\" y=\"123\" fill=\"#cbd5e1\" font-size=\"8.5\" text-anchor=\"middle\">Zn | Zn²⁺ (-0.76V)</text><text x=\"261\" y=\"123\" fill=\"#fbbf24\" font-size=\"8.5\" text-anchor=\"middle\">Cu²⁺ | Cu (+0.34V)</text><text x=\"160\" y=\"50\" fill=\"#fde047\" font-size=\"8\" text-anchor=\"middle\">Давсны гүүр</text></svg>"}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Дээрх хэлхээнд гадаад хэлхээгээр (вольтметрээр) электронууд хаанаас хаашаа урсах вэ?", "opts": ["Cu-аас Zn рүү", "Zn (анод)-аас Cu (катод) руу", "Давсны гүүрээр", "Уусмалаар", "Урсахгүй"], "ans": 1, "explain": "Электронууд үргэлж АНОД → КАТОД руу урсана.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"35\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"200\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"52\" y=\"34\" width=\"14\" height=\"60\" fill=\"#94a3b8\"/><rect x=\"254\" y=\"34\" width=\"14\" height=\"60\" fill=\"#d97706\"/><path d=\"M 95 62 L 95 36 L 225 36 L 225 62\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"6\"/><polyline points=\"59,34 59,16 145,16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><polyline points=\"175,16 261,16 261,34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"16\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"160\" y=\"20\" fill=\"#fde047\" font-size=\"9\" text-anchor=\"middle\">V</text><text x=\"59\" y=\"123\" fill=\"#cbd5e1\" font-size=\"8.5\" text-anchor=\"middle\">Zn | Zn²⁺ (-0.76V)</text><text x=\"261\" y=\"123\" fill=\"#fbbf24\" font-size=\"8.5\" text-anchor=\"middle\">Cu²⁺ | Cu (+0.34V)</text><text x=\"160\" y=\"50\" fill=\"#fde047\" font-size=\"8\" text-anchor=\"middle\">Давсны гүүр</text></svg>"}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Хэлхээ ажиллах явцад давсны гүүр (KNO₃)-ээс сөрөг NO₃⁻ анионууд аль сав руу шилжих вэ?", "opts": ["Cu²⁺ сав руу", "Zn²⁺ сав буюу АНОДЫН сав руу (илүүдэл Zn²⁺-ийг тэнцвэржүүлэх гэж)", "Шилжихгүй", "Хоёулаа руу", "Ууршина"], "ans": 1, "explain": "Анионууд Анод руу, Катионууд (K⁺) Катод руу нүүнэ!", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"35\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"200\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"52\" y=\"34\" width=\"14\" height=\"60\" fill=\"#94a3b8\"/><rect x=\"254\" y=\"34\" width=\"14\" height=\"60\" fill=\"#d97706\"/><path d=\"M 95 62 L 95 36 L 225 36 L 225 62\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"6\"/><polyline points=\"59,34 59,16 145,16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><polyline points=\"175,16 261,16 261,34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"16\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"160\" y=\"20\" fill=\"#fde047\" font-size=\"9\" text-anchor=\"middle\">V</text><text x=\"59\" y=\"123\" fill=\"#cbd5e1\" font-size=\"8.5\" text-anchor=\"middle\">Zn | Zn²⁺ (-0.76V)</text><text x=\"261\" y=\"123\" fill=\"#fbbf24\" font-size=\"8.5\" text-anchor=\"middle\">Cu²⁺ | Cu (+0.34V)</text><text x=\"160\" y=\"50\" fill=\"#fde047\" font-size=\"8\" text-anchor=\"middle\">Давсны гүүр</text></svg>"}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "E°(Ag⁺/Ag) = +0.80 В, E°(Cu²⁺/Cu) = +0.34 В. Cu | Cu²⁺ || Ag⁺ | Ag хэлхээний E°_хэлхээ хэд вэ?", "opts": ["+1.14 В", "+0.46 В (+0.80 - 0.34)", "-0.46 В", "+0.34 В", "+0.80 В"], "ans": 1, "explain": "Катод нь илүү эерэг Ag (+0.80), Анод нь Cu (+0.34) → 0.80 - 0.34 = +0.46 В."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "E°(Mg²⁺/Mg) = -2.37 В, E°(Fe²⁺/Fe) = -0.44 В. Энэ хоёр электродоор гальваник хэлхээ угсарвал E°_хэлхээ ба Катод аль нь вэ?", "opts": ["+2.81 В, Mg", "+1.93 В, Fe (-0.44 - (-2.37))", "-1.93 В, Mg", "+2.37 В, Fe", "+0.44 В, Mg"], "ans": 1, "explain": "E° их нь катод (-0.44 > -2.37) тул Fe катод, E° = -0.44 + 2.37 = +1.93 В."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Урвал аяндаа явагдахын тулд E°_хэлхээ ба ΔG° ямар тэмдэгтэй байх ёстой вэ?", "opts": ["E° < 0, ΔG° > 0", "E° > 0, ΔG° < 0 (ΔG° = -nFE°)", "E° = 0, ΔG° = 0", "E° > 0, ΔG° > 0", "Хамаарахгүй"], "ans": 1, "explain": "Эерэг E° нь аяндаа явагдах (ΔG° < 0) урвалыг заана."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Катод дээр ямар процесс үргэлж явагддаг вэ? (Гальваник ба Электролизын аль алинд!)", "opts": ["Исэлдэх", "Ангижрах (электрон хүлээн авах)", "Саармагжих", "Задрах", "Хайлах"], "ans": 1, "explain": "'Катод = Ангижрах, Анод = Исэлдэх' дүрэм ямар ч цахилгаан химийн системд хүчинтэй!"}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Cu | Cu²⁺ || Ag⁺ | Ag хэлхээний нийт урвалын тэгшитгэл аль нь вэ?", "opts": ["Cu²⁺ + 2Ag → Cu + 2Ag⁺", "Cu + 2Ag⁺ → Cu²⁺ + 2Ag", "Cu + Ag⁺ → Cu²⁺ + Ag", "2Cu + Ag⁺ → 2Cu⁺ + Ag", "Явахгүй"], "ans": 1, "explain": "Cu 2e⁻ алдаж 2Ag⁺ 2e⁻ авна."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ III)", "q": "Гальваник хэлхээ удаан ажилласны дараа вольтметрийн заалт яагаад тэг (0 В) болдог вэ?", "opts": ["Вольтметр эвдэрнэ", "Урвал тэнцвэрт орж ΔG = 0 болоход (эсвэл электрод/ион дуусахад)", "Давсны гүүр хөлдөнө", "Температур 0 K болно", "Электронууд устана"], "ans": 1, "explain": "Тэнцвэрт E_хэлхээ = 0 болно.", "svg": "<svg viewBox=\"0 0 320 130\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"35\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"200\" y=\"48\" width=\"85\" height=\"65\" fill=\"#1e293b\" stroke=\"#64748b\"/><rect x=\"52\" y=\"34\" width=\"14\" height=\"60\" fill=\"#94a3b8\"/><rect x=\"254\" y=\"34\" width=\"14\" height=\"60\" fill=\"#d97706\"/><path d=\"M 95 62 L 95 36 L 225 36 L 225 62\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"6\"/><polyline points=\"59,34 59,16 145,16\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><polyline points=\"175,16 261,16 261,34\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/><circle cx=\"160\" cy=\"16\" r=\"13\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"1.5\"/><text x=\"160\" y=\"20\" fill=\"#fde047\" font-size=\"9\" text-anchor=\"middle\">V</text><text x=\"59\" y=\"123\" fill=\"#cbd5e1\" font-size=\"8.5\" text-anchor=\"middle\">Zn | Zn²⁺ (-0.76V)</text><text x=\"261\" y=\"123\" fill=\"#fbbf24\" font-size=\"8.5\" text-anchor=\"middle\">Cu²⁺ | Cu (+0.34V)</text><text x=\"160\" y=\"50\" fill=\"#fde047\" font-size=\"8\" text-anchor=\"middle\">Давсны гүүр</text></svg>"}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Устөрөгч-хүчилтөрөгчийн (H₂/O₂) түлшний элементэд ямар нийлбэр урвал явагдаж цахилгаан энерги үүсдэг вэ?", "opts": ["2H₂O → 2H₂ + O₂", "2H₂ + O₂ → 2H₂O (цэвэр ус ялгарна)", "C + O₂ → CO₂", "Zn + Cu²⁺ → Zn²⁺ + Cu", "H₂ + Cl₂ → 2HCl"], "ans": 1, "explain": "Химийн энергийг шууд цахилгаан энерги болгодог."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Түлшний элементийн байгаль орчинд ээлтэй хамгийн гол давуу тал юу вэ? (12.2.1з)", "opts": ["Нүүрсхүчлийн хий их гаргадаг", "Цор ганц бүтээгдэхүүн нь цэвэр ус (H₂O) тул хүлэмжийн хий ба хорт утаа ялгаруулахгүй", "Маш хүнд", "Зөвхөн 1 удаа цэнэглэгдэнэ", "Радиоактив"], "ans": 1, "explain": "Хорт хаягдалгүй, мөн дотоод шаталтын хөдөлгүүрээс АҮК өндөр (~60–80%)."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Шүлтлэг H₂/O₂ түлшний элементийн Анод ба Катод дээр ямар хийг тус тус өгдөг вэ?", "opts": ["Анод O₂, Катод H₂", "Анод H₂ (исэлдэнэ), Катод O₂ (ангижирна)", "Хоёуланд нь H₂", "Хоёуланд нь O₂", "N₂ ба Ar"], "ans": 1, "explain": "Анод: H₂ + 2OH⁻ → 2H₂O + 2e⁻; Катод: O₂ + 2H₂O + 4e⁻ → 4OH⁻."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Энгийн батерейнаас (ж.нь шүлтлэг зай) ТҮЛШНИЙ ЭЛЕМЕНТ юугаараа ялгаатай вэ?", "opts": ["Батерей мөнх ажиллана", "Түлшний элемент рүү гаднаас H₂ ба O₂ тасралтгүй өгч байгаа цагт цэнэг дуусахгүй ажиллана", "Түлшний элемент цахилгаан гаргахгүй", "Зөвхөн 0°C-д ажиллана", "Давсны гүүртэй"], "ans": 1, "explain": "Түлшээ гаднаас тасралтгүй авдаг нээлттэй систем."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Лити-ион (Li-ion) батерей орчин үеийн утас, цахилгаан машинд яагаад өргөн хэрэглэгддэг вэ? (12.2.1з)", "opts": ["Лити хамгийн хүнд металл", "Лити нь хамгийн хөнгөн металл бөгөөд E° хамгийн бага (-3.04 В) тул бага жинд ӨНДӨР хүчдэл ба их энерги хадгална", "Үнэгүй", "Устай ажилладаг", "Нэг удаагийнх"], "ans": 1, "explain": "Овор хэмжээ, масс багатай хэрнээ өндөр хүчдэл (~3.6 В) үүсгэнэ."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Хүчиллэг H₂/O₂ түлшний элементийн ЭХХ (E°) хэд орчим В байдаг вэ? (E°(O₂/H₂O) = +1.23 В)", "opts": ["0.00 В", "1.23 В", "2.46 В", "0.50 В", "3.00 В"], "ans": 1, "explain": "1.23 - 0.00 = +1.23 В."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Нэг удаагийн (анхдагч) ба дахин цэнэглэгддэг (хоёрдогч) батерейн ялгаа юу вэ?", "opts": ["Ялгаагүй", "Хоёрдогч батерейд (аккумуляторт) гаднаас гүйдэл өгч урвалыг буцааж (цэнэглэж) болдог", "Анхдагч нь илүү хүчдэлтэй", "Хоёрдогч нь урвал явуулахгүй", "Зөвхөн хэлбэр"], "ans": 1, "explain": "Цэнэглэх үед электролизын процесс явагдана."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Автомашины хар тугалганы аккумляторт ямар электролит ашигладаг вэ?", "opts": ["NaCl", "H₂SO₄ (хүхрийн хүчлийн уусмал)", "KOH", "CH₃COOH", "Цэвэр ус"], "ans": 1, "explain": "Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "H₂/O₂ түлшний элемент ажиллахад ямар саад бэрхшээл одоогоор тулгардаг вэ?", "opts": ["Ус ялгардаг", "H₂ хийг хадгалах, тээвэрлэх хэцүү ба Pt катализатор үнэтэй", "Хүчдэл гаргадаггүй", "Огт ажилладаггүй", "Хүйтэнд дэлбэрдэг"], "ans": 1, "explain": "Бодит инженерийн сорилт."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1з (ГТ II)", "q": "Гальваник элементэд ямар энерги ямар энергид хувирдаг вэ?", "opts": ["Цахилгаан → Химийн", "Химийн энерги → Цахилгаан энергид", "Дулаан → Механик", "Гэрэл → Химийн", "Цөмийн → Цахилгаан"], "ans": 1, "explain": "Аяндаа явах урвалаар цахилгаан гүйдэл гаргана (электролиз бол эсрэгээрээ!)."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Хайлмал NaCl-ийг электролиз хийхэд Катод (-) ба Анод (+) дээр ямар бүтээгдэхүүн үүсэх вэ?", "opts": ["H₂ ба O₂", "Катод: шингэн Na металл; Анод: Cl₂ хий", "Катод: Cl₂; Анод: Na", "NaOH ба H₂", "Зөвхөн O₂"], "ans": 1, "explain": "Хайлмал тул ус байхгүй: Na⁺ + e⁻ → Na; 2Cl⁻ → Cl₂ + 2e⁻."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Ижил NaCl-ийн УСАН УУСМАЛЫГ (концентрацитай) инерт электродоор электролиз хийхэд Катод (-) дээр юу ялгарах вэ?", "opts": ["Металл Na", "H₂ хий (ус нь Na⁺-аас амархан ангижирна) ба уусмалд OH⁻ үлдэнэ", "O₂ хий", "Cl₂ хий", "NaOH хатуу"], "ans": 1, "explain": "E°(H₂O/H₂) = -0.83 В > E°(Na⁺/Na) = -2.71 В тул H₂ ялгарна!"}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Шингэрүүлсэн H₂SO₄ эсвэл Na₂SO₄ усан уусмалыг инерт Pt электродоор электролиз хийхэд Катод ба Анод дээр юу үүсэх вэ? (12.2.2а)", "opts": ["Na ба S", "Катод: H₂ (2 эзэлхүүн); Анод: O₂ (1 эзэлхүүн) — үндсэндээ ус задарна!", "H₂ ба SO₂", "Зөвхөн O₂", "Na₂S"], "ans": 1, "explain": "Na⁺ ба SO₄²⁻ ионууд устай өрсөлдөж чадахгүй тул усны электролиз явагдана: 2H₂O → 2H₂↑ + O₂↑."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "CuSO₄ усан уусмалыг ИНЕРТ (Pt эсвэл бал чулуу) электродоор электролиз хийхэд Анод (+) ба уусмалд ямар өөрчлөлт гарах вэ?", "opts": ["Cu уусна", "Анод дээр O₂ хий ялгарч, уусмалын цэнхэр өнгө бүдгэрэн H₂SO₄ (хүчиллэг) болно", "Анод дээр H₂ ялгарна", "SO₂ ялгарна", "Өнгө өөрчлөгдөхгүй"], "ans": 1, "explain": "Катод: Cu²⁺ + 2e⁻ → Cu; Анод: 2H₂O → O₂ + 4H⁺ + 4e⁻."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "CuSO₄ усан уусмалыг ЗЭС (Cu) анодтойгоор электролиз хийхэд (зэсийг цэвэршүүлэх) Анод дээр юу болох вэ?", "opts": ["O₂ хий ялгарна", "Зэс анод өөрөө исэлдэн уусаж (Cu → Cu²⁺ + 2e⁻), катод дээр цэвэр Cu сууна (уусмалын өнгө хэвээр!)", "H₂ ялгарна", "Анод жин нэмнэ", "SO₄²⁻ исэлдэнэ"], "ans": 1, "explain": "Идэвхтэй анод өөрөө уусдаг: үйлдвэрт зэсийг 99.99% цэвэршүүлдэг арга!"}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "AgNO₃ усан уусмалыг Pt электродоор электролиз хийхэд Катод ба Анод дээр юу үүсэх вэ?", "opts": ["H₂ ба NO₂", "Катод: цэвэр Ag металл; Анод: O₂ хий", "Ag ба N₂", "H₂ ба O₂", "Ag₂O"], "ans": 1, "explain": "E°(Ag⁺/Ag) = +0.80 В > 0 тул Ag⁺ түрүүлж ангижирна; NO₃⁻ исэлдэхгүй тул H₂O исэлдэж O₂ гарна."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Хайлмал Al₂O₃-ийг криолит (Na₃AlF₆)-д уусгаж электролиз хийхэд яагаад Al₂O₃-ийн усан уусмал авдаггүй вэ?", "opts": ["Al₂O₃ усанд сайн уусна", "Усан уусмалаас Al³⁺-ийн оронд ус ангижирч H₂ хий ялгарчихна (мөн Al₂O₃ усанд уусдаггүй)", "Хямд тул", "H₂O нь Al-тай урвалд орно", "Криолит катализатор"], "ans": 1, "explain": "Идэвхтэй металлууд (K, Na, Ca, Mg, Al)-ыг зөвхөн ХАЙЛМАЛЫН электролизоор гарган авна!"}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Анод дээр ионууд исэлдэх дараалал аль нь вэ? (өндөр концентрацид)", "opts": ["SO₄²⁻ > NO₃⁻ > OH⁻ > Cl⁻", "I⁻ > Br⁻ > Cl⁻ > OH⁻/H₂O > SO₄²⁻, NO₃⁻ (хүчилтөрөгчтөй анионууд хамгийн сүүлд буюу уснаас муу)", "F⁻ > Cl⁻ > Br⁻ > I⁻", "NO₃⁻ хамгийн түрүүнд", "Бүгд зэрэг"], "ans": 1, "explain": "Хүчилтөрөгчтэй анион (SO₄²⁻, NO₃⁻, CO₃²⁻) усан уусмалд огт исэлдэхгүй, оронд нь ус O₂ ялгаруулна."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Металл халбагыг мөнгөөр бүрэхийн (гальваностеги) тулд халбагыг электролизийн аль электродтой холбох вэ?", "opts": ["Анод (+)", "Катод (-) (Ag⁺ ионууд халбага дээр очиж ангижран сууна)", "Давсны гүүр", "Хэлхээнд холбохгүй", "Аль ч нь болно"], "ans": 1, "explain": "Бүрэх эдлэлийг Катод (-), бүрэх металлыг (Ag) Анод (+) болгоно."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Концентрацитай ба маш шингэрүүлсэн NaCl уусмалын электролизын ялгаа юу вэ?", "opts": ["Ялгаагүй", "Конц. үед анод дээр Cl₂ голлон ялгарна, харин маш шингэрүүлсэн үед O₂ давамгайлна", "Конц. үед Na ялгарна", "Шингэрүүлсэн үед Cl₂ ялгарна", "Катод дээр O₂ ялгарна"], "ans": 1, "explain": "Концентрацийн нөлөө (12.2.2а): шингэн NaCl-д Cl⁻ цөөн тул H₂O исэлдэнэ."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Электролизоор 1 моль электрон (e⁻) шилжихэд зарцуулагдах нийт цахилгааны цэнэгийг Фарадейн тогтмол (F) гэнэ. Түүний ойролцоо утга хэд вэ?", "opts": ["6.02×10²³ Кл", "96,500 Кл/моль (F = N_A · e)", "1.6×10⁻¹⁹ Кл", "8.314 Кл/моль", "9,650 Кл/моль"], "ans": 1, "explain": "F = 6.022×10²³ × 1.602×10⁻¹⁹ ≈ 96,485 ≈ 96,500 Кл/моль."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "CuSO₄ уусмал дундуур 9.65 А гүйдлийг 1000 секунд гүйлгэхэд катод дээр хэдэн грамм зэс (M(Cu)=64 г/моль) суух вэ?", "opts": ["6.4 г", "3.2 г (Q=9650 Кл = 0.1 F → Cu²⁺+2e⁻ тул 0.05 моль Cu)", "1.6 г", "12.8 г", "0.32 г"], "ans": 1, "explain": "Q = 9.65×1000 = 9650 Кл → n(e⁻) = 0.1 моль → n(Cu) = 0.1/2 = 0.05 моль → m = 0.05×64 = 3.2 г."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "AgNO₃ уусмал дундуур 0.2 моль электрон (0.2 F) нэвтрүүлэхэд катод дээр хэдэн грамм мөнгө (M(Ag)=108) ялгарах вэ?", "opts": ["10.8 г", "21.6 г (Ag⁺ + e⁻ → Ag тул 0.2 моль × 108)", "5.4 г", "43.2 г", "108 г"], "ans": 1, "explain": "n(Ag) = n(e⁻) = 0.2 моль → m = 0.2 × 108 = 21.6 г."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Хайлмал Al₂O₃-аас 27 г хөнгөнцагаан (M(Al)=27) гарган авахын тулд хэдэн Фарадей (моль электрон) цахилгаан зарцуулах вэ?", "opts": ["1 F", "3 F (Al³⁺ + 3e⁻ → Al)", "2 F", "6 F", "9 F"], "ans": 1, "explain": "1 моль Al³⁺ ангижрахад 3 моль e⁻ буюу 3 F шаардлагатай."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "H₂SO₄ усан уусмалын электролизоор анод дээр 0.5 моль O₂ ялгарахад хэдэн Фарадей цэнэг өнгөрсөн бэ? (2H₂O → O₂ + 4H⁺ + 4e⁻)", "opts": ["1 F", "2 F (1 моль O₂-т 4 F тул 0.5 мольд 2 F)", "4 F", "0.5 F", "8 F"], "ans": 1, "explain": "n(e⁻) = 4 × n(O₂) = 4 × 0.5 = 2 моль = 2 F."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Дээрх 5-р бодлогод (2 F цэнэг өнгөрөхөд) КАТОД дээр хэдэн моль H₂ хий ялгарах вэ?", "opts": ["0.5 моль", "1.0 моль (2H⁺ + 2e⁻ → H₂ тул 2 F → 1 моль H₂)", "2.0 моль", "4.0 моль", "0.25 моль"], "ans": 1, "explain": "2H⁺ + 2e⁻ → H₂ тул 2 F-аас 1 моль H₂ (буюу O₂-оос 2 дахин их) үүснэ."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Цуваа холбогдсон хоёр электролизерын эхнийхэд AgNO₃, хоёр дахид CuSO₄ байна. Эхний ваннд 10.8 г Ag (0.1 моль) суусан бол хоёр дахид хэдэн грамм Cu (M=64) суух вэ?", "opts": ["6.4 г", "3.2 г (ижил 0.1 F өнгөрсөн тул 0.05 моль Cu)", "1.6 г", "12.8 г", "0.64 г"], "ans": 1, "explain": "Цуваа хэлхээнд Q ижил! 0.1 моль Ag⁺ = 0.1 F → 0.05 моль Cu = 3.2 г."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "9.65 А гүйдлээр 2000 с электролиз явуулахад нийт хэдэн Фарадей цэнэг нэвтрэх вэ?", "opts": ["0.1 F", "0.2 F (19,300 / 96,500)", "2.0 F", "1.0 F", "0.02 F"], "ans": 1, "explain": "Q = 9.65 × 2000 = 19,300 Кл → 19300/96500 = 0.2 F."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Хайлмал MgCl₂-оос 12 г Mg (M=24) гарган авахад 19.3 А гүйдлийг хэдэн секунд гүйлгэх вэ?", "opts": ["1000 с", "5000 с (0.5 моль Mg = 1 F = 96,500 Кл → t = 96500/19.3)", "2500 с", "10000 с", "500 с"], "ans": 1, "explain": "n(Mg)=0.5 → n(e⁻)=1.0 моль → Q=96,500 → t = 96,500 / 19.3 = 5000 с."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б,в,г (ГТ IV)", "q": "Электролизын аргаар Авогадрогийн тогтмол (N_A)-ыг тооцоолох зөв томьёо аль нь вэ? (12.2.2г)", "opts": ["N_A = e / F", "N_A = F / e (энд F = I·t / n(e⁻), e = 1.602×10⁻¹⁹ Кл)", "N_A = I · t", "N_A = M / m", "N_A = F · e"], "ans": 1, "explain": "1 моль электроны нийт цэнэг F-ийг 1 электроны цэнэг e-д хуваахад N_A гарна."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "K₂MnO₄ ба MnO₂ нэгдлүүд дэх марганцын исэлдэлтийн зэрэг тус бүр хэд вэ?", "opts": ["+7 ба +4", "+6 ба +4", "+4 ба +2", "+6 ба +2", "+7 ба +2"], "ans": 1, "explain": "K₂MnO₄: 2(+1)+Mn-8=0 → +6; MnO₂: Mn-4=0 → +4."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "CrO₄²⁻ ба Cr₂O₇²⁻ ионууд дахь хромын исэлдэлтийн зэрэг хэд вэ?", "opts": ["+3 ба +6", "Хоёуланд нь +6", "+6 ба +7", "+4 ба +6", "+2 ба +3"], "ans": 1, "explain": "Хоёулаа Cr(+6) тул H⁺/OH⁻ нэмэхэд харилцан шилжихэд ИАУ биш!"}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "FeS₂ (пирит) дахь Fe = +2 бол хүхэр (S) хэдэн исэлдэлтийн зэрэгтэй вэ?", "opts": ["-2", "-1 (S₂²⁻ персульфид ион)", "+2", "+4", "0"], "ans": 1, "explain": "+2 + 2S = 0 → S = -1."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Аль урвалд азотын исэлдэлтийн зэрэг ӨӨРЧЛӨГДӨХГҮЙ вэ?", "opts": ["N₂ + 3H₂ → 2NH₃", "NH₃ + HCl → NH₄Cl", "4NH₃ + 5O₂ → 4NO + 6H₂O", "Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O", "2NO + O₂ → 2NO₂"], "ans": 1, "explain": "NH₃ ба NH₄⁺ хоёуланд нь N = -3!"}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "3NO₂ + H₂O → 2HNO₃ + NO урвалд NO₂ ямар үүрэг гүйцэтгэсэн бэ?", "opts": ["Зөвхөн исэлдүүлэгч", "Диспропорцлох (нэгэн зэрэг исэлдүүлэгч ба ангижруулагч)", "Зөвхөн ангижруулагч", "Катализатор", "Саармагжуулагч"], "ans": 1, "explain": "N(+4) нь +5 ба +2 болсон."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "NH₄NO₂ → N₂↑ + 2H₂O урвалыг ямар төрлийн исэлдэх-ангижрах урвал гэдэг вэ?", "opts": ["Диспропорцлох", "Дотоод молекулын (эсвэл конпропорцлох: -3 ба +3 нь 0 болсон)", "Халалцах", "Саармагжих", "Электролиз"], "ans": 1, "explain": "Нэг молекул доторх -3 ба +3 нь 0 болсон."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Хүхрийн хүчил (H₂SO₄) шингэрүүлсэн ба концентрацитай үедээ металлаас шалтгаалж өөр исэлдүүлэгч ионоор үйлчилдэг. Шингэрүүлсэн H₂SO₄-д аль ион исэлдүүлэгч болдог вэ?", "opts": ["SO₄²⁻", "H⁺ (H₂↑ ялгарна)", "H₂O", "SO₂", "S²⁻"], "ans": 1, "explain": "Шингэрүүлсэн H₂SO₄ нь зөвхөн H⁺-аараа исэлдүүлнэ; харин халуун конц. H₂SO₄ нь SO₄²⁻-аараа SO₂ ялгаруулна."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "2Fe + 3Cl₂ → 2FeCl₃ ба Fe + 2HCl → FeCl₂ + H₂. Яагаад Cl₂ нь Fe-ийг +3 хүртэл, харин HCl нь +2 хүртэл исэлдүүлдэг вэ?", "opts": ["Температур өөр", "Cl₂ нь H⁺-аас хамаагүй хүчтэй исэлдүүлэгч (E° = +1.36 В > 0.00 В)", "FeCl₃ уусдаггүй", "HCl нь сул хүчил", "Cl₂ хий тул"], "ans": 1, "explain": "Исэлдүүлэгчийн хүч E°-оос хамаарна."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Устөрөгчийн пероксид (H₂O₂) ямар үед ИСЭЛДҮҮЛЭГЧ, ямар үед АНГИЖРУУЛАГЧ болох вэ?", "opts": ["Үргэлж исэлдүүлэгч", "Хүчтэй ангижруулагчтай (ж.нь I⁻) исэлдүүлэгч; хүчтэй исэлдүүлэгчтэй (ж.нь MnO₄⁻) ангижруулагч болно", "Үргэлж ангижруулагч", "Зөвхөн шүлтэд", "ИАУ-д ордоггүй"], "ans": 1, "explain": "O(-1) нь -2 ба 0-ийн дунд оршдог."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "P₄ + 3NaOH + 3H₂O → PH₃ + 3NaH₂PO₂ урвалд фосфор ямар исэлдэлтийн зэргүүдэд хувирсан бэ?", "opts": ["0 → -3 ба +5", "0 → -3 ба +1", "0 → +3 ба +5", "-3 → +5", "+1 → +5"], "ans": 1, "explain": "PH₃-т P=-3; NaH₂PO₂: +1+2(+1)+P+2(-2)=0 → P=+1."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O урвалд 16 моль HCl-ийн ХЭДЭН моль нь ангижруулагчийн (Cl₂ болсон) үүрэг гүйцэтгэсэн бэ?", "opts": ["16 моль", "10 моль (5Cl₂ үүсэхэд 10 моль, үлдсэн 6 моль нь давс үүсгэх орчин!)", "6 моль", "5 моль", "2 моль"], "ans": 1, "explain": "ЭЕШ-ийн сонгодог занга! 16 молиос 10 нь исэлдэж, 6 нь KCl ба MnCl₂ болсон."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "Cu + 4HNO₃(конц) → Cu(NO₃)₂ + 2NO₂ + 2H₂O урвалд 4 моль HNO₃-ийн хэдэн моль нь исэлдүүлэгч болсон бэ?", "opts": ["4 моль", "2 моль (2NO₂ болсон; нөгөө 2 моль нь Cu(NO₃)₂ давс үүсгэсэн)", "1 моль", "3 моль", "0 моль"], "ans": 1, "explain": "Зөвхөн исэлдэлтийн зэрэг нь өөрчлөгдсөн хэсгийг тоолно!"}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "5SO₂ + 2MnO₄⁻ + 2H₂O → 5SO₄²⁻ + 2Mn²⁺ + 4H⁺ урвалд 0.2 моль KMnO₄ хэдэн моль SO₂-ийг исэлдүүлэх вэ?", "opts": ["0.2 моль", "0.5 моль (харьцаа 2 : 5)", "1.0 моль", "0.4 моль", "0.1 моль"], "ans": 1, "explain": "n(SO₂) = (5/2) × 0.2 = 0.5 моль."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O урвалд 1 моль K₂Cr₂O₇-оос хэдэн моль I₂ үүсэх вэ?", "opts": ["1 моль", "3 моль", "6 моль", "2 моль", "7 моль"], "ans": 1, "explain": "Cr₂O₇²⁻ 6e⁻ авч, 2I⁻ → I₂ тус бүр 2e⁻ өгнө → 3 моль I₂."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "3P + 5HNO₃ + 2H₂O → 3H₃PO₄ + 5NO урвалд шилжсэн нийт электроны тоо хэд вэ?", "opts": ["5", "15 (3P × 5e⁻ = 5N × 3e⁻ = 15)", "3", "8", "10"], "ans": 1, "explain": "P(0→+5) 5e⁻ × 3 = 15e⁻."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "IO₃⁻ + 5I⁻ + 6H⁺ → 3I₂ + 3H₂O урвалд исэлдүүлэгч ба ангижруулагчийн молийн харьцаа хэд вэ?", "opts": ["1 : 1", "1 : 5 (1 IO₃⁻ ба 5 I⁻)", "5 : 1", "1 : 3", "3 : 5"], "ans": 1, "explain": "IO₃⁻ (+5→0) нь 5e⁻ авч, 5 I⁻ (-1→0) нь 5×1e⁻ өгнө."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "FeC₂O₄ (төмрийн (II) оксалат)-ийн 1 молийг хүчиллэг орчинд MnO₄⁻-аар исэлдүүлэхэд (Fe³⁺ ба 2CO₂ болно) нийт хэдэн моль электрон алдах вэ?", "opts": ["1", "3 (Fe²⁺ → Fe³⁺ (1e⁻) + C₂O₄²⁻ → 2CO₂ (2e⁻) = нийт 3e⁻!)", "2", "4", "5"], "ans": 1, "explain": "Fe²⁺ ба C₂O₄²⁻ хоёулаа исэлдэнэ: 1 + 2 = 3e⁻! Тэгэхээр 0.6 моль MnO₄⁻ орно."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "Шүлтлэг орчинд 2Cr(OH)₃ + 3H₂O₂ + 4OH⁻ → 2CrO₄²⁻ + 8H₂O урвалын явцад уусмалын өнгө яаж хувирах вэ?", "opts": ["Ногоон тунадас → Шар уусмал (CrO₄²⁻)", "Улбар шар → Ногоон", "Өнгөгүй → Ягаан", "Цэнхэр → Улаан", "Өөрчлөгдөхгүй"], "ans": 0, "explain": "Cr(+3) ногоон тунадас шүлтлэг орчинд шар өнгийн CrO₄²⁻ (+6) болно."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "ClO⁻ + 2I⁻ + 2H⁺ → Cl⁻ + I₂ + H₂O урвалд 0.1 моль NaClO хэдэн моль I₂ ялгаруулах вэ?", "opts": ["0.05 моль", "0.1 моль", "0.2 моль", "0.3 моль", "0.5 моль"], "ans": 1, "explain": "ClO⁻ : I₂ = 1 : 1."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.1е (ГТ IV)", "q": "As₂S₃ + HNO₃ + H₂O → H₃AsO₄ + H₂SO₄ + NO урвалд 1 моль As₂S₃ нийт хэдэн моль электрон алдах вэ? (As: +3→+5; S: -2→+6)", "opts": ["4", "28 (2×2e⁻ + 3×8e⁻ = 4 + 24 = 28e⁻!)", "24", "14", "10"], "ans": 1, "explain": "2 As (+3→+5 = 4e⁻) + 3 S (-2→+6 = 24e⁻) = 28e⁻!"}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Өгөгдсөн E°: Sn²⁺/Sn = -0.14 В, Pb²⁺/Pb = -0.13 В, Ni²⁺/Ni = -0.25 В. Аль металл нь бусад хоёр ионоо ангижруулж чадах вэ?", "opts": ["Pb", "Ni (E° = -0.25 В хамгийн бага буюу хамгийн хүчтэй ангижруулагч)", "Sn", "Аль нь ч биш", "Бүгд"], "ans": 1, "explain": "E° бага байх тусам металл идэвхтэй."}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Au³⁺/Au) = +1.50 В, E°(Cu²⁺/Cu) = +0.34 В, E°(Zn²⁺/Zn) = -0.76 В. Аль нь бусдаасаа ИЛҮҮ ХҮЧТЭЙ ИСЭЛДҮҮЛЭГЧ вэ?", "opts": ["Cu²⁺", "Au³⁺ (E° хамгийн их эерэг)", "Zn²⁺", "Au", "Zn"], "ans": 1, "explain": "Au³⁺ нь электроныг хамгийн хүчтэй татна."}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Cu²⁺/Cu) = +0.34 В, E°(NO₃⁻/NO) = +0.96 В. Яагаад Cu нь HCl-д (0.00 В) уусдаггүй хэрнээ HNO₃-д уусдаг вэ?", "opts": ["HNO₃ дулаан ялгаруулдаг", "+0.96 В > +0.34 В тул NO₃⁻ нь Cu-ийг исэлдүүлж чадна (E°_хэлхээ = +0.62 В > 0)", "HCl сул хүчил", "CuCl₂ уусдаггүй", "NO₃⁻ ангижруулагч"], "ans": 1, "explain": "Стандарт потенциалаар 0.96 - 0.34 = +0.62 В > 0!"}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(I₂/I⁻) = +0.54 В, E°(S₂O₈²⁻/SO₄²⁻) = +2.01 В, E°(Fe³⁺/Fe²⁺) = +0.77 В. S₂O₈²⁻ + 2I⁻ урвалд Fe³⁺ яагаад сайн катализатор болдог вэ?", "opts": ["0.77 В нь +0.54 В ба +2.01 В хоёрын ХООРОНД оршдог тул Fe³⁺ нь I⁻-ийг исэлдүүлж, S₂O₈²⁻ нь Fe²⁺-ийг буцааж исэлдүүлнэ!", "Fe³⁺ нь -0.77 В", "S₂O₈²⁻ урвалд орохгүй", "I₂ ууршина", "Тэнцвэр шилжинэ"], "ans": 0, "explain": "Катализаторын E° нь хоёр урвалжийн E°-ийн хооронд байх ёстой!"}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Fe³⁺/Fe²⁺) = +0.77 В, E°(Zn²⁺/Zn) = -0.76 В. Хэрэв 1 моль Zn-ийг илүүдэл Fe³⁺ уусмалд хийвэл Fe³⁺ ямар ион болоод зогсох вэ? (E°(Fe²⁺/Fe)=-0.44 В)", "opts": ["Fe⁰ металл болно (Zn нь -0.76 < -0.44 тул Fe²⁺-ийг ч Fe⁰ болгож чадна!)", "Зөвхөн Fe²⁺ болно", "Урвал явахгүй", "Fe⁴⁺ болно", "H₂ гарна"], "ans": 0, "explain": "Хэрэв Zn илүүдэл бол Fe⁰ хүртэл буулгана, харин Fe³⁺ илүүдэл бол эхлээд Fe²⁺ болно."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(O₂/H₂O) = +1.23 В, E°(H₂O₂/H₂O) = +1.77 В, E°(O₂/H₂O₂) = +0.68 В. H₂O₂ яагаад аяндаа 2H₂O₂ → 2H₂O + O₂ болж задардаг вэ?", "opts": ["1.77 - 0.68 = +1.09 В > 0 тул өөрөө исэлдэж ангижрах E°_хэлхээ эерэг!", "Эндотерм тул", "E° < 0 тул", "Ус катализатор", "Гэрэл байхгүй тул"], "ans": 0, "explain": "Диспропорцлох E° = +1.09 В > 0!"}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Ag⁺/Ag) = +0.80 В. 0.001 М AgNO₃ уусмалд дүрсэн Ag электродын потенциал E нь +0.80 В-оос ямар байх вэ?", "opts": ["Их (> +0.80 В)", "Бага (< +0.80 В, учир нь [Ag⁺] < 1 М тул ангижрах чадвар буурна)", "Яг +0.80 В", "Сөрөг болно", "0.00 В"], "ans": 1, "explain": "Нернстийн тэгшитгэлээр [Ag⁺] буурахад E буурна (~0.62 В)."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "E°(Cl₂/Cl⁻) = +1.36 В. Cl₂ хийн даралтыг 100 кПа-аас 500 кПа болгон ихэсгэвэл E(Cl₂/Cl⁻) хэрхэн өөрчлөгдөх вэ?", "opts": ["Өснө (Cl₂ + 2e⁻ ⇌ 2Cl⁻ тэнцвэр баруун тийш шилжинэ)", "Буурна", "Өөрчлөгдөхгүй", "Тэг болно", "Сөрөг болно"], "ans": 0, "explain": "Урвалж Cl₂ ихсэхэд потенциал өснө."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Өгөгдсөн E°: A²⁺/A = -0.40 В, B²⁺/B = +0.15 В, C²⁺/C = -1.20 В. Дараах урвалуудын аль нь АЯНДАА ЯВАГДАХ вэ?", "opts": ["A + C²⁺ → A²⁺ + C", "C + A²⁺ → C²⁺ + A (E° = -0.40 - (-1.20) = +0.80 В > 0)", "B + A²⁺ → B²⁺ + A", "B + C²⁺ → B²⁺ + C", "Аль нь ч биш"], "ans": 1, "explain": "Хамгийн бага E°-тэй C металл A²⁺ ба B²⁺-ийг ангижруулна."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.1в,ж (ГТ III)", "q": "Аль хагас урвалын E° утга нь pH-аас ХАМААРДАГ вэ?", "opts": ["Cu²⁺ + 2e⁻ ⇌ Cu", "MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O (H⁺ ион оролцож буй тул!)", "Ag⁺ + e⁻ ⇌ Ag", "Zn²⁺ + 2e⁻ ⇌ Zn", "Fe³⁺ + e⁻ ⇌ Fe²⁺"], "ans": 1, "explain": "Тэгшитгэлд H⁺ эсвэл OH⁻ орсон бол потенциал pH-аас шууд хамаарна."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Хэлхээний схем: Al(хат) | Al³⁺(1M) || Cu²⁺(1M) | Cu(хат). E°(Al³⁺/Al) = -1.66 В, E°(Cu²⁺/Cu) = +0.34 В. Стандарт ЭХХ хэд вэ?", "opts": ["1.32 В", "2.00 В (+0.34 - (-1.66))", "-2.00 В", "-1.32 В", "1.66 В"], "ans": 1, "explain": "E° = +0.34 - (-1.66) = +2.00 В."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Дээрх Al–Cu хэлхээний тэнцүүлсэн нийлбэр тэгшитгэлд 2 моль Al уусахад хэдэн моль Cu суух вэ?", "opts": ["2 моль", "3 моль (2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu)", "1 моль", "6 моль", "1.5 моль"], "ans": 1, "explain": "2Al → 6e⁻ → 3Cu²⁺ тул 3 моль Cu."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Pt | Fe²⁺(1M), Fe³⁺(1M) || Cl₂(100кПа) | Cl⁻(1M) | Pt. E°(Fe³⁺/Fe²⁺)=+0.77 В, E°(Cl₂/Cl⁻)=+1.36 В. E°_хэлхээ ба Анодын урвал?", "opts": ["+2.13 В", "+0.59 В; Анод: Fe²⁺ → Fe³⁺ + e⁻", "-0.59 В", "+0.59 В; Анод: 2Cl⁻ → Cl₂ + 2e⁻", "+1.36 В"], "ans": 1, "explain": "1.36 - 0.77 = +0.59 В. Зүүн талын Fe²⁺ исэлдэж Fe³⁺ болно."}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Хэрэв гальваник хэлхээний вольтметр -0.46 В гэж СӨРӨГ утга заавал энэ юу гэсэн үг вэ?", "opts": ["Хэлхээ эвдэрсэн", "Сонгосон чиглэлд урвал аяндаа явахгүй, электронууд ЭСРЭГ чиглэлд (катод гэж бодсоноос анод руу) урсаж байна", "E° = 0", "Давсны гүүр байхгүй", "Богино холбоо"], "ans": 1, "explain": "Вольтметрийн туйлыг солиход +0.46 В заана."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Гальваник хэлхээнд электролитын гүүрийг (давсны гүүр) сугалж авбал юу болох вэ?", "opts": ["Хүчдэл 2 дахин өснө", "Хэлхээ тасарч хүчдэл шууд 0 В болно", "Өөрчлөгдөхгүй", "Уусмал буцална", "Электродууд уусна"], "ans": 1, "explain": "Дотоод ионы хэлхээ тасарснаар электрон урсах боломжгүй болно."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "E°(Ni²⁺/Ni) = -0.25 В, E°(Ag⁺/Ag) = +0.80 В. 1 моль Ni уусахад катод дээр хэдэн моль Ag суух ба E° хэд вэ?", "opts": ["1 моль Ag, 0.55 В", "2 моль Ag, 1.05 В (Ni + 2Ag⁺ → Ni²⁺ + 2Ag)", "2 моль Ag, 0.55 В", "1 моль Ag, 1.05 В", "3 моль Ag, 1.05 В"], "ans": 1, "explain": "0.80 - (-0.25) = 1.05 В; 2e⁻ шилжих тул 2 моль Ag."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Байгальд төмөр зэврэх (коррози) үед ямар гальваник элемент үүсдэг ба төмрийг хамгаалахын тулд ямар металл (протектор) бэхэлдэг вэ?", "opts": ["Cu эсвэл Ag (илүү идэвхгүй)", "Zn эсвэл Mg (Fe-ээс идэвхтэй тул өөрөө анод болж зэвэрч Fe-ийг катод болгон хамгаална!)", "Au", "Pb", "Sn"], "ans": 1, "explain": "Катодын буюу протекторын хамгаалалт (усан онгоц, хоолойд Zn/Mg ашиглана)."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Хэрэв цагаан тугалга (Sn, E°=-0.14 В)-аар бүрсэн лаазны бүрээс зурагдвал төмөр (Fe, E°=-0.44 В) яагаад маш хурдан зэвэрдэг вэ?", "opts": ["Sn нь Fe-ээс идэвхтэй", "Fe нь Sn-ээс идэвхтэй тул Fe АНОД болж улам хурдан исэлдэнэ (харин Zn бүрээсэнд Zn өөрөө анод болно!)", "Sn ууршдаг", "Агаар ордоггүй", "Ус хөлдөнө"], "ans": 1, "explain": "Маш чухал практик асуулт!"}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "ΔG° = -nFE° томьёоноос харахад E°_хэлхээ = +1.0 В, n = 2 үед ΔG° хэдэн кЖ/моль орчим болох вэ? (F=96.5 кКл/моль)", "opts": ["-96.5 кЖ", "-193 кЖ (-2 × 96.5 × 1.0)", "+193 кЖ", "-48.25 кЖ", "0"], "ans": 1, "explain": "-2 × 96.5 × 1 = -193 кЖ/моль."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1г,д (ГТ IV)", "q": "Батерейн хүчдэл (В) электродын ХЭМЖЭЭНЭЭС (том жижгээс) хамаарах уу?", "opts": ["Тийм, том зай 10 В гаргана", "Үгүй, хүчдэл (E°) зөвхөн бодисын мөн чанар, T, концентрацаас хамаарна; том зай зөвхөн ИЛҮҮ УДААН ажиллах багтаамжтай", "Тийм, зузаан бол хүчдэл бага", "Зөвхөн урт нь нөлөөлнө", "Массаас хамаарна"], "ans": 1, "explain": "E° бол интенсив хэмжигдэхүүн (AA ба D батерей хоёулаа 1.5 В!)."}, {"slot": 15, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "KBr-ийн конц. усан уусмалыг инерт электродоор электролиз хийхэд Катод ба Анод дээр юу үүсэх вэ?", "opts": ["K ба Br₂", "Катод: H₂ (уусмалд KOH үлдэнэ); Анод: Br₂ (бор улаан)", "Катод: O₂; Анод: Br₂", "K ба O₂", "H₂ ба O₂"], "ans": 1, "explain": "K⁺ усан уусмалд ангижрахгүй → H₂; Br⁻ амархан исэлдэнэ → Br₂."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "KNO₃ усан уусмалыг инерт электродоор электролиз хийхэд уусмалын pH яах вэ? (холимоггүй ерөнхийд нь)", "opts": ["Өснө", "ӨӨРЧЛӨГДӨХГҮЙ (pH = 7 хэвээр, учир нь зөвхөн H₂O задарч KNO₃ концентраци л өснө)", "1 болно", "14 болно", "Буурна"], "ans": 1, "explain": "2H₂O → 2H₂ + O₂ тул давс саармаг хэвээр."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "CuCl₂ усан уусмалыг инерт электродоор электролиз хийхэд Катод ба Анод дээр юу ялгарах вэ?", "opts": ["H₂ ба O₂", "Катод: Cu (улаан хүрэн); Анод: Cl₂ (шар ногоон хий)", "Cu ба O₂", "H₂ ба Cl₂", "Зөвхөн H₂"], "ans": 1, "explain": "Cu²⁺ (+0.34 В) нь H⁺-аас түрүүлж, Cl⁻ нь O₂-оос түрүүлж ялгарна."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Ag₂SO₄ эсвэл Cu(NO₃)₂ уусмалыг инерт электродоор бүрэн электролиз хийхэд уусмал ямар орчинтой болох вэ?", "opts": ["Шүлтлэг (pH > 7)", "Хүчиллэг (pH < 7 — анод дээр ус исэлдэж H⁺ үүсгэн HNO₃ / H₂SO₄ болно)", "Саармаг (pH = 7)", "Тэг болно", "Өнгөгүй хий"], "ans": 1, "explain": "2H₂O → O₂ + 4H⁺ + 4e⁻ тул уусмалд H⁺ хуримтлагдана!"}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "NaOH-ийн усан уусмалын электролизын үед Катод ба Анод дээр ямар хийнүүд үүсэх вэ?", "opts": ["Na ба O₂", "Катод: H₂; Анод: O₂ (4OH⁻ → O₂ + 2H₂O + 4e⁻)", "H₂ ба Cl₂", "Зөвхөн O₂", "Na ба H₂"], "ans": 1, "explain": "Энд ч мөн ус задарна (2:1 эзэлхүүнээр H₂ ба O₂)."}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Хайлмал NaOH-ийг (усгүй!) электролиз хийвэл (Дэвигийн арга) Катод дээр юу үүсэх вэ?", "opts": ["H₂", "Металл Na (учир нь ус байхгүй!)", "O₂", "Na₂O", "Явахгүй"], "ans": 1, "explain": "Хайлмал NaOH-д 4Na⁺ + 4e⁻ → 4Na, анод дээр O₂ + 2H₂O гарна."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "KF усан уусмалыг электролиз хийхэд Анод дээр F₂ хий яагаад ЯЛГАРДАГГҮЙ вэ?", "opts": ["F₂ өнгөгүй тул", "E°(F₂/F⁻) = +2.87 В асар өндөр тул F⁻ электроноо өгөхөөс хамаагүй амархан H₂O исэлдэж O₂ ялгарна!", "KF уусдаггүй", "F₂ устай урвалд орохгүй", "Катод дээр F₂ гарна"], "ans": 1, "explain": "Цэвэр F₂ хийг зөвхөн усгүй хайлмал KF·2HF-ийн электролизоор авдаг."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Хэрэв CuSO₄ уусмалын электролизд Pt анодын оронд Zn анод хэрэглэвэл анод дээр юу болох вэ?", "opts": ["O₂ ялгарна", "Zn анод өөрөө исэлдэж уусна (Zn → Zn²⁺ + 2e⁻)", "Cu сууна", "H₂ ялгарна", "SO₂ гарна"], "ans": 1, "explain": "Анод нь Pt/C биш идэвхтэй металл (Zn, Fe, Cu) бол металл өөрөө уусна!"}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Хлор-шүлтийн үйлдвэрт давсны (NaCl) усан уусмалын электролизоор ямар 3 чухал бүтээгдэхүүн гарган авдаг вэ?", "opts": ["Na, Cl₂, H₂O", "NaOH, Cl₂, H₂", "NaClO, O₂, H₂", "Na₂CO₃, Cl₂, O₂", "HCl, Na, O₂"], "ans": 1, "explain": "2NaCl + 2H₂O → 2NaOH + Cl₂↑ + H₂↑."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.2а (ГТ III)", "q": "Өнгөт металлургид хайлмал криолит-хөнгөнцагааны оксидын электролизод нүүрсэн анод яагаад байнга элэгдэж солих шаардлагатай болдог вэ?", "opts": ["Хөнгөнцагаан иддэг", "Анод дээр ялгарсан халуун O₂ нь нүүрсэн (C) анодтой урвалд орж CO₂ болон шатаж дуусдаг", "Усанд уусдаг", "Хайлдаг", "Хагардаг"], "ans": 1, "explain": "C + O₂ → CO₂↑ урвалаар анод шатна."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "CuSO₄ уусмалын электролизоор катод дээр 6.4 г Cu (M=64) суусан бол инерт анод дээр хэдэн литр O₂ (х.н., V_m=22.4 л/моль) ялгарах вэ?", "opts": ["2.24 л", "1.12 л (0.1 моль Cu = 0.2 F → 0.05 моль O₂ = 1.12 л)", "4.48 л", "0.56 л", "3.36 л"], "ans": 1, "explain": "0.2 F цэнэгээр 0.2/4 = 0.05 моль O₂ = 1.12 л ялгарна."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "NaCl усан уусмалын электролизоор 4.48 л (х.н.) Cl₂ ялгарсан бол уусмалд хэдэн грамм NaOH (M=40) үүссэн бэ?", "opts": ["8 г", "16 г (0.2 моль Cl₂ → 0.4 F → 0.4 моль NaOH = 16 г)", "4 г", "32 г", "12 г"], "ans": 1, "explain": "2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ тул n(NaOH) = 2 × n(Cl₂) = 0.4 моль = 16 г."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "0.5 А гүйдлийг 1930 секундын турш AgNO₃ уусмал дундуур гүйлгэвэл катод дээр хэдэн грамм Ag (M=108) буух вэ?", "opts": ["10.8 г", "1.08 г (Q = 0.5×1930 = 965 Кл = 0.01 F → 0.01 моль Ag)", "0.54 г", "2.16 г", "0.108 г"], "ans": 1, "explain": "0.01 × 108 = 1.08 г."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "MCl₃ давсны хайлмалыг 9.65 А гүйдлээр 3000 с электролиз хийхэд катод дээр 2.7 г металл M суужээ. M металлын молийн масс хэд вэ?", "opts": ["9 г/моль", "27 г/моль (Al) (Q=28950=0.3 F → n(M)=0.3/3=0.1 моль → M=2.7/0.1=27)", "56 г/моль", "52 г/моль", "18 г/моль"], "ans": 1, "explain": "n(e⁻)=0.3; M³⁺ тул n(M)=0.1 → M=27 г/моль (Al)."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "Хайлмал CaCl₂ дундуур 10 F цэнэг өнгөрүүлэхэд хэдэн грамм Ca (M=40) гарган авах вэ?", "opts": ["400 г", "200 г (Ca²⁺ + 2e⁻ → Ca тул 10/2 = 5 моль Ca = 200 г)", "100 г", "40 г", "80 г"], "ans": 1, "explain": "5 × 40 = 200 г."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "Усны электролизоор нийт 6.72 л (х.н.) H₂ ба O₂ хийн холимог ялгарсан бол хэдэн Фарадей цэнэг өнгөрсөн бэ?", "opts": ["0.2 F", "0.4 F (нийт 0.3 моль хийн 0.2 моль нь H₂, 0.1 нь O₂ → 0.4 F)", "0.6 F", "0.3 F", "0.8 F"], "ans": 1, "explain": "2H₂ + 1O₂ = 3 хэсэг → 0.2 моль H₂ (2×0.2=0.4 F)."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "CuSO₄ уусмалын электролизд 19,300 Кл цэнэг өнгөрөхөд уусмалд хэдэн моль H⁺ (хүчил) үүсэх вэ?", "opts": ["0.1 моль", "0.2 моль (0.2 F тул анод дээр 0.2 моль H⁺ үүснэ)", "0.4 моль", "0.05 моль", "1.0 моль"], "ans": 1, "explain": "2H₂O → O₂ + 4H⁺ + 4e⁻-д n(H⁺) = n(e⁻) = 0.2 моль!"}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "2 моль FeCl₃ уусмалыг инерт электродоор электролиз хийж эхлэхэд катод дээр ЭХЛЭЭД ямар процесс явагдах вэ? (E°(Fe³⁺/Fe²⁺)=+0.77, Fe²⁺/Fe=-0.44)", "opts": ["Fe³⁺ + 3e⁻ → Fe", "Fe³⁺ + e⁻ → Fe²⁺ (E° хамгийн эерэг +0.77 В тул!)", "2H₂O + 2e⁻ → H₂", "Cl₂ үүснэ", "O₂ үүснэ"], "ans": 1, "explain": "Fe³⁺ эхлээд Fe²⁺ болж ангижирна!"}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "Зэс цэвэршүүлэх (рафинирлах) үед анод нь 6.4 г Cu ба 0.1 г хольц (Au, Ag)-той байв. Катод дээр 6.4 г цэвэр Cu суух үед Au, Ag хаана очих вэ?", "opts": ["Катод дээр сууна", "Анодын доор тунадас ('анодын шавар/шлам') болж уусахгүй үлдэнэ (E° > +0.34 В тул исэлдэхгүй!)", "Уусмалд уусна", "Хий болно", "Ууршина"], "ans": 1, "explain": "Cu-аас идэвх муу Au, Ag уусдаггүй тул үнэт металл хэлбэрээр ялгарна."}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2в,г (ГТ IV)", "q": "0.5 F цэнэг нэвтрэхэд хэдэн ширхэг электрон шилжсэн байх вэ? (N_A = 6.02×10²³)", "opts": ["6.02×10²³", "3.01×10²³", "1.204×10²⁴", "1.6×10⁻¹⁹", "96500"], "ans": 1, "explain": "0.5 × 6.02×10²³ = 3.01×10²³."}, {"slot": 17, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "K₂Cr₂O₇-ийг HCl-тай биш яагаад H₂SO₄-ээр хүчиллэгжүүлдэг вэ?", "opts": ["HCl үнэтэй", "HCl-ийн Cl⁻ ион K₂Cr₂O₇-оор исэлдэж Cl₂ хий гаргадаг (буруу биш, харин KMnO₄-той ялгаатай нь хүйтэн шингэн HCl-той удаан ч халуунд/конц-д Cl₂ гарна)", "H₂SO₄ өнгөгүй", "CrCl₃ уусдаггүй", "Ус хөлдөнө"], "ans": 1, "explain": "Илүүдэл Cl⁻ нь исэлдүүлэгчийн тооцоог будилуулдаг."}, {"slot": 17, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Аль бодис нь ЗӨВХӨН ИСЭЛДҮҮЛЭГЧ шинжтэй байх вэ?", "opts": ["NH₃", "HNO₃ (N = +5 хамгийн дээд зэрэг)", "NO", "N₂", "NO₂"], "ans": 1, "explain": "N(+5) цааш исэлдэх боломжгүй."}, {"slot": 17, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Аль бодис нь ЗӨВХӨН АНГИЖРУУЛАГЧ шинжтэй байх вэ?", "opts": ["SO₂", "H₂S (S = -2 хамгийн доод зэрэг)", "H₂SO₄", "SO₃", "S"], "ans": 1, "explain": "S(-2) нь электрон авч чадахгүй."}, {"slot": 17, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "2FeCl₃ + H₂S → 2FeCl₂ + S↓ + 2HCl урвалд аль бодис нь исэлдсэн бэ?", "opts": ["FeCl₃", "H₂S (S⁻² → S⁰)", "HCl", "FeCl₂", "Аль нь ч биш"], "ans": 1, "explain": "Исэлдсэн гэдэг нь ангижруулагч бодис (S⁻² → S⁰)."}, {"slot": 17, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "C₂H₅OH + K₂Cr₂O₇ + H₂SO₄ → CH₃COOH + Cr₂(SO₄)₃ + ... (согтууруулах ундаа шалгагч) урвалд ямар өнгө ажиглагдах вэ?", "opts": ["Ягаан → Өнгөгүй", "Улбар шар (Cr₂O₇²⁻) → Ногоон (Cr³⁺)", "Хөх → Улаан", "Шар → Хар", "Өнгөгүй → Цэнхэр"], "ans": 1, "explain": "Этанол Cr(+6)-г Cr(+3) болгон ангижруулна."}, {"slot": 17, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆ (иодометрийн титрлэлт) урвалд Na₂S₂O₃ ямар үүрэгтэй вэ?", "opts": ["Исэлдүүлэгч", "Ангижруулагч (S нь +2-оос +2.5 болж исэлдэнэ)", "Индикатор", "Катализатор", "Орчин"], "ans": 1, "explain": "Цардуултай хольсон хөх өнгөтэй I₂-ийг өнгөгүй I⁻ болгоно."}, {"slot": 17, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Fe²⁺ ион яагаад агаарт удаан байхад шаравтар бор Fe³⁺ болдог вэ?", "opts": ["Устай урвалд орно", "Агаарын O₂ (E°=+1.23 В > +0.77 В) нь Fe²⁺-ийг исэлдүүлдэг", "Гэрлээр задарна", "CO₂ шингээнэ", "Тунгаагдана"], "ans": 1, "explain": "O₂ нь Fe²⁺-ийг аажмаар исэлдүүлнэ."}, {"slot": 17, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Na₂O₂ + CO₂ → Na₂CO₃ + O₂ урвал (шумбагч онгоцонд O₂ гаргах) ямар төрлийн урвал вэ?", "opts": ["Саармагжих", "Диспропорцлох (O⁻¹ нь -2 ба 0 болсон)", "Давхар солилцоо", "Гидролиз", "Нэгдэх"], "ans": 1, "explain": "Пероксидын хүчилтөрөгч нэгэн зэрэг исэлдэж ангижирсан."}, {"slot": 17, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Fe + S → FeS урвалд 1 моль Fe хэдэн моль электрон шилжүүлэх вэ?", "opts": ["1", "2", "3", "4", "6"], "ans": 1, "explain": "Fe⁰ → Fe²⁺ + 2e⁻."}, {"slot": 17, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "10.2.3 (ГТ II)", "q": "Mg + CO₂ → 2MgO + C (хуурай мөсөн дээр магни шатах). Энд CO₂ ямар үүрэгтэй вэ?", "opts": ["Ангижруулагч", "Исэлдүүлэгч (C⁺⁴ → C⁰)", "Унтраагч", "Катализатор", "Орчин"], "ans": 1, "explain": "Тиймээс Mg галыг CO₂ галын хороор унтрааж болдоггүй!"}, {"slot": 18, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Хэрэв E°(X²⁺/X) = -0.50 В, E°(Y²⁺/Y) = +0.40 В бол гальваник хэлхээний стандарт ЭХХ хэд вэ?", "opts": ["0.10 В", "0.90 В (+0.40 - (-0.50))", "-0.90 В", "0.40 В", "0.50 В"], "ans": 1, "explain": "0.40 - (-0.50) = +0.90 В."}, {"slot": 18, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Дээрх X–Y хэлхээнд аль нь Катод ба электрон хаанаас хаашаа урсах вэ?", "opts": ["X катод, Y → X", "Y катод, X → Y", "X катод, X → Y", "Y катод, Y → X", "Урсахгүй"], "ans": 1, "explain": "E° их нь Y (катод), электрон анод X-ээс Y рүү урсана."}, {"slot": 18, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Стандарт потенциал E°(Cl₂/Cl⁻) = +1.36 В. 2Cl₂ + 4e⁻ ⇌ 4Cl⁻ гэж тэгшитгэлийг 2 дахин үржүүлбэл E° утга яах вэ?", "opts": ["+2.72 В болно", "+1.36 В хэвээр үлдэнэ! (E° нь бодисын тооноос хамаарахгүй интенсив хэмжигдэхүүн)", "+0.68 В болно", "-1.36 В болно", "0 В болно"], "ans": 1, "explain": "ЭЕШ-ийн маш чухал дүрэм: хагас урвалыг тоогоор үржүүлэхэд E° ХЭЗЭЭ Ч өөрчлөгдөхгүй!"}, {"slot": 18, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Хэрэв хагас урвалыг ЭРГЭЖ (исэлдэх чиглэлээр) бичвэл E° яах вэ?", "opts": ["Хэвээр үлдэнэ", "Тэмдэг нь ЭСРЭГ болно (жишээ нь -0.76 В → +0.76 В)", "2 дахин өснө", "0 болно", "Урвуу болно (1/E°)"], "ans": 1, "explain": "Ангижрах потенциал ба Исэлдэх потенциал эсрэг тэмдэгтэй."}, {"slot": 18, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "E°(Br₂/Br⁻) = +1.07 В, E°(Cr₂O₇²⁻/Cr³⁺) = +1.33 В, E°(I₂/I⁻) = +0.54 В. Cr₂O₇²⁻ аль галид ионуудыг исэлдүүлж чадах вэ?", "opts": ["Зөвхөн I⁻", "Br⁻ ба I⁻ хоёуланг нь (учир нь +1.33 В нь +1.07 В ба +0.54 В-оос их)", "Аль нь ч биш", "Зөвхөн F⁻", "Cl⁻-ийг ч гэсэн"], "ans": 1, "explain": "+1.33 > +1.07 > +0.54 (харин Cl⁻ +1.36 тул чадахгүй)."}, {"slot": 18, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "25°C-д стандарт устөрөгчийн электродын pH хэд байх ёстой вэ? ([H⁺] = 1.0 М)", "opts": ["7.0", "0.0 (-lg(1.0) = 0)", "1.0", "14.0", "2.0"], "ans": 1, "explain": "[H⁺] = 1.0 М → pH = 0."}, {"slot": 18, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "E°(Zn²⁺/Zn) = -0.76 В ба E°(Pb²⁺/Pb) = -0.13 В. Pb²⁺/Pb хагас хэлхээг SHE-тэй холбоход Pb нь юу болох вэ?", "opts": ["Катод (-0.13 < 0 тул ҮГҮЙ! АНОД болж H⁺-д электрон өгнө)", "Катод (0-ээс их)", "Давсны гүүр", "Тунгаагч", "Урвалд орохгүй"], "ans": 0, "explain": "-0.13 < 0.00 тул Pb нь H₂-оос идэвхтэй → Анод!"}, {"slot": 18, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Шүлтлэг H₂/O₂ түлшний элементийн электролитоор ихэвчлэн юу ашигладаг вэ?", "opts": ["HCl", "Халуун KOH уусмал (эсвэл протон дамжуулах мембран)", "NaCl", "Бензин", "Этанол"], "ans": 1, "explain": "Шүлтлэг түлшний элемент KOH ашигладаг."}, {"slot": 18, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Металлын зэврэлтийг удаашруулах арга биш нь аль вэ?", "opts": ["Будах, тослох", "Цайр (Zn) бүрээс тавих", "Давстай усанд дүрж зэстэй холбох", "Магни протектор бэхлэх", "Хромдох"], "ans": 2, "explain": "Электролит ба илүү идэвхгүй Cu-тэй холбох нь Fe-ийн зэврэлтийг асар хурдасгана!"}, {"slot": 18, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.1г–з (ГТ III)", "q": "Гальваник элементэд анодын тэмдэг (-) ба электролизерт анодын тэмдэг (+) яагаад ялгаатай, гэхдээ хоёуланд нь ИСЭЛДЭХ урвал явагддаг вэ?", "opts": ["Гальваникт анод өөрөө e⁻ үүсгэдэг (- туйл), электролизерт гаднаас тэжээлийн + туйлд холбож e⁻-ийг хүчээр татдаг", "Хоёулаа - туйл", "Электролизерт анод дээр ангижирна", "Санамсаргүй нэрлэсэн", "Нэг нь хувьсах гүйдэл"], "ans": 0, "explain": "Анод = үргэлж исэлдэх электрод!"}, {"slot": 19, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "3.0 А гүйдлийг 965 с гүйлгэхэд нэвтэрсэн цэнэг хэдэн Фарадей вэ?", "opts": ["0.01 F", "0.03 F (2895 / 96500)", "0.3 F", "3.0 F", "0.003 F"], "ans": 1, "explain": "Q = 3×965 = 2895 Кл → 2895/96500 = 0.03 F."}, {"slot": 19, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Хэрэв катод дээр 0.03 F цэнэгээр 0.56 г металл M (M = 56 г/моль) суусан бол ионы цэнэг (n) хэд вэ?", "opts": ["+1", "+3 (n(M) = 0.56/56 = 0.01 моль → 0.03/0.01 = 3)", "+2", "+4", "+5"], "ans": 1, "explain": "n = n(e⁻) / n(M) = 0.03 / 0.01 = 3 (Fe³⁺)."}, {"slot": 19, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "19.3 А гүйдлээр хайлмал NaCl-ийг 500 секунд электролиз хийхэд хэдэн грамм Na (M=23) үүсэх вэ?", "opts": ["2.3 г (Q=9650 Кл = 0.1 F → 0.1 моль Na)", "4.6 г", "1.15 г", "23 г", "0.23 г"], "ans": 0, "explain": "0.1 × 23 = 2.3 г."}, {"slot": 19, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "0.2 F цэнэгээр CrCl₃ уусмалаас биш, харин Cr₂(SO₄)₃ уусмалаас хэдэн моль Cr гарах вэ? (Cr³⁺)", "opts": ["0.2 моль", "0.2/3 ≈ 0.067 моль", "0.1 моль", "0.6 моль", "0.3 моль"], "ans": 1, "explain": "n(Cr) = 0.2 / 3."}, {"slot": 19, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "CuSO₄ уусмалын электролизоор анод дээр 0.56 л (х.н.) O₂ ялгарсан бол катод дээр хэдэн грамм Cu (M=64) суусан бэ?", "opts": ["1.6 г", "3.2 г (0.025 моль O₂ = 0.1 F → 0.05 моль Cu = 3.2 г)", "6.4 г", "0.8 г", "12.8 г"], "ans": 1, "explain": "n(O₂)=0.56/22.4=0.025 → n(e⁻)=0.1 → n(Cu)=0.05 → m=3.2 г."}, {"slot": 19, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Усны электролизоор катод дээр 4.48 л (х.н.) H₂ ялгарахад анод дээр хэдэн литр O₂ ялгарах вэ?", "opts": ["4.48 л", "2.24 л (2 : 1 харьцаа)", "8.96 л", "1.12 л", "3.36 л"], "ans": 1, "explain": "2H₂O → 2H₂ + O₂ тул O₂ нь H₂-оос 2 дахин бага."}, {"slot": 19, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Никелээр (Ni²⁺, M=59) бүрэхийн тулд 0.2 моль Ni суулгахад хэдэн Кулон цэнэг хэрэгтэй вэ? (F=96500)", "opts": ["19,300 Кл", "38,600 Кл (0.4 моль e⁻ × 96500)", "9,650 Кл", "96,500 Кл", "77,200 Кл"], "ans": 1, "explain": "0.2 × 2 = 0.4 F → 0.4 × 96500 = 38,600 Кл."}, {"slot": 19, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Фарадейн 1-р хуулиар электрод дээр ялгарах бодисын масс (m) юунаас шууд хамаарах вэ?", "opts": ["Савны хэмжээнээс", "Нэвтэрсэн цэнэгийн тоо хэмжээ Q = I · t-ээс", "Уусмалын өнгөнөөс", "Температураас", "Даралтаас"], "ans": 1, "explain": "m = (M · I · t) / (n · F)."}, {"slot": 19, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Авогадрогийн тогтмолыг олох туршилтад Cu анодын алдсан масс Δm = 0.32 г (M=64), гүйдэл I = 0.5 А, t = 1930 с бол F ба N_A хэрхэн олдох вэ?", "opts": ["n(Cu)=0.005 → n(e⁻)=0.01 → F = 965/0.01 = 96500 → N_A = 96500 / 1.6×10⁻¹⁹", "F = 965", "N_A = 0.32 × 1930", "F = 0.5 / 0.32", "Тооцох боломжгүй"], "ans": 0, "explain": "12.2.2г стандартын дагуух туршилтын тооцоо!"}, {"slot": 19, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.2б–г (ГТ IV)", "q": "Электролизийн үед уусмал дотор цахилгаан гүйдлийг юу дамжуулдаг вэ?", "opts": ["Чөлөөт электронууд", "Эерэг (катион) ба сөрөг (анион) ионууд", "Зөвхөн усны молекулууд", "Протонууд дангаараа", "Нейтронууд"], "ans": 1, "explain": "Утас ба электродоор электронууд, уусмал ба хайлмалаар ионууд гүйдэл дамжуулна."}, {"slot": 20, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "K₂Cr₂O₇-ийн хүчиллэг уусмалаар (pH=1) SO₂ хий нэвтрүүлэхэд ямар урвал явагдах вэ?", "opts": ["Урвал явахгүй", "Cr₂O₇²⁻ нь SO₂-ийг SO₄²⁻ болгон исэлдүүлж, уусмал улбар шараас ногоон (Cr³⁺) болно", "SO₂ нь Cr³⁺-ийг исэлдүүлнэ", "H₂S үүснэ", "Тунадас бууна"], "ans": 1, "explain": "SO₂-ийг таних чанарын урвал!"}, {"slot": 20, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "KMnO₄-ийн ягаан уусмалыг хүчиллэгжүүлээд Na₂SO₃ нэмбэл юу ажиглагдах вэ?", "opts": ["Бор тунадас бууна", "Уусмал өнгөгүй болно (MnO₄⁻ → Mn²⁺)", "Ногоон болно", "Хий шатна", "Цэнхэр болно"], "ans": 1, "explain": "Хүчиллэг орчинд Mn²⁺ (бараг өнгөгүй) үүсдэг."}, {"slot": 20, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "Харин KMnO₄-ийн саармаг уусмалд Na₂SO₃ нэмбэл юу ажиглагдах вэ?", "opts": ["Өнгөгүй болно", "Бор хар MnO₂ тунадас бууна", "Ногоон уусмал болно", "Ягаан хэвээр", "Cl₂ гарна"], "ans": 1, "explain": "Саармаг орчинд MnO₄⁻ → MnO₂↓."}, {"slot": 20, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "Цайр ба шингэрүүлсэн азотын хүчлийн (маш шингэн) урвалаар ихэвчлэн ямар бүтээгдэхүүн үүсэх боломжтой вэ?", "opts": ["Зөвхөн H₂", "NH₄NO₃ эсвэл N₂O/NO (идэвхтэй металл шингэн HNO₃-ийг гүн ангижруулдаг)", "Зөвхөн NO₂", "N₂O₅", "NH₃ хий агаарт"], "ans": 1, "explain": "Идэвхтэй металл + маш шингэн HNO₃ → NH₄⁺."}, {"slot": 20, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "FeCl₂ уусмалыг шинэхэн бэлдсэн эсэхийг шалгахдаа яагаад K₃[Fe(CN)₆] эсвэл NH₄SCN дусаадаг вэ? (ИАУ-тай холбоо)", "opts": ["SCN⁻ нь Fe³⁺-тэй цусан улаан өнгө өгдөг тул Fe²⁺ агаарт исэлдсэн эсэхийг мэднэ", "SCN⁻ нь Fe²⁺-тэй улаан өгдөг", "K₃[Fe(CN)₆] нь Mn²⁺ танина", "Зөвхөн рН шалгана", "Тунадас хэмжинэ"], "ans": 0, "explain": "Fe²⁺ агаарт Fe³⁺ болон исэлдсэн бол цусан улаан болно."}, {"slot": 20, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "Галогенуудаас зөвхөн аль нь устай урвалд орохдоо хүчилтөрөгчийг (O₂) чөлөөлөн гаргадаг вэ?", "opts": ["Cl₂", "F₂ (2F₂ + 2H₂O → 4HF + O₂↑)", "Br₂", "I₂", "Бүгд"], "ans": 1, "explain": "E°(F₂/F⁻) = +2.87 В > E°(O₂/H₂O) = +1.23 В тул F₂ усыг шатааж O₂ ялгаруулна!"}, {"slot": 20, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "Cl₂ хий усанд уусахдаа ямар хоёр хүчил үүсгэдэг вэ? (хлорын ус)", "opts": ["HCl ба HClO₄", "HCl ба HClO (диспропорцлох: Cl₂ + H₂O ⇌ HCl + HClO)", "Зөвхөн HCl", "HClO₃ ба HCl", "H₂SO₄ ба HCl"], "ans": 1, "explain": "Cl₂⁰ → Cl⁻¹ + Cl⁺¹."}, {"slot": 20, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "3Cu + 8H⁺ + 2NO₃⁻ → 3Cu²⁺ + 2NO + 4H₂O урвалд 3 моль Cu уусахад хэдэн моль электрон шилжих вэ?", "opts": ["2", "6 (3 × 2e⁻)", "8", "4", "3"], "ans": 1, "explain": "3 Cu тус бүр 2e⁻ алдана → 6e⁻."}, {"slot": 20, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "H₂O₂-ийн задралыг MnO₂ хурдасгадаг. Энэ үед MnO₂ нь исэлдүүлэгч үү эсвэл катализатор уу?", "opts": ["Зөвхөн исэлдүүлэгч", "Катализатор (төгсгөлд масс нь хэвээр үлдэнэ)", "Ангижруулагч", "Ингибитор", "Уусгагч"], "ans": 1, "explain": "Гетероген катализатор."}, {"slot": 20, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.1 (ГТ III)", "q": "Цахилгаан химийн эгнээнд устөрөгчөөс (0.00 В) зүүн талд байгаа металлууд (E° < 0) хүчлээс H₂ ялгаруулдаг. Харин Pb (E° = -0.13 В) яагаад шингэрүүлсэн H₂SO₄-т уусдаггүй вэ?", "opts": ["E° > 0 тул", "Гадаргуу дээр нь уусдаггүй PbSO₄ бүрхүүл үүсэж урвалыг зогсоодог (пассивжилт)", "Pb нь металл биш", "H₂SO₄ сул хүчил", "Тэмператур бага"], "ans": 1, "explain": "PbSO₄↓ уусдаггүй давс гадаргууг бүрхдэг!"}, {"slot": 21, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Al + 3Ag⁺ → Al³⁺ + 3Ag урвал явагдаж буй гальваник хэлхээнд хэрэв Al электродын масс 2.7 г-аар багассан бол Ag электродын масс хэдэн граммаар нэмэгдэх вэ? (Al=27, Ag=108)", "opts": ["10.8 г", "32.4 г (0.1 моль Al → 0.3 моль Ag = 32.4 г)", "21.6 г", "5.4 г", "16.2 г"], "ans": 1, "explain": "0.1 моль Al нь 0.3 моль e⁻ өгч 0.3 моль Ag (32.4 г) буулгана."}, {"slot": 21, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Zn | Zn²⁺ || Cu²⁺ | Cu хэлхээний Zn электрод 6.5 г (0.1 моль, M=65) уусахад Cu электрод дээр хэдэн грамм зэс (M=64) суух вэ?", "opts": ["3.2 г", "6.4 г (1 : 1 моль харьцаатай тул 0.1 моль Cu = 6.4 г)", "12.8 г", "6.5 г", "1.6 г"], "ans": 1, "explain": "Zn + Cu²⁺ → Zn²⁺ + Cu тул 0.1 моль = 6.4 г."}, {"slot": 21, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Нийт 1 моль H₂O-ийг электролизоор задлахад (2H₂O → 2H₂ + O₂) хэдэн Фарадей цэнэг шаардагдах вэ?", "opts": ["1 F", "2 F (1 моль H₂ ба 0.5 моль O₂ үүсэхэд 2 F)", "4 F", "0.5 F", "3 F"], "ans": 1, "explain": "1 моль H₂O = 2H⁺ тул 2 F."}, {"slot": 21, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "CuSO₄ ба AgNO₃ уусмалуудыг цуваа холбоод электролиз хийхэд 1-р ваннд 0.64 г Cu суусан бол 2-р ваннд хэдэн грамм Ag суух вэ?", "opts": ["1.08 г", "2.16 г (0.01 моль Cu = 0.02 F → 0.02 моль Ag = 2.16 г)", "4.32 г", "0.54 г", "3.24 г"], "ans": 1, "explain": "0.02 моль × 108 = 2.16 г."}, {"slot": 21, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Хайлмал NaCl-оос 11.2 л (х.н.) Cl₂ хий гарган авахын тулд хэдэн Фарадей цэнэг нэвтрүүлэх вэ?", "opts": ["0.5 F", "1.0 F (0.5 моль Cl₂ = 2 × 0.5 = 1.0 F)", "2.0 F", "4.0 F", "0.25 F"], "ans": 1, "explain": "2Cl⁻ → Cl₂ + 2e⁻ тул 0.5 мольд 1.0 F."}, {"slot": 21, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "E°(Fe²⁺/Fe) = -0.44 В, E°(Sn²⁺/Sn) = -0.14 В. Fe | Fe²⁺ || Sn²⁺ | Sn хэлхээний стандарт ЭХХ хэд вэ?", "opts": ["0.58 В", "0.30 В (-0.14 - (-0.44))", "-0.30 В", "0.14 В", "0.44 В"], "ans": 1, "explain": "-0.14 + 0.44 = +0.30 В."}, {"slot": 21, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "K₂Cr₂O₇-ийн 100 мл 0.1 М уусмал хүчиллэг орчинд хэдэн моль Fe²⁺-ийг исэлдүүлж чадах вэ?", "opts": ["0.01 моль", "0.06 моль (0.01 моль Cr₂O₇²⁻ × 6 = 0.06 моль)", "0.03 моль", "0.05 моль", "0.10 моль"], "ans": 1, "explain": "n(Cr₂O₇²⁻) = 0.01 моль; 1:6 харьцаатай тул 0.06 моль."}, {"slot": 21, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "0.02 моль KMnO₄ нь хүчиллэг орчинд хэдэн моль C₂O₄²⁻-ийг исэлдүүлэх вэ?", "opts": ["0.02 моль", "0.05 моль (2 : 5 харьцаа)", "0.04 моль", "0.10 моль", "0.01 моль"], "ans": 1, "explain": "0.02 × (5/2) = 0.05 моль."}, {"slot": 21, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "1930 с хугацаанд 1.0 А гүйдэл гүйлгэсэн бол хэдэн моль электрон шилжсэн бэ?", "opts": ["0.1 моль", "0.02 моль (1930 / 96500)", "0.2 моль", "0.01 моль", "2.0 моль"], "ans": 1, "explain": "1930 / 96500 = 0.02 моль."}, {"slot": 21, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "298 K температурт H₂/O₂ түлшний элементийн ΔG° = -474 кЖ (2 моль H₂O үүсэхэд, n=4). E° хэд вэ?", "opts": ["1.23 В (474000 / (4 × 96500))", "2.46 В", "0.61 В", "0.00 В", "1.00 В"], "ans": 0, "explain": "474,000 / 386,000 ≈ 1.23 В."}, {"slot": 22, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Дараах ионуудын аль нь хүчиллэг орчинд I⁻-ийг I₂ болгож исэлдүүлэх ГЭХДЭЭ Br⁻-ийг исэлдүүлж ЧАДАХГҮЙ вэ? (I₂/I⁻=+0.54, Fe³⁺/Fe²⁺=+0.77, Br₂/Br⁻=+1.07, Cl₂/Cl⁻=+1.36)", "opts": ["MnO₄⁻ (+1.51 В)", "Fe³⁺ (+0.77 В нь +0.54 ба +1.07-ийн хооронд!)", "Cl₂ (+1.36 В)", "Cr₂O₇²⁻ (+1.33 В)", "Cu²⁺ (+0.34 В)"], "ans": 1, "explain": "0.54 < 0.77 < 1.07 тул зөвхөн Fe³⁺."}, {"slot": 22, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Дараах 4 уусмалыг инерт Pt электродоор электролиз хийхэд АЛИНД нь ч металл суухгүй, зөвхөн H₂ ба O₂ ялгарах вэ: 1) Na₂SO₄, 2) CuSO₄, 3) AgNO₃, 4) H₂SO₄?", "opts": ["1 ба 2", "1 ба 4 (Na₂SO₄ ба H₂SO₄)", "2 ба 3", "Зөвхөн 4", "Бүгд"], "ans": 1, "explain": "Cu ба Ag катод дээр буудаг; Na₂SO₄ ба H₂SO₄-д зөвхөн ус задарна."}, {"slot": 22, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Электролизийн үед уусмалын рН ӨСӨХ (шүлтлэг болох) тохиолдол аль нь вэ?", "opts": ["CuSO₄ (Pt электрод)", "NaCl усан уусмал (H₂ ба Cl₂ гарч уусмалд NaOH үлдэнэ!)", "Na₂SO₄", "AgNO₃ (Pt электрод)", "H₂SO₄"], "ans": 1, "explain": "Катод дээр OH⁻ үлдэж, анод дээр Cl⁻ исэлдэх тул уусмал шүлтжинэ!"}, {"slot": 22, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Электролизийн үед уусмалын рН БУУРАХ (хүчиллэг болох) тохиолдол аль нь вэ?", "opts": ["NaCl усан уусмал", "CuSO₄ (Pt электрод — катод дээр Cu, анод дээр O₂ + 4H⁺ үүснэ!)", "Na₂SO₄", "KBr усан уусмал", "NaOH"], "ans": 1, "explain": "H⁺ хуримтлагдах тул pH буурна."}, {"slot": 22, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Аль тохиолдолд электролизийн явцад анод ба катодын аль алинд нь ХИЙ ЯЛГАРАХГҮЙ вэ?", "opts": ["NaCl усан уусмал", "CuSO₄ уусмал + Cu анод (катод: Cu сууна; анод: Cu уусна)", "H₂SO₄", "AgNO₃ + Pt анод", "KBr + Pt анод"], "ans": 1, "explain": "Хоёр электрод дээр зөвхөн Cu шилжинэ."}, {"slot": 22, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Гальваник хэлхээ ба Электролизийн ванн хоёрын ИЖИЛ шинж аль нь вэ?", "opts": ["Хоёулаа ΔG < 0", "Хоёуланд нь КАТОД дээр ангижрах, АНОД дээр исэлдэх урвал явагдана", "Хоёуланд нь анод сөрөг цэнэгтэй", "Хоёулаа цахилгаан үйлдвэрлэнэ", "Хоёуланд нь давсны гүүр заавал байна"], "ans": 1, "explain": "Катод = Ангижрал, Анод = Исэлдэлт үргэлж үнэн."}, {"slot": 22, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Стандарт потенциал E°(Cr³⁺/Cr) = -0.74 В, E°(Cu²⁺/Cu) = +0.34 В. Хэрэв 2Cr + 3Cu²⁺ → 2Cr³⁺ + 3Cu хэлхээнд Cu²⁺-ийн концентрацийг 1 М-аас 2 М болговол ЭХХ яах вэ?", "opts": ["Буурна", "ӨСНӨ (урвалж Cu²⁺ ихэссэн тул шулуун урвал илүү дэмжигдэнэ)", "Өөрчлөгдөхгүй", "0 болно", "2 дахин өснө"], "ans": 1, "explain": "Урвалж нэмэхэд E_хэлхээ өснө."}, {"slot": 22, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Fe + 2HCl → FeCl₂ + H₂↑ урвалд 5.6 г Fe (0.1 моль) уусахад хэдэн литр H₂ (х.н.) ялгарч хэдэн моль e⁻ шилжих вэ?", "opts": ["1.12 л, 0.1 моль", "2.24 л, 0.2 моль", "4.48 л, 0.4 моль", "2.24 л, 0.1 моль", "1.12 л, 0.2 моль"], "ans": 1, "explain": "0.1 моль Fe → 0.2 моль e⁻ → 0.1 моль H₂ = 2.24 л."}, {"slot": 22, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Цуваа 3 ваннд AgNO₃, CuCl₂, AlCl₃ (хайлмал) байна. Ижил 6 F цэнэг өнгөрүүлэхэд катодууд дээр суусан металлуудын (Ag : Cu : Al) МОЛИЙН харьцаа хэд вэ?", "opts": ["1 : 1 : 1", "6 : 3 : 2 (6/1 : 6/2 : 6/3)", "1 : 2 : 3", "3 : 2 : 1", "2 : 3 : 6"], "ans": 1, "explain": "n = 6 / цэнэг → 6 : 3 : 2!"}, {"slot": 22, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.1–12.2.2 (ГТ IV)", "q": "Хайлмал Al₂O₃-аас 1 тн (10⁶ г) хөнгөнцагаан гарган авахад зарцуулагдах Фарадейн тоо хэд вэ? (M(Al)=27)", "opts": ["~1.11×10⁵ F", "~1.11×10⁵ моль e⁻ биш: 10⁶ / 27 ≈ 3.7×10⁴ моль Al × 3 ≈ 1.11×10⁵ F", "~3.7×10⁴ F", "~2.7×10⁴ F", "~9.65×10⁴ F"], "ans": 0, "explain": "n(Al) = 10⁶/27 ≈ 37,037 моль → 3 × 37,037 ≈ 1.11×10⁵ F."}];
+    const OPEN_BANK = {"open-2-1": [{"v": 1, "text": "Исэлдэлтийн зэргийг тодорхойл (тэмдэгтэй эсвэл тоогоор, ж.нь +7, -3, 0):<br>а) KMnO₄ дахь Mn (a=___). б) K₂Cr₂O₇ дахь Cr (b=___). в) NH₄⁺ ион дахь N (c=___). г) Cl₂ дан бодис дахь Cl (d=___).", "labels": ["a (Mn)", "b (Cr)", "c (N)", "d (Cl)"], "ans": ["+7", "+6", "-3", "0"], "exp": "+7, +6, -3, 0."}, {"v": 2, "text": "Металлын идэвхийн эгнээ: Mg > Zn > Fe > H > Cu > Ag.<br>а) Zn + CuSO₄ урвал явагдах уу? (1=Тийм, 0=Үгүй) (a=___). б) Cu + HCl(шинг) урвал явагдах уу? (b=___). в) Fe + ZnSO₄ урвал явагдах уу? (c=___). г) Mg + 2HCl урвалд 1 моль Mg-аас хэдэн моль H₂ ялгарах вэ? (d=___).", "labels": ["a", "b", "c", "d (H₂ моль)"], "ans": ["1", "0", "0", "1"], "exp": "1, 0, 0, 1."}, {"v": 3, "text": "Исэлдэлтийн зэрэг (тэмдгийг заавал бич, ж.нь +5, -1):<br>а) KClO₃ дахь Cl (a=___). б) H₂O₂ дахь O (b=___). в) NaH дахь H (c=___). г) OF₂ дахь O (d=___).", "labels": ["a (Cl)", "b (O)", "c (H)", "d (O)"], "ans": ["+5", "-1", "-1", "+2"], "exp": "+5, -1, -1, +2."}, {"v": 4, "text": "Zn + CuSO₄ → ZnSO₄ + Cu урвалыг шинжил.<br>а) Zn исэлдэлтийн зэрэг 0-ээс хэд болсон бэ? (a=___). б) 1 моль Zn хэдэн моль электрон алдсан бэ? (b=___). в) Cu²⁺ нь исэлдүүлэгч(1) үү эсвэл ангижруулагч(2) уу? (c=___). г) 6.5 г Zn (M=65) уусахад хэдэн грамм Cu (M=64) суух вэ? (d=___).", "labels": ["a (Zn)", "b (e⁻)", "c", "d (г Cu)"], "ans": ["+2", "2", "1", "6.4"], "exp": "+2, 2, 1, 6.4 г."}, {"v": 5, "text": "Код (1=Зөвхөн исэлдүүлэгч, 2=Зөвхөн ангижруулагч, 3=Хоёулаа):<br>а) KMnO₄ (Mn=+7) (a=___). б) H₂S (S=-2) (b=___). в) SO₂ (S=+4) (c=___). г) H₂O₂ (O=-1) (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["1", "2", "3", "3"], "exp": "1, 2, 3, 3."}, {"v": 6, "text": "Идэвхийн эгнээ: 4 металл A, B, C, D. A нь B-г, B нь C-г, D нь A-г түрж чаддаг.<br>Хамгийн идэвхтэйг нь 1, хамгийн сулыг нь 4 гэж дугаарла:<br>а) D (a=___). б) A (b=___). в) B (c=___). г) C (d=___).", "labels": ["a (D)", "b (A)", "c (B)", "d (C)"], "ans": ["1", "2", "3", "4"], "exp": "D > A > B > C → 1, 2, 3, 4."}, {"v": 7, "text": "Код (1=ИАУ мөн, 0=ИАУ биш):<br>а) 2Na + Cl₂ → 2NaCl (a=___). б) HCl + NaOH → NaCl + H₂O (b=___). в) CaCO₃ → CaO + CO₂ (c=___). г) 2H₂O₂ → 2H₂O + O₂ (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["1", "0", "0", "1"], "exp": "1, 0, 0, 1."}, {"v": 8, "text": "S₂O₃²⁻, SO₃²⁻, SO₄²⁻, H₂S дахь хүхрийн исэлдэлтийн зэрэг (тэмдэгтэй бич):<br>а) S₂O₃²⁻ (a=___). б) SO₃²⁻ (b=___). в) SO₄²⁻ (c=___). г) H₂S (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["+2", "+4", "+6", "-2"], "exp": "+2, +4, +6, -2."}, {"v": 9, "text": "Cl₂ + 2KI → 2KCl + I₂ урвал:<br>а) Cl₂ нь исэлдүүлэгч(1) үү ангижруулагч(2) уу? (a=___). б) 1 моль Cl₂ хэдэн моль e⁻ авах вэ? (b=___). в) 0.5 моль Cl₂ хэдэн моль I₂ ялгаруулах вэ? (c=___). г) Хэрэв Br₂ + 2KCl → урвал явах уу? (1=Тийм, 0=Үгүй) (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["1", "2", "0.5", "0"], "exp": "1, 2, 0.5, 0."}, {"v": 10, "text": "NH₄NO₃ ба Fe₃O₄:<br>а) NH₄⁺ дахь N (a=___). б) NO₃⁻ дахь N (b=___). в) FeO-д байгаа Fe (c=___). г) Fe₂O₃-д байгаа Fe (d=___).", "labels": ["a", "b", "c", "d"], "ans": ["-3", "+5", "+2", "+3"], "exp": "-3, +5, +2, +3."}], "open-2-2": [{"v": 1, "text": "Хүчиллэг орчинд MnO₄⁻ + Fe²⁺ + H⁺ → Mn²⁺ + Fe³⁺ + H₂O урвалыг тэнцүүл.<br>а) MnO₄⁻-ийн коэффициент (e=___). б) Fe²⁺-ийн коэффициент (f=___). в) H⁺-ийн коэффициент (g=___). г) 0.2 моль MnO₄⁻-тай урвалдах Fe²⁺-ийн моль (h=___).", "labels": ["e (MnO₄⁻)", "f (Fe²⁺)", "g (H⁺)", "h (моль)"], "ans": ["1", "5", "8", "1"], "exp": "1, 5, 8, 0.2×5=1 моль."}, {"v": 2, "text": "Хүчиллэг орчинд Cr₂O₇²⁻ + I⁻ + H⁺ → Cr³⁺ + I₂ + H₂O урвалыг тэнцүүл.<br>а) Cr₂O₇²⁻ коэффициент (e=___). б) I⁻ коэффициент (f=___). в) H⁺ коэффициент (g=___). г) I₂ коэффициент (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "6", "14", "3"], "exp": "Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O."}, {"v": 3, "text": "2MnO₄⁻ + 5C₂O₄²⁻ + aH⁺ → 2Mn²⁺ + bCO₂ + cH₂O.<br>а) a тоо (e=___). б) b тоо (f=___). в) c тоо (g=___). г) Шилжсэн нийт электроны тоо (h=___).", "labels": ["e (a)", "f (b)", "g (c)", "h (e⁻)"], "ans": ["16", "10", "8", "10"], "exp": "16, 10, 8, 2×5=10."}, {"v": 4, "text": "aCu + bHNO₃(шинг) → aCu(NO₃)₂ + cNO + dH₂O.<br>а) a тоо (e=___). б) b тоо (f=___). в) c тоо (g=___). г) b моль HNO₃-оос хэдэн моль нь исэлдүүлэгч болсон бэ? (h=___).", "labels": ["e (a)", "f (b)", "g (c)", "h (исэлд.)"], "ans": ["3", "8", "2", "2"], "exp": "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O → 2 моль NO болсон."}, {"v": 5, "text": "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂ + 8H₂O.<br>а) 1 моль MnO₄⁻ хэдэн электрон авах вэ? (e=___). б) 16 моль HCl-ийн хэд нь исэлдэж Cl₂ болсон бэ? (f=___). в) Хэд нь давс үүсгэх орчин болсон бэ? (g=___). г) 2 моль KMnO₄-оос хэдэн моль Cl₂ ялгарах вэ? (h=___).", "labels": ["e", "f (Cl₂)", "g (орчин)", "h (Cl₂ моль)"], "ans": ["5", "10", "6", "5"], "exp": "5, 10, 6, 5."}, {"v": 6, "text": "Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O.<br>а) 1 моль Cr₂O₇²⁻ хэдэн электрон авах вэ? (e=___). б) 0.5 моль K₂Cr₂O₇ хэдэн моль Fe²⁺-ийг исэлдүүлэх вэ? (f=___). в) Cr₂O₇²⁻ уусмалын өнгө (1=Улбар шар, 2=Ногоон) (g=___). г) Үүсэх Cr³⁺ уусмалын өнгө (1=Улбар шар, 2=Ногоон) (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["6", "3", "1", "2"], "exp": "6, 3, 1, 2."}, {"v": 7, "text": "2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂ + 8H₂O.<br>а) H₂O₂-ийн O нь -1-ээс хэд болсон бэ? (e=___). б) 1 моль H₂O₂ хэдэн моль электрон алдах вэ? (f=___). в) 0.1 моль KMnO₄ хэдэн моль O₂ ялгаруулах вэ? (g=___). г) 0.1 моль KMnO₄-тэй урвалдах H₂O₂ моль (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["0", "2", "0.25", "0.25"], "exp": "0, 2, (5/2)×0.1=0.25, 0.25."}, {"v": 8, "text": "3Cu + 2NO₃⁻ + 8H⁺ → 3Cu²⁺ + 2NO + 4H₂O.<br>а) 1 моль NO₃⁻ хэдэн моль e⁻ авах вэ? (e=___). б) Шилжсэн нийт электроны тоо (f=___). в) 0.3 моль Cu уусахад хэдэн моль NO ялгарах вэ? (g=___). г) 0.3 моль Cu-аас үүссэн Cu²⁺ моль (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["3", "6", "0.2", "0.3"], "exp": "3, 6, 0.2, 0.3."}, {"v": 9, "text": "IO₃⁻ + aI⁻ + bH⁺ → cI₂ + dH₂O.<br>а) IO₃⁻-ийн I нь +5-аас 0 болоход хэдэн e⁻ авах вэ? (e=___). б) a тоо (f=___). в) b тоо (g=___). г) c тоо (h=___).", "labels": ["e", "f (a)", "g (b)", "h (c)"], "ans": ["5", "5", "6", "3"], "exp": "IO₃⁻ + 5I⁻ + 6H⁺ → 3I₂ + 3H₂O."}, {"v": 10, "text": "FeC₂O₄ + MnO₄⁻ + H⁺ → Fe³⁺ + CO₂ + Mn²⁺ + H₂O.<br>а) 1 моль Fe²⁺ хэдэн e⁻ алдах вэ? (e=___). б) 1 моль C₂O₄²⁻ хэдэн e⁻ алдах вэ? (f=___). в) 1 моль FeC₂O₄ нийт хэдэн e⁻ алдах вэ? (g=___). г) 5 моль FeC₂O₄-ийг исэлдүүлэхэд хэдэн моль MnO₄⁻ орох вэ? (h=___).", "labels": ["e", "f", "g", "h"], "ans": ["1", "2", "3", "3"], "exp": "1, 2, 3, 5×3/5 = 3 моль MnO₄⁻."}], "open-2-3": [{"v": 1, "text": "Гальваник хэлхээ: E°(Zn²⁺/Zn) = -0.76 В, E°(Cu²⁺/Cu) = +0.34 В.<br>а) Стандарт ЭХХ (E°_хэлхээ), В (i=___). б) Анод нь аль металл бэ? (1=Zn, 2=Cu) (j=___). в) Электрон хаанаас хаашаа урсах вэ? (1=Zn→Cu, 2=Cu→Zn) (k=___). г) Хэрэв 6.5 г Zn (0.1 моль) уусахад үүсэх Cu-ийн масс, г (l=___).", "labels": ["i (В)", "j (анод)", "k (e⁻)", "l (г Cu)"], "ans": ["1.1", "1", "1", "6.4"], "exp": "1.1 В (1.1), 1, 1, 6.4 г."}, {"v": 2, "text": "E°(F₂/F⁻)=+2.87 В, E°(Cl₂/Cl⁻)=+1.36 В, E°(Br₂/Br⁻)=+1.07 В, E°(I₂/I⁻)=+0.54 В.<br>а) Хамгийн хүчтэй исэлдүүлэгчийн E°, В (i=___). б) Cl₂ ба Br⁻ хоорондын урвалын E°_хэлхээ, В (j=___). в) Cl₂ нь I⁻-ийг исэлдүүлэх уу? (1=Тийм, 0=Үгүй) (k=___). г) Br₂ нь Cl⁻-ийг исэлдүүлэх уу? (1=Тийм, 0=Үгүй) (l=___).", "labels": ["i", "j (В)", "k", "l"], "ans": ["2.87", "0.29", "1", "0"], "exp": "2.87, 1.36-1.07=0.29, 1, 0."}, {"v": 3, "text": "Cu | Cu²⁺ || Ag⁺ | Ag хэлхээ. E°(Cu²⁺/Cu)=+0.34 В, E°(Ag⁺/Ag)=+0.80 В.<br>а) Стандарт ЭХХ, В (i=___). б) Катод аль нь вэ? (1=Cu, 2=Ag) (j=___). в) 1 моль Cu уусахад хэдэн моль Ag суух вэ? (k=___). г) Давсны гүүрийн NO₃⁻ анион аль сав руу шилжих вэ? (1=Cu²⁺ анод, 2=Ag⁺ катод) (l=___).", "labels": ["i (В)", "j", "k (Ag моль)", "l"], "ans": ["0.46", "2", "2", "1"], "exp": "0.80-0.34=0.46, 2, 2, 1."}, {"v": 4, "text": "Стандарт устөрөгчийн электрод (SHE) ба нөхцөл:<br>а) SHE-ийн стандарт потенциал, В (i=___). б) Стандарт ионы концентраци, М (j=___). в) Стандарт температур, K (k=___). г) Стандарт даралт, кПа (l=___).", "labels": ["i (В)", "j (М)", "k (K)", "l (кПа)"], "ans": ["0", "1", "298", "100"], "exp": "0, 1, 298, 100."}, {"v": 5, "text": "E°(Mg²⁺/Mg) = -2.37 В, E°(Fe²⁺/Fe) = -0.44 В.<br>а) Mg–Fe гальваник хэлхээний E°, В (i=___). б) Анод аль нь вэ? (1=Mg, 2=Fe) (j=___). в) Төмрийг зэврэлтээс хамгаалахад Mg протектор ашиглаж болох уу? (1=Тийм, 0=Үгүй) (k=___). г) Хэрэв 1 моль Mg уусах үед шилжих электроны моль (l=___).", "labels": ["i (В)", "j", "k", "l"], "ans": ["1.93", "1", "1", "2"], "exp": "-0.44 - (-2.37) = 1.93, 1, 1, 2."}, {"v": 6, "text": "Al | Al³⁺ || Ni²⁺ | Ni. E°(Al³⁺/Al) = -1.66 В, E°(Ni²⁺/Ni) = -0.25 В.<br>а) E°_хэлхээ, В (i=___). б) Анод аль нь вэ? (1=Al, 2=Ni) (j=___). в) 2 моль Al уусахад хэдэн моль Ni суух вэ? (k=___). г) 2 моль Al-д шилжих электроны моль (l=___).", "labels": ["i (В)", "j", "k (Ni)", "l (e⁻)"], "ans": ["1.41", "1", "3", "6"], "exp": "-0.25 + 1.66 = 1.41, 1, 3, 6."}, {"v": 7, "text": "H₂/O₂ түлшний элемент: E°(O₂/H₂O) = +1.23 В.<br>а) Хэлхээний стандарт ЭХХ, В (i=___). б) Хүчилтөрөгч аль электрод дээр ордог вэ? (1=Анод, 2=Катод) (j=___). в) 1 моль O₂ урвалд ороход хэдэн моль H₂O үүсэх вэ? (k=___). г) 1 моль O₂-д шилжих электроны моль (l=___).", "labels": ["i (В)", "j", "k", "l"], "ans": ["1.23", "2", "2", "4"], "exp": "1.23, 2, 2, 4."}, {"v": 8, "text": "E°(Fe³⁺/Fe²⁺) = +0.77 В, E°(I₂/I⁻) = +0.54 В, E°(Br₂/Br⁻) = +1.07 В.<br>а) Fe³⁺ + I⁻ урвалын E°, В (i=___). б) Энэ урвал аяндаа явах уу? (1=Тийм, 0=Үгүй) (j=___). в) Fe³⁺ + Br⁻ урвал аяндаа явах уу? (1=Тийм, 0=Үгүй) (k=___). г) 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂-т шилжсэн электроны тоо (l=___).", "labels": ["i (В)", "j", "k", "l"], "ans": ["0.23", "1", "0", "2"], "exp": "0.23, 1, 0, 2."}, {"v": 9, "text": "Хэлхээ: Zn | Zn²⁺ || H⁺ | H₂ | Pt. E°(Zn²⁺/Zn) = -0.76 В.<br>а) E°_хэлхээ, В (i=___). б) Хэрэв [Zn²⁺]-ийг 1 М-аас 0.01 М болговол ЭХХ өсөх(1) үү буурах(2) уу? (j=___). в) Хэрэв [H⁺]-ийг 1 М-аас 0.01 М болговол ЭХХ өсөх(1) үү буурах(2) уу? (k=___). г) 0.1 моль Zn уусахад х.н. хэдэн литр H₂ ялгарах вэ? (l=___).", "labels": ["i (В)", "j", "k", "l (л H₂)"], "ans": ["0.76", "1", "2", "2.24"], "exp": "0.76, 1 (бүтээгдэхүүн↓→E↑), 2 (урвалж↓→E↓), 2.24 л."}, {"v": 10, "text": "Код (1=Зөв, 0=Буруу):<br>а) Хагас урвалыг 2-оор үржүүлбэл E° 2 дахин өснө (i=___). б) Гальваник хэлхээнд ΔG° < 0 байна (j=___). в) Катод дээр үргэлж ангижрах процесс явагдана (k=___). г) Батерейн хүчдэл хэмжээнээс нь хамаарна (l=___).", "labels": ["i", "j", "k", "l"], "ans": ["0", "1", "1", "0"], "exp": "0, 1, 1, 0."}], "open-2-4": [{"v": 1, "text": "Электролизын бүтээгдэхүүн код (1=Металл, 2=H₂, 3=Cl₂, 4=O₂):<br>а) Хайлмал NaCl катод (m=___). б) Усан NaCl (конц) катод (n=___). в) Усан NaCl (конц) анод (o=___). г) Усан Na₂SO₄ (Pt) анод (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "2", "3", "4"], "exp": "1, 2, 3, 4."}, {"v": 2, "text": "CuSO₄ усан уусмалыг инерт Pt электродоор электролиз хийв:<br>а) Катод дээр ялгарах бодис (1=Cu, 2=H₂) (m=___). б) Анод дээр ялгарах бодис (1=O₂, 2=SO₂) (n=___). в) Уусмалын pH өсөх(1) үү эсвэл буурах(2) уу? (o=___). г) Хэрэв Pt анодыг Cu анодоор соливол анод дээр O₂ гарах уу? (1=Тийм, 0=Үгүй) (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "1", "2", "0"], "exp": "1, 1, 2, 0."}, {"v": 3, "text": "Усан уусмалд AgNO₃ электролиз (Pt электрод):<br>а) Катод дээр ялгарах бодис (1=Ag, 2=H₂) (m=___). б) Анод дээр ялгарах бодис (1=O₂, 2=NO₂) (n=___). в) 1 моль Ag суухад хэдэн моль O₂ ялгарах вэ? (o=___). г) Уусмалд ямар хүчил үүсэх вэ? (1=HNO₃, 2=NH₃) (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "1", "0.25", "1"], "exp": "1, 1, 1 F тул 0.25 моль O₂, 1."}, {"v": 4, "text": "Шингэрүүлсэн H₂SO₄ усан уусмалын электролиз:<br>а) Катод дээр 4.48 л H₂ (х.н.) ялгарсан бол анод дээр хэдэн литр O₂ ялгарах вэ? (m=___). б) Нийт хэдэн моль H₂O задарсан бэ? (n=___). в) Хэдэн Фарадей цэнэг өнгөрсөн бэ? (o=___). г) H₂SO₄-ийн концентраци өсөх(1) үү, буурах(2) уу? (p=___).", "labels": ["m (л O₂)", "n (моль H₂O)", "o (F)", "p"], "ans": ["2.24", "0.2", "0.4", "1"], "exp": "2.24 л; 0.2 моль H₂ = 0.2 моль H₂O; 0.4 F; ус багассан тул концентраци өснө (1)."}, {"v": 5, "text": "Хайлмал Al₂O₃-ийн электролиз:<br>а) Катод (-) дээр Al³⁺ + xe⁻ → Al дахь x (m=___). б) 1 моль Al₂O₃ задрахад хэдэн моль Al үүсэх вэ? (n=___). в) 1 моль Al₂O₃-т шаардагдах F (o=___). г) Усан AlCl₃ уусмалаас Al металл гаргаж болох уу? (1=Тийм, 0=Үгүй) (p=___).", "labels": ["m", "n", "o (F)", "p"], "ans": ["3", "2", "6", "0"], "exp": "3, 2, 6, 0."}, {"v": 6, "text": "KBr-ийн конц. усан уусмалын электролиз:<br>а) Катод дээр ялгарах хий (1=H₂, 2=O₂) (m=___). б) Анод дээр ялгарах бодис (1=Br₂, 2=O₂) (n=___). в) Уусмалын pH (1=Өснө, 2=Буурна) (o=___). г) 2 F цэнэгээр хэдэн моль Br₂ үүсэх вэ? (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "1", "1", "1"], "exp": "1, 1, 1 (KOH үүснэ), 1 моль Br₂."}, {"v": 7, "text": "Гальваностеги: Төмөр түлхүүрийг зэсээр бүрэх гэж байна (CuSO₄ уусмал).<br>а) Түлхүүрийг аль электродтой холбох вэ? (1=Анод, 2=Катод) (m=___). б) Анодоор ямар металл авах вэ? (1=Cu, 2=Fe) (n=___). в) 0.1 F цэнэгээр хэдэн грамм Cu (M=64) бүрэгдэх вэ? (o=___). г) CuSO₄-ийн концентраци өөрчлөгдөх үү? (1=Тийм, 0=Үгүй) (p=___).", "labels": ["m", "n", "o (г Cu)", "p"], "ans": ["2", "1", "3.2", "0"], "exp": "2, 1, 3.2 г, 0."}, {"v": 8, "text": "Хайлмал ба Усан уусмал харьцуулалт (1=Металл, 2=H₂, 3=O₂):<br>а) Хайлмал MgCl₂ катод (m=___). б) Усан MgCl₂ катод (n=___). в) Усан CuCl₂ катод (o=___). г) Усан AgNO₃ анод (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "2", "1", "3"], "exp": "1, 2, 1, 3."}, {"v": 9, "text": "Анионуудын исэлдэх дараалал (1=Хамгийн түрүүнд, 4=Хамгийн сүүлд буюу H₂O):<br>I⁻, Cl⁻, SO₄²⁻, Br⁻.<br>а) I⁻ (m=___). б) Br⁻ (n=___). в) Cl⁻ (o=___). г) SO₄²⁻ (p=___).", "labels": ["m", "n", "o", "p"], "ans": ["1", "2", "3", "4"], "exp": "I⁻ > Br⁻ > Cl⁻ > SO₄²⁻ → 1, 2, 3, 4."}, {"v": 10, "text": "Хлор-шүлтийн үйлдвэр: 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂.<br>а) 1 моль Cl₂ гарахад хэдэн моль H₂ гардаг вэ? (m=___). б) Хэдэн моль NaOH үүсэх вэ? (n=___). в) Хэдэн Фарадей цэнэг шаардлагатай вэ? (o=___). г) 2 F цэнэгээр үүсэх NaOH-ийн масс, г (M=40) (p=___).", "labels": ["m", "n", "o", "p (г NaOH)"], "ans": ["1", "2", "2", "80"], "exp": "1, 2, 2, 80."}], "open-2-5": [{"v": 1, "text": "CuSO₄ уусмал дундуур 9.65 А гүйдлийг 1000 секунд гүйлгэв (M(Cu)=64, F=96500).<br>а) Нэвтэрсэн цэнэг Q, Кл (q=___). б) Шилжсэн электроны моль буюу Фарадей (r=___). в) Катод дээр суух Cu-ийн моль (s=___). г) Cu-ийн масс, г (t=___).", "labels": ["q (Кл)", "r (F)", "s (моль)", "t (г Cu)"], "ans": ["9650", "0.1", "0.05", "3.2"], "exp": "9650 Кл; 0.1 F; 0.05 моль; 3.2 г."}, {"v": 2, "text": "AgNO₃ уусмал дундуур 1.93 А гүйдлийг 5000 с гүйлгэв (M(Ag)=108).<br>а) Q, Кл (q=___). б) Шилжсэн электроны моль (r=___). в) Суусан Ag-ийн масс, г (s=___). г) Анод дээр ялгарах O₂-ийн моль (t=___).", "labels": ["q (Кл)", "r (F)", "s (г Ag)", "t (O₂)"], "ans": ["9650", "0.1", "10.8", "0.025"], "exp": "9650, 0.1, 10.8, 0.1/4=0.025."}, {"v": 3, "text": "Цуваа 2 ваннд AgNO₃ ба CuSO₄ уусмалууд бий. 0.4 F цэнэг нэвтрүүлэв (Ag=108, Cu=64).<br>а) 1-р ваннд суух Ag-ийн моль (q=___). б) Ag-ийн масс, г (r=___). в) 2-р ваннд суух Cu-ийн моль (s=___). г) Cu-ийн масс, г (t=___).", "labels": ["q (Ag моль)", "r (г Ag)", "s (Cu моль)", "t (г Cu)"], "ans": ["0.4", "43.2", "0.2", "12.8"], "exp": "0.4, 43.2, 0.2, 12.8."}, {"v": 4, "text": "Хайлмал Al₂O₃-аас 5.4 г Al (M=27) гарган авав (F=96500).<br>а) Al-ийн моль (q=___). б) Шаардагдах электроны моль (F) (r=___). в) Нийт цэнэг Q, Кл (s=___). г) Хэрэв 9.65 А гүйдэл хэрэглэсэн бол хугацаа t, с (t=___).", "labels": ["q (моль)", "r (F)", "s (Кл)", "t (с)"], "ans": ["0.2", "0.6", "57900", "6000"], "exp": "0.2; 0.6; 0.6×96500=57900; 57900/9.65=6000 с."}, {"v": 5, "text": "Авогадрогийн тогтмол N_A олох туршилт: Cu анод 0.64 г (M=64) уусахад I = 1.93 А, t = 1000 с.<br>а) Ууссан Cu-ийн моль (q=___). б) Шилжсэн электроны моль (r=___). в) Нэвтэрсэн цэнэг Q, Кл (s=___). г) Туршилтаар гарсан F = Q / n(e⁻), Кл/моль (t=___).", "labels": ["q (Cu)", "r (e⁻)", "s (Кл)", "t (F)"], "ans": ["0.01", "0.02", "1930", "96500"], "exp": "0.01, 0.02, 1930, 96500."}, {"v": 6, "text": "NaCl усан уусмалын электролизээр 2.24 л (х.н.) Cl₂ хий ялгарав (M(NaOH)=40).<br>а) Cl₂-ийн моль (q=___). б) Шилжсэн F тоо (r=___). в) Катод дээр ялгарах H₂-ийн эзэлхүүн (х.н.), л (s=___). г) Уусмалд үүсэх NaOH-ийн масс, г (t=___).", "labels": ["q (Cl₂)", "r (F)", "s (л H₂)", "t (г NaOH)"], "ans": ["0.1", "0.2", "2.24", "8"], "exp": "0.1, 0.2, 2.24, 0.2×40=8."}, {"v": 7, "text": "MCl₂ хайлмалаас 0.2 F цэнэгээр 2.4 г металл M гарган авав.<br>а) Металл M-ийн моль (q=___). б) Металлын молийн масс M, г/моль (r=___). в) Хэрэв 19.3 А гүйдэл өгсөн бол хугацаа t, с (s=___). г) Анод дээр ялгарах Cl₂-ийн моль (t=___).", "labels": ["q (моль)", "r (M)", "s (с)", "t (Cl₂)"], "ans": ["0.1", "24", "1000", "0.1"], "exp": "0.1, 24 (Mg), 19300/19.3=1000, 0.1."}, {"v": 8, "text": "1.5 А гүйдлээр 3860 секунд турш CrCl₃ уусмалыг (Cr³⁺, M=52) электролиз хийв.<br>а) Нийт цэнэг Q, Кл (q=___). б) Шилжсэн Фарадейн тоо (r=___). в) Суусан Cr-ийн моль (s=___). г) Суусан Cr-ийн масс, г (t=___).", "labels": ["q (Кл)", "r (F)", "s (моль)", "t (г Cr)"], "ans": ["5790", "0.06", "0.02", "1.04"], "exp": "5790, 0.06, 0.02, 1.04."}, {"v": 9, "text": "Хайлмал CaCl₂-оос 10 г Ca (M=40) гарган авахад:<br>а) Ca-ийн моль (q=___). б) Шаардагдах F (r=___). в) Q, Кл (s=___). г) Анод дээр ялгарах Cl₂-ийн эзэлхүүн (х.н., 22.4), л (t=___).", "labels": ["q (моль)", "r (F)", "s (Кл)", "t (л Cl₂)"], "ans": ["0.25", "0.5", "48250", "5.6"], "exp": "0.25, 0.5, 48250, 0.25×22.4=5.6."}, {"v": 10, "text": "Цуваа 3 ванн: AgNO₃, CuSO₄, FeCl₃ (0.6 F нэвтрүүлэв).<br>а) Ag моль (q=___). б) Cu моль (r=___). в) Fe моль (s=___). г) 0.6 F нь хэдэн Кулон бэ? (t=___).", "labels": ["q (Ag)", "r (Cu)", "s (Fe)", "t (Кл)"], "ans": ["0.6", "0.3", "0.2", "57900"], "exp": "0.6, 0.3, 0.2, 57900."}]};
+    const TOTAL_MAX_SCORE = 69;
+    const TOTAL_TASKS = 27;
+
+    const SUB_NAMES = {
+      "0": "0. Суурь (VIII–X): ИХ & Идэвхийн эгнээ",
+      A: "A. Хагас урвалын баланс",
+      B: "B. SHE & Стандарт потенциал E°",
+      C: "C. Гальваник хэлхээ & Түлшний элемент",
+      D: "D. Электролиз & Фарадейн хууль"
+    };
+
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими VIII (III бүлэг: 3.1, х. 72) ба Хими X (II бүлэг: 2.3. Цахилгаан хими, х. 61–71)", note: "Исэлдэлтийн зэрэг, исэлдүүлэгч/ангижруулагч ба металлын идэвхийн эгнээ." },
+      A: { book: "Хими XII (СҮДШ 12.2.1е)", note: "Хүчиллэг ба шүлтлэг орчинд хагас урвалын баланс хийх." },
+      B: { book: "Хими XII (СҮДШ 12.2.1а–в, ж)", note: "Стандарт устөрөгчийн электрод (SHE), E° ба исэлдүүлэгчийн хүч." },
+      C: { book: "Хими XII (СҮДШ 12.2.1г, д, з)", note: "Гальваник хэлхээний ЭХХ, давсны гүүр, H₂/O₂ түлшний элемент." },
+      D: { book: "Хими XII (СҮДШ 12.2.2а–г)", note: "Хайлмал ба усан уусмалын электролиз, Фарадейн хууль ба N_A." }
+    };
+
+    const OPEN_CFGS = [
+      { key: "open-2-1", title: "2.1 (4 оноо — Исэлдэлтийн зэрэг & Идэвхийн эгнээ, Бүлэг 0)", sub: "0", prefix: ["a", "b", "c", "d"] },
+      { key: "open-2-2", title: "2.2 (4 оноо — Хагас урвалын баланс, Бүлэг A)", sub: "A", prefix: ["e", "f", "g", "h"] },
+      { key: "open-2-3", title: "2.3 (4 оноо — SHE, E° ба Гальваник хэлхээ, Бүлэг B/C)", sub: "C", prefix: ["i", "j", "k", "l"] },
+      { key: "open-2-4", title: "2.4 (4 оноо — Хайлмал ба Усан электролиз, Бүлэг D)", sub: "D", prefix: ["m", "n", "o", "p"] },
+      { key: "open-2-5", title: "2.5 (4 оноо — Фарадейн хууль & N_A тооцоо, Бүлэг D)", sub: "D", prefix: ["q", "r", "s", "t"] }
+    ];
+
+    let activeSlots = Array.from({ length: 22 }, (_, i) => ({ slot: i + 1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1, "open-2-3": 1, "open-2-4": 1, "open-2-5": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "0" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "A" },
+        "open-2-3": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-4": { submitted: false, earned: 0, confidence: null, sub: "D" },
+        "open-2-5": { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function switchMainTab(tab) {
+      ["learn", "test", "analysis"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        const b = document.getElementById(`tab-btn-${k}`);
+        b.classList.toggle("tab-main-active", k === tab);
+        b.classList.toggle("bg-slate-100", k !== tab);
+        b.classList.toggle("text-slate-700", k !== tab);
+      });
+      if (tab === "analysis") renderAnalysis();
+      if (tab === "learn") { updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD(); }
+    }
+
+    function switchSubTab(sub) {
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        const active = btn.dataset.sub === sub;
+        btn.classList.toggle("sub-pill-active", active);
+        btn.classList.toggle("bg-slate-100", !active);
+        btn.classList.toggle("text-slate-700", !active);
+      });
+      document.querySelectorAll(".sub-panel").forEach(p => p.classList.toggle("hidden", p.id !== `sub-panel-${sub}`));
+      if (sub === "0") updateLab0();
+      if (sub === "A") updateLabA();
+      if (sub === "B") updateLabB();
+      if (sub === "C") updateLabC();
+      if (sub === "D") updateLabD();
+    }
+
+    // --- LAB 0: Metal Displacement ---
+    const ACT_RANK = { Zn: 3, Fe: 2, Cu: 1, Ag: 0 };
+    const SOL_MAP = {
+      CuSO4: { met: "Cu", col: "rgba(56, 189, 248, 0.35)", name: "Cu²⁺" },
+      AgNO3: { met: "Ag", col: "rgba(226, 232, 240, 0.15)", name: "Ag⁺" },
+      FeSO4: { met: "Fe", col: "rgba(52, 211, 153, 0.25)", name: "Fe²⁺" },
+      ZnSO4: { met: "Zn", col: "rgba(226, 232, 240, 0.15)", name: "Zn²⁺" }
+    };
+    function updateLab0() {
+      const m = document.getElementById("lab0-met").value;
+      const s = document.getElementById("lab0-sol").value;
+      const sm = SOL_MAP[s];
+      const reacts = ACT_RANK[m] > ACT_RANK[sm.met];
+      const info = document.getElementById("lab0-info");
+      if (reacts) {
+        info.className = "p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold";
+        info.textContent = `${m} нь ${sm.met}-аас идэвхтэй тул ${sm.met}↓ ялгаран сууна!`;
+      } else {
+        info.className = "p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 font-bold";
+        info.textContent = `${m} нь ${sm.met}-аас идэвхгүй тул УРВАЛ ЯВАХГҮЙ.`;
+      }
+
+      const ctx = document.getElementById("canvas-lab0").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(85, 25, 150, 130);
+      ctx.fillStyle = reacts && s === "CuSO4" ? "rgba(148, 163, 184, 0.2)" : sm.col;
+      ctx.fillRect(87, 52, 146, 101);
+
+      ctx.fillStyle = m === "Cu" ? "#d97706" : "#94a3b8";
+      ctx.fillRect(148, 14, 24, 125);
+      if (reacts) {
+        ctx.fillStyle = sm.met === "Cu" ? "#b45309" : "#e2e8f0";
+        ctx.fillRect(145, 58, 30, 81);
+        ctx.fillStyle = "#34d399"; ctx.font = "10px Inter";
+        ctx.fillText(`${sm.met} бүрхүүл үүсэв!`, 108, 168);
+      } else {
+        ctx.fillStyle = "#fca5a5"; ctx.font = "10px Inter";
+        ctx.fillText("Өөрчлөлтгүй (урвал яваагүй)", 85, 168);
+      }
+    }
+
+    // --- LAB A: Half-Reaction Balancer ---
+    let labARxn = "mnfe";
+    const RXN_DATA = {
+      mnfe: {
+        ox: "5 × (Fe²⁺ → Fe³⁺ + e⁻)",
+        red: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O",
+        tot: "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O",
+        e: 5, c1: "#a855f7", c2: "#fde047"
+      },
+      cri: {
+        ox: "3 × (2I⁻ → I₂ + 2e⁻)",
+        red: "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+        tot: "Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O",
+        e: 6, c1: "#f97316", c2: "#22c55e"
+      },
+      mnox: {
+        ox: "5 × (C₂O₄²⁻ → 2CO₂ + 2e⁻)",
+        red: "2 × (MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O)",
+        tot: "2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂↑ + 8H₂O",
+        e: 10, c1: "#a855f7", c2: "#e2e8f0"
+      }
+    };
+    function updateLabA() {
+      const d = RXN_DATA[labARxn];
+      document.getElementById("laba-info").innerHTML =
+        `<div>• <b>Исэлдэх:</b> ${d.ox}</div><div>• <b>Ангижрах:</b> ${d.red}</div><div>• <b>Нийлбэр:</b> ${d.tot}</div>`;
+
+      const ctx = document.getElementById("canvas-laba").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.fillStyle = d.c1; ctx.beginPath(); ctx.arc(85, 80, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = d.c2; ctx.beginPath(); ctx.arc(235, 80, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(125, 80); ctx.lineTo(195, 80); ctx.stroke();
+      ctx.fillStyle = "#fde047"; ctx.font = "11px Inter"; ctx.fillText(`${d.e} e⁻ шилжинэ`, 122, 66);
+      ctx.fillStyle = "#0f172a"; ctx.font = "10px Inter"; ctx.fillText("Өмнө", 70, 84); ctx.fillText("Дараа", 218, 84);
+    }
+
+    // --- LAB B: SHE & Electrode Potential ---
+    const E0_MAP = { Mg: -2.37, Zn: -0.76, Fe: -0.44, Cu: 0.34, Ag: 0.80 };
+    const N_MAP = { Mg: 2, Zn: 2, Fe: 2, Cu: 2, Ag: 1 };
+    function updateLabB() {
+      const el = document.getElementById("labb-el").value;
+      const c = Math.pow(10, Number(document.getElementById("labb-c").value));
+      document.getElementById("labb-c-lbl").textContent = c.toFixed(2);
+      const e0 = E0_MAP[el];
+      const n = N_MAP[el];
+      const e = e0 + (0.059 / n) * Math.log10(c);
+      document.getElementById("labb-info").textContent = `E(${el}) = ${e >= 0 ? "+" : ""}${e.toFixed(2)} В (${e < 0 ? `${el} нь АНОД → e⁻ SHE рүү` : `SHE нь АНОД → e⁻ ${el} рүү`})`;
+
+      const ctx = document.getElementById("canvas-labb").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+      ctx.strokeRect(35, 60, 85, 85); ctx.strokeRect(200, 60, 85, 85);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(62, 42, 14, 78);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(236, 42, 14, 78);
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(69, 42); ctx.lineTo(69, 22); ctx.lineTo(243, 22); ctx.lineTo(243, 42); ctx.stroke();
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(130, 10, 60, 22);
+      ctx.strokeRect(130, 10, 60, 22);
+      ctx.fillStyle = "#fde047"; ctx.font = "10px Inter"; ctx.fillText(`${e.toFixed(2)} V`, 142, 25);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "9px Inter";
+      ctx.fillText(el, 62, 160); ctx.fillText("SHE (0.00 V)", 212, 160);
+    }
+
+    // --- LAB C: Galvanic Cell Builder ---
+    function updateLabC() {
+      const m1 = document.getElementById("labc-e1").value;
+      const m2 = document.getElementById("labc-e2").value;
+      const e1 = E0_MAP[m1], e2 = E0_MAP[m2];
+      const emf = Math.abs(e2 - e1);
+      const anode = e1 <= e2 ? m1 : m2;
+      const cathode = e1 <= e2 ? m2 : m1;
+      document.getElementById("labc-info").textContent = m1 === m2
+        ? "Ижил электрод тул E°_хэлхээ = 0.00 В!"
+        : `E°_хэлхээ = +${emf.toFixed(2)} В • Анод (-): ${anode} → Катод (+): ${cathode}`;
+
+      const ctx = document.getElementById("canvas-labc").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+      ctx.strokeRect(32, 62, 85, 82); ctx.strokeRect(202, 62, 85, 82);
+      ctx.strokeStyle = "#eab308"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(95, 85); ctx.lineTo(95, 50); ctx.lineTo(225, 50); ctx.lineTo(225, 85); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(55, 42, 14, 75);
+      ctx.fillStyle = "#d97706"; ctx.fillRect(250, 42, 14, 75);
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(62, 42); ctx.lineTo(62, 20); ctx.lineTo(257, 20); ctx.lineTo(257, 42); ctx.stroke();
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(130, 8, 60, 22); ctx.strokeRect(130, 8, 60, 22);
+      ctx.fillStyle = "#34d399"; ctx.font = "10px Inter"; ctx.fillText(`+${emf.toFixed(2)}V`, 141, 23);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "9px Inter";
+      ctx.fillText(`Анод: ${anode}`, 45, 160); ctx.fillText(`Катод: ${cathode}`, 215, 160);
+    }
+
+    // --- LAB D: Electrolysis & Faraday ---
+    function updateLabD() {
+      const sys = document.getElementById("labd-sys").value;
+      const I = Number(document.getElementById("labd-i").value);
+      document.getElementById("labd-i-lbl").textContent = I.toFixed(2);
+      const F = (I * 1000) / 96500;
+      let txt = "";
+      if (sys === "nacl_m") txt = `Катод: ${(F*23).toFixed(2)} г Na | Анод: ${(F/2*22.4).toFixed(2)} л Cl₂`;
+      else if (sys === "nacl_aq") txt = `Катод: ${(F/2*22.4).toFixed(2)} л H₂ | Анод: ${(F/2*22.4).toFixed(2)} л Cl₂ (NaOH үүснэ)`;
+      else if (sys === "cuso4_pt") txt = `Катод: ${(F/2*64).toFixed(2)} г Cu | Анод: ${(F/4*22.4).toFixed(2)} л O₂ (H₂SO₄ үүснэ)`;
+      else if (sys === "cuso4_cu") txt = `Катод: +${(F/2*64).toFixed(2)} г Cu | Анод: -${(F/2*64).toFixed(2)} г Cu уусна`;
+      else txt = `Катод: ${(F/2*22.4).toFixed(2)} л H₂ | Анод: ${(F/4*22.4).toFixed(2)} л O₂`;
+      document.getElementById("labd-info").textContent = `(${F.toFixed(2)} F): ${txt}`;
+
+      const ctx = document.getElementById("canvas-labd").getContext("2d");
+      ctx.clearRect(0, 0, 320, 175);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 320, 175);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(70, 42, 180, 110);
+      ctx.fillStyle = sys.startsWith("cuso4") ? "rgba(56, 189, 248, 0.28)" : "rgba(148, 163, 184, 0.15)";
+      ctx.fillRect(72, 62, 176, 88);
+      ctx.fillStyle = "#64748b"; ctx.fillRect(102, 28, 16, 95);
+      ctx.fillStyle = sys === "cuso4_cu" ? "#d97706" : "#64748b"; ctx.fillRect(202, 28, 16, 95);
+      ctx.fillStyle = "#fb7185"; ctx.font = "10px Inter"; ctx.fillText("Катод (-)", 88, 22);
+      ctx.fillStyle = "#34d399"; ctx.fillText("Анод (+)", 188, 22);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "9px Inter"; ctx.fillText(`${F.toFixed(2)} F цэнэг шилжив`, 112, 168);
+    }
+
+    // --- TEST ENGINE ---
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const q = QUESTION_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return { ...q, id: `p1-${s.slot}`, title: `Даалгавар ${s.slot}` };
+      });
+    }
+
+    function updateTestCounter() {
+      const p1Done = getActivePart1().filter(q => testState.responses[q.id]?.confidence).length;
+      const p2Done = OPEN_CFGS.filter(c => testState.open[c.key]?.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1Done + p2Done} / ${TOTAL_TASKS}`;
+    }
+
+    function renderConfidenceBar(id, container, onPick) {
+      container.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2"><div class="text-xs font-extrabold text-amber-950">Хариултаа илгээхдээ хэр итгэлтэй байсан бэ? (Заавал сонгоно уу)</div><div class="flex flex-wrap gap-2"><button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">🟢 Сайн мэдэж байна</button><button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold">🟡 Эргэлзэж байна</button><button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">🔴 Огт мэдэхгүй байна</button></div></div>`;
+      container.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => onPick(b.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">${item.title}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">Бүлэг ${item.sub} • ${item.pts} оноо</span>
+              <span class="text-[10px] font-bold text-slate-400">СҮДШ ${item.sudsh}</span>
+            </div>
+            <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+          btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+          btn.addEventListener("click", () => {
+            if (testState.responses[item.id]?.submitted) return;
+            tempSel = oIdx;
+            grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+              b.classList.toggle("bg-indigo-600", k === oIdx);
+              b.classList.toggle("text-white", k === oIdx);
+              b.classList.toggle("border-indigo-600", k === oIdx);
+            });
+          });
+          grid.appendChild(btn);
+        });
+        body.appendChild(grid);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+          const isCorrect = tempSel === item.ans;
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      OPEN_CFGS.forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            const norm = (s) => s.replace(/^\+/, "");
+            if (norm(v) === norm(item.ans[i])) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = TOTAL_MAX_SCORE;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+          else matrix.mastered.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Исэлдэх-ангижрах урвал ба Цахилгаан химийн сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-2-5-elektrohim", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    function resetOpenState() {
+      OPEN_CFGS.forEach(c => { testState.open[c.key] = { submitted: false, earned: 0, confidence: null, sub: c.sub }; });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+
+      ["lab0-met", "lab0-sol"].forEach(id => document.getElementById(id).addEventListener("change", updateLab0));
+      document.querySelectorAll(".rxn-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          labARxn = btn.dataset.rxn;
+          document.querySelectorAll(".rxn-btn").forEach(b => {
+            const act = b.dataset.rxn === labARxn;
+            b.classList.toggle("bg-indigo-600", act); b.classList.toggle("text-white", act);
+            b.classList.toggle("border-indigo-600", act); b.classList.toggle("bg-slate-100", !act);
+          });
+          updateLabA();
+        });
+      });
+      ["labb-el", "labb-c"].forEach(id => document.getElementById(id).addEventListener("input", updateLabB));
+      ["labc-e1", "labc-e2"].forEach(id => document.getElementById(id).addEventListener("change", updateLabC));
+      ["labd-sys", "labd-i"].forEach(id => document.getElementById(id).addEventListener("input", updateLabD));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = v);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = Math.floor(Math.random() * 10) + 1);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 270 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD();
+      renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

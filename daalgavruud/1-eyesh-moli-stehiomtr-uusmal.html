@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЭЕШ 1.2: Моль, Стехиометр ба Уусмал — Иж бүрэн цогц хичээл</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    .sub-pill-active { background-color: #0f172a; color: #ffffff; }
+    .tab-main-active { background-color: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-extrabold">1. Ерөнхий хими</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">СҮД 10.1.1, 11.2.1, 12.1.1</span>
+        </div>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Моль, Стехиометр ба Уусмал — Энгийнээс ЭЕШ түвшин рүү</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="tab-btn-learn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition tab-main-active">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700"></div>
+
+  <!-- ТАБ 1: ОНОЛ БА ВИРТУАЛ ЛАБ -->
+  <main id="panel-learn" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap gap-2" id="theory-subtabs">
+      <button type="button" data-sub="0" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition sub-pill-active">0. Суурь: Моль гэж юу вэ?</button>
+      <button type="button" data-sub="A" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">A. Моль, Mᵣ, Хийн эзэлхүүн &amp; ω%</button>
+      <button type="button" data-sub="B" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">B. Эмпирик &amp; Молекул томьёо</button>
+      <button type="button" data-sub="C" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">C. Стехиометр, Хязгаарлагч &amp; Гарц</button>
+      <button type="button" data-sub="D" class="sub-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">D. Уусмал, Титрлэлт &amp; Уусах чанар</button>
+    </div>
+
+    <!-- 0. СУУРЬ ТӨСӨӨЛӨЛ -->
+    <section id="sub-panel-0" class="sub-panel space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">0. Маш энгийнээр ойлгоё: «Моль» гэж яг юу вэ?</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">СЗ 10.1.1.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div class="font-extrabold text-amber-900">🥚 Амьдралын зүйрлэл</div>
+            <p class="text-amber-950 leading-relaxed">Бид өндгийг 10-аар (боодол), цаасыг 500-аар (боодол) тоолдог. Атом, молекул нүдэнд харагдахгүй жижиг тул химичид <b>6.02 × 10²³ ширхгийг</b> нэг багц болгоод <b>1 МОЛЬ</b> гэж нэрлэсэн!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+            <div class="font-extrabold text-sky-900">⚖️ Молийн масс (M)</div>
+            <p class="text-sky-950 leading-relaxed">1 моль усны (6.02×10²³ ширхэг H₂O) жин яг <b>18 грамм</b>. Өөрөөр хэлбэл харьцангуй молекул масс Mᵣ-ийг граммаар авбал 1 молийн масс гарна.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">🌉 Молийн алтан гүүр</div>
+            <p class="text-indigo-950 leading-relaxed">Ямар ч бодлогыг бодохдоо эхлээд бүх өгөгдлөө <b>МОЛЬ (n)</b> руу шилжүүл! Моль нь масс, эзэлхүүн, ширхэг, уусмалыг холбодог гүүр юм.</p>
+          </div>
+        </div>
+
+        <!-- ЛАБ 0: ЭНГИЙН МОЛЬ ХӨРВҮҮЛЭГЧ -->
+        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-extrabold text-cyan-300">🔬 Виртуал лаб 0: Бодис сонгоод Моль ↔ Масс ↔ Эзэлхүүн ↔ Ширхэг харах</span>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select id="lab0-sub" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white font-bold">
+                <option value="18">H₂O (M=18)</option>
+                <option value="44">CO₂ (M=44, хий)</option>
+                <option value="32">O₂ (M=32, хий)</option>
+                <option value="40">NaOH (M=40)</option>
+                <option value="98">H₂SO₄ (M=98)</option>
+                <option value="100">CaCO₃ (M=100)</option>
+              </select>
+              <label class="font-bold">n = <b id="lab0-n-lbl">1.0</b> моль</label>
+              <input id="lab0-n" type="range" min="0.1" max="5" step="0.1" value="1" class="w-32 accent-cyan-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs" id="lab0-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. МОЛЬ, ЭЗЭЛХҮҮН, МАССЫН ХУВЬ -->
+    <section id="sub-panel-A" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">A. Моль, Хийн молийн эзэлхүүн ба Элементийн массын хувь</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-[11px] font-bold">СЗ 10.1.1.1, 11.2.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-slate-900">📐 Үндсэн 4 томьёо</div>
+            <p>• <b>n = m / M</b> (Массаас моль)<br>• <b>n = N / N_A</b> (Ширхэгээс моль, N_A = 6.02×10²³)<br>• <b>n = V / 22.4</b> (Хэвийн нөхцөл 0°C, 1 атм)<br>• <b>n = V / 24.0</b> (Өрөөний нөхцөл 25°C, 1 атм)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+            <div class="font-extrabold text-indigo-900">📊 Массын хувь ба Хийн нягт</div>
+            <p>• <b>ω(элемент) = (n·Aᵣ / Mᵣ) × 100%</b><br>• <b>Хийн харьцангуй нягт:</b> D_B(A) = M(A) / M(B) (Жишээ: D_H₂ = M / 2)<br>• <b>Холимгийн дундаж M:</b> M_дунд = (n₁M₁ + n₂M₂) / (n₁ + n₂)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. ЭМПИРИК БА МОЛЕКУЛЫН ТОМЬЁО -->
+    <section id="sub-panel-B" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">B. Эмпирик ба Молекулын томьёо тогтоох (4 алхамт хүснэгт)</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 text-[11px] font-bold">СЗ 12.1.1.4</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <b>Эмпирик томьёо</b> нь атомуудын хамгийн бага бүхэл тоон харьцаа (ж.нь CH₂O), харин <b>Молекулын томьёо</b> нь бодит тоо (ж.нь C₆H₁₂O₆) юм.
+        </p>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+          <b>4 Алхам:</b> 1) Элемент бүрийн % эсвэл массыг бич → 2) Тус бүрийг Aᵣ-т хувааж молийг ол → 3) Гарсан тоонуудыг хамгийн багад нь хувааж бүхэл болго → 4) <b>k = M(бодит) / M(эмпирик)</b>-аар үржүүл!
+        </div>
+      </div>
+    </section>
+
+    <!-- C. СТЕХИОМЕТР, ХЯЗГААРЛАГЧ УРВАЛЖ, ГАРЦ -->
+    <section id="sub-panel-C" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">C. Стехиометр, Хязгаарлагч урвалж, Гарц ба Цэвэршил</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">СЗ 10.1.1.1, 11.2.1</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <b>🥪 Хязгаарлагч урвалж:</b> Хоёр бодисын молийг урвалын өмнөх <b>коэффициентэд нь хувааж</b> харьцуул! Аль БАГА гарсан нь түрүүлж дуусаад бүтээгдэхүүний хэмжээг шийднэ.
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <b>📈 Гарц (%) ба Цэвэршил:</b> Гарц = (m_бодит / m_онол) × 100%. Хэрэв түүхий эд 20% хольцтой бол цэвэр бодис нь 80% байна.
+          </div>
+        </div>
+
+        <!-- ЛАБ 1: ХЯЗГААРЛАГЧ УРВАЛЖ СИМУЛЯТОР -->
+        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-cyan-300">⚗️ Виртуал лаб 1: N₂ + 3H₂ → 2NH₃ Хязгаарлагч урвалж ба Гарц</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div class="space-y-2.5 text-xs">
+              <div><label class="font-bold">N₂ моль: <b id="lim-n2-lbl">2</b></label><input id="lim-n2" type="range" min="1" max="5" step="1" value="2" class="w-full accent-sky-400" /></div>
+              <div><label class="font-bold">H₂ моль: <b id="lim-h2-lbl">3</b></label><input id="lim-h2" type="range" min="1" max="9" step="1" value="3" class="w-full accent-emerald-400" /></div>
+              <div><label class="font-bold">Гарц (%): <b id="lim-y-lbl">100%</b></label><input id="lim-y" type="range" min="50" max="100" step="10" value="100" class="w-full accent-amber-400" /></div>
+              <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 font-bold text-amber-300" id="lim-res"></div>
+            </div>
+            <div class="md:col-span-2 text-center">
+              <canvas id="canvas-lim" width="420" height="170" class="mx-auto"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. УУСМАЛ, ТИТРЛЭЛТ, УУСАХ ЧАНАР -->
+    <section id="sub-panel-D" class="sub-panel hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">D. Уусмалын концентраци, Шингэлэх, Титрлэлт ба Уусах чанар</h2>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-[11px] font-bold">СЗ 10.1.1.2, 12.1.1.3</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <b>1. Массын хувь ба Молийн C:</b><br>ω% = (m_бодис / m_уусмал)×100%<br>C_M = n / V(литр)<br>Холбоо: <b>C_M = (10·ρ·ω) / M</b>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <b>2. Шингэлэх ба Титрлэлт:</b><br>Шингэлэх: <b>C₁V₁ = C₂V₂</b><br>Титрлэлт: C₁V₁/ν₁ = C₂V₂/ν₂
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <b>3. Уусах чанар (S):</b><br>100 г усанд уусах дээд масс (г). Хөргөхөд илүү нь <b>талсжин</b> унана.
+          </div>
+        </div>
+
+        <!-- ЛАБ 2: УУСМАЛ БА ШИНГЭЛЭХ -->
+        <div class="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="text-xs font-extrabold text-cyan-300">🧪 Виртуал лаб 2: NaOH уусмал бэлтгэх ба шингэлэх</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center text-xs">
+            <div class="space-y-2.5">
+              <div><label class="font-bold">Уусгах NaOH (M=40): <b id="sol-m-lbl">20</b> г</label><input id="sol-m" type="range" min="4" max="80" step="4" value="20" class="w-full accent-cyan-400" /></div>
+              <div><label class="font-bold">Уусмалын эзэлхүүн (V): <b id="sol-v-lbl">500</b> мл</label><input id="sol-v" type="range" min="100" max="1000" step="100" value="500" class="w-full accent-indigo-400" /></div>
+              <div class="p-3 rounded-xl bg-slate-800 border border-slate-700 font-extrabold text-emerald-300" id="sol-out"></div>
+            </div>
+            <div class="text-center">
+              <canvas id="canvas-sol" width="260" height="160" class="mx-auto"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 АЛХАМЧИЛСАН ЖИШЭЭ БОДЛОГО -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900">📘 10 төрлийн бодлогын алхамчилсан жишээ</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>1. Моль-ширхэг:</b> 2 моль H₂O → N = 2 × 6.02×10²³ = 1.204×10²⁴ молекул.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>2. Хийн эзэлхүүн:</b> 5.6 л CO₂ (х.н.) → n = 5.6/22.4 = 0.25 моль → m = 0.25×44 = 11 г.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>3. Массын хувь:</b> NH₄NO₃ (M=80) → ω(N) = (28/80)×100% = 35%.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>4. Дундаж M:</b> 1 моль H₂(2) + 1 моль O₂(32) → (2+32)/2 = 17 г/моль.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>5. Эмпирик томьёо:</b> 80% C, 20% H → 80/12=6.67, 20/1=20 → 1:3 → CH₃.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>6. Молекул томьёо:</b> CH₂O (30), M=180 → 180/30=6 → C₆H₁₂O₆.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>7. Хязгаарлагч урвалж:</b> N₂+3H₂→2NH₃ (2 моль N₂, 3 моль H₂) → 3/3=1 бага → 2 моль NH₃.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>8. Гарц ба Цэвэршил:</b> 125 г (20% хольц) → 100 г цэвэр; 80% гарц → онол × 0.8.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>9. Шингэлэх &amp; C_M:</b> C₁V₁ = C₂V₂; C_M = (10·ρ·ω)/M.</div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200"><b>10. Уусах чанар:</b> 60°C (110 г/100г) → 20°C (30 г/100г) хөргөхөд 110−30 = 80 г талсжина.</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+        ЭЕШ Жишиг тест өгөх ➡️
+      </button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2: ЭЕШ ЖИШИГ ТЕСТ (160 НӨӨЦ ТЕСТ + 30 ЗАДГАЙ) -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 Моль, Стехиометр ба Уусмал — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (16 даалгавар = 34 оноо) + 2-р хэсэг Задгай (3×4 = 12 оноо) = <b>Нийт 46 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 19</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 160 сонгох/нөхөх + 30 задгай хувилбарын сан:</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">2-р хэсэг • ЭЕШ Задгай даалгавар</span>
+        <h3 class="text-base font-extrabold text-slate-900 mt-1">Нийт 12 оноо (2.1, 2.2, 2.3 тус бүр 4 нүд × 1 оноо • 10 хувилбартай)</h3>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">
+        📊 Анализ дүгнэлт гаргах &amp; Багшид илгээх
+      </button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3: АНАЛИЗ & ДҮН -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Мэдлэгийн анализ ба Сурах бичгийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Авсан оноо ба итгэлтэй байдлын үнэлгээнд суурилсан зөвлөмж</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-700" id="ana-total-score">0 / 46</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+      <div id="ana-branches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Итгэлтэй байдлын матриц</h3>
+        <div id="ana-confidence-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      </div>
+      <div id="ana-recommendation" class="rounded-2xl p-4 border text-xs space-y-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <div class="text-xs font-semibold text-slate-500" id="teacher-sync-status">Багшийн систем рүү дүн ба анализ илгээхэд бэлэн.</div>
+        <button type="button" id="btn-send-teacher" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">📤 Багшид дүн ба анализ илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FULL_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "2 моль ус (H₂O)-д агуулагдах молекулын тоо хэд вэ? (N_A = 6.02×10²³)", "opts": ["6.02×10²³", "1.204×10²⁴", "3.01×10²³", "1.806×10²⁴", "2.408×10²⁴"], "ans": 1, "explain": "N = n × N_A = 2 × 6.02×10²³ = 1.204×10²⁴."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.5 моль CO₂ хийд хэдэн ширхэг молекул байх вэ?", "opts": ["6.02×10²³", "1.204×10²⁴", "3.01×10²³", "1.505×10²³", "1.806×10²⁴"], "ans": 2, "explain": "N = 0.5 × 6.02×10²³ = 3.01×10²³."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "3.01×10²³ ширхэг атом агуулсан төмөр (Fe) хэдэн моль болох вэ?", "opts": ["0.5 моль", "1.0 моль", "2.0 моль", "0.25 моль", "1.5 моль"], "ans": 0, "explain": "n = N / N_A = 3.01×10²³ / 6.02×10²³ = 0.5 моль."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "1 моль H₂SO₄ молекулд нийт хэдэн моль АТОМ агуулагддаг вэ?", "opts": ["3 моль", "5 моль", "7 моль", "4 моль", "6 моль"], "ans": 2, "explain": "H₂SO₄: 2(H) + 1(S) + 4(O) = 7 атом → 1 моль молекулд 7 моль атом."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "2 моль NH₃-д нийт хэдэн моль устөрөгчийн (H) атом байх вэ?", "opts": ["2 моль", "3 моль", "4 моль", "6 моль", "8 моль"], "ans": 3, "explain": "1 моль NH₃-д 3 моль H байдаг тул 2 × 3 = 6 моль H."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "1.5 моль O₂ хийд хэдэн ширхэг хүчилтөрөгчийн МОЛЕКУЛ байх вэ?", "opts": ["6.02×10²³", "9.03×10²³", "3.01×10²³", "1.806×10²⁴", "1.204×10²⁴"], "ans": 1, "explain": "N = 1.5 × 6.02×10²³ = 9.03×10²³."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.25 моль CH₄-д хэдэн моль НҮҮРСТӨРӨГЧИЙН атом агуулагдах вэ?", "opts": ["0.25 моль", "1.0 моль", "0.5 моль", "1.25 моль", "2.0 моль"], "ans": 0, "explain": "1 молекул CH₄-д 1 C байдаг тул 0.25 моль."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "1 моль Na₂CO₃ усанд бүрэн диссоциацлагдвал нийт хэдэн моль ион үүсэх вэ?", "opts": ["1 моль", "2 моль", "3 моль", "4 моль", "6 моль"], "ans": 2, "explain": "Na₂CO₃ → 2Na⁺ + CO₃²⁻ буюу 2 + 1 = 3 моль ион."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "1.204×10²⁴ ширхэг молекул агуулсан азот (N₂) хэдэн моль вэ?", "opts": ["0.5 моль", "1.0 моль", "1.5 моль", "2.0 моль", "3.0 моль"], "ans": 3, "explain": "n = 1.204×10²⁴ / 6.02×10²³ = 2.0 моль."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.2 моль Al₂(SO₄)₃-д нийт хэдэн моль SO₄²⁻ ион байх вэ?", "opts": ["0.2 моль", "0.4 моль", "0.6 моль", "0.8 моль", "1.0 моль"], "ans": 2, "explain": "1 томьёоны нэгжид 3 ширхэг SO₄²⁻ ион бий: 0.2 × 3 = 0.6 моль."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "Кальцийн карбонатын (CaCO₃) молийн масс хэд вэ? (Ca=40, C=12, O=16)", "opts": ["84 г/моль", "100 г/моль", "112 г/моль", "68 г/моль", "90 г/моль"], "ans": 1, "explain": "M(CaCO₃) = 40 + 12 + 3×16 = 100 г/моль."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "88 г нүүрсхүчлийн хий (CO₂, M=44) хэдэн моль болох вэ?", "opts": ["1 моль", "0.5 моль", "2 моль", "4 моль", "1.5 моль"], "ans": 2, "explain": "n = m / M = 88 / 44 = 2 моль."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.5 моль хүхрийн хүчил (H₂SO₄, M=98) хэдэн грамм жинтэй вэ?", "opts": ["98 г", "49 г", "24.5 г", "196 г", "44 г"], "ans": 1, "explain": "m = n × M = 0.5 × 98 = 49 г."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "20 г натрийн гидроксид (NaOH, M=40) хэдэн моль вэ?", "opts": ["0.2 моль", "2.0 моль", "0.5 моль", "1.0 моль", "0.25 моль"], "ans": 2, "explain": "n = 20 / 40 = 0.5 моль."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.2 моль глюкоз (C₆H₁₂O₆, M=180)-ын масс хэдэн грамм вэ?", "opts": ["18 г", "36 г", "90 г", "72 г", "45 г"], "ans": 1, "explain": "m = 0.2 × 180 = 36 г."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "CuSO₄·5H₂O талст гидратын молийн масс хэд вэ? (Cu=64, S=32, O=16, H=1)", "opts": ["160 г/моль", "178 г/моль", "250 г/моль", "232 г/моль", "268 г/моль"], "ans": 2, "explain": "160 + 5×18 = 160 + 90 = 250 г/моль."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "3 моль аммиак (NH₃, M=17)-ийн масс хэдэн грамм вэ?", "opts": ["34 г", "51 г", "17 г", "68 г", "42 г"], "ans": 1, "explain": "m = 3 × 17 = 51 г."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "16 г хүчилтөрөгч хий (O₂, M=32) хэдэн моль болох вэ?", "opts": ["1.0 моль", "2.0 моль", "0.25 моль", "0.5 моль", "0.1 моль"], "ans": 3, "explain": "n = 16 / 32 = 0.5 моль."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "0.1 моль Ca(OH)₂ (M=74)-ийн масс хэд вэ?", "opts": ["7.4 г", "74 г", "3.7 г", "14.8 г", "0.74 г"], "ans": 0, "explain": "m = 0.1 × 74 = 7.4 г."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "10.1.1.1 (ГТ I)", "q": "11.7 г NaCl (M=58.5) хэдэн моль болох вэ?", "opts": ["0.1 моль", "0.5 моль", "0.2 моль", "1.0 моль", "2.0 моль"], "ans": 2, "explain": "n = 11.7 / 58.5 = 0.2 моль."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд (0°C, 1 атм) 2 моль O₂ хий ямар эзэлхүүн эзлэх вэ?", "opts": ["22.4 л", "44.8 л", "11.2 л", "48.0 л", "67.2 л"], "ans": 1, "explain": "V = n × 22.4 = 2 × 22.4 = 44.8 л."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд 5.6 л CO₂ хий хэдэн моль болох вэ?", "opts": ["0.5 моль", "0.25 моль", "0.1 моль", "1.0 моль", "2.0 моль"], "ans": 1, "explain": "n = 5.6 / 22.4 = 0.25 моль."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Өрөөний нөхцөлд (25°C, 1 атм, V_m = 24 л/моль) 0.5 моль H₂ хийн эзэлхүүн хэд вэ?", "opts": ["11.2 л", "12.0 л", "24.0 л", "48.0 л", "6.0 л"], "ans": 1, "explain": "V = 0.5 × 24.0 = 12.0 л."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд 11.2 л метан (CH₄, M=16) хийн масс хэдэн грамм байх вэ?", "opts": ["16 г", "32 г", "8 г", "4 г", "12 г"], "ans": 2, "explain": "n = 11.2 / 22.4 = 0.5 моль → m = 0.5 × 16 = 8 г."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд 44 г CO₂ хийн эзэлхүүн хэдэн литр вэ?", "opts": ["11.2 л", "22.4 л", "44.8 л", "24.0 л", "5.6 л"], "ans": 1, "explain": "n = 44/44 = 1 моль → V = 22.4 л."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Өрөөний нөхцөлд (V_m = 24 л/моль) 4.8 л азот (N₂) хэдэн моль болох вэ?", "opts": ["0.1 моль", "0.2 моль", "0.5 моль", "0.4 моль", "2.0 моль"], "ans": 1, "explain": "n = 4.8 / 24 = 0.2 моль."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд 6.72 л хүчилтөрөгчийн (O₂, M=32) масс хэдэн грамм вэ?", "opts": ["3.2 г", "6.4 г", "9.6 г", "12.8 г", "4.8 г"], "ans": 2, "explain": "n = 6.72 / 22.4 = 0.3 моль → m = 0.3 × 32 = 9.6 г."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Аль хийн нягт (хэвийн нөхцөлд) агаарын нягтаас (M_агаар ≈ 29) ХӨНГӨН бэ?", "opts": ["CO₂ (M=44)", "SO₂ (M=64)", "NH₃ (M=17)", "Cl₂ (M=71)", "O₂ (M=32)"], "ans": 2, "explain": "M(NH₃) = 17 < 29 тул агаараас хөнгөн."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хэвийн нөхцөлд 3.01×10²³ ширхэг He атом ямар эзэлхүүн эзлэх вэ?", "opts": ["22.4 л", "44.8 л", "11.2 л", "5.6 л", "16.8 л"], "ans": 2, "explain": "n = 0.5 моль → V = 0.5 × 22.4 = 11.2 л."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 1, "sudsh": "10.1.1.1 (ГТ II)", "q": "Устөрөгчийн харьцангуй нягт нь 14 байх (D_H₂ = 14) хийн молийн масс хэд вэ?", "opts": ["14 г/моль", "28 г/моль", "7 г/моль", "42 г/моль", "56 г/моль"], "ans": 1, "explain": "M = D_H₂ × 2 = 14 × 2 = 28 г/моль (N₂ эсвэл CO эсвэл C₂H₄)."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Кальцийн карбонат (CaCO₃, M=100) дахь кальцийн (Ca=40) массын хувь хэд вэ?", "opts": ["20%", "40%", "48%", "12%", "60%"], "ans": 1, "explain": "(40 / 100) × 100% = 40%."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Азотын (NH₄NO₃, M=80) бордоон дахь азотын (N=14) массын хувийг ол.", "opts": ["17.5%", "35%", "28%", "46.7%", "21%"], "ans": 1, "explain": "2×14 = 28 г N. (28 / 80) × 100% = 35%."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Карбамид ((NH₂)₂CO, M=60) дахь азотын (N=14) массын хувь хэд вэ?", "opts": ["23.3%", "35.0%", "46.7%", "53.3%", "28.0%"], "ans": 2, "explain": "(28 / 60) × 100% = 46.7%."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Төмрийн(III) оксид (Fe₂O₃, M=160) дахь төмрийн (Fe=56) массын хувь хэд вэ?", "opts": ["56%", "70%", "30%", "35%", "65%"], "ans": 1, "explain": "(112 / 160) × 100% = 70%."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "CuSO₄·5H₂O (M=250) дахь талсжих усны массын хувь хэд вэ? (H₂O=18)", "opts": ["18%", "36%", "64%", "40%", "25%"], "ans": 1, "explain": "(90 / 250) × 100% = 36%."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Метан (CH₄, M=16) дахь нүүрстөрөгчийн (C=12) массын хувь хэд вэ?", "opts": ["25%", "50%", "75%", "80%", "60%"], "ans": 2, "explain": "(12 / 16) × 100% = 75%."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Хүхрийн хүчил (H₂SO₄, M=98) дахь хүхрийн (S=32) массын хувь ойролцоогоор хэд вэ?", "opts": ["32.7%", "65.3%", "16.3%", "48.0%", "24.5%"], "ans": 0, "explain": "(32 / 98) × 100% ≈ 32.7%."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Na₂CO₃·10H₂O (M=286) дахь усгүй давсны (Na₂CO₃=106) массын хувь ойролцоогоор хэд вэ?", "opts": ["37.1%", "62.9%", "50.0%", "28.6%", "42.0%"], "ans": 0, "explain": "(106 / 286) × 100% ≈ 37.1%."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Аммонийн сульфат ((NH₄)₂SO₄, M=132) дахь азотын (N=14) массын хувь ойролцоогоор хэд вэ?", "opts": ["10.6%", "21.2%", "35.0%", "42.4%", "24.2%"], "ans": 1, "explain": "(28 / 132) × 100% ≈ 21.2%."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "10.1.1.1 (ГТ II)", "q": "Магнийн оксид (MgO, M=40) дахь хүчилтөрөгчийн (O=16) массын хувь хэд вэ?", "opts": ["60%", "40%", "20%", "50%", "32%"], "ans": 1, "explain": "(16 / 40) × 100% = 40%."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "1 моль H₂ (M=2) ба 1 моль O₂ (M=32) хийн холимгийн дундаж молийн масс хэд вэ?", "opts": ["34 г/моль", "17 г/моль", "16 г/моль", "18 г/моль", "8.5 г/моль"], "ans": 1, "explain": "M_дундаж = (1×2 + 1×32) / 2 = 17 г/моль."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "2 моль N₂ (M=28) ба 3 моль H₂ (M=2) хийн холимгийн дундаж молийн масс хэд вэ?", "opts": ["15 г/моль", "12.4 г/моль", "18 г/моль", "10 г/моль", "30 г/моль"], "ans": 1, "explain": "M_дундаж = (56 + 6) / 5 = 62 / 5 = 12.4 г/моль."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "Эзэлхүүнээрээ 20% O₂ (M=32) ба 80% N₂ (M=28) агуулсан хийн дундаж молийн масс хэд вэ?", "opts": ["28.8 г/моль", "30.0 г/моль", "29.2 г/моль", "28.4 г/моль", "31.2 г/моль"], "ans": 0, "explain": "0.2×32 + 0.8×28 = 6.4 + 22.4 = 28.8 г/моль."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "1 моль CH₄ ба 1 моль CO₂ холимгийн дундаж молийн масс хэд вэ? (CH₄=16, CO₂=44)", "opts": ["28 г/моль", "30 г/моль", "32 г/моль", "60 г/моль", "22 г/моль"], "ans": 1, "explain": "(16 + 44) / 2 = 30 г/моль."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "Хэвийн нөхцөлд 11.2 л эзэлхүүнтэй X хийн масс 22 г бол уг хий аль нь вэ?", "opts": ["CH₄ (16)", "N₂ (28)", "CO₂ (44)", "O₂ (32)", "NH₃ (17)"], "ans": 2, "explain": "n = 0.5 моль → M = 22 / 0.5 = 44 → CO₂."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "Хэвийн нөхцөлд 5.6 л эзэлхүүнтэй хийн масс 7 г бол молийн масс нь хэд вэ?", "opts": ["14 г/моль", "28 г/моль", "32 г/моль", "44 г/моль", "16 г/моль"], "ans": 1, "explain": "n = 0.25 моль → M = 7 / 0.25 = 28 г/моль."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "3 моль He (M=4) ба 1 моль CH₄ (M=16) холимгийн дундаж молийн масс хэд вэ?", "opts": ["10 г/моль", "7 г/моль", "8 г/моль", "12 г/моль", "6 г/моль"], "ans": 1, "explain": "(12 + 16) / 4 = 7 г/моль."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "11.2 л H₂ ба 11.2 л Cl₂ (х.н.) холимгийн нийт масс хэдэн грамм бэ? (H₂=2, Cl₂=71)", "opts": ["73 г", "36.5 г", "18.25 г", "35.5 г", "146 г"], "ans": 1, "explain": "0.5 моль H₂ (1 г) + 0.5 моль Cl₂ (35.5 г) = 36.5 г."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "Агаар дахь устөрөгч ба гелийн аль нь бөмбөлгийг илүү их өргөх хүчтэй вэ? (M_H₂=2, M_He=4)", "opts": ["Ижил", "Устөрөгч (M бага)", "Гели (M их)", "Хоёулаа өргөхгүй", "CO₂ илүү"], "ans": 1, "explain": "M(H₂) = 2 < M(He) = 4 тул устөрөгч илүү хөнгөн."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.1 (ГТ III)", "q": "Хэвийн нөхцөлд 1 л эзэлхүүнтэй хийн масс 1.964 г бол түүний молийн масс ойролцоогоор хэд вэ?", "opts": ["28 г/моль", "32 г/моль", "44 г/моль", "16 г/моль", "64 г/моль"], "ans": 2, "explain": "M = 1.964 × 22.4 ≈ 44 г/моль."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Нэгдэлд 80% C (Aᵣ=12) ба 20% H (Aᵣ=1) агуулагддаг бол эмпирик томьёо аль нь вэ?", "opts": ["CH", "CH₂", "CH₃", "CH₄", "C₂H₅"], "ans": 2, "explain": "C: 80/12 = 6.67; H: 20/1 = 20 → 6.67:20 = 1:3 → CH₃."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "75% C ба 25% H агуулсан нүүрсустөрөгчийн эмпирик томьёо аль нь вэ?", "opts": ["CH₂", "CH₃", "CH₄", "C₂H₆", "CH"], "ans": 2, "explain": "75/12 = 6.25; 25/1 = 25 → 1:4 → CH₄."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "40% C, 6.7% H, 53.3% O агуулсан нэгдлийн эмпирик томьёог ол.", "opts": ["CHO", "CH₂O", "C₂H₄O", "CH₃O", "C₂H₂O"], "ans": 1, "explain": "C: 3.33, H: 6.7, O: 3.33 → 1:2:1 → CH₂O."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "70% Fe (56) ба 30% O (16) агуулсан төмрийн оксидын томьёо аль нь вэ?", "opts": ["FeO", "Fe₂O₃", "Fe₃O₄", "FeO₂", "Fe₂O"], "ans": 1, "explain": "Fe: 70/56 = 1.25; O: 30/16 = 1.875 → 1:1.5 = 2:3 → Fe₂O₃."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "50% S (32) ба 50% O (16) агуулсан хийн эмпирик томьёо аль нь вэ?", "opts": ["SO", "SO₂", "SO₃", "S₂O₃", "S₂O"], "ans": 1, "explain": "S: 50/32 = 1.56; O: 50/16 = 3.125 → 1:2 → SO₂."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "40% S (32) ба 60% O (16) агуулсан оксидын томьёо аль нь вэ?", "opts": ["SO", "SO₂", "SO₃", "S₂O", "S₂O₃"], "ans": 2, "explain": "S: 40/32 = 1.25; O: 60/16 = 3.75 → 1:3 → SO₃."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "85.7% C ба 14.3% H агуулсан алкены эмпирик томьёо аль нь вэ?", "opts": ["CH", "CH₂", "CH₃", "CH₄", "C₂H₃"], "ans": 1, "explain": "C: 85.7/12 = 7.14; H: 14.3/1 = 14.3 → 1:2 → CH₂."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "46.7% N (14) ба 53.3% O (16) агуулсан азотын оксидын томьёо аль нь вэ?", "opts": ["N₂O", "NO", "NO₂", "N₂O₃", "N₂O₅"], "ans": 1, "explain": "N: 46.7/14 = 3.33; O: 53.3/16 = 3.33 → 1:1 → NO."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "2.4 г Mg (24) нь 1.6 г O (16)-тэй нэгдэж оксид үүсгэсэн бол эмпирик томьёо аль нь вэ?", "opts": ["MgO", "MgO₂", "Mg₂O", "Mg₂O₃", "Mg₃O₂"], "ans": 0, "explain": "n(Mg)=0.1, n(O)=0.1 → 1:1 → MgO."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "2.3 г Na (23) нь 3.55 г Cl (35.5)-тэй урвалд орсон бол эмпирик томьёо аль нь вэ?", "opts": ["NaCl₂", "Na₂Cl", "NaCl", "NaCl₃", "Na₃Cl"], "ans": 2, "explain": "n(Na)=0.1, n(Cl)=0.1 → NaCl."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH₂O, молийн масс нь 180 г/моль байх нэгдлийн молекулын томьёо аль нь вэ?", "opts": ["C₂H₄O₂", "C₃H₆O₃", "C₆H₁₂O₆", "C₄H₈O₄", "C₅H₁₀O₅"], "ans": 2, "explain": "M(CH₂O)=30. n=180/30=6 → C₆H₁₂O₆ (глюкоз)."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH₃, молийн масс нь 30 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["CH₃", "C₂H₆", "C₃H₉", "C₄H₁₂", "C₂H₄"], "ans": 1, "explain": "M(CH₃)=15 → 30/15=2 → C₂H₆ (этан)."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH₂, устөрөгчийн харьцангуй нягт D_H₂ = 21 бол молекулын томьёог ол.", "opts": ["C₂H₄", "C₃H₆", "C₄H₈", "C₅H₁₀", "C₆H₁₂"], "ans": 1, "explain": "M = 21×2 = 42. M(CH₂)=14 → 42/14=3 → C₃H₆."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH, молийн масс нь 78 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["C₂H₂", "C₄H₄", "C₆H₆", "C₈H₈", "C₃H₃"], "ans": 2, "explain": "M(CH)=13 → 78/13=6 → C₆H₆ (бензол)."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь NO₂, молийн масс нь 92 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["NO₂", "N₂O₄", "N₂O", "N₂O₃", "N₂O₅"], "ans": 1, "explain": "M(NO₂)=46 → 92/46=2 → N₂O₄."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь HO, молийн масс нь 34 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["H₂O", "H₂O₂", "HO₂", "H₃O", "H₄O₂"], "ans": 1, "explain": "M(HO)=17 → 34/17=2 → H₂O₂."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH₂O, молийн масс нь 60 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["CH₂O", "C₂H₄O₂", "C₃H₆O₃", "C₄H₈O₄", "C₆H₁₂O₆"], "ans": 1, "explain": "M(CH₂O)=30 → 60/30=2 → C₂H₄O₂ (цууны хүчил)."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь C₂H₅, молийн масс нь 58 г/моль бол молекулын томьёо аль нь вэ?", "opts": ["C₂H₅", "C₄H₁₀", "C₆H₁₅", "C₃H₈", "C₅H₁₂"], "ans": 1, "explain": "M(C₂H₅)=29 → 58/29=2 → C₄H₁₀ (бутан)."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь CH₂Cl, молийн масс нь 99 г/моль (Cl=35.5) бол молекулын томьёо аль нь вэ?", "opts": ["CH₂Cl", "C₂H₄Cl₂", "C₃H₆Cl₃", "CHCl₃", "C₂H₂Cl₂"], "ans": 1, "explain": "M(CH₂Cl)=49.5 → 99/49.5=2 → C₂H₄Cl₂."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.1.1.4 (ГТ III)", "q": "Эмпирик томьёо нь P₂O₅, молийн масс нь 284 г/моль (P=31, O=16) бол молекулын томьёог ол.", "opts": ["P₂O₅", "P₄O₁₀", "PO₂", "P₃O₈", "P₆O₁₅"], "ans": 1, "explain": "M(P₂O₅)=142 → 284/142=2 → P₄O₁₀."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "Органик бодисыг бүрэн шатаахад 4.4 г CO₂ ба 1.8 г H₂O үүсжээ. Энэ бодис дахь C:H атомын харьцаа ямар вэ?", "opts": ["1 : 1", "1 : 2", "1 : 3", "1 : 4", "2 : 3"], "ans": 1, "explain": "n(C)=4.4/44=0.1; n(H)=2×(1.8/18)=0.2 → C:H = 0.1:0.2 = 1:2."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "0.1 моль нүүрсустөрөгчийг шатаахад 0.3 моль CO₂ ба 0.4 моль H₂O үүссэн бол түүний томьёо аль нь вэ?", "opts": ["C₃H₆", "C₃H₈", "C₂H₆", "C₄H₈", "C₃H₄"], "ans": 1, "explain": "1 моль бодисоос 3 CO₂ (C₃) ба 4 H₂O (H₈) → C₃H₈."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "0.2 моль алканыг шатаахад 0.8 моль CO₂ үүссэн бол уг алкан аль нь вэ?", "opts": ["Этан", "Пропан", "Бутан", "Пентан", "Метан"], "ans": 2, "explain": "n(C) = 0.8 / 0.2 = 4 → C₄H₁₀ (бутан)."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "2.2 г пропаныг (C₃H₈, M=44) бүрэн шатаахад хэдэн грамм CO₂ үүсэх вэ?", "opts": ["4.4 г", "6.6 г", "8.8 г", "2.2 г", "13.2 г"], "ans": 1, "explain": "n(C₃H₈)=0.05 моль → n(CO₂)=3×0.05=0.15 моль → 0.15×44=6.6 г."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "4.6 г этанолыг (C₂H₅OH, M=46) бүрэн шатаахад хэвийн нөхцөлд хэдэн литр CO₂ ялгарах вэ?", "opts": ["2.24 л", "4.48 л", "6.72 л", "8.96 л", "1.12 л"], "ans": 1, "explain": "n(этанол)=0.1 моль → n(CO₂)=0.2 моль → V=4.48 л."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "1 моль CₓHᵧ-ийг шатаахад 2 моль CO₂ ба 2 моль H₂O үүссэн бол томьёо аль нь вэ?", "opts": ["C₂H₂", "C₂H₄", "C₂H₆", "CH₄", "C₄H₈"], "ans": 1, "explain": "2 C ба 4 H → C₂H₄."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "3.0 г органик нэгдлийг шатаахад 4.4 г CO₂ ба 1.8 г H₂O үүсэв. Бодис дахь хүчилтөрөгчийн масс хэд вэ?", "opts": ["0 г", "1.2 г", "1.6 г", "0.8 г", "2.0 г"], "ans": 2, "explain": "m(C)=0.1×12=1.2 г; m(H)=0.2×1=0.2 г. m(O)=3.0-(1.2+0.2)=1.6 г."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "Хэвийн нөхцөлд 2.24 л хий хэлбэртэй алканыг шатаахад 6.72 л CO₂ үүссэн бол уг алкан аль нь вэ?", "opts": ["CH₄", "C₂H₆", "C₃H₈", "C₄H₁₀", "C₅H₁₂"], "ans": 2, "explain": "V(CO₂)/V(алкан) = 6.72/2.24 = 3 → C₃H₈."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "1.5 моль C₂H₆-г бүрэн шатаахад хэдэн моль O₂ зарцуулагдах вэ? (2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O)", "opts": ["3.5 моль", "5.25 моль", "7.0 моль", "4.5 моль", "2.5 моль"], "ans": 1, "explain": "1.5 × (7/2) = 5.25 моль O₂."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.1.1.4 (ГТ IV)", "q": "0.5 моль CH₄-ийг бүрэн шатаахад хэдэн грамм ус (H₂O) үүсэх вэ?", "opts": ["9 г", "18 г", "27 г", "36 г", "4.5 г"], "ans": 1, "explain": "CH₄ → 2H₂O тул 0.5×2 = 1 моль H₂O = 18 г."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "2Mg + O₂ → 2MgO урвалаар 4.8 г магнийг (Mg=24) шатаахад хэдэн грамм MgO (M=40) үүсэх вэ?", "opts": ["4.0 г", "8.0 г", "16.0 г", "6.4 г", "12.0 г"], "ans": 1, "explain": "n(Mg)=4.8/24=0.2 → n(MgO)=0.2 → m=0.2×40=8.0 г."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "Zn + 2HCl → ZnCl₂ + H₂ урвалаар 6.5 г цайр (Zn=65) урвалд ороход х.н.-д хэдэн литр H₂ ялгарах вэ?", "opts": ["1.12 л", "2.24 л", "4.48 л", "3.36 л", "22.4 л"], "ans": 1, "explain": "n(Zn)=0.1 → n(H₂)=0.1 → V=2.24 л."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "CaCO₃ → CaO + CO₂ урвалаар 50 г шохойн чулуу (M=100) задрахад х.н.-д хэдэн литр CO₂ үүсэх вэ?", "opts": ["5.6 л", "11.2 л", "22.4 л", "44.8 л", "16.8 л"], "ans": 1, "explain": "n(CaCO₃)=0.5 → n(CO₂)=0.5 → V=11.2 л."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "2Na + 2H₂O → 2NaOH + H₂ урвалаар 4.6 г натри (Na=23) устай урвалд ороход хэдэн моль H₂ үүсэх вэ?", "opts": ["0.2 моль", "0.1 моль", "0.4 моль", "0.5 моль", "1.0 моль"], "ans": 1, "explain": "n(Na)=0.2 → n(H₂)=0.2/2=0.1 моль."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "Fe + 2HCl → FeCl₂ + H₂ урвалаар 11.2 г төмөр (Fe=56) урвалд ороход хэдэн грамм H₂ үүсэх вэ?", "opts": ["0.2 г", "0.4 г", "0.8 г", "1.0 г", "2.0 г"], "ans": 1, "explain": "n(Fe)=0.2 → n(H₂)=0.2 → m=0.2×2=0.4 г."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "2KClO₃ → 2KCl + 3O₂ урвалаар 2 моль KClO₃ задрахад х.н.-д хэдэн литр O₂ үүсэх вэ?", "opts": ["22.4 л", "44.8 л", "67.2 л", "33.6 л", "11.2 л"], "ans": 2, "explain": "2 моль KClO₃ → 3 моль O₂ → 3×22.4 = 67.2 л."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "N₂ + 3H₂ → 2NH₃ урвалаар 22.4 л N₂ (х.н.) бүрэн урвалд ороход хэдэн литр NH₃ үүсэх вэ?", "opts": ["22.4 л", "44.8 л", "67.2 л", "11.2 л", "33.6 л"], "ans": 1, "explain": "1 моль N₂ → 2 моль NH₃ → 44.8 л."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "4Al + 3O₂ → 2Al₂O₃ урвалаар 5.4 г Al (27) шатахад хэдэн грамм Al₂O₃ (102) үүсэх вэ?", "opts": ["5.1 г", "10.2 г", "20.4 г", "15.3 г", "8.1 г"], "ans": 1, "explain": "n(Al)=0.2 → n(Al₂O₃)=0.1 → m=0.1×102=10.2 г."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "2H₂O₂ → 2H₂O + O₂ урвалаар 6.8 г H₂O₂ (M=34) задрахад хэдэн моль O₂ ялгарах вэ?", "opts": ["0.2 моль", "0.1 моль", "0.4 моль", "0.05 моль", "0.5 моль"], "ans": 1, "explain": "n(H₂O₂)=0.2 → n(O₂)=0.1 моль."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "10.1.1.1 (ГТ III)", "q": "CuO + H₂ → Cu + H₂O урвалаар 8 г CuO (80) ангижрахад хэдэн грамм зэс (64) үүсэх вэ?", "opts": ["3.2 г", "6.4 г", "12.8 г", "9.6 г", "4.8 г"], "ans": 1, "explain": "n(CuO)=0.1 → n(Cu)=0.1 → m=6.4 г."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "2H₂ + O₂ → 2H₂O урвалд 4 моль H₂ ба 3 моль O₂ холив. Аль бодис дуусаж, хэдэн моль H₂O үүсэх вэ?", "opts": ["O₂ дуусна, 6 моль H₂O", "H₂ дуусна, 4 моль H₂O", "H₂ дуусна, 3 моль H₂O", "O₂ дуусна, 4 моль H₂O", "Аль нь ч үлдэхгүй"], "ans": 1, "explain": "H₂: 4/2=2, O₂: 3/1=3 → H₂ хязгаарлагч тул 4 моль H₂O үүснэ (1 моль O₂ илүүдэнэ)."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "N₂ + 3H₂ → 2NH₃ урвалд 2 моль N₂ ба 3 моль H₂ авбал хэдэн моль NH₃ үүсэх вэ?", "opts": ["4 моль", "2 моль", "3 моль", "1 моль", "6 моль"], "ans": 1, "explain": "N₂: 2/1=2; H₂: 3/3=1 → H₂ хязгаарлагч тул 2 моль NH₃ үүснэ."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "2Na + Cl₂ → 2NaCl урвалд 4.6 г Na (23) ба 14.2 г Cl₂ (71) авбал хэдэн моль NaCl үүсэх вэ?", "opts": ["0.1 моль", "0.2 моль", "0.4 моль", "0.3 моль", "0.5 моль"], "ans": 1, "explain": "n(Na)=0.2, n(Cl₂)=0.2 → 2:1 харьцаагаар Na дуусна (0.2 моль NaCl үүснэ, 0.1 Cl₂ илүүдэнэ)."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "Ca + 2HCl → CaCl₂ + H₂ урвалд 0.5 моль Ca ба 0.8 моль HCl авбал хэдэн моль H₂ ялгарах вэ?", "opts": ["0.5 моль", "0.4 моль", "0.8 моль", "0.2 моль", "1.0 моль"], "ans": 1, "explain": "Ca: 0.5/1=0.5; HCl: 0.8/2=0.4 → HCl хязгаарлагч тул 0.4 моль H₂."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "2SO₂ + O₂ → 2SO₃ урвалд 6 л SO₂ ба 5 л O₂ урвалд ороход хэдэн литр SO₃ үүсэх вэ?", "opts": ["10 л", "6 л", "5 л", "8 л", "3 л"], "ans": 1, "explain": "SO₂: 6/2=3; O₂: 5/1=5 → SO₂ дуусна → 6 л SO₃."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "Fe + S → FeS урвалд 5.6 г Fe (56) ба 6.4 г S (32) халаавал хэдэн грамм FeS (88) үүсэх вэ?", "opts": ["8.8 г", "17.6 г", "12.0 г", "4.4 г", "13.2 г"], "ans": 0, "explain": "n(Fe)=0.1, n(S)=0.2 → Fe хязгаарлагч тул 0.1×88 = 8.8 г FeS."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "2Al + 3Cl₂ → 2AlCl₃ урвалд 1 моль Al ба 1.2 моль Cl₂ авбал хэдэн моль AlCl₃ үүсэх вэ?", "opts": ["1.0 моль", "0.8 моль", "1.2 моль", "0.6 моль", "0.4 моль"], "ans": 1, "explain": "Al: 1/2=0.5; Cl₂: 1.2/3=0.4 → Cl₂ хязгаарлагч → 0.8 моль AlCl₃."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl урвалд 0.3 моль BaCl₂ ба 0.2 моль Na₂SO₄ холив. Хэдэн моль тунадас буух вэ?", "opts": ["0.3 моль", "0.2 моль", "0.5 моль", "0.1 моль", "0.4 моль"], "ans": 1, "explain": "1:1 харьцаа тул цөөн байгаа Na₂SO₄ (0.2 моль) хязгаарлагч → 0.2 моль BaSO₄."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "2CO + O₂ → 2CO₂ урвалд 10 л CO ба 3 л O₂ хольж шатаавал хэдэн литр CO₂ үүсэх вэ?", "opts": ["10 л", "6 л", "3 л", "8 л", "5 л"], "ans": 1, "explain": "CO: 10/2=5; O₂: 3/1=3 → O₂ дуусна → 6 л CO₂."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "10.1.1.1 (ГТ IV)", "q": "Mg + 2HCl → MgCl₂ + H₂ урвалд 2.4 г Mg (24) ба 0.15 моль HCl авбал хэдэн моль H₂ үүсэх вэ?", "opts": ["0.10 моль", "0.075 моль", "0.15 моль", "0.20 моль", "0.05 моль"], "ans": 1, "explain": "n(Mg)=0.1, HCl: 0.15/2=0.075 → HCl дуусна → 0.075 моль H₂."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "200 г цэвэр CaCO₃ (M=100) задрахад 89.6 г CaO (M=56) гарсан бол урвалын гарц (%) хэд вэ?", "opts": ["70%", "80%", "90%", "85%", "75%"], "ans": 1, "explain": "Онолын гарц = 2×56=112 г. Гарц = (89.6/112)×100% = 80%."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "N₂ + 3H₂ → 2NH₃ урвалаар 1 моль N₂-оос 80% гарцтайгаар хэдэн моль NH₃ гарган авах вэ?", "opts": ["2.0 моль", "1.6 моль", "1.2 моль", "0.8 моль", "1.8 моль"], "ans": 1, "explain": "Онол = 2 моль. Бодит = 2 × 0.8 = 1.6 моль."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "20% хольцтой 125 г шохойн чулуу (CaCO₃)-нд хэдэн грамм цэвэр CaCO₃ агуулагдах вэ?", "opts": ["25 г", "100 г", "120 г", "80 г", "105 г"], "ans": 1, "explain": "Цэвэр хувь = 80% → 125 × 0.8 = 100 г."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "4.6 г этанолыг (M=46) исэлдүүлэхэд 75% гарцтайгаар хэдэн грамм цууны хүчил (M=60) үүсэх вэ?", "opts": ["6.0 г", "4.5 г", "3.0 г", "5.0 г", "4.0 г"], "ans": 1, "explain": "Онол: 0.1×60 = 6.0 г. Бодит = 6.0 × 0.75 = 4.5 г."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "90% цэвэршилттэй 100 г пиритээс (FeS₂, M=120) хэдэн моль цэвэр FeS₂ гарах вэ?", "opts": ["0.5 моль", "0.75 моль", "0.9 моль", "1.0 моль", "0.6 моль"], "ans": 1, "explain": "Цэвэр = 90 г → n = 90 / 120 = 0.75 моль."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "Онолоор 50 г бүтээгдэхүүн гарах урвалаас бодитоор 42.5 г авсан бол урвалын гарц хэд вэ?", "opts": ["80%", "85%", "90%", "75%", "82.5%"], "ans": 1, "explain": "(42.5 / 50) × 100% = 85%."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "64 г зэс (M=64)-ийг хүчилтөрөгчид шатаахад 90% гарцтайгаар хэдэн грамм CuO (M=80) үүсэх вэ?", "opts": ["80 г", "72 г", "64 г", "76 г", "90 г"], "ans": 1, "explain": "Онол: 1 моль Cu → 80 г CuO. Бодит: 80 × 0.9 = 72 г."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "10% хольцтой 200 г CaCO₃-ыг улайсгахад х.н.-д хэдэн литр CO₂ ялгарах вэ?", "opts": ["44.8 л", "40.32 л", "22.4 л", "36.0 л", "33.6 л"], "ans": 1, "explain": "Цэвэр CaCO₃ = 180 г = 1.8 моль → V = 1.8 × 22.4 = 40.32 л."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "2SO₂ + O₂ → 2SO₃ урвалаар 4 моль SO₂-оос 60% гарцтай хэдэн моль SO₃ үүсэх вэ?", "opts": ["4.0 моль", "2.4 моль", "1.6 моль", "3.0 моль", "2.0 моль"], "ans": 1, "explain": "4 × 0.6 = 2.4 моль."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.1 (ГТ IV)", "q": "60% гарцтай урвалаар 12 г бүтээгдэхүүн гарган авахын тулд онолоор хэдэн грамм бодис үүсэх ёстой вэ?", "opts": ["7.2 г", "20 г", "18 г", "15 г", "24 г"], "ans": 1, "explain": "m_онол = 12 / 0.6 = 20 г."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "20 г давсыг 180 г усанд уусгахад үүсэх уусмалын массын хувь (ω%) хэд вэ?", "opts": ["11.1%", "10%", "20%", "9%", "12%"], "ans": 1, "explain": "Уусмалын масс = 20 + 180 = 200 г. ω = (20/200)×100% = 10%."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "250 мл уусмалд 0.5 моль NaOH ууссан бол молийн концентраци (C_M) хэд вэ?", "opts": ["0.5 моль/л", "2.0 моль/л", "1.0 моль/л", "4.0 моль/л", "0.25 моль/л"], "ans": 1, "explain": "V = 0.25 л → C_M = 0.5 / 0.25 = 2.0 моль/л."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "0.4 моль/л концентрацитай 500 мл NaCl (M=58.5) уусмал бэлтгэхэд хэдэн грамм давс хэрэгтэй вэ?", "opts": ["5.85 г", "11.7 г", "23.4 г", "29.25 г", "14.6 г"], "ans": 1, "explain": "n = 0.4 × 0.5 = 0.2 моль → m = 0.2 × 58.5 = 11.7 г."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "15%-ийн 300 г уусмалд хэдэн грамм ууссан бодис байгаа вэ?", "opts": ["30 г", "45 г", "60 г", "15 г", "75 г"], "ans": 1, "explain": "m = 300 × 0.15 = 45 г."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "2 моль/л концентрацитай 100 мл HCl уусмалыг 400 мл болтол усаар шингэлэхэд концентраци хэд болох вэ?", "opts": ["1.0 моль/л", "0.5 моль/л", "0.25 моль/л", "0.8 моль/л", "0.4 моль/л"], "ans": 1, "explain": "C₁V₁ = C₂V₂ → 2 × 100 = C₂ × 400 → C₂ = 0.5 моль/л."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "20%-ийн 100 г уусмал дээр 100 г цэвэр ус нэмбэл шинэ концентраци хэд болох вэ?", "opts": ["15%", "10%", "5%", "20%", "12%"], "ans": 1, "explain": "Давс = 20 г хэвээр, уусмал = 200 г → 20/200 = 10%."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "Нягт нь ρ = 1.2 г/мл байх 20%-ийн NaOH (M=40) уусмалын молийн концентраци хэд вэ?", "opts": ["3 моль/л", "6 моль/л", "4 моль/л", "5 моль/л", "2.4 моль/л"], "ans": 1, "explain": "C_M = (10 × 1.2 × 20) / 40 = 6 моль/л."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "1.5 моль/л концентрацитай 2 л KNO₃ уусмалд хэдэн моль давс байх вэ?", "opts": ["1.5 моль", "3.0 моль", "0.75 моль", "4.5 моль", "2.0 моль"], "ans": 1, "explain": "n = C × V = 1.5 × 2 = 3.0 моль."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "10%-ийн 200 г ба 30%-ийн 200 г давсны уусмалыг холивол хэдэн %-ийн уусмал болох вэ?", "opts": ["15%", "20%", "25%", "40%", "18%"], "ans": 1, "explain": "(20 + 60) / 400 = 80 / 400 = 20%."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "10.1.1.2 (ГТ II)", "q": "49 г H₂SO₄ (M=98)-ийг усанд уусгаж 500 мл уусмал бэлтгэв. Молийн концентраци хэд вэ?", "opts": ["0.5 моль/л", "1.0 моль/л", "2.0 моль/л", "0.25 моль/л", "1.5 моль/л"], "ans": 1, "explain": "n = 0.5 моль, V = 0.5 л → C_M = 1.0 моль/л."}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "60°C-д KNO₃-ийн уусах чанар 110 г/100 г ус, харин 20°C-д 30 г/100 г ус. 60°C-д бэлтгэсэн 210 г ханасан уусмалыг 20°C хүртэл хөргөхөд хэдэн грамм давс талсжих вэ?", "opts": ["110 г", "80 г", "30 г", "50 г", "140 г"], "ans": 1, "explain": "210 г ханасан уусмалд 100 г ус + 110 г давс бий. 20°C-д 30 г уусах тул 110 - 30 = 80 г талсжина.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 55 88 Q 160 72 270 25\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"274\" y=\"28\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">KNO₃</text><line x1=\"55\" y1=\"70\" x2=\"270\" y2=\"66\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"274\" y=\"69\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">NaCl</text><text x=\"45\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">20°C</text><text x=\"255\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">80°C</text><text x=\"8\" y=\"30\" fill=\"#cbd5e1\" font-size=\"9\">г/100г</text></svg>"}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "40°C-д NaCl-ийн уусах чанар 36 г/100 г ус бол 50 г усанд хамгийн ихдээ хэдэн грамм NaCl уусах вэ?", "opts": ["36 г", "18 г", "72 г", "9 г", "24 г"], "ans": 1, "explain": "100 г усанд 36 г → 50 г усанд 18 г.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 55 88 Q 160 72 270 25\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"274\" y=\"28\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">KNO₃</text><line x1=\"55\" y1=\"70\" x2=\"270\" y2=\"66\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"274\" y=\"69\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">NaCl</text><text x=\"45\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">20°C</text><text x=\"255\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">80°C</text><text x=\"8\" y=\"30\" fill=\"#cbd5e1\" font-size=\"9\">г/100г</text></svg>"}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "20°C-д давсны уусах чанар 25 г/100 г ус бол уг температурт бэлтгэсэн ханасан уусмалын массын хувь (ω%) хэд вэ?", "opts": ["25%", "20%", "33.3%", "15%", "12.5%"], "ans": 1, "explain": "Уусмал = 25 + 100 = 125 г. ω = 25/125 = 20%."}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "Зураг дахь уусах чанарын муруйгаас 20°C→80°C халаахад аль давсны уусах чанар хамгийн огцом өсдөг вэ?", "opts": ["NaCl", "KNO₃", "Хоёулаа ижил", "Аль нь ч өсөхгүй", "Температур нөлөөлөхгүй"], "ans": 1, "explain": "KNO₃-ийн муруй маш огцом өсдөг тул талсжуулж цэвэрлэхэд тохиромжтой.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 55 88 Q 160 72 270 25\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"274\" y=\"28\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">KNO₃</text><line x1=\"55\" y1=\"70\" x2=\"270\" y2=\"66\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"274\" y=\"69\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">NaCl</text><text x=\"45\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">20°C</text><text x=\"255\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">80°C</text><text x=\"8\" y=\"30\" fill=\"#cbd5e1\" font-size=\"9\">г/100г</text></svg>"}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "50°C-д бодисын уусах чанар 60 г/100 г ус. 80 г уусмал биш, 250 г усанд хэдэн грамм бодис уусгаж ханасан уусмал хийх вэ?", "opts": ["120 г", "150 г", "180 г", "100 г", "60 г"], "ans": 1, "explain": "2.5 × 60 = 150 г."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "80°C-д KNO₃-ийн уусах чанар 170 г/100 г ус, 20°C-д 30 г/100 г ус. 270 г ханасан уусмалыг 20°C хүртэл хөргөвөл хэдэн грамм талсжих вэ?", "opts": ["170 г", "140 г", "100 г", "70 г", "200 г"], "ans": 1, "explain": "100 г ус + 170 г давс → 170 - 30 = 140 г.", "svg": "<svg viewBox=\"0 0 320 125\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><line x1=\"40\" y1=\"100\" x2=\"295\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><path d=\"M 55 88 Q 160 72 270 25\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/><text x=\"274\" y=\"28\" fill=\"#7dd3fc\" font-size=\"10\" font-weight=\"bold\">KNO₃</text><line x1=\"55\" y1=\"70\" x2=\"270\" y2=\"66\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"274\" y=\"69\" fill=\"#6ee7b7\" font-size=\"10\" font-weight=\"bold\">NaCl</text><text x=\"45\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">20°C</text><text x=\"255\" y=\"114\" fill=\"#cbd5e1\" font-size=\"9\">80°C</text><text x=\"8\" y=\"30\" fill=\"#cbd5e1\" font-size=\"9\">г/100г</text></svg>"}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "Хатуу бодис болон хийн уусах чанар температур өсөхөд хэрхэн өөрчлөгдөх вэ?", "opts": ["Хоёулаа өснө", "Ихэнх хатуу бодисынх өснө, хийнх буурна", "Хоёулаа буурна", "Хатуугийнх буурна, хийнх өснө", "Өөрчлөгдөхгүй"], "ans": 1, "explain": "Температур өсөхөд хийн молекулууд уусмалаас дэгдэх тул хийн уусах чанар буурна."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "20°C-д 150 г ханасан уусмалыг ууршуулахад 30 г хуурай давс үлдсэн бол уусах чанар (г/100 г ус) хэд вэ?", "opts": ["20 г/100 г", "25 г/100 г", "30 г/100 г", "15 г/100 г", "33.3 г/100 г"], "ans": 1, "explain": "Ус = 150 - 30 = 120 г. 120 г усанд 30 г → 100 г усанд 25 г."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "Даралт ихэсгэхэд аль төлөвийн бодисын усанд уусах чанар мэдэгдэхүйц өсөх вэ?", "opts": ["Зөвхөн хатуу давс", "Зөвхөн хий (ж.нь CO₂)", "Металл", "Элс", "Тос"], "ans": 1, "explain": "Генригийн хуулиар даралт ихсэхэд хийн уусах чанар пропорциональ өснө."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.1.1.3 (ГТ IV)", "q": "40%-ийн ханасан уусмалын уусах чанар (г/100 г ус) хэд вэ?", "opts": ["40 г/100 г", "66.7 г/100 г", "60 г/100 г", "50 г/100 г", "80 г/100 г"], "ans": 1, "explain": "40 г бодис + 60 г ус → (40/60)×100 = 66.7 г/100 г."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "25 мл 0.2 М HCl уусмалыг саармагжуулахад 0.1 М NaOH уусмалаас хэдэн мл шаардагдах вэ?", "opts": ["25 мл", "50 мл", "12.5 мл", "100 мл", "40 мл"], "ans": 1, "explain": "n(HCl)=25×0.2=5 ммоль → V(NaOH)=5/0.1=50 мл."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "20 мл H₂SO₄ уусмалыг титрлэхэд 0.2 М NaOH-аас 40 мл зарцуулжээ. H₂SO₄-ийн концентраци хэд вэ? (H₂SO₄+2NaOH)", "opts": ["0.4 М", "0.2 М", "0.1 М", "0.8 М", "0.5 М"], "ans": 1, "explain": "n(NaOH)=8 ммоль → n(H₂SO₄)=4 ммоль → C = 4/20 = 0.2 М."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "50 мл 0.1 М KOH-ийг саармагжуулахад 0.25 М HNO₃-аас хэдэн мл хэрэгтэй вэ?", "opts": ["10 мл", "20 мл", "25 мл", "40 мл", "50 мл"], "ans": 1, "explain": "5 ммоль / 0.25 = 20 мл."}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "30 мл 0.1 М Ba(OH)₂ уусмалыг саармагжуулахад 0.2 М HCl-аас хэдэн мл шаардлагатай вэ? (Ba(OH)₂+2HCl)", "opts": ["15 мл", "30 мл", "45 мл", "60 мл", "20 мл"], "ans": 1, "explain": "n(OH⁻) = 30×0.1×2 = 6 ммоль → V(HCl) = 6/0.2 = 30 мл."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "25 мл 0.4 М CH₃COOH-ийг 0.2 М NaOH-аар титрлэхэд хэдэн мл шүлт орох вэ?", "opts": ["25 мл", "50 мл", "12.5 мл", "100 мл", "40 мл"], "ans": 1, "explain": "n = 10 ммоль → 10 / 0.2 = 50 мл."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "10 мл 1.0 М H₂SO₄-ийг бүрэн саармагжуулахад хэдэн моль NaOH хэрэгтэй вэ?", "opts": ["0.01 моль", "0.02 моль", "0.04 моль", "0.005 моль", "0.1 моль"], "ans": 1, "explain": "n(H₂SO₄)=0.01 моль → 2 дахин их = 0.02 моль NaOH."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "20 мл HCl-ийг титрлэхэд 0.5 М Na₂CO₃-аас 20 мл зарцуулав (Na₂CO₃+2HCl). HCl-ийн концентраци хэд вэ?", "opts": ["0.5 М", "1.0 М", "0.25 М", "2.0 М", "1.5 М"], "ans": 1, "explain": "n(Na₂CO₃)=10 ммоль → n(HCl)=20 ммоль → C=20/20=1.0 М."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "Титрлэлтийн үед эквивалентын цэгийг ямар багажаар эсвэл бодисоор тогтоодог вэ?", "opts": ["Манометр", "Индикатор (жишээ нь фенолфталеин)", "Калориметр", "Ареометр", "Хроматограф"], "ans": 1, "explain": "Өнгө нь огцом өөрчлөгддөг хүчил-суурийн индикатор ашиглана."}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "100 мл 0.1 М HCl ба 100 мл 0.1 М NaOH холиход ямар концентрацитай NaCl үүсэх вэ?", "opts": ["0.1 М", "0.05 М", "0.2 М", "0.025 М", "0.15 М"], "ans": 1, "explain": "n(NaCl)=0.01 моль, нийт V=0.2 л → C = 0.01/0.2 = 0.05 М."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.1.1 (ГТ IV)", "q": "50 мл 0.2 М NaOH уусмалыг 100 мл 0.05 М H₂SO₄-тэй холиход орчин ямар байх вэ?", "opts": ["Хүчиллэг", "Саармаг (pH=7)", "Шүлтлэг", "Тодорхойлох боломжгүй", "Спиртлэг"], "ans": 1, "explain": "n(NaOH)=10 ммоль; n(H⁺)=100×0.05×2=10 ммоль → Яг саармаг!"}, {"slot": 15, "variant": 1, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "2 моль CaCO₃ задрахад үүсэх CO₂ хийн масс (г) хэд вэ? (CO₂=44) (Тоогоор бичнэ үү)", "ans": "88", "explain": "2 × 44 = 88 г."}, {"slot": 15, "variant": 2, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "0.5 моль H₂SO₄ (M=98) уусгаж 250 мл уусмал хийв. Молийн концентраци (моль/л) хэд вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "0.5 / 0.25 = 2 моль/л."}, {"slot": 15, "variant": 3, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "20 г давсыг 80 г усанд уусгахад үүсэх уусмалын массын хувь (%) хэд вэ? (Тоогоор бичнэ үү)", "ans": "20", "explain": "(20/100)×100 = 20%."}, {"slot": 15, "variant": 4, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "Хэвийн нөхцөлд 44.8 л O₂ хий хэдэн моль болох вэ? (Тоогоор бичнэ үү)", "ans": "2", "explain": "44.8 / 22.4 = 2 моль."}, {"slot": 15, "variant": 5, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "0.25 моль CH₄-д нийт хэдэн моль устөрөгчийн атом байх вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "0.25 × 4 = 1 моль."}, {"slot": 15, "variant": 6, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "100 г CaCO₃ (M=100) задрахад 80% гарцтайгаар хэдэн грамм CaO (M=56) үүсэх вэ? (Тоогоор бичнэ үү)", "ans": "44.8", "explain": "56 × 0.8 = 44.8 г."}, {"slot": 15, "variant": 7, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "10%-ийн 200 г уусмалд хэдэн грамм ууссан бодис байх вэ? (Тоогоор бичнэ үү)", "ans": "20", "explain": "200 × 0.1 = 20 г."}, {"slot": 15, "variant": 8, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "N₂ + 3H₂ → 2NH₃ урвалаар 1.5 моль H₂ бүрэн урвалд орвол хэдэн моль NH₃ үүсэх вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "1.5 × (2/3) = 1 моль."}, {"slot": 15, "variant": 9, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "3 моль/л 200 мл уусмалыг 600 мл болтол шингэлбэл концентраци хэд болох вэ? (Тоогоор бичнэ үү)", "ans": "1", "explain": "(3×200)/600 = 1 моль/л."}, {"slot": 15, "variant": 10, "type": "fill", "sub": "C", "pts": 2, "sudsh": "10.1.1 (Нөхөх)", "q": "Эмпирик томьёо CH₂, M = 56 бол молекул дахь нүүрстөрөгчийн атомын тоо хэд вэ? (Тоогоор бичнэ үү)", "ans": "4", "explain": "56 / 14 = 4 → C₄H₈."}, {"slot": 16, "variant": 1, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) M(H₂O) = 18; 36 г нь", "opts": ["2 моль", "11.2 л", "20%", "44.8 л"], "ans": 0}, {"left": "2) 0.5 моль хий (х.н.)", "opts": ["2 моль", "11.2 л", "20%", "44.8 л"], "ans": 1}, {"left": "3) 20 г давс + 80 г ус", "opts": ["2 моль", "11.2 л", "20%", "44.8 л"], "ans": 2}], "explain": "36/18=2 моль; 0.5×22.4=11.2 л; 20/100=20%."}, {"slot": 16, "variant": 2, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) M(CO₂) = 44; 22 г нь", "opts": ["0.5 моль", "22.4 л", "10%", "44.8 л"], "ans": 0}, {"left": "2) 2 моль хий (х.н.)", "opts": ["0.5 моль", "22.4 л", "10%", "44.8 л"], "ans": 3}, {"left": "3) 10 г давс + 90 г ус", "opts": ["0.5 моль", "22.4 л", "10%", "44.8 л"], "ans": 2}], "explain": "22/44=0.5 моль; 2×22.4=44.8 л; 10/100=10%."}, {"slot": 16, "variant": 3, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) Эмпирик CH₂O, M=180", "opts": ["C₆H₁₂O₆", "C₆H₆", "C₂H₆", "C₂H₄"], "ans": 0}, {"left": "2) Эмпирик CH, M=78", "opts": ["C₆H₁₂O₆", "C₆H₆", "C₂H₆", "C₂H₄"], "ans": 1}, {"left": "3) Эмпирик CH₃, M=30", "opts": ["C₆H₁₂O₆", "C₆H₆", "C₂H₆", "C₂H₄"], "ans": 2}], "explain": "180/30=6; 78/13=6; 30/15=2."}, {"slot": 16, "variant": 4, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) 0.5 моль / 0.25 л", "opts": ["2.0 М", "1.0 М", "0.2 М", "4.0 М"], "ans": 0}, {"left": "2) 0.2 моль / 0.2 л", "opts": ["2.0 М", "1.0 М", "0.2 М", "4.0 М"], "ans": 1}, {"left": "3) 0.1 моль / 0.5 л", "opts": ["2.0 М", "1.0 М", "0.2 М", "4.0 М"], "ans": 2}], "explain": "C=n/V."}, {"slot": 16, "variant": 5, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) N_A", "opts": ["6.02×10²³", "22.4 л/моль", "24.0 л/моль", "18 г/моль"], "ans": 0}, {"left": "2) V_m (х.н.)", "opts": ["6.02×10²³", "22.4 л/моль", "24.0 л/моль", "18 г/моль"], "ans": 1}, {"left": "3) V_m (өрөөний)", "opts": ["6.02×10²³", "22.4 л/моль", "24.0 л/моль", "18 г/моль"], "ans": 2}], "explain": "Үндсэн тогтмолууд."}, {"slot": 16, "variant": 6, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) M(CaCO₃)", "opts": ["100 г/моль", "98 г/моль", "40 г/моль", "44 г/моль"], "ans": 0}, {"left": "2) M(H₂SO₄)", "opts": ["100 г/моль", "98 г/моль", "40 г/моль", "44 г/моль"], "ans": 1}, {"left": "3) M(NaOH)", "opts": ["100 г/моль", "98 г/моль", "40 г/моль", "44 г/моль"], "ans": 2}], "explain": "Молийн массууд."}, {"slot": 16, "variant": 7, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) 4.4 г CO₂", "opts": ["0.1 моль", "0.5 моль", "1.0 моль", "2.0 моль"], "ans": 0}, {"left": "2) 1.8 г H₂O", "opts": ["0.1 моль", "0.5 моль", "1.0 моль", "2.0 моль"], "ans": 0}, {"left": "3) 1.6 г CH₄", "opts": ["0.1 моль", "0.5 моль", "1.0 моль", "2.0 моль"], "ans": 0}], "explain": "Бүгд 0.1 моль!"}, {"slot": 16, "variant": 8, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) 40% Ca in CaCO₃", "opts": ["40/100", "12/16", "112/160", "16/40"], "ans": 0}, {"left": "2) 75% C in CH₄", "opts": ["40/100", "12/16", "112/160", "16/40"], "ans": 1}, {"left": "3) 70% Fe in Fe₂O₃", "opts": ["40/100", "12/16", "112/160", "16/40"], "ans": 2}], "explain": "Массын хувийн харьцаа."}, {"slot": 16, "variant": 9, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) C₁V₁ = C₂V₂", "opts": ["Шингэлэх хууль", "Массын хувь", "Молийн тоо", "Гарц"], "ans": 0}, {"left": "2) ω = m_уус/m_уусмал", "opts": ["Шингэлэх хууль", "Массын хувь", "Молийн тоо", "Гарц"], "ans": 1}, {"left": "3) n = m/M", "opts": ["Шингэлэх хууль", "Массын хувь", "Молийн тоо", "Гарц"], "ans": 2}], "explain": "Үндсэн томьёонууд."}, {"slot": 16, "variant": 10, "type": "match", "sub": "D", "pts": 3, "sudsh": "10.1.1 (Харгалзуулах)", "q": "Зүүн талын өгөгдөл бүрт тохирох хариуг сонгоно уу.", "pairs": [{"left": "1) 2H₂ + O₂ → 2H₂O (2 моль H₂, 2 моль O₂)", "opts": ["H₂ хязгаарлагч", "H₂ хязгаарлагч", "Fe хязгаарлагч", "O₂ хязгаарлагч"], "ans": 0}, {"left": "2) N₂ + 3H₂ → 2NH₃ (1 моль N₂, 1 моль H₂)", "opts": ["H₂ хязгаарлагч", "H₂ хязгаарлагч", "Fe хязгаарлагч", "O₂ хязгаарлагч"], "ans": 1}, {"left": "3) Fe + S → FeS (1 моль Fe, 2 моль S)", "opts": ["H₂ хязгаарлагч", "H₂ хязгаарлагч", "Fe хязгаарлагч", "O₂ хязгаарлагч"], "ans": 2}], "explain": "Стехиометрийн харьцаагаар бага нь дуусна."}];
+    const OPEN_BANK = {
+      "open-2-1": [{"v": 1, "text": "N₂ + 3H₂ → 2NH₃ урвалд 28 г N₂ (M=28) ба 8 г H₂ (M=2) холив. Урвалын гарц 80%.<br>а) N₂-ийн анхны моль (a=___). б) Онолоор үүсэх NH₃-ийн моль (b=___). в) Бодитоор үүсэх NH₃-ийн масс, г (c=___). г) Илүүдэж үлдэх бодисын масс, г (d=___).", "labels": ["a (n N₂)", "b (онол NH₃)", "c (бодит г)", "d (илүүдэл г)"], "ans": ["1", "2", "27.2", "2"], "exp": "a=1 моль N₂, n(H₂)=4 (1:3 тул 3 моль H₂ орж 1 моль=2 г H₂ илүүдэнэ). b=2 моль NH₃. c=2×17×0.8=27.2 г. d=2 г."}, {"v": 2, "text": "2Mg + O₂ → 2MgO урвалд 4.8 г Mg (24) ба 4.8 г O₂ (32) авчээ. Гарц 90%.<br>а) Mg-ийн моль (a=___). б) O₂-ийн моль (b=___). в) Онолоор үүсэх MgO-ийн масс, г (c=___). г) Бодитоор үүсэх MgO-ийн масс, г (d=___).", "labels": ["a (n Mg)", "b (n O₂)", "c (онол г)", "d (бодит г)"], "ans": ["0.2", "0.15", "8", "7.2"], "exp": "a=0.2; b=0.15 (Mg дуусна); c=0.2×40=8 г; d=8×0.9=7.2 г."}, {"v": 3, "text": "Zn + 2HCl → ZnCl₂ + H₂ урвалд 13 г Zn (65) ба 0.3 моль HCl авчээ. Гарц 100%.<br>а) Zn-ийн моль (a=___). б) Ялгарах H₂-ийн моль (b=___). в) Х.н.-д ялгарах H₂-ийн эзэлхүүн, л (c=___). г) Илүүдэл Zn-ийн масс, г (d=___).", "labels": ["a (n Zn)", "b (n H₂)", "c (V л)", "d (илүүдэл г)"], "ans": ["0.2", "0.15", "3.36", "3.25"], "exp": "a=0.2, HCl=0.3 (0.15 моль Zn орно). b=0.15; c=3.36 л; d=0.05×65=3.25 г."}, {"v": 4, "text": "2Na + Cl₂ → 2NaCl урвалд 9.2 г Na (23) ба 7.1 г Cl₂ (71) авчээ.<br>а) Na-ийн моль (a=___). б) Cl₂-ийн моль (b=___). в) Үүсэх NaCl-ийн моль (c=___). г) Үүсэх NaCl-ийн масс, г (d=___; M=58.5).", "labels": ["a (n Na)", "b (n Cl₂)", "c (n NaCl)", "d (m г)"], "ans": ["0.4", "0.1", "0.2", "11.7"], "exp": "Cl₂ хязгаарлагч (0.1 моль) → 0.2 моль NaCl = 11.7 г."}, {"v": 5, "text": "CaCO₃ → CaO + CO₂ урвалаар 20% хольцтой 250 г шохойн чулууг улайсгав. Гарц 75%.<br>а) Цэвэр CaCO₃-ийн масс, г (a=___). б) Цэвэр CaCO₃-ийн моль (b=___). в) Бодитоор үүсэх CO₂-ийн моль (c=___). г) Бодит CO₂-ийн эзэлхүүн (х.н.), л (d=___).", "labels": ["a (цэвэр г)", "b (моль)", "c (n CO₂)", "d (V л)"], "ans": ["200", "2", "1.5", "33.6"], "exp": "a=200 г; b=2 моль; c=2×0.75=1.5 моль; d=1.5×22.4=33.6 л."}, {"v": 6, "text": "Fe + S → FeS урвалд 11.2 г Fe (56) ба 9.6 г S (32) халаав. Гарц 80%.<br>а) Fe-ийн моль (a=___). б) S-ийн моль (b=___). в) Онолоор үүсэх FeS масс, г (c=___; M=88). г) Бодит FeS масс, г (d=___).", "labels": ["a (n Fe)", "b (n S)", "c (онол г)", "d (бодит г)"], "ans": ["0.2", "0.3", "17.6", "14.08"], "exp": "Fe дуусна (0.2 моль). c=0.2×88=17.6; d=17.6×0.8=14.08 г."}, {"v": 7, "text": "2H₂ + O₂ → 2H₂O урвалд 6 г H₂ (2) ба 32 г O₂ (32) шатаав.<br>а) H₂-ийн моль (a=___). б) O₂-ийн моль (b=___). в) Үүсэх H₂O-ийн моль (c=___). г) Илүүдэх H₂-ийн масс, г (d=___).", "labels": ["a (n H₂)", "b (n O₂)", "c (n H₂O)", "d (илүүдэл г)"], "ans": ["3", "1", "2", "2"], "exp": "O₂ дуусна (1 моль) → 2 моль H₂ орж, 1 моль=2 г H₂ үлдэнэ."}, {"v": 8, "text": "4Al + 3O₂ → 2Al₂O₃ урвалд 10.8 г Al (27) ба 9.6 г O₂ (32) авчээ.<br>а) Al-ийн моль (a=___). б) O₂-ийн моль (b=___). в) Үүсэх Al₂O₃-ийн моль (c=___). г) Үүсэх Al₂O₃-ийн масс, г (d=___; M=102).", "labels": ["a (n Al)", "b (n O₂)", "c (n Al₂O₃)", "d (m г)"], "ans": ["0.4", "0.3", "0.2", "20.4"], "exp": "Яг стехиометрийн харьцаа (0.4:0.3 = 4:3) → 0.2 моль Al₂O₃ = 20.4 г."}, {"v": 9, "text": "CuO + H₂ → Cu + H₂O урвалд 16 г CuO (80) ба 0.15 моль H₂ авчээ.<br>а) CuO-ийн моль (a=___). б) Үүсэх Cu-ийн моль (b=___). в) Үүсэх Cu-ийн масс, г (c=___; Cu=64). г) Үлдэх CuO-ийн масс, г (d=___).", "labels": ["a (n CuO)", "b (n Cu)", "c (m Cu)", "d (үлдэх г)"], "ans": ["0.2", "0.15", "9.6", "4"], "exp": "H₂ дуусна (0.15) → 9.6 г Cu; 0.05×80 = 4 г CuO үлдэнэ."}, {"v": 10, "text": "2K + 2H₂O → 2KOH + H₂ урвалд 7.8 г K (39) илүүдэл устай урвалд орсон. Гарц 90%.<br>а) K-ийн моль (a=___). б) Онолоор үүсэх H₂ моль (b=___). в) Бодит H₂-ийн эзэлхүүн (х.н.), л (c=___). г) Онолоор үүсэх KOH масс, г (d=___; M=56).", "labels": ["a (n K)", "b (онол H₂)", "c (бодит л)", "d (KOH г)"], "ans": ["0.2", "0.1", "2.016", "11.2"], "exp": "a=0.2; b=0.1; c=0.1×22.4×0.9=2.016 л; d=0.2×56=11.2 г."}],
+      "open-2-2": [{"v": 1, "text": "20%-ийн 200 г NaOH (M=40) уусмал дээр 300 г ус нэмэв.<br>а) Анхны уусмал дахь NaOH-ийн масс, г (e=___). б) Анхны NaOH-ийн моль (f=___). в) Шинэ уусмалын массын хувь, % (g=___). г) Энэ уусмалыг бүрэн саармагжуулахад 0.5 М HCl-аас хэдэн литр хэрэгтэй вэ? (h=___).", "labels": ["e (m г)", "f (моль)", "g (ω%)", "h (V HCl л)"], "ans": ["40", "1", "8", "2"], "exp": "e=40 г; f=1 моль; g=40/500=8%; h=1/0.5=2 л."}, {"v": 2, "text": "0.4 М 500 мл H₂SO₄ уусмал бэлтгэж, түүнийг 1000 мл болтол шингэлэв.<br>а) Уусмал дахь H₂SO₄-ийн моль (e=___). б) H₂SO₄-ийн масс, г (f=___; M=98). в) Шинэ молийн концентраци, М (g=___). г) Уг уусмалыг саармагжуулахад 0.4 М NaOH-аас хэдэн литр орох вэ? (h=___).", "labels": ["e (моль)", "f (m г)", "g (шинэ М)", "h (V NaOH л)"], "ans": ["0.2", "19.6", "0.2", "1"], "exp": "e=0.2; f=19.6; g=0.2/1=0.2 М; h=(0.2×2)/0.4=1 л."}, {"v": 3, "text": "10%-ийн 300 г NaCl уусмалыг 30%-ийн 200 г NaCl уусмалтай холив.<br>а) Нийт давсны масс, г (e=___). б) Нийт уусмалын масс, г (f=___). в) Холимог уусмалын массын хувь, % (g=___). г) 500 г уусмалыг 20%-тай болгохын тулд хэдэн грамм давс нэмэх эсвэл үүний дараа уусмал 18% байвал... (Давс нэмэлгүй зөвхөн ууршуулж 25% болгоход хэдэн грамм ус ууршуулах вэ? h=___).", "labels": ["e (давс г)", "f (уусмал г)", "g (ω%)", "h (уурших г)"], "ans": ["90", "500", "18", "140"], "exp": "e=30+60=90 г; f=500 г; g=90/500=18%; h: 90/0.25=360 г үлдэнэ → 500-360=140 г ус ууршуулна."}, {"v": 4, "text": "60°C-д X давсны уусах чанар 80 г/100 г ус, 20°C-д 20 г/100 г ус. 60°C-д 360 г ханасан уусмал бэлтгэв.<br>а) Уусмал дахь усны масс, г (e=___). б) Ууссан давсны масс, г (f=___). в) 60°C ханасан уусмалын ω% (g=___; бүхлээр эсвэл 1 орон: 44.4). г) 20°C хүртэл хөргөхөд талсжих давс, г (h=___).", "labels": ["e (ус г)", "f (давс г)", "g (ω%)", "h (талс г)"], "ans": ["200", "160", "44.4", "120"], "exp": "360 = 2×(100+80) → 200 г ус, 160 г давс. 160/360=44.4%. 20°C-д 200 г усанд 40 г уусна → 160-40=120 г талсжина."}, {"v": 5, "text": "25 мл 0.4 М NaOH уусмалыг 0.2 М HCl-аар титрлэв.<br>а) NaOH-ийн ммоль (e=___). б) Зарцуулах HCl-ийн эзэлхүүн, мл (f=___). в) Үүсэх NaCl-ийн моль (g=___). г) Үүсэх NaCl-ийн концентраци, моль/л (h=___; нийт V=75 мл).", "labels": ["e (ммоль)", "f (мл HCl)", "g (моль)", "h (М NaCl)"], "ans": ["10", "50", "0.01", "0.13"], "exp": "e=10; f=50 мл; g=0.01; h=0.01/0.075≈0.13 М (эсвэл 0.13)."}, {"v": 6, "text": "11.7 г NaCl (M=58.5)-ийг усанд уусгаж 500 мл уусмал бэлтгэв.<br>а) NaCl-ийн моль (e=___). б) Молийн концентраци, М (f=___). в) Энэ уусмалд нийт хэдэн моль ион (Na⁺ + Cl⁻) байгаа вэ? (g=___). г) 250 мл-ийг авч 1000 мл болтол шингэлбэл концентраци хэд болох вэ? (h=___).", "labels": ["e (моль)", "f (М)", "g (ион моль)", "h (шинэ М)"], "ans": ["0.2", "0.4", "0.4", "0.1"], "exp": "e=0.2; f=0.4 М; g=0.2×2=0.4 моль; h=0.4×250/1000=0.1 М."}, {"v": 7, "text": "Нягт ρ = 1.25 г/мл, 16%-ийн 400 мл NaOH (M=40) уусмал өгөгдөв.<br>а) Уусмалын масс, г (e=___). б) Ууссан NaOH масс, г (f=___). в) NaOH-ийн моль (g=___). г) Молийн концентраци, М (h=___).", "labels": ["e (m уусмал)", "f (m NaOH)", "g (моль)", "h (C_M)"], "ans": ["500", "80", "2", "5"], "exp": "e=400×1.25=500 г; f=500×0.16=80 г; g=80/40=2; h=2/0.4=5 М."}, {"v": 8, "text": "15%-ийн 400 г давсны уусмал дээр 100 г цэвэр давс нэмж бүрэн уусгав.<br>а) Анхны давсны масс, г (e=___). б) Нийт давсны масс, г (f=___). в) Нийт уусмалын масс, г (g=___). г) Шинэ массын хувь, % (h=___).", "labels": ["e (анх г)", "f (нийт г)", "g (уусмал г)", "h (ω%)"], "ans": ["60", "160", "500", "32"], "exp": "e=60; f=160; g=500; h=160/500=32%."}, {"v": 9, "text": "20 мл H₂SO₄ уусмалыг 0.5 М KOH-аар титрлэхэд 40 мл KOH зарцуулав (H₂SO₄+2KOH).<br>а) Зарцуулсан KOH-ийн моль (e=___). б) H₂SO₄-ийн моль (f=___). в) H₂SO₄-ийн концентраци, М (g=___). г) Үүсэх K₂SO₄-ийн масс, г (h=___; M=174).", "labels": ["e (n KOH)", "f (n H₂SO₄)", "g (C_M)", "h (m K₂SO₄)"], "ans": ["0.02", "0.01", "0.5", "1.74"], "exp": "e=0.02; f=0.01; g=0.01/0.02=0.5 М; h=0.01×174=1.74 г."}, {"v": 10, "text": "30%-ийн 200 г уусмал дээр хэдэн грамм ус нэмбэл 12%-ийн уусмал болох вэ?<br>а) Ууссан бодисын масс, г (e=___). б) Анхны уусмал дахь ус, г (f=___). в) Шинэ уусмалын нийт масс, г (g=___). г) Нэмэх усны масс, г (h=___).", "labels": ["e (бодис г)", "f (анх ус)", "g (нийт г)", "h (нэмэх ус)"], "ans": ["60", "140", "500", "300"], "exp": "e=60; f=140; g=60/0.12=500; h=500-200=300 г."}],
+      "open-2-3": [{"v": 1, "text": "4.6 г органик нэгдлийг бүрэн шатаахад 8.8 г CO₂ ба 5.4 г H₂O үүсжээ. Хийн уурын нягт устөрөгчөөр 23.<br>а) Нэгдэл дэх C-ийн моль (i=___). б) H-ийн моль (j=___). в) Нэгдлийн молийн масс, г/моль (k=___). г) Молекул дахь C атомын тоо (l=___).", "labels": ["i (n C)", "j (n H)", "k (M г/моль)", "l (C тоо)"], "ans": ["0.2", "0.6", "46", "2"], "exp": "i=8.8/44=0.2; j=2×(5.4/18)=0.6; m(O)=4.6-(2.4+0.6)=1.6→0.1 моль O → C₂H₆O. k=23×2=46; l=2."}, {"v": 2, "text": "3.0 г органик нэгдлийг шатаахад 4.4 г CO₂ ба 1.8 г H₂O үүсжээ. M = 60 г/моль.<br>а) C-ийн масс, г (i=___). б) H-ийн масс, г (j=___). в) O-ийн масс, г (k=___). г) Молекул дахь C атомын тоо (l=___).", "labels": ["i (m C)", "j (m H)", "k (m O)", "l (C тоо)"], "ans": ["1.2", "0.2", "1.6", "2"], "exp": "i=1.2; j=0.2; k=3.0-1.4=1.6 → эмпирик CH₂O (30) → M=60 тул C₂H₄O₂ (l=2)."}, {"v": 3, "text": "5.6 г алкеныг шатаахад 17.6 г CO₂ ба 7.2 г H₂O үүсэв. M = 56 г/моль.<br>а) C-ийн моль (i=___). б) H-ийн моль (j=___). в) Эмпирик томьёоны масс (k=___). г) Молекул дахь C атомын тоо (l=___).", "labels": ["i (n C)", "j (n H)", "k (M эмп)", "l (C тоо)"], "ans": ["0.4", "0.8", "14", "4"], "exp": "CH₂ (14) → 56/14 = 4 (C₄H₈)."}, {"v": 4, "text": "6.0 г нүүрсустөрөгч (M=30)-ийг шатаахад 17.6 г CO₂ ба 10.8 г H₂O үүсэв.<br>а) C-ийн моль (i=___). б) H-ийн моль (j=___). в) Эмпирик томьёоны масс (k=___). г) Молекул дахь H атомын тоо (l=___).", "labels": ["i (n C)", "j (n H)", "k (M эмп)", "l (H тоо)"], "ans": ["0.4", "1.2", "15", "6"], "exp": "CH₃ (15) → M=30 тул C₂H₆ (l=6)."}, {"v": 5, "text": "10 г CaCO₃ ба MgCO₃ холимгийг илүүдэл HCl-аар үйлчлэхэд 2.464 л CO₂... Хялбар: 14.2 г Mg ба Al холимог бус: 5.6 г Fe (56) ба 6.5 г Zn (65) холимгийг илүүдэл HCl-д уусгав.<br>а) Fe-ийн моль (i=___). б) Zn-ийн моль (j=___). в) Нийт ялгарах H₂-ийн моль (k=___). г) Нийт H₂ эзэлхүүн (х.н.), л (l=___).", "labels": ["i (n Fe)", "j (n Zn)", "k (n H₂)", "l (V л)"], "ans": ["0.1", "0.1", "0.2", "4.48"], "exp": "i=0.1; j=0.1; k=0.2; l=4.48 л."}, {"v": 6, "text": "8.0 г CuO (80) ба 2.0 г MgO (40) холимгийг илүүдэл H₂SO₄-д уусгав.<br>а) CuO-ийн моль (i=___). б) MgO-ийн моль (j=___). в) Шаардагдах H₂SO₄-ийн нийт моль (k=___). г) Үүсэх нийт усны масс, г (l=___; H₂O=18).", "labels": ["i (n CuO)", "j (n MgO)", "k (n H₂SO₄)", "l (m H₂O)"], "ans": ["0.1", "0.05", "0.15", "2.7"], "exp": "i=0.1; j=0.05; k=0.15; l=0.15×18=2.7 г."}, {"v": 7, "text": "0.1 моль Na₂CO₃ ба 0.2 моль K₂CO₃ холимог дээр илүүдэл HCl нэмэв.<br>а) Нийт CO₂-ийн моль (i=___). б) Х.н.-д CO₂ эзэлхүүн, л (j=___). в) Шаардагдах HCl-ийн моль (k=___). г) Үүсэх усны моль (l=___).", "labels": ["i (n CO₂)", "j (V л)", "k (n HCl)", "l (n H₂O)"], "ans": ["0.3", "6.72", "0.6", "0.3"], "exp": "1 моль карбонатад 2 HCl орж 1 CO₂, 1 H₂O үүснэ."}, {"v": 8, "text": "3.2 г метан (CH₄, M=16) ба 8.8 г пропан (C₃H₈, M=44) холимгийг бүрэн шатаав.<br>а) CH₄-ийн моль (i=___). б) C₃H₈-ийн моль (j=___). в) Нийт үүсэх CO₂-ийн моль (k=___). г) Нийт үүсэх H₂O-ийн моль (l=___).", "labels": ["i (n CH₄)", "j (n C₃H₈)", "k (n CO₂)", "l (n H₂O)"], "ans": ["0.2", "0.2", "0.8", "1.2"], "exp": "k=0.2×1+0.2×3=0.8; l=0.2×2+0.2×4=1.2."}, {"v": 9, "text": "20 г NaOH (40) ба 28 г KOH (56) холимгийг HCl-аар саармагжуулав.<br>а) NaOH-ийн моль (i=___). б) KOH-ийн моль (j=___). в) Шаардагдах HCl-ийн моль (k=___). г) 2 М HCl уусмалаас хэдэн литр хэрэгтэй вэ? (l=___).", "labels": ["i (n NaOH)", "j (n KOH)", "k (n HCl)", "l (V л)"], "ans": ["0.5", "0.5", "1", "0.5"], "exp": "i=0.5; j=0.5; k=1; l=1/2=0.5 л."}, {"v": 10, "text": "11.2 г CO (28) ба 4.4 г CO₂ (44) хийн холимог өгөгдөв (х.н.).<br>а) CO-ийн моль (i=___). б) CO₂-ийн моль (j=___). в) Холимгийн нийт эзэлхүүн, л (k=___). г) Нийт масс, г (l=___).", "labels": ["i (n CO)", "j (n CO₂)", "k (V л)", "l (m г)"], "ans": ["0.4", "0.1", "11.2", "15.6"], "exp": "i=0.4; j=0.1; k=0.5×22.4=11.2 л; l=11.2+4.4=15.6 г."}]
+    };
+    const SUB_NAMES = {
+      "0": "0. Суурь: Моль, N_A ба Mᵣ",
+      "A": "A. Хийн эзэлхүүн, ω% & Дундаж M",
+      "B": "B. Эмпирик & Молекулын томьёо",
+      "C": "C. Стехиометр, Хязгаарлагч & Гарц",
+      "D": "D. Уусмал, Титрлэлт & Уусах чанар"
+    };
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими X (I бүлэг, 1.1. Бодисын тоо хэмжээ — 6–10-р хуудас)", note: "Моль, Авогадрогийн тогтмол, молийн масс ба энгийн шилжүүлэг." },
+      "A": { book: "Хими X (11–15-р хуудас) ба Хими XI (Моль, стехиометр)", note: "22.4 л / 24.0 л хийн эзэлхүүн, элементийн массын хувь, талст гидрат." },
+      "B": { book: "Хими IX (Эмпирик томьёо) ба Хими XI (I бүлэг)", note: "Эзлэх хувь ба шатах урвалын өгөгдлөөс эмпирик, молекул томьёо олох." },
+      "C": { book: "Хими X (12–24-р хуудас: 1.2 Бодисын цэвэршил) ба Хими XI", note: "Хязгаарлагч урвалж, урвалын гарц (%), хольц ба цэвэршлийн тооцоо." },
+      "D": { book: "Хими X ба Хими XI (Уусмалын концентраци, Уусах чанар, Титрлэлт)", note: "ω%, C_M, C₁V₁=C₂V₂ шингэлэлт, уусах чанарын муруй ба титрлэлт." }
+    };
+
+    let activeSlots = Array.from({length: 16}, (_, i) => ({ slot: i+1, variant: 1 }));
+    let openVariants = { "open-2-1": 1, "open-2-2": 1, "open-2-3": 1 };
+    const testState = {
+      responses: {},
+      open: {
+        "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" },
+        "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" },
+        "open-2-3": { submitted: false, earned: 0, confidence: null, sub: "B" }
+      }
+    };
+
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const m = FULL_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return Object.assign({}, m, { id: "q" + s.slot, title: m.sudsh });
+      });
+    }
+
+    function showToast(txt) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function switchMainTab(name) {
+      ["learn", "test", "analysis"].forEach(t => {
+        document.getElementById("panel-" + t).classList.toggle("hidden", t !== name);
+        const btn = document.getElementById("tab-btn-" + t);
+        btn.classList.toggle("tab-main-active", t === name);
+        btn.classList.toggle("bg-slate-100", t !== name);
+        btn.classList.toggle("text-slate-700", t !== name);
+      });
+      if (name === "analysis") renderAnalysis();
+    }
+
+    function switchSubTab(sub) {
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        document.getElementById("sub-panel-" + s).classList.toggle("hidden", s !== sub);
+      });
+      document.querySelectorAll(".sub-tab-btn").forEach(b => {
+        const act = b.dataset.sub === sub;
+        b.classList.toggle("sub-pill-active", act);
+        b.classList.toggle("bg-slate-100", !act);
+        b.classList.toggle("text-slate-700", !act);
+      });
+      if (sub === "C") updateLimLab();
+      if (sub === "D") updateSolLab();
+    }
+
+    function updateLab0() {
+      const M = Number(document.getElementById("lab0-sub").value);
+      const n = Number(document.getElementById("lab0-n").value);
+      document.getElementById("lab0-n-lbl").textContent = n.toFixed(1);
+      const m = (n * M).toFixed(1);
+      const v = (n * 22.4).toFixed(2);
+      const N = (n * 6.02).toFixed(2) + " × 10²³";
+      document.getElementById("lab0-cards").innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Молийн тоо (n)</div><div class="font-extrabold text-cyan-300">${n.toFixed(1)} моль</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Масс (m = n·M)</div><div class="font-extrabold text-emerald-300">${m} г</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Эзэлхүүн (х.н., хий бол)</div><div class="font-extrabold text-amber-300">${v} л</div></div>
+        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700"><div class="text-slate-400 text-[10px]">Молекулын тоо (N)</div><div class="font-extrabold text-rose-300">${N}</div></div>
+      `;
+    }
+
+    function updateLimLab() {
+      const n2 = Number(document.getElementById("lim-n2").value);
+      const h2 = Number(document.getElementById("lim-h2").value);
+      const y = Number(document.getElementById("lim-y").value);
+      document.getElementById("lim-n2-lbl").textContent = n2;
+      document.getElementById("lim-h2-lbl").textContent = h2;
+      document.getElementById("lim-y-lbl").textContent = y + "%";
+
+      const rx = Math.min(n2, h2 / 3);
+      const nh3Theo = rx * 2;
+      const nh3Real = (nh3Theo * y / 100).toFixed(2);
+      const lim = (n2 <= h2 / 3) ? "N₂ дуусна" : "H₂ дуусна";
+      document.getElementById("lim-res").innerHTML = `Хязгаарлагч: ${lim}<br>Үүсэх NH₃: ${nh3Real} моль`;
+
+      const c = document.getElementById("canvas-lim");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 11px Inter";
+      ctx.fillText(`Анх: ${n2} N₂ + ${h2} H₂`, 15, 22);
+      ctx.fillStyle = "#38bdf8";
+      for (let i = 0; i < n2; i++) { ctx.beginPath(); ctx.arc(25 + i*26, 48, 8, 0, Math.PI*2); ctx.fill(); }
+      ctx.fillStyle = "#34d399";
+      for (let i = 0; i < h2; i++) { ctx.beginPath(); ctx.arc(25 + i*18, 82, 5, 0, Math.PI*2); ctx.fill(); }
+      ctx.fillStyle = "#fbbf24"; ctx.fillText(`→ Үр дүн: ${nh3Real} моль NH₃ (Гарц ${y}%)`, 15, 120);
+      for (let i = 0; i < Math.round(Number(nh3Real)); i++) {
+        ctx.beginPath(); ctx.arc(25 + i*26, 145, 9, 0, Math.PI*2); ctx.fillStyle = "#fbbf24"; ctx.fill();
+      }
+    }
+
+    function updateSolLab() {
+      const m = Number(document.getElementById("sol-m").value);
+      const vml = Number(document.getElementById("sol-v").value);
+      document.getElementById("sol-m-lbl").textContent = m;
+      document.getElementById("sol-v-lbl").textContent = vml;
+      const n = m / 40;
+      const cm = (n / (vml / 1000)).toFixed(2);
+      document.getElementById("sol-out").innerHTML = `n(NaOH) = ${n.toFixed(2)} моль<br>Концентраци C_M = ${cm} моль/л`;
+
+      const c = document.getElementById("canvas-sol");
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+      ctx.strokeRect(75, 20, 110, 125);
+      const h = (vml / 1000) * 115;
+      const alpha = Math.min(0.9, 0.15 + Number(cm) * 0.12);
+      ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+      ctx.fillRect(77, 143 - h, 106, h);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 12px Inter"; ctx.textAlign = "center";
+      ctx.fillText(`${cm} M`, 130, 100);
+    }
+
+    function updateTestCounter() {
+      const p1 = getActivePart1().filter(q => testState.responses[q.id]?.submitted && testState.responses[q.id]?.confidence).length;
+      const p2 = Object.values(testState.open).filter(o => o.submitted && o.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1 + p2} / 19`;
+    }
+
+    function renderConfidenceBar(qid, targetEl, onSelect) {
+      targetEl.innerHTML = `
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-amber-950">Та энэ хариултандаа хэр итгэлтэй байна вэ?</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition">🟢 Сайн мэдэж байна</button>
+            <button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 text-xs font-bold transition">🟡 Эргэлзэж байна</button>
+            <button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-white border border-rose-300 hover:bg-rose-50 text-rose-800 text-xs font-bold transition">🔴 Огт мэдэхгүй байна</button>
+          </div>
+        </div>
+      `;
+      targetEl.querySelectorAll(".conf-btn").forEach(btn => btn.addEventListener("click", () => onSelect(btn.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">№${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">Бүлэг ${item.sub}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10px] font-bold border border-amber-200">${item.sudsh} • ${item.pts} оноо</span>
+              <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        if (item.type === "mcq") {
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+            btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+            btn.addEventListener("click", () => {
+              if (testState.responses[item.id]?.submitted) return;
+              tempSel = oIdx;
+              grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+                b.classList.toggle("bg-indigo-600", k === oIdx);
+                b.classList.toggle("text-white", k === oIdx);
+                b.classList.toggle("border-indigo-600", k === oIdx);
+              });
+            });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+        } else if (item.type === "fill") {
+          body.innerHTML = `<input type="text" class="fill-inp w-48 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="Хариу бичих..." />`;
+        } else if (item.type === "match") {
+          item.pairs.forEach((p, pIdx) => {
+            const row = document.createElement("div");
+            row.className = "flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200";
+            row.innerHTML = `<span class="text-xs font-bold text-slate-800">${p.left}</span><select class="match-sel px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white" data-p="${pIdx}"><option value="">-- Сонгох --</option>${p.opts.map((o, oi) => `<option value="${oi}">${o}</option>`).join("")}</select>`;
+            body.appendChild(row);
+          });
+        }
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          let isCorrect = false;
+          if (item.type === "mcq") {
+            if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+            isCorrect = tempSel === item.ans;
+          } else if (item.type === "fill") {
+            const v = card.querySelector(".fill-inp").value.trim().replace(",", ".");
+            if (!v) { showToast("Хариултаа бичнэ үү."); return; }
+            isCorrect = v === item.ans;
+          } else if (item.type === "match") {
+            const sels = Array.from(card.querySelectorAll(".match-sel"));
+            if (sels.some(s => s.value === "")) { showToast("Бүх мөрийг харгалзуулна уу."); return; }
+            isCorrect = sels.every((s, k) => Number(s.value) === item.pairs[k].ans);
+          }
+
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      [
+        { key: "open-2-1", title: "2.1 (4 оноо — Хязгаарлагч урвалж & Гарц, Бүлэг C)", sub: "C", prefix: ["a", "b", "c", "d"] },
+        { key: "open-2-2", title: "2.2 (4 оноо — Уусмал, Титрлэлт & Уусах чанар, Бүлэг D)", sub: "D", prefix: ["e", "f", "g", "h"] },
+        { key: "open-2-3", title: "2.3 (4 оноо — Томьёо тогтоох & Холимог, Бүлэг B)", sub: "B", prefix: ["i", "j", "k", "l"] }
+      ].forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.v === vNum);
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.text}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${cfg.prefix.map((p, idx) => `<div><label class="text-[11px] font-bold">${item.labels[idx]}:</label><input id="${cfg.key}-${p}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < cfg.prefix.length; i++) {
+            const v = document.getElementById(`${cfg.key}-${cfg.prefix[i]}`).value.trim().replace(",", ".");
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (v === item.ans[i]) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.exp}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = 46;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 3).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та Моль, Стехиометр ба Уусмал сэдвийн бүх агуулгыг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-1-2-mol", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+      document.getElementById("lab0-sub").addEventListener("change", updateLab0);
+      document.getElementById("lab0-n").addEventListener("input", updateLab0);
+      ["lim-n2", "lim-h2", "lim-y"].forEach(id => document.getElementById(id).addEventListener("input", updateLimLab));
+      ["sol-m", "sol-v"].forEach(id => document.getElementById(id).addEventListener("input", updateSolLab));
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        openVariants = { "open-2-1": v, "open-2-2": v, "open-2-3": v };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" }, "open-2-3": { submitted: false, earned: 0, confidence: null, sub: "B" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        openVariants = { "open-2-1": Math.floor(Math.random()*10)+1, "open-2-2": Math.floor(Math.random()*10)+1, "open-2-3": Math.floor(Math.random()*10)+1 };
+        testState.responses = {};
+        testState.open = { "open-2-1": { submitted: false, earned: 0, confidence: null, sub: "C" }, "open-2-2": { submitted: false, earned: 0, confidence: null, sub: "D" }, "open-2-3": { submitted: false, earned: 0, confidence: null, sub: "B" } };
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 190 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateLab0(); updateLimLab(); updateSolLab(); renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>

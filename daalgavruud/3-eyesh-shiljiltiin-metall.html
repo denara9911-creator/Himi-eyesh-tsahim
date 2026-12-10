@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.7 Шилжилтийн металлууд ба Комплекс нэгдэл — ЭЕШ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+    .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tab-main-active { background: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+    .sub-pill-active { background: #eef2ff; color: #4338ca; border-color: #6366f1; }
+    .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-slide { animation: fadeSlide .22s ease-out; }
+    canvas { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">ЭЕШ • 3.7</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900">Шилжилтийн металлууд ба Комплекс нэгдэл</h1>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">d-элементийн онцлог, хувьсах исэлдэлтийн хэм, өнгөт ион, лиганд & комплекс бүтэц • 270 даалгавар</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="tab-btn-learn" onclick="switchMainTab('learn')" class="tab-main-active px-3.5 py-2 rounded-xl text-xs font-extrabold transition">1. Онол &amp; Виртуал лаб</button>
+        <button type="button" id="tab-btn-test" onclick="switchMainTab('test')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. ЭЕШ Жишиг тест</button>
+        <button type="button" id="tab-btn-analysis" onclick="switchMainTab('analysis')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+    <!-- TAB 1: LEARN & VIRTUAL LABS -->
+    <section id="panel-learn" class="space-y-5 fade-slide">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-sub="0" onclick="switchSubTab('0')" class="sub-tab-btn sub-pill-active px-3.5 py-2 rounded-xl border text-xs font-extrabold transition">0. d-элемент &amp; Физик шинж</button>
+        <button type="button" data-sub="A" onclick="switchSubTab('A')" class="sub-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold transition">A. Хувьсах исэлдэлтийн хэм</button>
+        <button type="button" data-sub="B" onclick="switchSubTab('B')" class="sub-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold transition">B. Өнгөт ион &amp; Δ₀ задрал</button>
+        <button type="button" data-sub="C" onclick="switchSubTab('C')" class="sub-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold transition">C. Лиганд &amp; К.Т.</button>
+        <button type="button" data-sub="D" onclick="switchSubTab('D')" class="sub-tab-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-extrabold transition">D. Комплекс бүтэц &amp; Тооцоо</button>
+      </div>
+
+      <!-- SUB 0 -->
+      <div id="sub-pane-0" class="sub-pane grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Виртуал лаб 0: 4-р үеийн d-элементүүд (Sc → Zn)</h2>
+              <p class="text-xs text-slate-500">Үзүүлэлт ба элементийг сонгож тренд болон 3d/4s орбиталыг шинжил</p>
+            </div>
+            <select id="lab0-metric" onchange="updateLab0()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="rad">Атомын радиус (пм)</option>
+              <option value="ie1">IE₁ (кДж/моль)</option>
+              <option value="dens">Нягт (г/см³)</option>
+              <option value="mp">Хайлах цэг (°C)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="lab0-btns"></div>
+          <canvas id="canvas-lab0" width="620" height="290" class="w-full rounded-2xl border border-slate-200 bg-slate-950"></canvas>
+          <div id="lab0-info" class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950"></div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📌 10 гол дүрэм: d-элементүүдийн онцлог</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+            <li><b>Гажигтай байгуулалт:</b> ₂₄Cr (<span class="formula">[Ar]3d⁵4s¹</span>) ба ₂₉Cu (<span class="formula">[Ar]3d¹⁰4s¹</span>) нь хагас/бүрэн дүүрсэн 3d тогтвортой тул 4s¹ болно.</li>
+            <li><b>Иончлолын дүрэм:</b> Эерэг ион үүсэхэд 3d биш, гадаад <b>4s</b> электронууд эхэлж сална (Fe²⁺: <span class="formula">[Ar]3d⁶</span>, Fe³⁺: <span class="formula">[Ar]3d⁵</span>).</li>
+            <li><b>ИЮПАК тодорхойлолт:</b> ₂₁Sc (Sc³⁺: 3d⁰) ба ₃₀Zn (Zn²⁺: 3d¹⁰) нь d-блок боловч бүрэн бус d-ион үүсгэдэггүй тул жинхэнэ шилжилтийн металл биш.</li>
+            <li><b>Радиус:</b> Sc → Zn чиглэлд дотор 3d-ийн халхлалтаас болж эхэндээ багасаад цааш бараг тогтмолжино.</li>
+            <li><b>IE₁ тренд:</b> 4s-ээс салдаг тул Sc → Zn дагуу огцом биш, маш аажмаар өснө.</li>
+            <li><b>Нягт ба Хайлах цэг:</b> 3d+4s хамт металлын холбоонд оролцдог тул Ca-аас хамаагүй их нягт (Fe 7.87 г/см³), өндөр хайлах цэгтэй (Cr 1907 °C).</li>
+            <li><b>Zn онцгой бууралт:</b> 3d¹⁰ дүүрсэн тул Zn-ийн хайлах цэг (420 °C) огцом бага.</li>
+            <li><b>Соронзон шинж:</b> Хослоогүй d-электронтой бол <b>парасоронзон</b> (Mn²⁺, Fe³⁺ — 5 e⁻), бүгд хосолсон бол <b>диасоронзон</b> (Sc³⁺, Zn²⁺).</li>
+            <li><b>Каталитик идэвх:</b> Гетероген (адсорбци: Fe, V₂O₅) ба гомоген (хувьсах хэм: Fe²⁺/Fe³⁺).</li>
+            <li><b>Биохимийн үүрэг:</b> Гемоглобинд Fe²⁺, Витамин B₁₂-д Co, зэвэрдэггүй ганд Cr₂O₃ пассивацийн хальс.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUB A -->
+      <div id="sub-pane-A" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Виртуал лаб A: Хувьсах исэлдэлтийн хэм ба Өнгөний хувирал</h2>
+              <p class="text-xs text-slate-500">Исэлдүүлэгч ба орчныг сонгон хагас урвал, E° болон хуруу шилний өнгийг ажигла</p>
+            </div>
+            <select id="labA-rxn" onchange="updateLabA()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="mno4_acid">MnO₄⁻ + Fe²⁺ (Хүчиллэг H₂SO₄)</option>
+              <option value="mno4_neut">MnO₄⁻ + I⁻ (Саармаг H₂O)</option>
+              <option value="mno4_base">MnO₄⁻ + SO₃²⁻ (Шүлтлэг KOH)</option>
+              <option value="cr2o7_acid">Cr₂O₇²⁻ + Fe²⁺ (Хүчиллэг H₂SO₄)</option>
+              <option value="cro4_eq">2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O</option>
+              <option value="fe_i">Fe³⁺ + I⁻ (E° харьцуулалт)</option>
+            </select>
+          </div>
+          <canvas id="canvas-labA" width="620" height="290" class="w-full rounded-2xl border border-slate-200 bg-slate-950"></canvas>
+          <div id="labA-info" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950"></div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📌 10 гол дүрэм: Хувьсах исэлдэлтийн хэм</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+            <li><b>Шалтгаан:</b> 3d ба 4s орбиталын энерги ойролцоо тул олон тооны электрон холбоонд оролцоно.</li>
+            <li><b>MnO₄⁻ (хүчиллэг):</b> Ягаан (+7) + 5e⁻ → <b>Mn²⁺</b> (+2, бараг өнгөгүй). 1 MnO₄⁻ : 5 Fe²⁺.</li>
+            <li><b>MnO₄⁻ (саармаг):</b> Ягаан (+7) + 3e⁻ → <b>MnO₂↓</b> (+4, хар хүрэн тунадас).</li>
+            <li><b>MnO₄⁻ (хүчтэй шүлт):</b> Ягаан (+7) + 1e⁻ → <b>MnO₄²⁻</b> (+6, ногоон уусмал).</li>
+            <li><b>Титрлэлтийн орчин:</b> KMnO₄ титрлэлтэд HCl биш <b>H₂SO₄</b> ашиглана (MnO₄⁻ нь Cl⁻-ийг Cl₂ болгоно).</li>
+            <li><b>Cr₂O₇²⁻ / Cr³⁺:</b> Улбар шар (+6) + 6e⁻ → <b>2Cr³⁺</b> (+3, ногоон). 1 Cr₂O₇²⁻ : 6 Fe²⁺.</li>
+            <li><b>CrO₄²⁻ ⇄ Cr₂O₇²⁻:</b> pH багасахад (H⁺) улбар шар, өсөхөд (OH⁻) шар болно (редокс биш!).</li>
+            <li><b>Fe²⁺ / Fe³⁺:</b> Fe²⁺ (цайвар ногоон, 3d⁶) агаарт амархан тогтвортой Fe³⁺ (шар-хүрэн, 3d⁵) болно.</li>
+            <li><b>E° шалгуур:</b> ΔE° = E°(исэлдүүлэгч) − E°(ангижруулагч) &gt; 0 бол урвал аяндаа явагдана.</li>
+            <li><b>Ванадийн өнгө:</b> Zn/H⁺ ангижралаар VO₂⁺ (шар) → VO²⁺ (цэнхэр) → V³⁺ (ногоон) → V²⁺ (ягаан).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUB B -->
+      <div id="sub-pane-B" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Виртуал лаб B: d-орбиталын задрал (Δ₀) &amp; Өнгөт ион</h2>
+              <p class="text-xs text-slate-500">Аква-ионыг сонгон t₂g / e_g электрон дүүргэлт ба шингээх/харагдах өнгийг хар</p>
+            </div>
+            <select id="labB-ion" onchange="updateLabB()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="sc3">Sc³⁺ (3d⁰) — Өнгөгүй</option>
+              <option value="ti3">Ti³⁺ (3d¹) — Хөх ягаан</option>
+              <option value="v3">V³⁺ (3d²) — Ногоон</option>
+              <option value="cr3">Cr³⁺ (3d³) — Хөх ягаан/Ногоон</option>
+              <option value="mn2">Mn²⁺ (3d⁵) — Бүдэг ягаан</option>
+              <option value="fe2">Fe²⁺ (3d⁶) — Цайвар ногоон</option>
+              <option value="co2">Co²⁺ (3d⁷) — Ягаан</option>
+              <option value="ni2">Ni²⁺ (3d⁸) — Ногоон</option>
+              <option value="cu2" selected>Cu²⁺ (3d⁹) — Цайвар цэнхэр</option>
+              <option value="zn2">Zn²⁺ (3d¹⁰) — Өнгөгүй</option>
+            </select>
+          </div>
+          <canvas id="canvas-labB" width="620" height="290" class="w-full rounded-2xl border border-slate-200 bg-slate-950"></canvas>
+          <div id="labB-info" class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950"></div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📌 10 гол дүрэм: Өнгөт ион ба Δ₀</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+            <li><b>Октаэдр задрал:</b> 5 ширхэг d-орбитал доод <b>t₂g</b> (d_xy, d_xz, d_yz) ба дээд <b>e_g</b> (d_z², d_x²-y²) болж Δ₀-оор задарна.</li>
+            <li><b>d–d шилжилт:</b> ΔE = hν = hc/λ тул үзэгдэх гэрлийн тодорхой λ шингээгдэж электрон t₂g → e_g шилжинэ.</li>
+            <li><b>Нэмэлт өнгө:</b> Шингээсэн өнгөний эсрэг өнгө харагдана (Улбар шар шингээвэл → Цэнхэр; Ногоон → Ягаан/Улаан).</li>
+            <li><b>Өнгөгүй ионууд:</b> d⁰ (Sc³⁺, Ti⁴⁺) электронгүй; d¹⁰ (Cu⁺, Zn²⁺) хоосон d-орбиталгүй тул өнгөгүй.</li>
+            <li><b>Спектрохимийн эгнээ:</b> I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; CN⁻ (Δ₀ өсөх чиглэл).</li>
+            <li><b>Лигандын нөлөө:</b> NH₃ нь H₂O-оос их Δ₀ өгөх тул [Cu(NH₃)₄(H₂O)₂]²⁺ нь илүү гүн хөх болно.</li>
+            <li><b>Хүчтэй талбар:</b> CN⁻ шиг хүчтэй лиганд Δ₀-ийг ихэсгэж t₂g дотор электрон хослуулна ([Fe(CN)₆]⁴⁻ диасоронзон).</li>
+            <li><b>Тетраэдр Δ_t:</b> Δ_t ≈ (4/9)Δ₀ буюу бага задралтай, орбиталын дараалал урвуу.</li>
+            <li><b>Цэнэг шилжилт (LMCT):</b> MnO₄⁻ (Mn⁷⁺, d⁰) ба Cr₂O₇²⁻ (Cr⁶⁺, d⁰) нь O²⁻ → металл цэнэг шилжилтээр хурц өнгөтэй.</li>
+            <li><b>Берлиний хөх:</b> Fe₄[Fe(CN)₆]₃ нь Fe²⁺ → Fe³⁺ хоорондох цэнэг шилжилтээр тод хөх өгдөг.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUB C -->
+      <div id="sub-pane-C" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Виртуал лаб C: Лиганд солилцоо &amp; Хелатын эффект</h2>
+              <p class="text-xs text-slate-500">Аква-ион дээр урвалж нэмж К.Т., өнгө ба энтропи ΔS-ийн өөрчлөлтийг турш</p>
+            </div>
+            <select id="labC-rxn" onchange="updateLabC()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="cu_nh3_low">[Cu(H₂O)₆]²⁺ + бага NH₃</option>
+              <option value="cu_nh3_ex">[Cu(H₂O)₆]²⁺ + илүүдэл NH₃</option>
+              <option value="cu_cl">[Cu(H₂O)₆]²⁺ + конц. HCl (Cl⁻)</option>
+              <option value="co_cl">[Co(H₂O)₆]²⁺ + конц. HCl (Cl⁻)</option>
+              <option value="fe_scn">[Fe(H₂O)₆]³⁺ + SCN⁻</option>
+              <option value="cu_edta">[Cu(H₂O)₆]²⁺ + EDTA⁴⁻ (Хелат)</option>
+            </select>
+          </div>
+          <canvas id="canvas-labC" width="620" height="290" class="w-full rounded-2xl border border-slate-200 bg-slate-950"></canvas>
+          <div id="labC-info" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950"></div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📌 10 гол дүрэм: Лиганд &amp; Координацын тоо</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+            <li><b>Төвийн ион ба Лиганд:</b> Металлын ион — Льюисийн хүчил (акцептор); Лиганд — Льюисийн суурь (донор).</li>
+            <li><b>Координацын тоо (К.Т.):</b> Молекулын тоо биш, төвийн ионд үүссэн <b>донор-акцептор холбооны тоо</b>.</li>
+            <li><b>Шүдлэлт:</b> Монодентат (H₂O, NH₃, Cl⁻, CN⁻, SCN⁻), Бидентат (en, C₂O₄²⁻), Гексадентат (EDTA⁴⁻).</li>
+            <li><b>[Cu(H₂O)₆]²⁺ + NH₃:</b> Бага NH₃-д цэнхэр Cu(OH)₂↓; илүүдлийн NH₃-д гүн хөх <b>[Cu(NH₃)₄(H₂O)₂]²⁺</b>.</li>
+            <li><b>Cl⁻ солилцоо:</b> Cl⁻ том тул К.Т. 6 → 4 болж шар-ногоон <b>[CuCl₄]²⁻</b> болон гүн хөх <b>[CoCl₄]²⁻</b> үүснэ.</li>
+            <li><b>Fe³⁺ таних:</b> SCN⁻ ионтой тод цусан улаан <b>[Fe(H₂O)₅(SCN)]²⁺</b> үүсгэнэ.</li>
+            <li><b>Хелатын эффект:</b> Би/полидентат лиганд монодентатыг түрэхэд сул бөөмсийн тоо өсч <b>ΔS &gt; 0</b> тул K_stab маш их.</li>
+            <li><b>AgHal ялгах:</b> AgCl шингэрүүлсэн NH₃-д [Ag(NH₃)₂]⁺ болж уусна; AgBr конц. NH₃-д; AgI уусахгүй.</li>
+            <li><b>Гемоглобин ба CO:</b> CO нь Fe²⁺-той O₂-оос ~200 дахин бат холбогддог (K_stab өндөр).</li>
+            <li><b>Аква-ионы хүчиллэг:</b> [Fe(H₂O)₆]³⁺ нь цэнэг их тул O–H-ийг туйлшруулж CO₃²⁻-той CO₂↑ ба Fe(OH)₃↓ өгнө.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUB D -->
+      <div id="sub-pane-D" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Виртуал лаб D: Комплексын 3D геометр &amp; ЭЕШ Титрлэлт</h2>
+              <p class="text-xs text-slate-500">Бүтэц/изомерыг харах эсвэл KMnO₄/Fe²⁺ редокс титрлэлтийн тооцоо шалга</p>
+            </div>
+            <select id="labD-geom" onchange="updateLabD()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <option value="oct">К.Т.=6 Октаэдр: [Co(NH₃)₆]³⁺ (90°)</option>
+              <option value="tet">К.Т.=4 Тетраэдр: [CuCl₄]²⁻ (109.5°)</option>
+              <option value="sq_cis">К.Т.=4 Хавтгай дөрвөлжин: цис-[Pt(NH₃)₂Cl₂]</option>
+              <option value="sq_trans">К.Т.=4 Хавтгай дөрвөлжин: транс-[Pt(NH₃)₂Cl₂]</option>
+              <option value="opt_en">Оптик изомер: цис-[Co(en)₂Cl₂]⁺ (хираль)</option>
+              <option value="lin">К.Т.=2 Шугаман: [Ag(NH₃)₂]⁺ (180°)</option>
+            </select>
+          </div>
+          <canvas id="canvas-labD" width="620" height="250" class="w-full rounded-2xl border border-slate-200 bg-slate-950"></canvas>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold text-slate-800">🧮 ЭЕШ Титрлэлтийн тооцоолуур (KMnO₄ + Fe²⁺ хүчиллэг орчин):</div>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <label class="block"><span class="text-slate-500 font-semibold">C(KMnO₄), М</span><input id="calc-cm" type="number" step="0.005" value="0.020" oninput="updateLabD()" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" /></label>
+              <label class="block"><span class="text-slate-500 font-semibold">V(KMnO₄), мл</span><input id="calc-vm" type="number" step="1" value="20" oninput="updateLabD()" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" /></label>
+              <label class="block"><span class="text-slate-500 font-semibold">V(Fe²⁺), мл</span><input id="calc-vf" type="number" step="1" value="25" oninput="updateLabD()" class="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" /></label>
+            </div>
+            <div id="labD-calc-out" class="text-xs font-bold text-indigo-700"></div>
+          </div>
+          <div id="labD-info" class="p-3.5 rounded-2xl bg-purple-50 border border-purple-200 text-xs text-purple-950"></div>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📌 10 гол дүрэм: Геометр, Изомер &amp; Тооцоо</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+            <li><b>К.Т. = 6:</b> Октаэдр, 90° ([Fe(CN)₆]⁴⁻, [Co(en)₃]³⁺).</li>
+            <li><b>К.Т. = 4 (Тетраэдр):</b> 109.5° ([CuCl₄]²⁻, [CoCl₄]²⁻, [Zn(NH₃)₄]²⁺) — цис/транс изомергүй.</li>
+            <li><b>К.Т. = 4 (Хавтгай дөрвөлжин):</b> 90° ([Pt(NH₃)₂Cl₂], [Ni(CN)₄]²⁻) — d⁸ металлд үүснэ.</li>
+            <li><b>К.Т. = 2 (Шугаман):</b> 180° ([Ag(NH₃)₂]⁺ Толленсийн урвалж, [CuCl₂]⁻).</li>
+            <li><b>Цисплатин:</b> <i>цис</i>-[Pt(NH₃)₂Cl₂] нь ДНХ-ийн гуанин суурьтай холбогдож хавдар эмчилнэ (<i>транс</i> идэвхгүй).</li>
+            <li><b>Оптикийн изомер:</b> <i>цис</i>-[Co(en)₂Cl₂]⁺ ба [Cr(C₂O₄)₃]³⁻ нь тэгш хэмийн хавтгайгүй тул 2 энантиомертой.</li>
+            <li><b>Транс нь ахираль:</b> <i>транс</i>-[Co(en)₂Cl₂]⁺ нь тэгш хэмийн хавтгайтай тул оптик изомергүй.</li>
+            <li><b>Гадаад/дотоод хүрээ:</b> Зөвхөн гадаад хүрээний ионууд усанд задарч AgNO₃/BaCl₂-той тунадас өгнө.</li>
+            <li><b>FeC₂O₄ онцгой тооцоо:</b> Fe²⁺ (+1e⁻) ба C₂O₄²⁻ (+2e⁻) хамт <b>3e⁻</b> алддаг!</li>
+            <li><b>EDTA титрлэлт:</b> Бүх металлын ионтой яг <b>1 : 1</b> харьцаагаар комплекс үүсгэнэ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEST -->
+    <section id="panel-test" class="hidden space-y-6 fade-slide">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">ЭЕШ Жишиг тест (27 даалгавар • 69 оноо)</h2>
+          <p class="text-xs text-slate-500">I хэсэг: 22 сонгох (49 оноо) + II хэсэг: 5 задгай (20 оноо). Карт бүрийн 🔁 товчоор 10 ижил хувилбар солино.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="randomizeAll()" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-extrabold transition">🎲 Бүгдийг холих</button>
+          <button type="button" onclick="resetAllTest()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-extrabold transition">↺ Дахин эхлэх</button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-sm font-extrabold text-slate-800 px-1">I ХЭСЭГ. Сонгох даалгавар (22 × 10 = 220 сангаас • 49 оноо)</h3>
+        <div id="part1-container" class="space-y-4"></div>
+      </div>
+
+      <div class="space-y-4 pt-2">
+        <h3 class="text-sm font-extrabold text-slate-800 px-1">II ХЭСЭГ. Задгай даалгавар (5 × 10 = 50 сангаас • 20 оноо)</h3>
+        <div id="part2-container" class="space-y-4"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="switchMainTab('analysis')" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-lg transition">📊 Анализ &amp; Дүн харах →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALYSIS -->
+    <section id="panel-analysis" class="hidden bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6 fade-slide">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📊 Гүйцэтгэлийн анализ ба ЭЕШ-ийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Шилжилтийн металлууд ба Комплекс нэгдлийн сэдэв тус бүрийн эзэмшилт</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-600" id="ana-total-score">0 / 69</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="ana-branches-grid"></div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Өөрийн үнэлгээний матриц</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="ana-confidence-grid"></div>
+      </div>
+
+      <div id="ana-recommendation" class="rounded-2xl p-4 border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600" id="teacher-sync-status">Багшийн систем рүү дүн илгээхэд бэлэн.</span>
+        <button type="button" id="btn-send-teacher" onclick="sendScoreToTeacher(false)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">📤 Багшид дүн илгээх</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const QUESTION_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Хром (₂₄Cr) атомын үндсэн төлөвийн электрон томьёо аль нь вэ?", "opts": ["[Ar] 3d⁵ 4s¹", "[Ar] 3d⁵ 4s²", "[Ar] 3d⁴ 4s²", "[Ar] 3d³ 4s²", "[Ar] 3d⁶ 4s⁰"], "ans": 0, "explain": "Cr нь хагас дүүрсэн 3d⁵ дэд түвшин илүү тогтвортой тул 4s-ээс 1 электрон 3d рүү шилжиж [Ar] 3d⁵ 4s¹ болно."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Зэс (₂₉Cu) атомын гадаад ба өмнөх давхрааны электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d¹⁰ 4s¹", "[Ar] 3d⁹ 4s¹", "[Ar] 3d⁸ 4s²", "[Ar] 3d⁹ 4s²", "[Ar] 3d¹⁰ 4s²"], "ans": 0, "explain": "Cu нь бүрэн дүүрсэн 3d¹⁰ дэд түвшин үүсгэхийн тулд [Ar] 3d¹⁰ 4s¹ байгуулалттай болдог."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Төмөр (₂₆Fe) атомаас Fe²⁺ ион үүсэхэд ямар орбиталаас электрон түрүүлж салах вэ?", "opts": ["3p", "3d", "3s", "4s", "4p"], "ans": 3, "explain": "Электрон дүүргэлтээр 4s түрүүлдэг ч иончлолын үед гадаад 4s орбиталын электрон эхэлж салдаг тул Fe²⁺ нь [Ar] 3d⁶ болно."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Fe³⁺ (Z = 26) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d³ 4s²", "[Ar] 3d⁵", "[Ar] 3d⁶", "[Ar] 3d⁵ 4s¹", "[Ar] 3d⁴ 4s¹"], "ans": 1, "explain": "Fe ([Ar] 3d⁶ 4s²)-оос эхлээд 4s² хоёр, дараа нь 3d-ээс нэг электрон салж Fe³⁺ ([Ar] 3d⁵) үүснэ."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Дараах ионуудын аль нь 3d-орбиталдаа 5 хослоогүй электронтой вэ?", "opts": ["Cr³⁺", "Cu²⁺", "Co²⁺", "Ni²⁺", "Mn²⁺"], "ans": 4, "explain": "₂₅Mn²⁺ нь [Ar] 3d⁵ байгуулалттай тул 5 орбитал тус бүрд 1 буюу нийт 5 хослоогүй электронтой."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Ti²⁺ (Z = 22) ионы 3d дэд түвшинд хэдэн электрон байх вэ?", "opts": ["4", "3", "1", "2", "0"], "ans": 3, "explain": "₂₂Ti нь [Ar] 3d² 4s² тул 4s² хоёр электрон салахад Ti²⁺ нь [Ar] 3d² буюу 2 электронтой үлдэнэ."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Цайрын атом (₃₀Zn) ба түүний ион Zn²⁺-ийн ялгаа аль дэд түвшинд гарах вэ?", "opts": ["3d", "4p", "3s", "3p", "4s"], "ans": 4, "explain": "Zn ([Ar] 3d¹⁰ 4s²)-оос 4s² хоёр электрон салж Zn²⁺ ([Ar] 3d¹⁰) үүсдэг."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Cu⁺ (Z = 29) ионы электрон байгуулалт аль нь вэ?", "opts": ["[Ar] 3d⁹", "[Ar] 3d¹⁰", "[Ar] 3d⁹ 4s¹", "[Ar] 3d⁸ 4s¹", "[Ar] 3d¹⁰ 4s¹"], "ans": 1, "explain": "₂₉Cu ([Ar] 3d¹⁰ 4s¹)-оос ганц 4s¹ электрон салахад Cu⁺ нь [Ar] 3d¹⁰ болно."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Дараах элементүүдийн аль нь үндсэн төлөвтөө хамгийн олон (6) хослоогүй электронтой вэ?", "opts": ["₂₅Mn", "₂₉Cu", "₂₄Cr", "₂₆Fe", "₂₇Co"], "ans": 2, "explain": "Cr нь [Ar] 3d⁵ 4s¹ тул 3d-д 5, 4s-д 1 буюу нийт 6 хослоогүй электронтой."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "V³⁺ (Z = 23) ион дахь хослоогүй электроны тоо хэд вэ?", "opts": ["3", "5", "2", "4", "1"], "ans": 2, "explain": "₂₃V нь [Ar] 3d³ 4s²; 3 электрон салахад V³⁺ нь [Ar] 3d² болж 2 хослоогүй электронтой үлдэнэ."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "ИЮПАК-ын тодорхойлолтоор аль элемент нь d-блок боловч жинхэнэ шилжилтийн металлд тооцогддоггүй вэ?", "opts": ["Цайр (Zn)", "Хром (Cr)", "Зэс (Cu)", "Төмөр (Fe)", "Никель (Ni)"], "ans": 0, "explain": "Шилжилтийн металл нь бүрэн бус дүүргэгдсэн d-дэд түвшинтэй ион үүсгэх ёстой; Zn нь зөвхөн Zn²⁺ (3d¹⁰) үүсгэнэ."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Сканди (₂₁Sc) яагаад шилжилтийн металлын бүх шинжийг үзүүлдэггүй вэ?", "opts": ["Sc нь зөвхөн +1 цэнэгтэй", "Sc нь р-элементэд ордог", "Sc³⁺ ион нь 3d⁰ байгуулалттай", "Sc³⁺ ион нь 3d¹⁰ байгуулалттай", "Sc нь хийн төлөвт оршдог"], "ans": 2, "explain": "Sc нь нэгдэлдээ зөвхөн Sc³⁺ ([Ar] 3d⁰) үүсгэдэг тул d-электронгүй өнгөгүй ион өгдөг."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Зэс (Cu) нь атом төлөвтөө 3d¹⁰ боловч яагаад жинхэнэ шилжилтийн металлд ордог вэ?", "opts": ["Cu атом нь 4p электронтой", "Cu²⁺ ион нь 3d⁹ байгуулалттай", "Cu нь зөвхөн +1 исэлддэг", "Cu⁺ ион нь 3d⁹ байгуулалттай", "Cu нь бага нягттай металл"], "ans": 1, "explain": "Зэс нь тогтвортой Cu²⁺ ([Ar] 3d⁹) ион үүсгэдэг ба d-дэд түвшин нь бүрэн бус дүүргэгдсэн байдаг."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "4-р үеийн шилжилтийн металлууд кальци (Ca)-аас юугаараа эрс ялгаатай вэ?", "opts": ["Зөвхөн +2 исэлдэлтийн хэмтэй", "Өнгөгүй нэгдлүүд л үүсгэдэг", "Атомын радиус хамаагүй том", "Устай тэсрэлттэй урвалд ордог", "Хайлах цэг ба нягт хамаагүй өндөр"], "ans": 4, "explain": "Шилжилтийн металлуудад 3d ба 4s электронууд хамт металлын холбоо үүсгэдэг тул нягт, хайлах цэг өндөр."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "d-элементүүдийн хувьсах исэлдэлтийн хэм үзүүлдэг гол шалтгаан юу вэ?", "opts": ["Электрон сөрөг чанар хэт их", "3p ба 4s орбиталын энерги ижил", "Атомын радиус үеийн дагуу тэлдэг", "Цөмийн цэнэг маш бага байдаг", "3d ба 4s орбиталын энерги ойролцоо"], "ans": 4, "explain": "3d болон 4s дэд түвшний энергийн зөрүү бага тул аль алиных нь электронууд химийн холбоонд оролцоно."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Шилжилтийн металлууд болон тэдгээрийн нэгдлүүд ямар үүргээр үйлдвэрт өргөн ашиглагддаг вэ?", "opts": ["Хөргөлтийн хий", "Катализатор", "Шүлтийн электролит", "Радио идэвхт түлш", "Исэлддэггүй тусгаарлагч"], "ans": 1, "explain": "Жишээ нь Fe (Габер), V₂O₅ (Контакт), MnO₂ (H₂O₂ задрал), Ni (гидрогенжих) нь чухал катализаторууд."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "4-р үеийн d-элементүүдийн атомын радиус Sc → Zn чиглэлд хэрхэн өөрчлөгддөг вэ?", "opts": ["Зөвхөн Cr дээр тэг болно", "Үеийн дагуу огцом шугаман өснө", "Эхэндээ бага зэрэг буурч, цааш бараг тогтмолжино", "Шүлт ба галоген шиг эрс буурна", "Mn-ээс Zn хүртэл огцом 2 дахин буурна"], "ans": 2, "explain": "Цөмийн цэнэг өсөхийн зэрэгцээ дотоод 3d электронууд гадаад 4s-ийг халхалдаг тул радиус бараг тогтмол шахуу байна."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "4-р үеийн элементүүдээс хамгийн бага хайлах цэгтэй (419.5 °C) d-блок металл аль нь вэ?", "opts": ["Хром (Cr)", "Төмөр (Fe)", "Титан (Ti)", "Цайр (Zn)", "Ванади (V)"], "ans": 3, "explain": "Zn нь бүрэн дүүрсэн 3d¹⁰ байгуулалттай тул 3d электронууд металлын холбоонд сул оролцож хайлах цэг нь буурдаг."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Шилжилтийн металлуудын анхдугаар иончлолын энерги (IE₁) Sc → Zn эгнээнд ямар хандлагатай вэ?", "opts": ["Зөвхөн Cu дээр тэг болно", "Огцом 4 дахин өснө", "Бүх элемент дээр яг ижил", "Маш аажмаар бага зэрэг өснө", "Огцом 5 дахин буурна"], "ans": 3, "explain": "Анхны электрон бүгд гадаад 4s-ээс салдаг ба 3d электронуудын халхлах нөлөөнөөс IE₁ маш багаар өсдөг."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "11.2.5 (ГТ I)", "q": "Аль хос металл нь хоёулаа өнгөгүй аква-ион үүсгэдэг d-блок элементүүд вэ?", "opts": ["Sc³⁺ ба Zn²⁺", "Ti³⁺ ба Co²⁺", "Cr³⁺ ба Ni²⁺", "Fe²⁺ ба Cu²⁺", "Mn²⁺ ба V³⁺"], "ans": 0, "explain": "Sc³⁺ (3d⁰) ба Zn²⁺ (3d¹⁰) ионуудад d–d шилжилт явагдах боломжгүй тул уусмал нь өнгөгүй."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "Дараах усан уусмалын аль нь өнгөгүй байх вэ?", "opts": ["[Fe(H₂O)₆]³⁺", "[Cr(H₂O)₆]³⁺", "[Ni(H₂O)₆]²⁺", "[Zn(H₂O)₆]²⁺", "[Cu(H₂O)₆]²⁺"], "ans": 3, "explain": "Zn²⁺ нь 3d¹⁰ бүрэн дүүрсэн дэд түвшинтэй тул d–d шилжилт явагдахгүй, өнгөгүй."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "[Cu(H₂O)₆]²⁺ ион ямар өнгөтэй вэ?", "opts": ["Хар ягаан", "Улбар шар", "Өнгөгүй", "Цайвар цэнхэр", "Цусан улаан"], "ans": 3, "explain": "Cu²⁺-ийн усан дахь гексааква комплекс [Cu(H₂O)₆]²⁺ нь цайвар цэнхэр өнгөтэй."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "Дараах усан ионуудын аль нь тод ягаан (pink) өнгөтэй вэ?", "opts": ["[CuCl₄]²⁻", "[Ti(H₂O)₆]⁴⁺", "[Co(H₂O)₆]²⁺", "[Zn(H₂O)₆]²⁺", "[Fe(H₂O)₆]²⁺"], "ans": 2, "explain": "Октаэдр кобальт(II)-ийн усан комплекс [Co(H₂O)₆]²⁺ нь ягаан өнгөтэй."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "TiO₂ (цагаан будаг) болон TiCl₄ яагаад өнгөгүй (цагаан) байдаг вэ?", "opts": ["Хлорид нь ковалент биш тул", "Ti⁴⁺ ион нь 3d⁰ байгуулалттай", "Оксид нь металл биш тул", "Ti⁴⁺ ион нь 3d¹⁰ байгуулалттай", "Ti нь p-элемент учир"], "ans": 1, "explain": "Ti⁴⁺ нь 3d⁰ буюу d-электронгүй тул d–d электроны шилжилт явагдах боломжгүй."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "[Ni(H₂O)₆]²⁺ усан уусмал ямар өнгөтэй байдаг вэ?", "opts": ["Хар хөх", "Өнгөгүй", "Улбар шар", "Улаан хүрэн", "Ногоон"], "ans": 4, "explain": "Никель(II)-ийн гексааква комплекс [Ni(H₂O)₆]²⁺ нь тод ногоон өнгөтэй."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "Ихэнх шилжилтийн металлын ион өнгөтэй харагддаг үндсэн шалтгаан юу вэ?", "opts": ["Цөмийн цацраг идэвхт задрал", "s ба p орбиталын устөрөгчийн холбоо", "Агаарын хүчилтөрөгчийн шингээлт", "Усны молекулын дулааны хөдөлгөөн", "d–d орбиталын электрон шилжилт"], "ans": 4, "explain": "Лигандын талбараар t₂g ба e_g болж задарсан d-орбиталуудын хооронд үзэгдэх гэрлийг шингээх d–d шилжилт явагддаг."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "Хэрэв комплекс ион улбар шар өнгийн гэрлийг шингээвэл хүний нүдэнд ямар өнгөтэй харагдах вэ?", "opts": ["Шар", "Цэнхэр", "Ягаан", "Улаан", "Улбар шар"], "ans": 1, "explain": "Шингээсэн өнгөний нэмэлт (эсрэг) өнгө харагдана: улбар шарын эсрэг өнгө нь цэнхэр ([Cu(H₂O)₆]²⁺)."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "KMnO₄ усан уусмалын хурц ягаан өнгө нь Mn⁷⁺ (3d⁰) тул ямар механизмаар үүсдэг вэ?", "opts": ["Лигандаас металл руу цэнэг шилжих шилжилт", "d–d орбиталын шилжилт", "4s–4p электроны шилжилт", "Металл–металл холбооны задрал", "Цөмийн изомерийн цацраг"], "ans": 0, "explain": "Mn⁷⁺ нь 3d⁰ тул d–d шилжилт биш, O²⁻ лигандын орбиталаас Mn⁷⁺-ийн хоосон d-орбитал руу цэнэг шилжих (LMCT) шингээлт явагдана."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "[Cr(H₂O)₆]³⁺ ион нь 3d³ байгуулалттай бөгөөд уусмалдаа ямар өнгөтэй байдаг вэ?", "opts": ["Хөх ягаан / Ногоон", "Хар", "Өнгөгүй", "Шар", "Тод улаан"], "ans": 0, "explain": "Cr³⁺ усан комплекс нь цэвэр төлөвт хөх ягаан, харин анион/температур солигдоход ногоон туяатай харагддаг."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "B", "pts": 1, "sudsh": "12.2.1 (ГТ I)", "q": "Дараах ионуудаас аль нь d¹⁰ байгуулалттай учраас өнгөгүй вэ?", "opts": ["Cu²⁺", "Fe²⁺", "Cu⁺", "Cr³⁺", "V³⁺"], "ans": 2, "explain": "Cu⁺ нь [Ar] 3d¹⁰ тул d-дэд түвшин бүрэн дүүрсэн, d–d шилжилтгүй учир өнгөгүй."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Яагаад шилжилтийн металлуудын нягт Ca-аас (1.55 г/см³) хамаагүй их (жишээ нь Fe 7.87, Cu 8.96 г/см³) байдаг вэ?", "opts": ["Атом масс бага боловч эзлэхүүн их", "Атом масс их ба атомын радиус жижиг", "Кристалл тор нь маш сийрэг бүтэцтэй", "Зөвхөн ионы холбоо үүсгэдэг", "Зөвхөн 4s электрон холбоонд ордог"], "ans": 1, "explain": "ρ = m/V: d-элементүүдийн атом масс Ca-аас их мөртлөө радиус нь бага тул нягт савлагдсан тор нь өндөр нягт өгдөг."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "4-р үеийн d-элементүүдээс аль металл нь хамгийн өндөр хайлах цэгтэй (~1907 °C) вэ?", "opts": ["Cr", "Fe", "Cu", "Sc", "Zn"], "ans": 0, "explain": "Cr нь [Ar] 3d⁵ 4s¹ буюу хамгийн олон (6) хослоогүй электрон металлын холбоонд оролцдог тул хайлах цэг өндөр."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Дараах ионуудын аль нь хамгийн хүчтэй парасоронзон шинж үзүүлэх вэ?", "opts": ["Fe³⁺", "Sc³⁺", "Ti⁴⁺", "Cu⁺", "Zn²⁺"], "ans": 0, "explain": "Fe³⁺ нь 3d⁵ буюу 5 хослоогүй электронтой; бусад нь (Sc³⁺, Zn²⁺, Ti⁴⁺, Cu⁺) бүгд диасоронзон (0 хослоогүй)."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Fe²⁺ (3d⁶) ба Fe³⁺ (3d⁵) ионы тогтвортой байдлыг харьцуулахад аль нь агаарт амархан исэлддэг вэ?", "opts": ["Fe²⁺ нь Fe⁰ болж ангижирна", "Fe³⁺ нь Fe⁶⁺ болж агаарт исэлдэнэ", "Fe³⁺ нь Fe²⁺ болж исэлдэнэ", "Fe²⁺ нь Fe³⁺ болж исэлдэнэ", "Хоёулаа исэлдэхгүй тогтвортой"], "ans": 3, "explain": "Fe³⁺ нь хагас дүүрсэн тогтвортой 3d⁵ байгуулалттай тул Fe²⁺ (3d⁶) нь агаарын O₂-оор Fe³⁺ рүү амархан исэлддэг."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Металлын хайлах цэг Sc-ээс Cr хүртэл өсөөд Zn дээр огцом буурдгийн шалтгаан юу вэ?", "opts": ["Хүчилтөрөгчтэй урвалд орох хурд", "Хослоогүй d-электроны тоо", "Изотопын тооны өөрчлөлт", "Гадаад s-давхрааны радиусын тэлэлт", "Атомын цөм дэх нейтроны тоо"], "ans": 1, "explain": "Хослоогүй d-электрон олшроход металлын холбоо батжиж (Cr), харин d¹⁰ дүүрэхэд (Zn) холбоо сулардаг."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Аль эгнээ нь Sc-ээс Zn хүртэлх атомын массын болон цөмийн цэнэгийн зүй тогтлыг зөв тусгасан бэ?", "opts": ["IE₁ утга нь 1000-аас 100 кДж/моль руу унана", "Бүх d-элемент хайлах цэгээр ижил байна", "Цөмийн цэнэг +1-ээр өсч, нягт ерөнхийдөө өснө", "Цөмийн цэнэг өсөхөд радиус 2 дахин тэлнэ", "Электрон сөрөг чанар тэг рүү буурна"], "ans": 2, "explain": "Sc (Z=21)-ээс Zn (Z=30) хүртэл цөмийн цэнэг жигд өсч, радиус бага зэрэг агшдаг тул нягт өсөх хандлагатай."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Дараах металлуудын аль нь уусмалд олон төрлийн өнгөт исэлдэлтийн хэм үүсгэдэггүй вэ?", "opts": ["Марганец", "Хром", "Ванади", "Кобальт", "Цайр"], "ans": 4, "explain": "Цайр нь зөвхөн +2 исэлдэлтийн хэм (Zn²⁺, 3d¹⁰) үзүүлдэг ба өнгөгүй ион үүсгэдэг."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Mn²⁺ ба Fe³⁺ ионууд ямар шинж чанараараа ижил вэ?", "opts": ["Хоёулаа диасоронзон шинжтэй", "Хоёулаа +2 цэнэгтэй", "Хоёулаа 3d⁵ байгуулалттай", "Хоёулаа 3d⁶ байгуулалттай", "Хоёулаа гүн хөх өнгөтэй"], "ans": 2, "explain": "₂₅Mn²⁺ болон ₂₆Fe³⁺ нь хоёулаа изоэлектронт буюу [Ar] 3d⁵ (5 хослоогүй электрон) бүтэцтэй."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Аль шилжилтийн металл нь хүний цусан дахь гемоглобины төвийн атом болж хүчилтөрөгч зөөвөрлөдөг вэ?", "opts": ["Cu", "Co", "Mn", "Zn", "Fe"], "ans": 4, "explain": "Гемоглобины порфирины цагирагт Fe²⁺ ион төвийн атом болж O₂ молекултай эргэх холбоо үүсгэнэ."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Витамин B₁₂ (кобаламин)-ийн бүтцэд төвийн ион болж ордог шилжилтийн металл аль нь вэ?", "opts": ["Cr", "V", "Fe", "Co", "Ni"], "ans": 3, "explain": "Кобаламин буюу B₁₂ аминдэмийн төвд кобальт (Co) ион байрладаг."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "KMnO₄ хүчиллэг орчинд (H₂SO₄) ангижруулагчтай урвалд ороход ямар бүтээгдэхүүн ба өнгө үүсэх вэ?", "opts": ["MnO₄²⁻ (ногоон)", "Mn⁰ (саарал тунадас)", "MnO₂ (хүрэн тунадас)", "Mn²⁺ (бараг өнгөгүй)", "Mn³⁺ (шар)"], "ans": 3, "explain": "Хүчиллэг орчинд MnO₄⁻ (ягаан, +7) нь 5e⁻ авч Mn²⁺ (бараг өнгөгүй / маш цайвар ягаан, +2) болно."}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Саармаг эсвэл сул шүлтлэг орчинд KMnO₄ ангижрахад ямар бодис үүсдэг вэ?", "opts": ["Mn²⁺ (өнгөгүй уусмал)", "MnCl₂ (ягаан уусмал)", "MnO₄²⁻ (ногоон уусмал)", "Mn₂O₇ (улаан шингэн)", "MnO₂ (хар хүрэн тунадас)"], "ans": 4, "explain": "Саармаг орчинд MnO₄⁻ (+7) нь 3e⁻ авч уусдаггүй MnO₂ (+4) хүрэн тунадас буулгана."}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчтэй шүлтлэг орчинд (конц. KOH) MnO₄⁻ ионы ангижрах хагас урвалын бүтээгдэхүүн аль нь вэ?", "opts": ["MnO (ногоон тунадас)", "MnO₄²⁻ (ногоон)", "MnO₂ (хүрэн)", "Mn²⁺ (өнгөгүй)", "Mn(OH)₂ (цагаан)"], "ans": 1, "explain": "Хүчтэй шүлтлэг орчинд MnO₄⁻ (+7) нь 1e⁻ авч манганат ион MnO₄²⁻ (+6, ногоон) үүсгэнэ."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд 1 моль MnO₄⁻ ион бүрэн ангижрахад хэдэн моль электрон авах вэ?", "opts": ["3 моль", "5 моль", "6 моль", "2 моль", "1 моль"], "ans": 1, "explain": "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O тул 1 моль MnO₄⁻ нь 5 моль электрон авна."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "KMnO₄-ээр Fe²⁺ уусмалыг хүчиллэг орчинд титрлэхэд яагаад гаднын индикатор шаардлагагүй вэ?", "opts": ["Fe²⁺ нь улаан өнгөтэй байдаг", "Mn²⁺ нь хар тунадас өгдөг", "Fe³⁺ ион нь тод хөх өнгөтэй", "KMnO₄ өөрөө тод ягаан өнгөтэй", "H₂SO₄ нь индикатор болдог"], "ans": 3, "explain": "Титрлэлтийн эквивалент цэг өнгөрмөгц илүүдэл MnO₄⁻ дусал уусмалыг бүдэг ягаан болгодог (өөрөө индикатор)."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд MnO₄⁻ нь Fe²⁺-той урвалд ороход стехиометрийн харьцаа n(MnO₄⁻) : n(Fe²⁺) ямар байх вэ?", "opts": ["2 : 5", "1 : 6", "1 : 1", "1 : 3", "1 : 5"], "ans": 4, "explain": "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O тул 1 : 5 харьцаатай."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд MnO₄⁻ ба C₂O₄²⁻ (оксалат) ионы урвалд CO₂ үүсэхэд харьцаа n(MnO₄⁻) : n(C₂O₄²⁻) хэд вэ?", "opts": ["1 : 2", "1 : 3", "2 : 5", "1 : 5", "2 : 3"], "ans": 2, "explain": "MnO₄⁻ (5e⁻) ба C₂O₄²⁻ → 2CO₂ (2e⁻) тул 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O (2 : 5)."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Дараах исэлдэлтийн хэмүүдээс марганец (Mn) ямар хэмдээ хамгийн хүчтэй исэлдүүлэгч байдаг вэ?", "opts": ["+7 (MnO₄⁻)", "+4 (MnO₂)", "0 (Mn)", "+6 (MnO₄²⁻)", "+2 (Mn²⁺)"], "ans": 0, "explain": "Хамгийн дээд исэлдэлтийн хэм +7 дээр MnO₄⁻ нь электрон зөвхөн авах чадвартай хүчтэй исэлдүүлэгч."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "MnO₄⁻ (E° = +1.51 V) нь Cl₂/Cl⁻ (E° = +1.36 V)-ийг хүчиллэг орчинд яаж өөрчлөх вэ?", "opts": ["Cl⁻-ийг Cl₂ хий болгон исэлдүүлнэ", "ClO₄⁻ үүсгэн ангижирна", "Урвал огт явагдахгүй", "Зөвхөн HCl үүсгэн тунадасжина", "Cl₂-ийг Cl⁻ болгон ангижруулна"], "ans": 0, "explain": "E°(MnO₄⁻/Mn²⁺) = +1.51 V > +1.36 V тул KMnO₄ давсны хүчлээс Cl₂ хий ялгаруулна (титрлэлтэд HCl хэрэглэдэггүй!)."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Перманганатын титрлэлтэд уусмалыг хүчиллэгжүүлэхэд яагаад HCl-ийн оронд H₂SO₄ хэрэглэдэг вэ?", "opts": ["H₂SO₄ нь илүү хямд байдаг", "H₂SO₄ нь Fe³⁺-ийг ангижруулдаг", "MnO₄⁻ нь Cl⁻ ионыг исэлдүүлж алдаа гаргана", "HCl нь манганийг тунадасжуулдаг", "HCl нь усыг ууршуулдаг"], "ans": 2, "explain": "HCl дахь Cl⁻ ион KMnO₄-ээр Cl₂ болж исэлдэн илүү зарцуулалт өгдөг тул исэлддэггүй шингэрүүлсэн H₂SO₄ хэрэглэнэ."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд K₂Cr₂O₇ уусмалаар Fe²⁺-ийг исэлдүүлэхэд уусмалын өнгө яаж өөрчлөгдөх вэ?", "opts": ["Ягаанаас өнгөгүй болно", "Шараас хөх болно", "Цэнхэрээс улаан болно", "Ногооноос улбар шар болно", "Улбар шараас ногоон болно"], "ans": 4, "explain": "Cr₂O₇²⁻ (улбар шар) нь Cr³⁺ (ногоон) болж ангижирна."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "2CrO₄²⁻ (шар) + 2H⁺ ⇌ Cr₂O₇²⁻ (улбар шар) + H₂O урвал нь ямар төрлийн урвал вэ?", "opts": ["Диспропорцлох урвал", "Лиганд солилцооны урвал", "Комплекс задрах урвал", "Хүчил-суурийн тэнцвэр", "Исэлдэн ангижрах урвал"], "ans": 3, "explain": "Хромат ба дихромат хоёуланд нь хром +6 исэлдэлтийн хэмтэй тул энэ нь pH-аас хамаарсан тэнцвэр юм."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "K₂Cr₂O₇-ийн улбар шар уусмал дээр илүүдэл NaOH нэмэхэд ямар өөрчлөлт гарах вэ?", "opts": ["Улаан тунадас бууна", "Ногоон Cr³⁺ үүснэ", "Ягаан MnO₄⁻ үүснэ", "Шар өнгийн CrO₄²⁻ үүснэ", "Өнгө өөрчлөгдөхгүй"], "ans": 3, "explain": "OH⁻ нь H⁺-ийг холбосноор Ле Шательегийн зарчмаар тэнцвэр зүүн тийш шилжиж шар өнгийн CrO₄²⁻ үүснэ."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд 1 моль Cr₂O₇²⁻ ион 2 моль Cr³⁺ болж ангижрахад хэдэн моль электрон шаардлагатай вэ?", "opts": ["6 моль", "3 моль", "2 моль", "4 моль", "5 моль"], "ans": 0, "explain": "Нэг Cr (+6 → +3) 3e⁻, хоёр Cr тул Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O (6 моль e⁻)."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O урвалд исэлдүүлэгч ба ангижруулагч аль нь вэ?", "opts": ["Fe²⁺ исэлдүүлэгч, Cr₂O₇²⁻ ангижруулагч", "Fe³⁺ исэлдүүлэгч, Cr³⁺ ангижруулагч", "Cr₂O₇²⁻ исэлдүүлэгч, Fe²⁺ ангижруулагч", "H⁺ исэлдүүлэгч, Cr₂O₇²⁻ ангижруулагч", "Хоёулаа исэлдүүлэгч"], "ans": 2, "explain": "Cr нь +6-аас +3 руу ангижирч (исэлдүүлэгч), Fe нь +2-оос +3 руу исэлдэж (ангижруулагч) байна."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Fe³⁺ (E° = +0.77 V) болон I₂/I⁻ (E° = +0.54 V) хосын хооронд ямар урвал аяндаа явагдах вэ?", "opts": ["2Fe²⁺ + I₂ → 2Fe³⁺ + 2I⁻", "Урвал явагдахгүй", "2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂", "Fe³⁺ нь IO₃⁻ үүсгэнэ", "Fe³⁺ + I₂ → Fe⁰ + 2I⁻"], "ans": 2, "explain": "E°(Fe³⁺/Fe²⁺) = +0.77 V > E°(I₂/I⁻) = +0.54 V тул Fe³⁺ нь I⁻ ионыг I₂ (бор шар) болгон исэлдүүлнэ."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Fe²⁺ ионы усан уусмал дээр NaOH нэмэхэд ямар өнгийн тунадас үүсч, агаарт яаж хувирах вэ?", "opts": ["Шараас ногоон болно", "Өнгө өөрчлөгдөхгүй", "Хөх өнгөнөөс хар болно", "Улаан хүрнээс цагаан болно", "Ногоовтор цагаанаас улаан хүрэн болно"], "ans": 4, "explain": "Fe(OH)₂ (ногоовтор) нь агаарын O₂-оор исэлдэж улаан хүрэн Fe(OH)₃ болдог."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "S₂O₈²⁻ + 2I⁻ → 2SO₄²⁻ + I₂ урвалыг Fe²⁺ эсвэл Fe³⁺ ионоор катализлах шалтгаан юу вэ?", "opts": ["Fe²⁺ нь I⁻-тай уусдаггүй тунадас үүсгэнэ", "Fe³⁺/Fe²⁺ хосын E° нь хоёр урвалжийн E°-ийн хооронд оршино", "Урвалын энтальпийг 0 болгодог", "Fe³⁺ нь S₂O₈²⁻-тэй тогтвортой хий үүсгэнэ", "Төмрийн ион нь зөвхөн гадаргуугийн катализатор"], "ans": 1, "explain": "Гомоген катализ: E°(I₂/I⁻)=+0.54 V < E°(Fe³⁺/Fe²⁺)=+0.77 V < E°(S₂O₈²⁻/SO₄²⁻)=+2.01 V тул хоёр шат аяндаа явагдана."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Хүчиллэг орчинд Fe²⁺ агуулсан уусмалыг K₂Cr₂O₇-оор исэлдүүлэхэд 1 моль Cr₂O₇²⁻ хэдэн моль Fe²⁺-тай урвалд орох вэ?", "opts": ["3 моль", "6 моль", "1 моль", "2 моль", "5 моль"], "ans": 1, "explain": "Cr₂O₇²⁻ нь 6e⁻ авдаг бол Fe²⁺ бүр 1e⁻ алдах тул 1 : 6 харьцаатай."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ II)", "q": "Cr(OH)₃ нь амфотер шинжтэй. Илүүдэл NaOH уусмалд уусахад ямар комплекс ион үүсгэх вэ?", "opts": ["[Cr(OH)₆]³⁻", "[CrCl₄]⁻", "[Cr(H₂O)₆]³⁺", "[CrO₂]⁺", "[Cr(NH₃)₆]³⁺"], "ans": 0, "explain": "Амфотер Cr(OH)₃ нь илүүдэл шүлтэд уусч гүн ногоон өнгийн гексагидроксохромат(III) [Cr(OH)₆]³⁻ үүсгэнэ."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Октаэдр орчинд 6 лиганд ойртоход 5 ширхэг 3d орбитал ямар хоёр бүлэгт задардаг вэ?", "opts": ["Дээд 4 ба доод 1 орбиталд", "Бага энергитэй e_g (2) ба их энергитэй t₂g (3)", "Бага энергитэй t₂g (3) ба их энергитэй e_g (2)", "Бүгд тэнцүү 5 хэсэгт", "Бага энергитэй s (1) ба их энергитэй p (3)"], "ans": 2, "explain": "Тэнхлэгийн дагуу байрладаг d_z² ба d_x²-y² (e_g) лигандын электронтой хүчтэй түлхэлцэж өндөр энергитэй болно."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Задарсан d-орбиталуудын хоорондох энергийн зөрүүг (Δ_o) ямар томьёогоор шингээсэн гэрлийн долгионы урттай холбодог вэ?", "opts": ["ΔE = hc / λ", "ΔE = R·T·λ", "ΔE = λ / hν", "ΔE = hλ / c", "ΔE = mc² / λ"], "ans": 0, "explain": "Планкийн томьёо: ΔE = hν = hc/λ; Δ_o ихсэхэд шингээх гэрлийн долгионы урт λ богиносно."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Спектрохимийн эгнээнд аль лиганд хамгийн их задралын энерги Δ_o үүсгэдэг вэ? (I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻)", "opts": ["NH₃", "H₂O", "CN⁻", "Cl⁻", "I⁻"], "ans": 2, "explain": "CN⁻ нь хүчтэй талбарын лиганд тул хамгийн том Δ_o үүсгэж богино долгионы (хөх/ягаан) гэрэл шингээнэ."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Cu(H₂O)₆]²⁺-ийг [Cu(NH₃)₄(H₂O)₂]²⁺ болгоход өнгө цайвар цэнхрээс гүн хөх болох шалтгаан юу вэ?", "opts": ["Координацын тоо 6-аас 2 болж буурна", "NH₃ нь Cu²⁺-ийг Cu⁰ болгож ангижруулна", "Усны молекул улаан гэрэл ялгаруулна", "NH₃ нь их Δ_o үүсгэж λ-г богиносгоно", "Cu²⁺ нь 3d¹⁰ байгуулалттай болно"], "ans": 3, "explain": "NH₃ нь илүү хүчтэй лиганд тул Δ_o өсч, шингээх гэрэл улаанаас шар-улбар шар (богино λ) руу шилжсэнээр гүн хөх харагдана."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Дараах ионуудын аль нь октаэдр талбайд задарсан d-орбиталдаа яг 3 электронтой вэ?", "opts": ["Cu²⁺", "Co²⁺", "Ni²⁺", "Fe³⁺", "Cr³⁺"], "ans": 4, "explain": "₂₄Cr³⁺ нь [Ar] 3d³ тул t₂g³ e_g⁰ байрлалтай байна."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Нэг металлын (жишээ нь V) өөр өөр исэлдэлтийн хэм (V²⁺, V³⁺, VO²⁺, VO₂⁺) яагаад өөр өнгөтэй байдаг вэ?", "opts": ["Протоны тоо өөрчлөгддөг тул", "Бүгд ижил өнгөтэй харагддаг", "Массын тоо нь ялгаатай тул", "Зөвхөн уусмалын нягт өөр тул", "d-электроны тоо ба Δ_o энерги өөр тул"], "ans": 4, "explain": "Исэлдэлтийн хэм өөрчлөгдөхөд d-электроны тоо болон лигандын татах хүч өөрчлөгдөж Δ_o хувирна."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Тетраэдр комплексын талбарын задрал Δ_t нь октаэдрийн Δ_o-той харьцуулахад ямар байдаг вэ?", "opts": ["Δ_t = Δ_o (тэнцүү)", "Тетраэдрт задрал огт үүсэхгүй", "Δ_t = 2 Δ_o (их)", "Δ_t ≈ (4/9) Δ_o (бага)", "Δ_t = 10 Δ_o"], "ans": 3, "explain": "Лигандын тоо (4 vs 6) цөөн, чиглэл нь орбитал руу шууд тусахгүй тул Δ_t нь Δ_o-ийн ~4/9 буюу бага байна."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Хэрэв уусмал ногоон өнгийн гэрлийг (λ ≈ 520 нм) голчлон шингээвэл ямар өнгөтэй харагдах вэ?", "opts": ["Улаан ягаан", "Цагаан", "Ногоон", "Цэнхэр", "Хар"], "ans": 0, "explain": "Ногоон өнгөний нэмэлт өнгө нь улаан / улаан ягаан (жишээ нь [MnO₄]⁻)."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Аль шилжилтийн металлын ионы усан уусмал (бага концентрацитайд) бараг өнгөгүй (маш цайвар ягаан) харагддаг вэ?", "opts": ["Ni²⁺ (3d⁸)", "Mn²⁺ (3d⁵)", "Cu²⁺ (3d⁹)", "Cr³⁺ (3d³)", "V³⁺ (3d²)"], "ans": 1, "explain": "Mn²⁺ нь сул талбарын d⁵ байгуулалттай тул спин-хоригдсон шилжилт маш сул явагдаж бараг өнгөгүй харагдана."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Октаэдр комплекст e_g бүлэгт ямар хоёр 3d орбитал багтдаг вэ?", "opts": ["d_xz ба d_z²", "d_z² ба d_x²-y²", "d_xy ба d_xz", "d_yz ба d_xy", "d_xy ба d_x²-y²"], "ans": 1, "explain": "Координатын x, y, z тэнхлэг дагуу чиглэсэн d_z² ба d_x²-y² орбиталууд нь e_g бүлгийг бүрдүүлнэ."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Комплекс нэгдэлд лиганд нь төвийн металлын ионтой ямар үүрэг гүйцэтгэнэ вэ?", "opts": ["Электрон ганц авдаг исэлдүүлэгч", "Электрон хос акцептор (Льюисийн хүчил)", "Протон донор (Бренстедийн хүчил)", "Ионы талст тор үүсгэгч катион", "Электрон хос донор (Льюисийн суурь)"], "ans": 4, "explain": "Лиганд нь чөлөөт электрон хосоо төвийн ионы хоосон орбиталд өгч донор-акцептор холбоо үүсгэнэ."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Co(en)₂Cl₂]⁺ комплекс ион дахь кобальтын координацын тоо (К.Т.) хэд вэ? (en = этилендиамин)", "opts": ["4", "2", "6", "5", "3"], "ans": 2, "explain": "en нь бидентат (2 шүдэт) лиганд тул 2×2 = 4, дээр нь 2 ширхэг Cl⁻ (монодентат) нийлээд К.Т. = 6."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Cr(C₂O₄)₃]³⁻ комплекс ион дахь хромын координацын тоо ба исэлдэлтийн хэм хэд вэ?", "opts": ["К.Т. = 3, хэм = -3", "К.Т. = 3, хэм = +3", "К.Т. = 4, хэм = +2", "К.Т. = 6, хэм = +6", "К.Т. = 6, хэм = +3"], "ans": 4, "explain": "Оксалат C₂O₄²⁻ нь бидентат тул 3×2 = 6 холбоо үүсгэнэ; х + 3(-2) = -3 ⇒ х = +3."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "EDTA⁴⁻ лиганд нь нэг металлын ионтой хэдэн донор-акцептор холбоо үүсгэх чадвартай вэ?", "opts": ["6 (гексадентат)", "2 (бидентат)", "8 (октадентат)", "1 (монодентат)", "4 (тетрадентат)"], "ans": 0, "explain": "EDTA⁴⁻ нь 2 азотын атом ба 4 карбоксилат хүчилтөрөгчөөрөө нийт 6 холбоо (гексадентат) үүсгэнэ."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Fe(CN)₆]⁴⁻ комплекс ионы төвийн төмөр ямар исэлдэлтийн хэмтэй вэ?", "opts": ["-4", "+3", "+4", "+2", "+6"], "ans": 3, "explain": "CN⁻ бүр -1 цэнэгтэй: x + 6(-1) = -4 ⇒ x = +2."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Дараах лигандуудын аль нь бидентат (хоёр шүдэт) лиганд вэ?", "opts": ["CN⁻", "Cl⁻", "NH₃", "en", "H₂O"], "ans": 3, "explain": "Этилендиамин (en) нь хоёр N атомын чөлөөт электрон хосоороо нэг ионд 2 холбоо үүсгэдэг."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Pt(NH₃)₂Cl₂] комплекс нэгдлийн координацын тоо хэд вэ?", "opts": ["4", "6", "5", "2", "3"], "ans": 0, "explain": "2 ширхэг NH₃ + 2 ширхэг Cl⁻ бүгд монодентат тул К.Т. = 4."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Ag(NH₃)₂]⁺ (Толленсийн урвалж) ионы координацын тоо ба мөнгөний исэлдэлтийн хэм хэд вэ?", "opts": ["К.Т. = 1, Ag(+1)", "К.Т. = 2, Ag(+1)", "К.Т. = 4, Ag(+1)", "К.Т. = 6, Ag(+3)", "К.Т. = 2, Ag(+2)"], "ans": 1, "explain": "NH₃ нь саармаг (0) монодентат тул К.Т. = 2 ба Ag нь +1."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "K₃[Fe(C₂O₄)₃] давс усанд диссоциацлагдахад 1 моль давснаас хэдэн моль нийт ион үүсэх вэ?", "opts": ["1 моль", "4 моль", "2 моль", "6 моль", "7 моль"], "ans": 1, "explain": "Гадаад хүрээний 3 K⁺ ба дотоод хүрээний 1 [Fe(C₂O₄)₃]³⁻ ион задарч нийт 4 ион өгнө."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Дараах лигандуудаас аль нь монодентат (ганц шүдэт) лиганд БИШ вэ?", "opts": ["OH⁻", "H₂O", "C₂O₄²⁻", "SCN⁻", "CO"], "ans": 2, "explain": "Оксалат ион C₂O₄²⁻ нь хоёр хүчилтөрөгчөөрөө холбогддог бидентат лиганд."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "[Cu(H₂O)₆]²⁺ уусмал дээр илүүдэл конц. NH₃(уус) нэмэхэд эцсийн бүтээгдэхүүн юу үүсэх вэ?", "opts": ["[Cu(H₂O)₄]²⁺ (ногоон)", "Cu(OH)₂ (хар тунадас)", "[CuCl₄]²⁻ (шар ногоон)", "[Cu(NH₃)₆]²⁺ (цайвар цэнхэр)", "[Cu(NH₃)₄(H₂O)₂]²⁺ (гүн хөх)"], "ans": 4, "explain": "4 ширхэг H₂O лиганд NH₃-аар солигдож гүн хөх [Cu(NH₃)₄(H₂O)₂]²⁺ комплекс уусмал үүсгэнэ."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "[Cu(H₂O)₆]²⁺ дээр дусал дуслаар бага хэмжээний NH₃ нэмэхэд эхлээд ямар үзэгдэл ажиглагдах вэ?", "opts": ["Улаан хүрэн тунадас бууна", "Уусмал өнгөгүй болно", "Шууд шар хий ялгарна", "Шар ногоон уусмал үүснэ", "Цайвар цэнхэр Cu(OH)₂ тунадас бууна"], "ans": 4, "explain": "Эхний шатанд NH₃ суурь болж депротончлол явагдан Cu(OH)₂↓ буух ба илүүдэл NH₃-д уусаж гүн хөх болно."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "[Cu(H₂O)₆]²⁺ уусмалд илүүдэл конц. HCl (Cl⁻) нэмэхэд ямар өөрчлөлт гарах вэ?", "opts": ["Ягаан өнгөтэй болно", "Гүн хөх [CuCl₆]⁴⁻ үүснэ", "Шар-ногоон тетраэдр [CuCl₄]²⁻ үүснэ", "Цагаан CuCl₂ тунадас бууна", "Урвал огт явагдахгүй"], "ans": 2, "explain": "Cl⁻ ион том тул координацын тоо 6-аас 4 болж бууран шар-ногоон [CuCl₄]²⁻ үүсдэг."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Ягаан [Co(H₂O)₆]²⁺ уусмал дээр конц. HCl нэмэхэд ямар өнгийн ямар комплекс ион үүсдэг вэ?", "opts": ["Гүн хөх [CoCl₄]²⁻", "Ногоон [Co(OH)₄]²⁻", "Улаан [Co(SCN)]⁺", "Өнгөгүй [CoCl₂]", "Улбар шар [CoCl₆]⁴⁻"], "ans": 0, "explain": "[Co(H₂O)₆]²⁺ (ягаан) + 4Cl⁻ ⇌ [CoCl₄]²⁻ (гүн хөх) + 6H₂O; ус нэмэхэд буцаад ягаан болно."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Fe³⁺ ионыг маш бага концентрацид ч таних өвөрмөц лиганд солилцооны урвалж аль нь вэ?", "opts": ["NO₃⁻ (ягаан)", "Cl⁻ (шар ногоон)", "NH₃ (гүн хөх)", "SCN⁻ (цусан улаан)", "SO₄²⁻ (цагаан)"], "ans": 3, "explain": "[Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(H₂O)₅(SCN)]²⁺ + H₂O урвалаар тод цусан улаан өнгө өгнө."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Хелатын эффектээр [Cu(H₂O)₆]²⁺ + 3en → [Cu(en)₃]²⁺ + 6H₂O урвал аяндаа баруун тийш явах гол шалтгаан юу вэ?", "opts": ["Уусмал дахь сул бөөмсийн тоо өсч ΔS > 0 болно", "en лиганд цэнэгээрээ -2 тул", "Усны молекулууд хий болж ууршдаг", "Cu²⁺ нь 3d¹⁰ болж хувирдаг", "Урвалын энтальпи маш их эерэг тул"], "ans": 0, "explain": "Зүүн талд 4 бөөм, баруун талд 7 бөөм үүсэх тул энтропи эрс өсч (ΔS > 0, ΔG < 0) хелат комплекс маш тогтвортой."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Хэрэв [Cu(H₂O)₆]²⁺ + EDTA⁴⁻ ⇌ [Cu(EDTA)]²⁻ + 6H₂O урвал явагдвал K_stab тогтмол яагаад маш их байх вэ?", "opts": ["H₂O нь EDTA-аас хүчтэй лиганд тул", "1 бөөм 6 H₂O-ийг түрж энтропи ихэсгэдэг", "Cu–O холбоо задардаггүй тул", "Урвал эндотермик биш зөвхөн ΔS < 0", "EDTA нь монодентат лиганд тул"], "ans": 1, "explain": "2 ширхэг анхны бөөмөөс 7 ширхэг бөөм үүсдэг тул хелатын эффектээр K_stab хэт өндөр (10¹⁸+) байна."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Гемоглобин дахь Fe²⁺-тэй хүчилтөрөгч (O₂)-өөс хамаагүй бат бөх холбогдож хордуулдаг лиганд аль нь вэ?", "opts": ["CO₂ (нүүрсхүчлийн хий)", "H₂O (ус)", "Ar (аргон)", "CO (нүүрстөрөгчийн дутуу исэл)", "N₂ (азот)"], "ans": 3, "explain": "CO лигандын тогтвортой байдлын тогтмол K_stab нь O₂-ийнхоос ~200 дахин их тул эргэлтгүй шахам карбоксигемоглобин үүсгэнэ."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "[CuCl₄]²⁻ (шар-ногоон) уусмал дээр их хэмжээний цэвэр ус нэмбэл тэнцвэр хэрхэн шилжих вэ?", "opts": ["Гүн хөх [Cu(NH₃)₄]²⁺ үүснэ", "Цайвар цэнхэр [Cu(H₂O)₆]²⁺ үүснэ", "Тэнцвэр шилжихгүй", "Өнгө улам шарлана", "Тунадас бууж харлана"], "ans": 1, "explain": "Усны концентраци өсөхөд [CuCl₄]²⁻ + 6H₂O ⇌ [Cu(H₂O)₆]²⁺ + 4Cl⁻ урвал баруун тийш явж цэнхэр болно."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Лиганд солилцооны тэнцвэрийн тогтмол K_stab их байх нь юуг илэрхийлдэг вэ?", "opts": ["pH үргэлж 7-оос бага байна", "Уусмал заавал өнгөгүй байна", "Шинээр үүссэн комплекс ион илүү тогтвортой", "Урвал маш удаан хурдтай явагдана", "Анхны аква комплекс илүү тогтвортой"], "ans": 2, "explain": "Тогтвортой байдлын тогтмол K_stab өндөр байх тусам үүссэн комплекс ион термодинамикийн хувьд тогтвортой."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Co(NH₃)₆]³⁺ ба [Fe(CN)₆]⁴⁻ комплекс ионууд ямар орон зайн бүтэцтэй вэ?", "opts": ["Хавтгай дөрвөлжин (90°)", "Тетраэдр (109.5°)", "Гурвалжин пирамид", "Шугаман (180°)", "Октаэдр (90°)"], "ans": 4, "explain": "Координацын тоо 6 үед лиганд-металл холбоо 90° өнцгөөр октаэдр геометр үүсгэнэ."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[CuCl₄]²⁻ ба [CoCl₄]²⁻ ионуудын орон зайн хэлбэр ба Cl–M–Cl өнцөг хэд вэ?", "opts": ["Хавтгай дөрвөлжин, 90°", "Тетраэдр, ~109.5°", "Шугаман, 180°", "Гурвалжин бипирамид", "Октаэдр, 90°"], "ans": 1, "explain": "Том Cl⁻ лигандууд 4-ийг багтаахдаа харилцан түлхэлцлийг багасган ~109.5° тетраэдр үүсгэнэ."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "К.Т. = 4 боловч d⁸ ион (Pt²⁺, Ni²⁺ зарим комплекс)-д үүсдэг геометр аль нь вэ? Жишээ нь [Pt(NH₃)₂Cl₂].", "opts": ["Тригональ (120°)", "Тетраэдр (109.5°)", "Шугаман (180°)", "Хавтгай дөрвөлжин (90°)", "Октаэдр (90°)"], "ans": 3, "explain": "Pt²⁺ ба [Ni(CN)₄]²⁻ нь К.Т. = 4 үед хавтгай дөрвөлжин (square planar, 90°) бүтэцтэй байна."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Толленсийн урвалж [Ag(NH₃)₂]⁺ ямар орон зайн хэлбэр ба холбооны өнцөгтэй вэ?", "opts": ["Хавтгай дөрвөлжин, 90°", "Тетраэдр, 109.5°", "Шугаман, 180°", "Октаэдр, 90°", "Өнцөгт, 104.5°"], "ans": 2, "explain": "К.Т. = 2 үед хоёр лиганд эсрэг талд байрлаж 180° шугаман геометр үүсгэдэг."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Ni(CN)₄]²⁻ комплекс ионы хэлбэр аль нь вэ?", "opts": ["Шугаман", "Хавтгай дөрвөлжин", "Тетрагональ пирамид", "Октаэдр", "Тетраэдр"], "ans": 1, "explain": "Ni²⁺ (d⁸) хүчтэй CN⁻ лигандтай үед хавтгай дөрвөлжин геометр үүсгэнэ."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Zn(NH₃)₄]²⁺ комплекс ямар хэлбэртэй байх вэ?", "opts": ["Хавтгай дөрвөлжин", "Зургаан өнцөгт", "Тетраэдр", "Шугаман", "Октаэдр"], "ans": 2, "explain": "Zn²⁺ (d¹⁰) нь К.Т. = 4 үед үргэлж тетраэдр (109.5°) геометртэй байна."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Дараах комплексуудаас аль нь октаэдр биш вэ?", "opts": ["[Fe(H₂O)₅SCN]²⁺", "[Cr(H₂O)₆]³⁺", "[Co(en)₃]³⁺", "[Pt(NH₃)₂Cl₂]", "[Cu(NH₃)₄(H₂O)₂]²⁺"], "ans": 3, "explain": "[Pt(NH₃)₂Cl₂] нь К.Т. = 4 тул хавтгай дөрвөлжин, бусад нь бүгд К.Т. = 6 октаэдр."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "К.Т. = 4 үед тетраэдр ба хавтгай дөрвөлжин хоёр бүтэц ямар шинжээрээ ялгардаг вэ?", "opts": ["Холбооны өнцөг ба цис/транс", "Хавтгай дөрвөлжин нь хий байдалтай", "Зөвхөн тетраэдр нь өнгөтэй байх", "Лигандын тоо (4 vs 6)", "Төвийн ионы цэнэг үргэлж +1 байх"], "ans": 0, "explain": "Тетраэдр [MA₂B₂]-д бүх өнцөг 109.5° ижил тул цис/транс изомергүй, харин хавтгай дөрвөлжинд бий."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "[Co(en)₂Cl₂]⁺ комплексэд 2 ширхэг Cl⁻ лиганд эсрэг талд (180°) байвал ямар изомер гэх вэ?", "opts": ["бүтцийн изомер", "полимер изомер", "цис-изомер", "оптик L-изомер", "транс-изомер"], "ans": 4, "explain": "Ижил хоёр лиганд 180° эсрэг талд байвал транс-, 90° зэргэлдээ байвал цис-изомер болно."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.3 (ГТ II)", "q": "Аль комплекс нь шугаман (180°) геометртэй бөгөөд альдегидийг танихад хэрэглэгддэг вэ?", "opts": ["[Ag(NH₃)₂]⁺", "[PtCl₄]²⁻", "[Cu(NH₃)₄]²⁺", "[CoCl₄]²⁻", "[Fe(CN)₆]³⁻"], "ans": 0, "explain": "Толленсийн урвалж [Ag(NH₃)₂]⁺ нь шугаман бүтэцтэй бөгөөд альдегидтэй мөнгөн толины урвал өгнө."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Дараах комплексуудын аль нь цис- ба транс- геометрийн изомер үүсгэх вэ?", "opts": ["[Ni(H₂O)₆]²⁺", "[Ag(NH₃)₂]⁺", "[Pt(NH₃)₂Cl₂]", "[Co(NH₃)₆]³⁺", "[Zn(NH₃)₂Cl₂] (тетраэдр)"], "ans": 2, "explain": "Хавтгай дөрвөлжин [Pt(NH₃)₂Cl₂] нь NH₃ ба Cl⁻-ийн байрлалаар цис- (90°) ба транс- (180°) изомертой."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Цисплатин буюу цис-[Pt(NH₃)₂Cl₂] нь анагаах ухаанд ямар зориулалтаар ашиглагддаг вэ?", "opts": ["Антибиотик нян устгагч", "Цус бүлэгнүүлэгч амин дэм", "Хүчил саармагжуулах эм", "Хорт хавдрын эсрэг эм", "Нойрсуулах хий"], "ans": 3, "explain": "Цисплатин нь хавдрын эсийн ДНХ-ийн гуанин суурьтай холбогдон хуваагдлыг зогсоодог (трансплатин идэвхгүй)."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Аль октаэдр комплекс нь оптикийн изомер (хоёр толин энантиомер) үүсгэдэг вэ?", "opts": ["транс-[Co(en)₂Cl₂]⁺", "[Co(NH₃)₆]³⁺", "цис-[Pt(NH₃)₂Cl₂]", "транс-[Co(NH₃)₄Cl₂]⁺", "цис-[Co(en)₂Cl₂]⁺"], "ans": 4, "explain": "цис-[Co(en)₂Cl₂]⁺ нь тэгш хэмийн хавтгайгүй тул толин тусгалтайгаа давхцахгүй хоёр оптик изомер өгнө."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Яагаад транс-[Co(en)₂Cl₂]⁺ нь оптик изомер үүсгэдэггүй вэ?", "opts": ["Бидентат лигандгүй тул", "Тэгш хэмийн хавтгайтай ахираль", "Cl⁻ лигандууд 90° өнцөгт оршдог тул", "Октаэдр бус шугаман тул", "Координацын тоо 4 учир"], "ans": 1, "explain": "транс-изомерт 2 Cl⁻ нь 180° эсрэг байрлаж тэгш хэмийн хавтгай үүсгэдэг тул ахираль (оптик изомергүй)."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "[Cr(C₂O₄)₃]³⁻ комплекс ион ямар стереоизомери үзүүлдэг вэ?", "opts": ["Иончлолын изомер", "Аль ч стереоизомергүй", "Оптикийн изомер", "Холболтын изомер", "Цис/транс геометрийн изомер"], "ans": 2, "explain": "Гурван бидентат лигандтай [M(AA)₃] октаэдр комплекс нь сэнс маягийн хираль бүтэцтэй тул оптик изомертой."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Яагаад тетраэдр [Zn(NH₃)₂Cl₂] нь цис/транс изомергүй вэ?", "opts": ["Молекул хавтгай бүтэцтэй тул", "Зөвхөн хоёр лигандтай тул", "Лигандууд 180° өнцөгт байрладаг", "Бүх орой ижил өнцгөөр зэргэлдээ", "Zn²⁺ ион нь 3d⁰ тул"], "ans": 3, "explain": "Тетраэдрын ямар ч хоёр орой ижил өнцөгт орших тул байрыг солиход ижил бүтэц хэвээр үлдэнэ."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "цис-[Pt(NH₃)₂Cl₂] ба транс-[Pt(NH₃)₂Cl₂]-ийн туйлт чанар (диполийн момент) хэрхэн ялгагдах вэ?", "opts": ["цис- нь туйлтай, транс- нь туйлгүй", "цис- нь ионы холбоогүй", "Хоёулаа ижил туйлтай", "Хоёулаа туйлгүй", "транс- нь туйлтай, цис- нь туйлгүй"], "ans": 0, "explain": "транс-изомерт эсрэг талын холбооны диполь векторууд харилцан устаж нийлбэр момент 0 болдог."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "цис-[Co(NH₃)₄Cl₂]⁺ комплекс ионы цэнэг ба хоёр Cl⁻ лигандын хоорондох өнцөг хэд вэ?", "opts": ["-1 ба 109.5°", "0 ба 120°", "+1 ба 180°", "+3 ба 90°", "+1 ба 90°"], "ans": 4, "explain": "Co(+3) + 4(0) + 2(-1) = +1 цэнэгтэй ба цис тул хоёр Cl⁻ нь 90° зэргэлдээ байрлана."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Хэрэв [M(en)₃]ⁿ⁺ төрлийн комплекс оптик изомертой бол түүний хоёр энантиомерыг яаж ялгах вэ?", "opts": ["Туйлширсан гэрлийн хавтгайг эсрэг зүгт эргүүлнэ", "Уусмалын өнгө нь улаан ба хөх байна", "Усанд уусах чанар нь огт өөр", "Хайлах цэг нь 100 °C зөрүүтэй", "Молийн масс нь ялгаатай"], "ans": 0, "explain": "Энантиомерууд нь физик шинжээрээ (хайлах цэг, өнгө) ижил, зөвхөн туйлширсан гэрлийг эргүүлэх чиглэлээрээ ялгагдана."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "12.2.4 (ГТ II)", "q": "Цисплатиныг хавдрын эмчилгээнд хэрэглэх үед ямар лиганд ДНХ-ийн азотын атомд солигддог вэ?", "opts": ["Гурван H₂O молекул", "Хоёр Cl⁻ лиганд", "Хоёр NH₃ лиганд", "ДНХ-ийн фосфатын хүчил", "Төвийн Pt²⁺ ион"], "ans": 1, "explain": "Эсийн дотор Cl⁻ концентраци бага тул хоёр Cl⁻ амархан усаар, дараа нь ДНХ-ийн N-атомаар солигдож хөндлөн холбоос үүсгэдэг."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Марганец (₂₅Mn) [Ar] 3d⁵ 4s² ямар хамгийн өндөр исэлдэлтийн хэм үзүүлэх вэ?", "opts": ["+7", "+2", "+4", "+5", "+6"], "ans": 0, "explain": "Mn нь 4s² ба 3d⁵ буюу нийт 7 валентын электроноо бүгдийг оролцуулан +7 (MnO₄⁻) хүрнэ."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Ванади (₂₃V) [Ar] 3d³ 4s² атомын хамгийн өндөр тогтвортой исэлдэлтийн хэм хэд вэ?", "opts": ["+2 (VO)", "+3 (VCl₃)", "+4 (VO₂)", "+5 (V₂O₅)", "+6 (VF₆)"], "ans": 3, "explain": "3d³ + 4s² = 5 электроноор V₂O₅ (+5) үүсгэнэ."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Контакт аргаар SO₂-ийг SO₃ болгон исэлдүүлэхэд V₂O₅ катализаторын ямар хувирал явагддаг вэ?", "opts": ["V⁵⁺ → V⁰ болж металл ялгарна", "V⁵⁺ нь V⁷⁺ болж исэлдэнэ", "Зөвхөн усыг шингээх үүрэгтэй", "V⁵⁺ исэлдэлтийн хэм огт өөрчлөгдөхгүй", "V⁵⁺ ба V⁴⁺ төлөвийн эргэх шилжилт"], "ans": 4, "explain": "V₂O₅ + SO₂ → V₂O₄ + SO₃; 2V₂O₄ + O₂ → 2V₂O₅ буюу хувьсах исэлдэлтийн хэм (+5/+4)-ийн ачаар катализ явагдана."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Дараах элементүүдийн аль нь 4s¹ гадаад давхраатай ХОЁР d-элементийн нэг вэ?", "opts": ["Sc ба Zn", "Fe ба Co", "Ti ба V", "Mn ба Ni", "Cr ба Cu"], "ans": 4, "explain": "₂₄Cr ([Ar] 3d⁵ 4s¹) болон ₂₉Cu ([Ar] 3d¹⁰ 4s¹) нь 4s¹ тохиргоотой."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Шилжилтийн металлуудын исэлдүүлэх/ангижруулах шинжийн хувьд хром(II) ямар шинжтэй байдаг вэ?", "opts": ["Хүчтэй исэлдүүлэгч (Cr⁰ болно)", "Хүчтэй ангижруулагч (Cr³⁺ болно)", "Хүчилтэй урвалд ордоггүй", "Зөвхөн +6 хэм рүү шууд шатна", "Огт урвалд ордоггүй инерт"], "ans": 1, "explain": "Cr²⁺ нь амархан электрон алдаж тогтвортой хагас дүүрсэн t₂g³ (Cr³⁺) болдог тул хүчтэй ангижруулагч."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Координацын нэгдлүүдэд төвийн атом болох шилжилтийн металлын ион ямар шинж чанартай байх вэ?", "opts": ["Том радиустай, 0 цэнэгтэй, дүүрсэн s-орбиталтай", "Их цэнэгтэй, жижиг радиустай, хоосон d-орбиталтай", "Хоосон орбиталгүй инерт хий шиг", "Сөрөг цэнэгтэй анион хэлбэртэй", "Зөвхөн ганц электронтой"], "ans": 1, "explain": "Өндөр цэнэгийн нягт (жижиг радиус, их цэнэг) ба хоосон орбитал нь лигандын электрон хосыг хүчтэй татдаг."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Хром (Cr) болон цайр (Zn)-ийн урвалын чадварыг харьцуулахад аль нь хувьсах исэлдэлтийн хэмгүй вэ?", "opts": ["Хоёулаа +2, +3, +6 үзүүлнэ", "Cr (зөвхөн +3)", "Zn (зөвхөн +2)", "Аль нь ч +2 үзүүлдэггүй", "Хоёулаа зөвхөн +2"], "ans": 2, "explain": "Cr нь +2, +3, +6 зэрэг олон хэмтэй бол Zn зөвхөн +2 исэлдэлтийн хэм үзүүлдэг."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "4-р үеийн d-элементүүдээс аль нь ахуй ба техникийн соронзонд хамгийн хүчтэй ферросоронзон шинжтэй вэ?", "opts": ["Fe, Co, Ni", "Mn, Zn, Sc", "Ti, Cu, Zn", "Cu, Zn, Cr", "Sc, Ti, V"], "ans": 0, "explain": "Төмөр, кобальт, никель (Fe, Co, Ni) нь домайн үүсгэдэг ферросоронзон шилжилтийн металлууд."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Шилжилтийн металлын оксидын хүчиллэг шинж исэлдэлтийн хэм өсөхөд хэрхэн өөрчлөгдөх вэ?", "opts": ["Хүчиллэгээс суурьлаг руу шилжинэ", "Үргэлж хатуу суурьлаг хэвээр үлдэнэ", "Суурьлагаас амфотер, улмаар хүчиллэг болно", "Зөвхөн хийн төлөвт орно", "Бүх оксид нь саармаг байна"], "ans": 2, "explain": "Жишээ нь CrO (суурьлаг) → Cr₂O₃ (амфотер) → CrO₃ (хүчиллэг); MnO (суурьлаг) → Mn₂O₇ (хүчиллэг)."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.5 (ГТ II)", "q": "Аль оксид нь усанд уусаж хромын ба дихромын хүчил үүсгэдэг хүчиллэг оксид вэ?", "opts": ["FeO", "Cr₂O₃", "CrO", "CrO₃", "MnO"], "ans": 3, "explain": "Cr (+6) оксид CrO₃ нь усанд уусаж H₂CrO₄ / H₂Cr₂O₇ үүсгэдэг хүчиллэг оксид."}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "a MnO₄⁻ + b Fe²⁺ + c H⁺ → a Mn²⁺ + b Fe³⁺ + d H₂O тэгшитгэлд (a + b + c) нийлбэр хэд вэ?", "opts": ["8", "16", "14", "10", "12"], "ans": 2, "explain": "1 MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O тул a=1, b=5, c=8 ⇒ 1 + 5 + 8 = 14."}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Cr₂O₇²⁻ + 3SO₃²⁻ + 8H⁺ → 2Cr³⁺ + 3SO₄²⁻ + 4H₂O урвалд 1 моль Cr₂O₇²⁻ хэдэн моль SO₃²⁻ исэлдүүлэх вэ?", "opts": ["3 моль", "6 моль", "4 моль", "1 моль", "2 моль"], "ans": 0, "explain": "SO₃²⁻ (+4 → +6) 2e⁻ алдах бол Cr₂O₇²⁻ 6e⁻ авна; 6/2 = 3 моль SO₃²⁻."}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂↑ + 8H₂O урвалд H₂O₂ ямар үүрэг гүйцэтгэж байна вэ?", "opts": ["Катализатор", "Лиганд", "Исэлдүүлэгч", "Ангижруулагч", "Хүчлийн орчин"], "ans": 3, "explain": "H₂O₂ дахь хүчилтөрөгч -1-ээс O₂ (0) болж исэлдэж байгаа тул H₂O₂ нь ангижруулагч юм."}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Хүчиллэг орчинд MnO₄⁻-аар I⁻ ионыг исэлдүүлэхэд 2MnO₄⁻ + 10I⁻ + 16H⁺ → 2Mn²⁺ + 5I₂ + 8H₂O болно. 0.2 моль MnO₄⁻ хэдэн моль I₂ үүсгэх вэ?", "opts": ["1.0 моль", "0.2 моль", "2.5 моль", "0.4 моль", "0.5 моль"], "ans": 4, "explain": "Харьцаа 2 MnO₄⁻ : 5 I₂ тул 0.2 × (5/2) = 0.5 моль I₂ үүснэ."}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Fe³⁺ уусмал руу Sn²⁺ (E° = +0.15 V) нэмэхэд 2Fe³⁺ + Sn²⁺ → 2Fe²⁺ + Sn⁴⁺ урвал явагдах шалтгаан юу вэ?", "opts": ["Fe²⁺ нь улаан тунадас үүсгэнэ", "E°(Fe³⁺/Fe²⁺) = +0.77 V > +0.15 V", "Sn⁴⁺ нь хий болж дэгдэнэ", "Sn²⁺ нь илүү хүчтэй исэлдүүлэгч тул", "Хоёр потенциалын нийлбэр тэг тул"], "ans": 1, "explain": "Өндөр стандарт потенциалтай Fe³⁺ (+0.77 V) нь исэлдүүлэгч болж Sn²⁺-ийг Sn⁴⁺ болгоно."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "H₂O₂-ийн шүлтлэг уусмалаар Cr(OH)₃ (ногоон тунадас)-ийг исэлдүүлэхэд ямар ион үүсдэг вэ?", "opts": ["Cr⁰ (металл)", "CrO₂⁻ (ногоон)", "Cr²⁺ (цэнхэр)", "Cr₂O₇²⁻ (улбар шар)", "CrO₄²⁻ (шар)"], "ans": 4, "explain": "Шүлтлэг орчинд Cr³⁺ нь H₂O₂-оор +6 исэлдэлтийн хэмд хүрч шар өнгийн хромат CrO₄²⁻ үүсгэнэ."}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "MnO₄⁻ + 3Fe²⁺ + ... тэгшитгэл саармаг/сул шүлтлэг орчинд явагдвал манганецын бүтээгдэхүүн аль нь вэ?", "opts": ["MnO₂ (тунадас)", "MnO₄²⁻", "Mn", "Mn²⁺", "Mn₂O₃"], "ans": 0, "explain": "Саармаг орчинд MnO₄⁻ нь 3e⁻ авч MnO₂↓ үүсгэдэг тул 1 MnO₄⁻ : 3 Fe²⁺ харьцаатай."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O урвалд 0.1 моль Cr₂O₇²⁻ бүрэн урвалд орвол хэдэн моль e⁻ шилжих вэ?", "opts": ["0.2 моль", "0.6 моль", "0.1 моль", "1.4 моль", "0.3 моль"], "ans": 1, "explain": "1 моль Cr₂O₇²⁻-д 6 моль электрон шилждэг тул 0.1 × 6 = 0.6 моль e⁻."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Fe²⁺ ионыг K₂Cr₂O₇-оор исэлдүүлэхэд дифениламин индикатор эсвэл уусмалын өнгөний ямар өөрчлөлт ажиглагдах вэ?", "opts": ["Ногооноос цагаан", "Шараас хар", "Өнгөгүйгээс тод ягаан", "Улбар шараас цэвэр ногоон (Cr³⁺)", "Улаанаас хөх"], "ans": 3, "explain": "Хром(+6) нь (+3) болж ангижран уусмалд Cr³⁺-ийн ногоон өнгө давамгайлна."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "12.2.2 (ГТ III)", "q": "Дараах хувирлуудын аль нь исэлдэн ангижрах урвал БИШ вэ?", "opts": ["Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O", "3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O", "2CrO₄²⁻ + 2H⁺ → Cr₂O₇²⁻ + H₂O", "2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂", "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O"], "ans": 2, "explain": "CrO₄²⁻ ⇄ Cr₂O₇²⁻ хувиралд Cr (+6), O (-2), H (+1) хэний ч исэлдэлтийн хэм өөрчлөгдөхгүй."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Cu²⁺ усан уусмал дээр NaOH нэмэхэд үүсэх цэнхэр тунадас, харин илүүдэл NH₃ нэмэхэд үүсэх уусмал ямар өнгөтэй вэ?", "opts": ["Ногоон тунадас, улаан уусмал", "Хар тунадас, ягаан уусмал", "Улаан тунадас, шар уусмал", "Цагаан тунадас, өнгөгүй уусмал", "Цэнхэр тунадас, гүн хөх уусмал"], "ans": 4, "explain": "Cu(OH)₂ нь цэнхэр тунадас бөгөөд илүүдэл NH₃-д уусч гүн хөх [Cu(NH₃)₄(H₂O)₂]²⁺ комплекс уусмал өгдөг."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Al³⁺, Zn²⁺, Cu²⁺ катионуудын гидроксидоос аль нь илүүдэл NH₃ уусмалд уусч комплекс үүсгэдэг хос вэ?", "opts": ["Al³⁺ ба Cu²⁺", "Аль нь ч уусахгүй", "Al³⁺ ба Zn²⁺", "Зөвхөн Al³⁺", "Zn²⁺ ба Cu²⁺"], "ans": 4, "explain": "Zn(OH)₂ нь [Zn(NH₃)₄]²⁺, Cu(OH)₂ нь [Cu(NH₃)₄(H₂O)₂]²⁺ болж NH₃-д уусна; харин Al(OH)₃ уусахгүй."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Хлорид, бромид, иодидын мөнгөний тунадсыг (AgCl, AgBr, AgI) NH₃ уусмалаар ялгах урвалын мөн чанар юу вэ?", "opts": ["Мөнгө металл болон ангижрах", "Аммиак хүчилтэй урвалд орох", "Лиганд солилцоогоор [Ag(NH₃)₂]⁺ комплекс үүсэх", "AgI нь шингэрүүлсэн NH₃-д хурдан уусах", "AgCl нь исэлдэж хий болох"], "ans": 2, "explain": "AgCl шингэрүүлсэн NH₃-д [Ag(NH₃)₂]⁺ үүсгэн уусна, AgBr конц. NH₃-д уусна, AgI огт уусахгүй."}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "[Fe(H₂O)₆]³⁺ усан уусмал яагаад [Fe(H₂O)₆]²⁺-оос илүү хүчтэй хүчиллэг шинжтэй (бага pH-тай) байдаг вэ?", "opts": ["Хоёулаа яг ижил pH = 7 байна", "Fe³⁺ нь NH₃ ялгаруулдаг", "Fe³⁺ нь O–H холбоог туйлшруулна", "Fe³⁺ нь OH⁻ ион ялгаруулдаг", "Fe²⁺ нь усыг шингээдэггүй"], "ans": 2, "explain": "Их цэнэгтэй жижиг Fe³⁺ катион нь лигандын усны O–H холбооноос электрон татаж H⁺ ион амархан чөлөөлнө."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Fe³⁺ уусмал дээр Na₂CO₃ (карбонат) нэмэхэд яагаад Fe₂(CO₃)₃ биш, Fe(OH)₃ тунадас ба CO₂↑ хий үүсдэг вэ?", "opts": ["Урвал зөвхөн 500 °C-д явагдана", "Аква комплексын хүчиллэг шинж", "Натрийн ион нь Fe-тэй комплекс үүсгэнэ", "Fe₂(CO₃)₃ нь хийн төлөвт дэгдэнэ", "CO₃²⁻ нь Fe³⁺-ийг Fe²⁺ болгодог"], "ans": 1, "explain": "Хүчиллэг [Fe(H₂O)₆]³⁺ (pK_a ≈ 2.2) нь суурьлаг CO₃²⁻ ионыг протонжуулж CO₂↑ болон Fe(OH)₃↓ үүсгэнэ."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Ямар комплекс ион цусны улаан эс дэх О₂ зөөвөрлөгч биш боловч шинжилгээнд Fe³⁺ танихад цусан улаан өнгө өгдөг вэ?", "opts": ["[Fe(H₂O)₆]²⁺", "[Fe(CN)₆]⁴⁻", "[Cu(NH₃)₄]²⁺", "[Fe(H₂O)₅(SCN)]²⁺", "[CoCl₄]²⁻"], "ans": 3, "explain": "SCN⁻ (тиоцианат) ионтой Fe³⁺ нь [Fe(H₂O)₅(SCN)]²⁺ цусан улаан комплекс үүсгэдэг."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Хэрэв [Co(H₂O)₆]²⁺ (ягаан) + 4Cl⁻ ⇌ [CoCl₄]²⁻ (хөх) + 6H₂O урвал эндотермик (ΔH > 0) бол халаахад өнгө яах вэ?", "opts": ["Ногоон тунадас бууна", "Ягаан өнгөтэй болно", "Өөрчлөгдөхгүй", "Хөх өнгөтэй болно", "Өнгөгүй болно"], "ans": 3, "explain": "ΔH > 0 тул температур нэмэгдэхэд тэнцвэр баруун тийш шилжиж гүн хөх [CoCl₄]²⁻ давамгайлна."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Дараах ионуудаас аль нь NaOH-ийн уусмалд улаан-хүрэн цэлцэгнүүр тунадас (илүүдлийн NaOH-д уусдаггүй) өгдөг вэ?", "opts": ["Fe³⁺", "Al³⁺", "Cu²⁺", "Zn²⁺", "Cr³⁺"], "ans": 0, "explain": "Fe(OH)₃ нь амфотер биш тул илүүдэл NaOH-д уусахгүй улаан хүрэн тунадас хэвээр үлдэнэ."}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Комплекс ион [Cu(NH₃)₄(H₂O)₂]²⁺-д яагаад бүх 6 ус биш, зөвхөн 4 ус NH₃-аар солигддог вэ?", "opts": ["5 дахь NH₃ нь CO₂ үүсгэдэг", "Тэнхлэгийн 2 холбоо урт сул", "NH₃ молекул нь уснаас жижиг тул", "Ус нь NH₃-аас хүчтэй лиганд тул", "Cu²⁺ нь зөвхөн 4 электронтой тул"], "ans": 1, "explain": "Cu²⁺ (d⁹) нь октаэдрдаа Ян-Теллерийн гажуудалтай тул экваторын 4 ус хурдан солигдож, тэнхлэгийн 2 ус үлдэнэ."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "12.2.4 (ГТ III)", "q": "Аль шилжилтийн металлын катион нь K₄[Fe(CN)₆]-тай Берлиний хөх (Prussian blue) тунадас үүсгэдэг вэ?", "opts": ["Fe³⁺", "Na⁺", "Zn²⁺", "Ag⁺", "Ca²⁺"], "ans": 0, "explain": "Fe³⁺ + [Fe(CN)₆]⁴⁻ нь тод гүн хөх пигмент болох Берлиний хөх (Fe₄[Fe(CN)₆]₃) тунадас үүсгэнэ."}, {"slot": 15, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "25.0 мл FeSO₄ уусмалыг хүчиллэг орчинд бүрэн титрлэхэд 0.020 М KMnO₄ уусмалаас 20.0 мл зарцуулагджээ. FeSO₄-ийн молярь концентраци хэд вэ?", "opts": ["0.0032 М", "0.016 М", "0.040 М", "0.100 М", "0.080 М"], "ans": 4, "explain": "n(MnO₄⁻) = 0.020 × 0.020 = 4×10⁻⁴ моль. n(Fe²⁺) = 5 × 4×10⁻⁴ = 2×10⁻³ моль. C = 2×10⁻³ / 0.025 = 0.080 М."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.10 М концентрацитай 20.0 мл KMnO₄ уусмалаар хүчиллэг орчинд хэдэн моль Fe²⁺-ийг исэлдүүлж болох вэ?", "opts": ["0.010 моль", "0.020 моль", "0.004 моль", "0.002 моль", "0.005 моль"], "ans": 0, "explain": "n(MnO₄⁻) = 0.10 × 0.020 = 0.002 моль; харьцаа 1:5 тул n(Fe²⁺) = 5 × 0.002 = 0.010 моль."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.040 М концентрацитай 25.0 мл Na₂C₂O₄ уусмалыг хүчиллэг орчинд 0.020 М KMnO₄-ээр титрлэхэд хэдэн мл KMnO₄ орох вэ?", "opts": ["40.0 мл", "20.0 мл", "25.0 мл", "50.0 мл", "10.0 мл"], "ans": 1, "explain": "n(C₂O₄²⁻) = 0.040 × 0.025 = 0.0010 моль. 2MnO₄⁻ : 5C₂O₄²⁻ тул n(MnO₄⁻) = 0.0004 моль. V = 0.0004 / 0.020 = 0.020 л = 20.0 мл."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "50.0 мл Fe²⁺ уусмалыг титрлэхэд 0.050 М K₂Cr₂O₇ уусмалаас 10.0 мл зарцуулагдсан бол Fe²⁺-ийн концентрацийг ол.", "opts": ["0.010 М", "0.060 М", "0.012 М", "0.030 М", "0.050 М"], "ans": 1, "explain": "n(Cr₂O₇²⁻) = 0.050 × 0.010 = 5×10⁻⁴ моль. 1 Cr₂O₇²⁻ : 6 Fe²⁺ тул n(Fe²⁺) = 3×10⁻³ моль. C = 3×10⁻³ / 0.050 = 0.060 М."}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "1.52 г цэвэр FeSO₄ (M = 152 г/моль) давсыг усанд уусгаж хүчиллэгжүүлэн 0.020 М KMnO₄-ээр титрлэхэд хэдэн мл уусмал орох вэ?", "opts": ["100 мл", "500 мл", "50 мл", "20 мл", "200 мл"], "ans": 0, "explain": "n(FeSO₄) = 1.52 / 152 = 0.010 моль. n(MnO₄⁻) = 0.010 / 5 = 0.0020 моль. V = 0.0020 / 0.020 = 0.10 л = 100 мл."}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "20.0 мл H₂O₂ уусмалыг хүчиллэг орчинд 0.020 М KMnO₄-ээр титрлэхэд 25.0 мл зарцуулагдсан бол H₂O₂-ийн концентраци хэд вэ?", "opts": ["0.0250 М", "0.1250 М", "0.0100 М", "0.0625 М", "0.0500 М"], "ans": 3, "explain": "2MnO₄⁻ : 5H₂O₂. n(MnO₄⁻) = 0.020 × 0.025 = 5×10⁻⁴ моль; n(H₂O₂) = 2.5 × 5×10⁻⁴ = 1.25×10⁻³ моль. C = 1.25×10⁻³ / 0.020 = 0.0625 М."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.010 моль K₂Cr₂O₇ хүчиллэг орчинд илүүдэл KI-тай урвалд ороход хэдэн моль I₂ ялгарах вэ?", "opts": ["0.010 моль", "0.060 моль", "0.020 моль", "0.005 моль", "0.030 моль"], "ans": 4, "explain": "Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O тул 1 : 3 харьцаагаар 0.030 моль I₂ үүснэ."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "100 мл 0.10 М FeSO₄ уусмалыг бүрэн исэлдүүлэхийн тулд 0.050 М K₂Cr₂O₇-оос хамгийн багадаа хэдэн мл шаардлагатай вэ?", "opts": ["200 мл", "50.0 мл", "33.3 мл", "100 мл", "66.7 мл"], "ans": 2, "explain": "n(Fe²⁺) = 0.010 моль; n(Cr₂O₇²⁻) = 0.010 / 6 ≈ 0.001667 моль. V = 0.001667 / 0.050 = 0.0333 л = 33.3 мл."}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Шүлтлэг орчинд KMnO₄ ба Na₂SO₃ урвалд ороход MnO₄²⁻ (ногоон) ба SO₄²⁻ үүсдэг. 0.020 моль SO₃²⁻ хэдэн моль MnO₄⁻-тай урвалд орох вэ?", "opts": ["0.100 моль", "0.004 моль", "0.040 моль", "0.010 моль", "0.020 моль"], "ans": 2, "explain": "MnO₄⁻ + 1e⁻ → MnO₄²⁻; SO₃²⁻ → SO₄²⁻ + 2e⁻. Харьцаа 2 MnO₄⁻ : 1 SO₃²⁻ тул 0.040 моль."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Саармаг орчинд 0.030 моль KMnO₄ нь KI-тай урвалд орж MnO₂ ба I₂ үүсгэнэ. Хэдэн моль I₂ үүсэх вэ?", "opts": ["0.075 моль", "0.015 моль", "0.090 моль", "0.045 моль", "0.030 моль"], "ans": 3, "explain": "2MnO₄⁻ (3e⁻ тус бүр = 6e⁻) ба 3I₂ (2e⁻ тус бүр = 6e⁻) тул харьцаа 2 : 3 ⇒ 0.030 × 1.5 = 0.045 моль."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "[Cr(NH₃)₄Cl₂]Cl давсны дотоод хүрээ ба гадаад хүрээний ионы цэнэг ямар байх вэ?", "opts": ["Дотоод +2, гадаад -2", "Дотоод -1, гадаад +1", "Дотоод +1, гадаад -1", "Дотоод +3, гадаад -3", "Дотоод 0, гадаад 0"], "ans": 2, "explain": "Гадаад хүрээнд 1 ширхэг Cl⁻ (-1) байгаа тул комплекс катион [Cr(NH₃)₄Cl₂]⁺ нь +1 цэнэгтэй."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Хэрэв Pt(IV), 4 ширхэг NH₃, 2 ширхэг Cl⁻ болон гаднаа 2 Cl⁻ байвал давсны томьёо ямар байх вэ?", "opts": ["[Pt(NH₃)₃Cl₃]Cl", "K₂[PtCl₆]", "[Pt(NH₃)₂Cl₄]", "[Pt(NH₃)₄Cl₂]Cl₂", "[Pt(NH₃)₄]Cl₄"], "ans": 3, "explain": "Pt(+4) + 4(0) + 2(-1) = +2 цэнэгтэй комплекс ион нь гаднаа 2 Cl⁻ тэнцвэржүүлнэ."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "CoCl₃·5NH₃ эмпирик томьёотой давсны 1 моль усан уусмал дээр илүүдэл AgNO₃ нэмэхэд 2 моль AgCl тунадас буужээ. Томьёо аль нь вэ?", "opts": ["[Co(NH₃)₅Cl]Cl₂", "[Co(NH₃)₅]Cl₃", "[Co(NH₃)₄Cl₂]Cl·NH₃", "[Co(NH₃)₃Cl₃]·2NH₃", "[Co(NH₃)₆]Cl₃"], "ans": 0, "explain": "Зөвхөн гадаад хүрээний Cl⁻ Ag⁺-тай тунадас үүсгэдэг. 2 моль AgCl буусан тул гаднаа 2 Cl⁻, дотроо 1 Cl⁻ байна."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "CoCl₃·4NH₃ давснаас 1 моль AgNO₃-тэй зөвхөн 1 моль AgCl тунадас өгсөн бол кобальтын координацын тоо хэд вэ?", "opts": ["5 ([Co(NH₃)₄Cl]Cl₂)", "6 ([Co(NH₃)₄Cl₂]Cl)", "4 ([Co(NH₃)₄]Cl₃)", "2 ([Co(NH₃)₂]Cl)", "3 ([Co(NH₃)₃]Cl₃)"], "ans": 1, "explain": "Гаднаа 1 Cl⁻ байгаа тул дотроо 4 NH₃ + 2 Cl⁻ = К.Т. 6 байна."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "[Fe(H₂O)₅(OH)]²⁺ ион дахь төмрийн исэлдэлтийн хэм ба координацын тоо хэд вэ?", "opts": ["+2 ба К.Т. = 6", "+3 ба К.Т. = 6", "+3 ба К.Т. = 5", "+1 ба К.Т. = 6", "+2 ба К.Т. = 5"], "ans": 1, "explain": "x + 5(0) + 1(-1) = +2 ⇒ x = +3; нийт 6 монодентат лиганд тул К.Т. = 6."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "K₃[Fe(CN)₆] (улаан цусан давс) ба K₄[Fe(CN)₆] (шар цусан давс)-ийн төмрийн исэлдэлтийн хэмүүд ямар вэ?", "opts": ["+3 ба +4", "+2 ба +3", "+3 ба +2", "+1 ба +2", "+6 ба +4"], "ans": 2, "explain": "K₃[Fe(CN)₆]-д 3(+1) + x + 6(-1) = 0 ⇒ +3; K₄[Fe(CN)₆]-д 4(+1) + x - 6 = 0 ⇒ +2."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "[Ni(en)₂(H₂O)₂]SO₄ давсны никелийн исэлдэлтийн хэм ба координацын тоо хэд вэ?", "opts": ["+1 ба К.Т. = 6", "+3 ба К.Т. = 4", "+4 ба К.Т. = 6", "+2 ба К.Т. = 4", "+2 ба К.Т. = 6"], "ans": 4, "explain": "SO₄²⁻ нь -2 тул комплекс +2; en ба H₂O бүгд саармаг тул Ni = +2. 2×2 + 2×1 = К.Т. 6."}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "ИЮПАК нэршлээр [Cu(NH₃)₄]²⁺ ионы зөв нэр аль нь вэ?", "opts": ["Тетрааминзэс(IV) ион", "Аммиакийн зэс(II) давс", "Зэсийн тетранитрид", "Тетрааммиакат(I) зэс", "Тетраамминзэс(II) ион"], "ans": 4, "explain": "4 NH₃ = тетрааммин, Cu(+2) = зэс(II) ион."}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Дараах комплексуудаас аль нь төвийн металлын исэлдэлтийн хэм +3 БА К.Т. = 6 биш вэ?", "opts": ["[Fe(CN)₆]³⁻", "[Co(NH₃)₆]³⁺", "[Fe(C₂O₄)₃]³⁻", "[Cr(OH)₄]⁻", "[Cr(H₂O)₆]³⁺"], "ans": 3, "explain": "[Cr(OH)₄]⁻ нь Cr(+3) боловч 4 ширхэг OH⁻-тай тул К.Т. = 4 байна."}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "0.10 моль [Pt(NH₃)₃Cl₃]Cl давсны уусмалд илүүдэл AgNO₃ нэмэхэд хэдэн моль AgCl тунадас буух вэ?", "opts": ["0.10 моль", "0.30 моль", "0.40 моль", "0.00 моль", "0.20 моль"], "ans": 0, "explain": "1 моль давс гадаад хүрээндээ 1 ширхэг ионждог Cl⁻ агуулах тул 0.10 моль AgCl үүснэ."}, {"slot": 17, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Дараах ионуудаас зөвхөн ӨНГӨТЭЙ ба ПАРАСОРОНЗОН (хослоогүй электронтой) ионуудын эгнээ аль нь вэ?", "opts": ["Sc³⁺, Ti⁴⁺, Zn²⁺", "Mn²⁺, Sc³⁺, Ni²⁺", "Cu⁺, Fe³⁺, Zn²⁺", "V⁵⁺, Cr³⁺, Cu⁺", "Ti³⁺, Cr³⁺, Cu²⁺"], "ans": 4, "explain": "Ti³⁺ (d¹), Cr³⁺ (d³), Cu²⁺ (d⁹) бүгд бүрэн бус d-орбиталтай тул өнгөтэй ба парасоронзон."}, {"slot": 17, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Хэрэв [Fe(H₂O)₆]²⁺ (сул талбар, 4 хослоогүй e⁻) ба [Fe(CN)₆]⁴⁻ (хүчтэй талбар, 0 хослоогүй e⁻)-ийг харьцуулбал ялгааны шалтгаан юу вэ?", "opts": ["Хоёр ион адил соронзон шинжтэй", "H₂O нь тетраэдр бүтэцтэй", "CN⁻ нь электрон тоог 10 болгодог", "H₂O нь Fe²⁺-ийг Fe³⁺ болгодог", "CN⁻ нь t₂g орбиталд хослуулна"], "ans": 4, "explain": "Хүчтэй талбарын CN⁻ лиганд Δ_o-ийг ихэсгэснээр 6 электрон бүгд доод t₂g-д хослон (t₂g⁶ e_g⁰) диасоронзон болно."}, {"slot": 17, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Улаан-улбар шар гэрэл (λ ≈ 600–650 нм) шингээдэг комплекс ион хүний нүдэнд ямар өнгөтэй харагдах вэ?", "opts": ["Цэнхэр", "Улбар шар", "Шар", "Цагаан", "Улаан"], "ans": 0, "explain": "Улаан-улбар шарын нэмэлт өнгө нь цэнхэр / хөх ногоон."}, {"slot": 17, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Дараах хосуудаас аль нь шингээх гэрлийн энерги Δ_o нь ихсэх дарааллаар зөв эрэмбэлэгдсэн бэ?", "opts": ["[Co(H₂O)₆]²⁺ < [CoCl₆]⁴⁻ < [Co(NH₃)₆]²⁺", "[Co(NH₃)₆]²⁺ < [CoCl₆]⁴⁻ < [Co(H₂O)₆]²⁺", "[Co(NH₃)₆]²⁺ < [Co(H₂O)₆]²⁺ < [CoCl₆]⁴⁻", "[CoCl₆]⁴⁻ < [Co(H₂O)₆]²⁺ < [Co(NH₃)₆]²⁺", "[CoCl₆]⁴⁻ < [Co(NH₃)₆]²⁺ < [Co(H₂O)₆]²⁺"], "ans": 3, "explain": "Спектрохимийн эгнээгээр Cl⁻ < H₂O < NH₃ тул Δ_o ижил дарааллаар өснө."}, {"slot": 17, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Дараах нэгдлүүдийн аль нь d–d шилжилтээр бус, харин цэнэг шилжих шилжилтээр тод өнгөтэй байдаг вэ?", "opts": ["[Cr(H₂O)₆]Cl₃ (Cr³⁺, 3d³)", "[Cu(H₂O)₆]SO₄ (Cu²⁺, 3d⁹)", "K₂Cr₂O₇ (Cr⁶⁺, 3d⁰)", "[Ni(NH₃)₆]Cl₂ (Ni²⁺, 3d⁸)", "CoCl₂·6H₂O (Co²⁺, 3d⁷)"], "ans": 2, "explain": "Cr₂O₇²⁻ дахь Cr⁶⁺ нь 3d⁰ тул d–d шилжилтгүй; O²⁻ → Cr⁶⁺ цэнэг шилжилтээр тод улбар шар өнгө өгдөг."}, {"slot": 17, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Аль шилжилтийн металлын катион нь октаэдр комплекс дотор d⁴ байгуулалттай вэ?", "opts": ["Cr²⁺", "Fe³⁺", "Mn²⁺", "Co³⁺", "Ni²⁺"], "ans": 0, "explain": "₂₄Cr²⁺ нь [Ar] 3d⁴ тул d⁴ байгуулалттай."}, {"slot": 17, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Ванадийн (NH₄VO₃)-ийг хүчиллэг орчинд Zn-ээр ангижруулахад шар (VO₂⁺) → цэнхэр (VO²⁺) → ногоон (V³⁺) → ягаан (V²⁺) болдог. Шар VO₂⁺-ийн ванади хэдэн d-электронтой вэ?", "opts": ["5 (3d⁵)", "1 (3d¹)", "0 (3d⁰)", "2 (3d²)", "3 (3d³)"], "ans": 2, "explain": "VO₂⁺-д V нь +5 исэлдэлтийн хэмтэй (x + 2(-2) = +1 ⇒ x = +5) буюу 3d⁰ байгуулалттай."}, {"slot": 17, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Ямар шалтгаанаар Δ_o ихсэх тусам комплекс ионы шингээж буй гэрлийн давтамж (ν) өсдөг вэ?", "opts": ["ν нь лигандын цэнэгтэй тэнцүү", "Δ_o = hν тул шууд хамааралтай", "Δ_o нь зөвхөн массаас хамаарна", "Δ_o = h/ν тул урвуу хамааралтай", "Шингээх гэрэл үргэлж улаан байна"], "ans": 1, "explain": "Энергийн зөрүү Δ_o = hν тул задралын энерги ихсэхэд шингээх гэрлийн давтамж ν өсч, долгионы урт λ буурна."}, {"slot": 17, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "Аль комплекс нь хамгийн олон (5) хослоогүй d-электронтой вэ?", "opts": ["[Ni(H₂O)₆]²⁺", "[Co(NH₃)₆]³⁺", "[Cu(NH₃)₄]²⁺", "[Mn(H₂O)₆]²⁺", "[Zn(H₂O)₆]²⁺"], "ans": 3, "explain": "Mn²⁺ (3d⁵) сул талбарын усны лигандтай тул t₂g³ e_g² буюу 5 хослоогүй электронтой."}, {"slot": 17, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "12.2.3 (ГТ III)", "q": "[Fe(H₂O)₆]²⁺ ионд 6 ширхэг d-электрон сул талбарт t₂g ба e_g-д яаж хуваарилагдах вэ?", "opts": ["t₂g⁵ e_g¹ (2 хослоогүй)", "t₂g⁴ e_g² (4 хослоогүй)", "t₂g² e_g⁴ (4 хослоогүй)", "t₂g⁶ e_g⁰ (0 хослоогүй)", "t₂g³ e_g³ (6 хослоогүй)"], "ans": 1, "explain": "Сул талбарт Хундын дүрмээр 5 орбиталд 1, 1-ээр дүүрч 6 дахь электрон t₂g-д хослон t₂g⁴ e_g² болно."}, {"slot": 18, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "K_stab([Cu(NH₃)₄(H₂O)₂]²⁺) = 1.1×10¹³, харин K_stab([CuCl₄]²⁻) = 4.2×10⁵. Аль комплекс илүү тогтвортой бөгөөд холимог уусмалд давамгайлах вэ?", "opts": ["Тэнцвэр зүүн тийш шилжинэ", "Хоёулаа ижил концентрацитай", "[Cu(NH₃)₄(H₂O)₂]²⁺", "[Cu(H₂O)₆]²⁺", "[CuCl₄]²⁻"], "ans": 2, "explain": "K_stab утга 10¹³ нь 10⁵-аас 10⁸ дахин их тул аммиакийн комплекс хамаагүй тогтвортой."}, {"slot": 18, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "[Cu(H₂O)₆]²⁺ + 4NH₃ ⇌ [Cu(NH₃)₄(H₂O)₂]²⁺ + 4H₂O тэнцвэрийн уусмалд хүчтэй хүчил (H⁺) нэмбэл өнгө яах вэ?", "opts": ["Гүн хөхөөс цайвар цэнхэр болно", "Өнгө өөрчлөгдөхгүй", "Шар-ногоон болно", "Улаан тунадас бууна", "Улам гүн хөх болно"], "ans": 0, "explain": "H⁺ нь NH₃-тай урвалдаж NH₄⁺ болгосноор чөлөөт NH₃ багасч тэнцвэр зүүн тийш [Cu(H₂O)₆]²⁺ рүү шилжинэ."}, {"slot": 18, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Яагаад EDTA⁴⁻ нь цусан дахь хар тугалга (Pb²⁺)-ын хордлогыг эмчлэх (хелат эмчилгээ) зорилгоор хэрэглэгддэг вэ?", "opts": ["Зөвхөн кальцитай холбогддог", "Pb²⁺-ийг металл тугалга болгон тунадасжуулна", "Pb²⁺-ийг хий болгон ууршуулна", "Усанд сайн уусдаг маш тогтвортой [Pb(EDTA)]²⁻ үүсгэнэ", "Цусны хүчиллэгийг pH=1 болгоно"], "ans": 3, "explain": "EDTA⁴⁻ нь Pb²⁺-тай асар өндөр K_stab-тай уусдаг комплекс үүсгэж бөөрөөр гадагшлуулдаг."}, {"slot": 18, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "0.010 М Ni²⁺ уусмал дээр 0.030 М этилендиамин (en) нэмэхэд [Ni(en)₃]²⁺ үүснэ. Урвалын ΔS тэмдэг ямар вэ?", "opts": ["Сөрөг (ΔS < 0)", "Эерэг (ΔS > 0)", "Тодорхойлох боломжгүй", "Тэг (ΔS = 0)", "Температураас хамаарч 0"], "ans": 1, "explain": "[Ni(H₂O)₆]²⁺ + 3en → [Ni(en)₃]²⁺ + 6H₂O: зүүн талд 4 моль, баруун талд 7 моль бөөм үүсдэг тул ΔS > 0."}, {"slot": 18, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "[Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(H₂O)₅(SCN)]²⁺ + H₂O урвалд F⁻ ион (өнгөгүй [FeF₆]³⁻, K_stab маш их) нэмбэл цусан улаан өнгө яах вэ?", "opts": ["Өөрчлөгдөхгүй", "Шар тунадас бууна", "Гүн хөх болно", "Улам тод улаан болно", "Арилж өнгөгүй болно"], "ans": 4, "explain": "F⁻ нь Fe³⁺-тай илүү тогтвортой [FeF₆]³⁻ үүсгэж Fe³⁺-ийг холбох тул цусан улаан комплекс задарна."}, {"slot": 18, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Шар [Fe(H₂O)₅(OH)]²⁺ уусмал дээр HNO₃ хүчил дусаахад яагаад уусмалын шар өнгө цайрдаг вэ?", "opts": ["H⁺ нь Fe-ийг тунадасжуулна", "HNO₃ нь Fe³⁺-ийг Fe²⁺ болгоно", "Ус ууршина", "NO₃⁻ нь улаан комплекс үүсгэнэ", "H⁺ нь OH⁻-ийг саармагжуулна"], "ans": 4, "explain": "[Fe(H₂O)₆]³⁺ + H₂O ⇌ [Fe(H₂O)₅(OH)]²⁺ + H₃O⁺ тэнцвэрт хүчил нэмэхэд зүүн тийш шилжинэ."}, {"slot": 18, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Гемоглобин дахь Fe²⁺ нь O₂-оос гадна CO-той холбогддог. Хордсон хүнд өндөр концентрацитай O₂ амьсгалуулах шалтгаан юу вэ?", "opts": ["CO нь устай урвалд орж уусна", "O₂ нь HbO₂ тал руу түлхэнэ", "O₂ нь CO-г CO₂ болгож шатаана", "O₂ нь Fe²⁺-ийг Fe⁰ болгоно", "Гемоглобиныг задалдаг"], "ans": 1, "explain": "HbCO + O₂ ⇌ HbO₂ + CO тэнцвэрт [O₂]-ийг эрс нэмэгдүүлснээр CO-г буцааж шахаж гаргадаг."}, {"slot": 18, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "[Ag(NH₃)₂]⁺ + 2CN⁻ ⇌ [Ag(CN)₂]⁻ + 2NH₃ тэнцвэр баруун тийш шилжсэнийг үндэслэн ямар дүгнэлт хийж болох вэ?", "opts": ["Урвал нь исэлдэн ангижрах төрөл", "NH₃ нь CN⁻-аас хүчтэй лиганд", "K_stab([Ag(CN)₂]⁻) > K_stab([Ag(NH₃)₂]⁺)", "AgCN тунадас үүссэн", "Ag⁺ нь +2 исэлдэлтийн хэмтэй"], "ans": 2, "explain": "Илүү өндөр K_stab-тай комплекс руу лиганд солилцооны тэнцвэр шилждэг."}, {"slot": 18, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Ямар нөхцөлд [Co(H₂O)₆]²⁺-ийн ягаан уусмал гүн хөх [CoCl₄]²⁻ болж хувирах вэ?", "opts": ["Их хэмжээний цэвэр ус ба хөргөлт", "H₂SO₄ хүчил нэмэх", "Шилэн саванд гэрлээс нуух", "Өндөр Cl⁻ концентраци ба халаалт", "Зөвхөн pH = 12 болгох"], "ans": 3, "explain": "Конц. HCl (өндөр [Cl⁻]) болон халаалт (эндотермик тул) аль аль нь хөх [CoCl₄]²⁻ тал руу шилжүүлнэ."}, {"slot": 18, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Берлиний хөх (Fe₄[Fe(CN)₆]₃) нь яагаад маш тод хөх өнгөтэй байдаг вэ?", "opts": ["Fe²⁺ ба Fe³⁺ хооронд e⁻ шилжинэ", "Зөвхөн тетраэдр бүтэцтэй тул", "CN⁻ нь өөрөө хөх өнгөтэй тул", "Төмөр +6 хэмтэй тул", "Усгүй талст учраас"], "ans": 0, "explain": "Төмрийн хоёр өөр исэлдэлтийн хэм (Fe²⁺/Fe³⁺)-ийн хоорондох интервалент цэнэг шилжилтээр гүн хөх өнгө өгдөг."}, {"slot": 19, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "[Co(en)₂Cl₂]⁺ комплекс нийт хэдэн стереоизомертэй (геометрийн + оптикийн нийлбэр) байх вэ?", "opts": ["1 (изомергүй)", "4 (2 цис + 2 транс)", "2 (1 цис + 1 транс)", "3 (1 транс + 2 цис энантиомер)", "6"], "ans": 3, "explain": "транс- нь оптик идэвхгүй (1 изомер), харин цис- нь d/l хоёр энантиомер өгөх тул нийт 3 стереоизомертэй."}, {"slot": 19, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "MA₂B₂C₂ төрлийн октаэдр комплекс (бүгд монодентат) ба [M(en)₂AB]ⁿ⁺-ийн ялгаа аль нь вэ?", "opts": ["Хоёулаа тетраэдр бүтэцтэй", "MA₂B₂C₂ нь оптик изомергүй", "[M(en)₂AB] зөвхөн цис үед хираль", "Аль нь ч цис/транс изомергүй", "[M(en)₂AB] нь К.Т. = 4"], "ans": 2, "explain": "en лиганд нь 90° зайг эзэлдэг бидентат тул 180° транс холбоо үүсгэхгүй, цис хэлбэртээ оптик изомертой."}, {"slot": 19, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "[Pt(NH₃)(py)ClBr] (бүх 4 лиганд өөр, хавтгай дөрвөлжин) хэдэн геометрийн изомертой байх вэ?", "opts": ["4", "2", "3", "6", "1"], "ans": 2, "explain": "NH₃-ийн эсрэг талд Cl, Br, эсвэл py байрлах боломжтой тул 3 геометрийн изомер үүснэ."}, {"slot": 19, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Дараах комплексуудаас аль нь оптик изомер үүсгэж чадах БИШ вэ?", "opts": ["[Co(en)₃]³⁺", "цис-[Cr(en)₂Cl₂]⁺", "[Fe(C₂O₄)₃]³⁻", "[Co(NH₃)₄Cl₂]⁺", "цис-[Co(en)₂(H₂O)₂]³⁺"], "ans": 3, "explain": "[Co(NH₃)₄Cl₂]⁺ нь цис болон транс аль аль хэлбэртээ тэгш хэмийн хавтгайтай тул оптик изомер үүсгэхгүй."}, {"slot": 19, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Комплекс ион [Cr(NH₃)₃Cl₃] хэдэн геометрийн изомертой (fac ба mer) байдаг вэ?", "opts": ["3", "1", "5", "4", "2"], "ans": 4, "explain": "MA₃B₃ октаэдр комплекс нь 3 ижил лиганд нэг талд (fac - facial) эсвэл голчийн дагуу (mer - meridional) байрлах 2 изомертой."}, {"slot": 19, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Диамминдихлороплатин(II)-ийн хоёр изомер дотроос аль нь ДНХ-тэй хос холбоо үүсгэж чаддаг тул эм болдог вэ?", "opts": ["цис-[Pt(NH₃)₂Cl₂]", "Аль нь ч ДНХ-тэй холбогдохгүй", "транс-[Pt(NH₃)₂Cl₂]", "[PtCl₄]²⁻", "Хоёулаа адил эмчилгээтэй"], "ans": 0, "explain": "Зөвхөн цис-изомерт 2 Cl⁻ нь 90° зэргэлдээ (зай ~3.3 Å) байрладаг тул ДНХ-ийн зэргэлдээ гуанин суурьтай холбогддог."}, {"slot": 19, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Никель(II) нь тетраэдр [NiCl₄]²⁻ ба хавтгай дөрвөлжин [Ni(CN)₄]²⁻ үүсгэдэг. Тэдгээрийн соронзон шинж ямар вэ?", "opts": ["[NiCl₄]²⁻ диасоронзон, [Ni(CN)₄]²⁻ парасоронзон", "Хоёулаа парасоронзон", "Хоёулаа диасоронзон", "Хоёулаа 5 хослоогүй электронтой", "[NiCl₄]²⁻ парасоронзон, [Ni(CN)₄]²⁻ диасоронзон"], "ans": 4, "explain": "Тетраэдр [NiCl₄]²⁻ (сул Cl⁻) нь 2 хослоогүй e⁻-той (пара), харин хавтгай дөрвөлжин [Ni(CN)₄]²⁻ (хүчтэй CN⁻) бүгд хосолсон (диа)."}, {"slot": 19, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Аль комплекс нь К.Т. = 6, октаэдр геометр ба 0 цэнэгтэй саармаг молекул вэ?", "opts": ["[Co(NH₃)₃Cl₃]", "[Fe(CN)₆]⁴⁻", "[Pt(NH₃)₂Cl₂]", "[Cr(C₂O₄)₃]³⁻", "[Co(NH₃)₄Cl₂]⁺"], "ans": 0, "explain": "Co(+3) + 3(0) + 3(-1) = 0 цэнэгтэй ба 3 + 3 = К.Т. 6."}, {"slot": 19, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "Комплекс давс [Cr(H₂O)₆]Cl₃ (хөх ягаан) ба [Cr(H₂O)₅Cl]Cl₂·H₂O (ногоон) нь ямар изомерийн жишээ вэ?", "opts": ["Холболтын изомер", "Гидрат (сольват) изомер", "Гинжний изомер", "Геометрийн изомер", "Оптик изомер"], "ans": 1, "explain": "Усны молекул нь дотоод координацын хүрээнд лигандаар эсвэл гадна талд талст усаар байрлаж байвал гидрат изомер гэнэ."}, {"slot": 19, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ III)", "q": "SCN⁻ лиганд төвийн металлтай S эсвэл N атомаар холбогдоход үүсэх изомериг юу гэх вэ?", "opts": ["Оптик изомер", "Холболтын изомер (Linkage)", "Координацын изомер", "Бүтцийн полимер", "Цис/транс изомер"], "ans": 1, "explain": "Амбидентат лиганд (SCN⁻, NO₂⁻) өөр өөр атомаар холбогдоход холболтын изомер үүсдэг."}, {"slot": 20, "variant": 1, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Дараах шинж чанаруудын аль нь зөвхөн шилжилтийн металлуудад (s-металлаас ялгаатай) хамгийн түгээмэл вэ?", "opts": ["Зөвхөн ковалент хий үүсгэх", "Радио идэвхт задралд орох", "Бага хайлах цэг ба 1 валентын электрон", "Зөвхөн +1 ион үүсгэх ба усанд дэлбэрэх", "Өнгөт ион, комплекс ба катализ"], "ans": 4, "explain": "Шилжилтийн металлын 4 гол шинж: хувьсах хэм, өнгөт ион, комплекс нэгдэл, катализ."}, {"slot": 20, "variant": 2, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Төмөр (Z=26) нь яагаад шүлтийн газрын металл кальци (Z=20)-аас ~5 дахин нягт ихтэй байдаг вэ?", "opts": ["Төмөр зөвхөн +3 цэнэгтэй тул", "Төмөр молекул тортой тул", "Цөмийн цэнэг өсч атом агшсан + масс их", "Кальци шингэн төлөвтэй тул", "Кальцийн атом масс их тул"], "ans": 2, "explain": "Fe нь Ca-аас атом масс их (55.85 vs 40.08) атал радиус жижиг (126 пм vs 197 пм) тул эзлэхүүн багасч нягт 7.87 г/см³ болно."}, {"slot": 20, "variant": 3, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Титан (Ti) ба түүний оксид TiO₂-ийн аль шинж чанар үнэн бэ?", "opts": ["Ti нь зөвхөн шингэн төлөвт оршино", "TiO₂ нь хар өнгийн хорт хий", "Ti нь хөнгөн, зэвэрдэггүй ба TiO₂ нь цагаан пигмент", "Ti нь Zn-ээс их нягттай", "Ti нь +1 исэлдэлтийн хэмдээ хамгийн тогтвортой"], "ans": 2, "explain": "Титан нь бат бөх, коррозид тэсвэртэй; TiO₂ нь Ti⁴⁺ (3d⁰) тул тод цагаан будаг, нарны тосонд ордог."}, {"slot": 20, "variant": 4, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Зэс (₂₉Cu) ба Цайр (₃₀Zn)-ийн дундах электрон шилжилт ба хайлах цэгийн ялгаа юу вэ?", "opts": ["Cu нь Zn-ээс өндөр хайлах цэгтэй", "Zn нь олон өнгөт ион үүсгэнэ", "Zn нь Cu-аас 3 дахин өндөр хайлах цэгтэй", "Cu ба Zn хоёулаа 3d⁹ байгуулалттай", "Cu нь Zn-ээс бага нягттай"], "ans": 0, "explain": "Cu нь 4s¹ электрон болон 3d-ийн оролцоотой бат металлын холбоотой (1085 °C), харин Zn нь 3d¹⁰ 4s² хаалттай тул 420 °C-д хайлна."}, {"slot": 20, "variant": 5, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Дараах ионуудын аль хос нь ЯГ ИЖИЛ тооны 3d электронтой (изоэлектронт d-давхраа) вэ?", "opts": ["Fe³⁺ ба Fe²⁺", "Cu²⁺ ба Zn²⁺", "Co²⁺ ба Ni²⁺", "Cr³⁺ ба V²⁺", "Mn²⁺ ба Cr²⁺"], "ans": 3, "explain": "₂₄Cr³⁺ (24-3=21 e⁻ = [Ar] 3d³) болон ₂₃V²⁺ (23-2=21 e⁻ = [Ar] 3d³) ижил 3d³ байна."}, {"slot": 20, "variant": 6, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Агаар дахь хүчилтөрөгч ба усаар зэврэхээс гадна яагаад зэвэрдэггүй ган (Fe-Cr-Ni хайлш) зэвэрдэггүй вэ?", "opts": ["Ni нь ганг шингэн болгодог", "Усыг нүүрсхүчлийн хий болгодог", "Fe нь Cr-тэй урвалд орж +7 болдог", "Ган дахь нүүрстөрөгч хүчилтөрөгчийг устгадаг", "Гадаргууд нягт Cr₂O₃ хальс тогтоно"], "ans": 4, "explain": "Хром агаарын O₂-тэй урвалд орж маш нимгэн, нягт, өөрийгөө нөхдөг Cr₂O₃ хамгаалалтын хальс тогтоодог."}, {"slot": 20, "variant": 7, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Ванадийн нэгдлүүдийг Zn/H⁺-аар ангижруулахад V(+5) → V(+4) → V(+3) → V(+2) болдог. Эдгээрийн өнгөний дараалал аль нь вэ?", "opts": ["Ногоон → Шар → Улаан → Өнгөгүй", "Шар → Цэнхэр → Ногоон → Ягаан", "Улаан → Хар → Цагаан → Хөх", "Цэнхэр → Шар → Ягаан → Ногоон", "Ягаан → Ногоон → Цэнхэр → Шар"], "ans": 1, "explain": "VO₂⁺ (шар, +5) → VO²⁺ (цэнхэр, +4) → V³⁺ (ногоон, +3) → V²⁺ (ягаан, +2) болж шаталсан өнгө өгдөг."}, {"slot": 20, "variant": 8, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Дараах элементүүдийн аль нь гадаад 4s² орбиталаа хадгалж үлддэггүй гажигтай (4s¹) хос бэ?", "opts": ["₂₁Sc ба ₃₀Zn", "₂₄Cr ба ₂₉Cu", "₂₂Ti ба ₂₃V", "₂₇Co ба ₂₈Ni", "₂₅Mn ба ₂₆Fe"], "ans": 1, "explain": "Cr ([Ar] 3d⁵ 4s¹) ба Cu ([Ar] 3d¹⁰ 4s¹) нь хагас ба бүрэн дүүргэгдсэн 3d тогтвортой байдлыг илүүд үзнэ."}, {"slot": 20, "variant": 9, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Дөрөвдүгээр үеийн шилжилтийн металлуудын 2+ цэнэгтэй катионоос хамгийн олон хослоогүй электронтой нь аль вэ?", "opts": ["Mn²⁺ (5)", "Fe²⁺ (4)", "Ni²⁺ (2)", "Co²⁺ (3)", "Cr²⁺ (4)"], "ans": 0, "explain": "Mn²⁺ нь 3d⁵ (5 хослоогүй), Cr²⁺ ба Fe²⁺ тус бүр 4, Co²⁺ 3, Ni²⁺ 2 хослоогүй электронтой."}, {"slot": 20, "variant": 10, "type": "mcq", "sub": "0", "pts": 3, "sudsh": "11.2.5 (ГТ III)", "q": "Ямар шалтгаанаар Sc³⁺ нь шилжилтийн металлын ионд тооцогддоггүй вэ?", "opts": ["Ионы цэнэг нь хэт их", "Зөвхөн усанд уусдаггүй", "Оксид нь хүчиллэг", "3d-дэд түвшин нь бүрэн хоосон (3d⁰)", "Атомын радиус нь хэт жижиг"], "ans": 3, "explain": "Sc³⁺ нь [Ar] 3d⁰ тул d-электрон байхгүй, өнгөгүй ба каталитик шинжгүй."}, {"slot": 21, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Өгөгдсөн E°: MnO₄⁻/Mn²⁺ (+1.51 V), Cr₂O₇²⁻/Cr³⁺ (+1.33 V), Fe³⁺/Fe²⁺ (+0.77 V), VO₂⁺/VO²⁺ (+1.00 V). Хүчиллэг орчинд VO²⁺-ийг VO₂⁺ болгохгүй зөвхөн Fe²⁺-ийг исэлдүүлж чадах урвалж аль нь вэ?", "opts": ["KMnO₄ (+1.51 V)", "Аль нь ч биш", "I₂ (+0.54 V)", "Cu²⁺ (+0.34 V)", "K₂Cr₂O₇ (+1.33 V)"], "ans": 1, "explain": "KMnO₄ (+1.51 V) ба K₂Cr₂O₇ (+1.33 V) хоёулаа +1.00 V-оос их тул VO²⁺-ийг ч исэлдүүлнэ; +0.77–+1.00 V хоорондох урвалж хэрэгтэй."}, {"slot": 21, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Өгөгдсөн E°: Cr₂O₇²⁻/Cr³⁺ = +1.33 V, Cl₂/Cl⁻ = +1.36 V. Яагаад K₂Cr₂O₇ нь стандарт нөхцөлд HCl-оос Cl₂ ялгаруулдаггүй вэ?", "opts": ["Cl⁻ нь +1.33 V-оос бага тул", "Cr³⁺ нь Cl₂-ийг шингээдэг", "HCl нь сул хүчил", "ΔE° = -0.03 V сөрөг утгатай", "K₂Cr₂O₇ нь HCl-д уусдаггүй"], "ans": 3, "explain": "E°(исэлдүүлэгч) - E°(ангижруулагч) = 1.33 - 1.36 = -0.03 V < 0 тул стандарт нөхцөлд урвал явагдахгүй."}, {"slot": 21, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Төмрийн бэлдмэлийн (FeSO₄·7H₂O, M=278) 2.78 г шахмалыг хүчиллэгжүүлж 0.020 М KMnO₄-ээр титрлэхэд 18.0 мл орсон бол шахмал дахь цэвэр FeSO₄·7H₂O-ийн агуулга хэдэн % вэ?", "opts": ["90.0%", "36.0%", "18.0%", "9.0%", "50.0%"], "ans": 2, "explain": "n(MnO₄⁻) = 0.020 × 0.018 = 3.6×10⁻⁴ моль; n(Fe²⁺) = 5 × 3.6×10⁻⁴ = 1.8×10⁻³ моль. m = 1.8×10⁻³ × 278 = 0.5004 г. % = 0.5004 / 2.78 = 18.0%."}, {"slot": 21, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.50 г цэвэр бус K₂Cr₂O₇ (M = 294 г/моль)-ийг хүчиллэг орчинд илүүдэл KI-тай урвалд оруулахад ялгарсан I₂-ийг титрлэхэд 0.10 М Na₂S₂O₃-аас 60.0 мл (I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻) оржээ. Цэвэр K₂Cr₂O₇ хэдэн моль байсан бэ?", "opts": ["0.0010 моль", "0.0030 моль", "0.0060 моль", "0.0020 моль", "0.0005 моль"], "ans": 0, "explain": "n(S₂O₃²⁻) = 0.0060 моль ⇒ n(I₂) = 0.0030 моль. 1 Cr₂O₇²⁻ : 3 I₂ тул n(Cr₂O₇²⁻) = 0.0030 / 3 = 0.0010 моль."}, {"slot": 21, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Fe²⁺ ба Fe³⁺ ионы холимгийг шинжлэхэд 1-р хэсэг дээр 0.02 М KMnO₄-оос 10 мл орсон. 2-р тэнцүү хэсгийг Zn-ээр бүрэн ангижруулж титрлэхэд 25 мл KMnO₄ орсон бол анхны n(Fe²⁺) : n(Fe³⁺) харьцаа хэд вэ?", "opts": ["2 : 5", "3 : 2", "1 : 1", "1 : 2.5", "2 : 3"], "ans": 4, "explain": "Анхны Fe²⁺-д 10 мл, нийт (Fe²⁺+Fe³⁺)-д 25 мл орсон тул Fe³⁺-д 25-10 = 15 мл харгалзана. Харьцаа 10 : 15 = 2 : 3."}, {"slot": 21, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.020 моль MnO₄⁻ ионыг хүчиллэг орчинд Cr³⁺ (E° = +1.33 V)-тай урвалдуулахад 2MnO₄⁻ + ... → Cr₂O₇²⁻ + Mn²⁺ болно. Хэдэн моль Cr³⁺ исэлдэх вэ?", "opts": ["0.0500 моль", "0.0600 моль", "0.0200 моль", "0.0100 моль", "0.0333 моль"], "ans": 4, "explain": "MnO₄⁻ (5e⁻ авна) ба Cr³⁺ → 0.5 Cr₂O₇²⁻ (3e⁻ алдана): 3MnO₄⁻ : 5Cr³⁺ ⇒ 0.020 × (5/3) = 0.0333 моль."}, {"slot": 21, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "50.0 мл 0.10 М FeCl₂ ба 0.10 М SnCl₂ холимгийг хүчиллэг H₂SO₄ орчинд 0.020 М KMnO₄-ээр титрлэвэл эхлээд аль нь исэлдэж, нийт хэдэн мл KMnO₄ орох вэ?", "opts": ["Fe²⁺ түрүүлнэ, нийт 100 мл", "Sn²⁺ түрүүлнэ, нийт 150 мл", "Аль нь ч исэлдэхгүй", "Sn²⁺ түрүүлнэ, нийт 50 мл", "Зөвхөн Fe²⁺ исэлдэж 100 мл"], "ans": 1, "explain": "E°(Sn⁴⁺/Sn²⁺)=+0.15 V < +0.77 V тул Sn²⁺ түрүүлдэг. e⁻: 0.005×1 (Fe) + 0.005×2 (Sn) = 0.015 моль e⁻. n(MnO₄⁻)=0.003 моль ⇒ 150 мл (тэмдэглэл: Cl⁻ энд тооцооноос тусдаа онолын жишээ)."}, {"slot": 21, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Хүчиллэг орчинд 0.15 моль FeC₂O₄ (төмрийн оксалат, Fe²⁺ ба C₂O₄²⁻ аль аль нь исэлдэнэ!)-ийг бүрэн исэлдүүлэхэд хэдэн моль KMnO₄ шаардагдах вэ?", "opts": ["0.090 моль", "0.150 моль", "0.030 моль", "0.045 моль", "0.060 моль"], "ans": 0, "explain": "1 моль FeC₂O₄ нь 1e⁻ (Fe²⁺→Fe³⁺) + 2e⁻ (C₂O₄²⁻→2CO₂) = 3e⁻ алдана. 0.15 × 3 = 0.45 моль e⁻; 0.45 / 5 = 0.090 моль KMnO₄!"}, {"slot": 21, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "Хэрэв 1 моль FeC₂O₄-ийг хүчиллэг орчинд K₂Cr₂O₇-оор исэлдүүлбэл хэдэн моль Cr₂O₇²⁻ шаардагдах вэ?", "opts": ["0.2 моль", "1.0 моль", "3.0 моль", "0.5 моль", "6.0 моль"], "ans": 3, "explain": "1 моль FeC₂O₄ нь 3 моль e⁻ алдана, харин 1 моль Cr₂O₇²⁻ нь 6 моль e⁻ авдаг тул 3 / 6 = 0.5 моль."}, {"slot": 21, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "12.2.2 (ГТ IV)", "q": "0.010 моль KMnO₄ нь саармаг орчинд Fe²⁺-той урвалд орж MnO₂ ба Fe(OH)₃ үүсгэнэ. Хэдэн моль Fe²⁺ исэлдэх вэ?", "opts": ["0.010 моль", "0.050 моль", "0.030 моль", "0.020 моль", "0.060 моль"], "ans": 2, "explain": "Саармаг орчинд MnO₄⁻ нь 3e⁻ авч MnO₂ болдог тул 3 × 0.010 = 0.030 моль Fe²⁺ исэлдэнэ."}, {"slot": 22, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "25.0 мл Cu²⁺ уусмалыг [Cu(EDTA)]²⁻ үүсгэн бүрэн титрлэхэд 0.025 М EDTA уусмалаас 20.0 мл орсон бол Cu²⁺-ийн концентраци хэд вэ?", "opts": ["0.020 М", "0.080 М", "0.010 М", "0.005 М", "0.040 М"], "ans": 0, "explain": "EDTA нь 1:1 харьцаагаар комплекс үүсгэдэг! n(EDTA) = 0.025 × 0.020 = 5×10⁻⁴ моль = n(Cu²⁺). C = 5×10⁻⁴ / 0.025 = 0.020 М."}, {"slot": 22, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "2.50 г цэвэр бус CuSO₄·5H₂O (M = 250 г/моль)-г 100 мл усанд уусгаад 25.0 мл-ийг нь авч 0.050 М EDTA-аар титрлэхэд 40.0 мл оржээ. Анхны давсны цэвэршил хэдэн % вэ?", "opts": ["95.0%", "64.0%", "20.0%", "40.0%", "80.0%"], "ans": 4, "explain": "25 мл дэх n(Cu²⁺) = 0.050 × 0.040 = 0.0020 моль. 100 мл-д = 0.0080 моль. m = 0.0080 × 250 = 2.00 г. % = 2.00 / 2.50 = 80.0%."}, {"slot": 22, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Координацын нэгдэл [Co(NH₃)₅Br]SO₄ (А) ба [Co(NH₃)₅(SO₄)]Br (Б) уусмалуудыг BaCl₂ ба AgNO₃-ээр яаж ялгах вэ?", "opts": ["Хоёулаа BaSO₄ тунадас өгнө", "Аль нь ч тунадас өгөхгүй", "А нь BaSO₄ цагаан тунадас, Б нь AgBr шар тунадас өгнө", "А нь AgBr тунадас, Б нь BaSO₄ тунадас өгнө", "Хоёулаа AgBr тунадас өгнө"], "ans": 2, "explain": "А-гийн гадна SO₄²⁻ байгаа тул Ba²⁺-тай BaSO₄↓ өгнө; Б-ийн гадна Br⁻ байгаа тул Ag⁺-тай AgBr↓ өгнө (иончлолын изомер)."}, {"slot": 22, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "0.010 моль CoCl₃·xNH₃ давсыг усанд уусгаад илүүдэл AgNO₃ нэмэхэд 0.020 моль AgCl тунадас бууж, Co-ийн К.Т. = 6 бол x хэд байх вэ?", "opts": ["6", "2", "3", "5", "4"], "ans": 3, "explain": "0.020 моль AgCl гэдэг нь гаднаа 2 Cl⁻ буюу дотроо 1 Cl⁻ байна. К.Т. = 6 тул NH₃-ийн тоо x = 6 - 1 = 5 ([Co(NH₃)₅Cl]Cl₂)."}, {"slot": 22, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Аль комплекс нэгдэл нь 1 моль уусахдаа хамгийн олон (5 моль) ион үүсгэж цахилгаан дамжуулалт хамгийн өндөр байх вэ?", "opts": ["K₃[Fe(CN)₆]", "K₄[Fe(CN)₆]", "[Cr(NH₃)₄Cl₂]Cl", "[Co(NH₃)₅Cl]Cl₂", "[Pt(NH₃)₂Cl₂]"], "ans": 1, "explain": "K₄[Fe(CN)₆] → 4K⁺ + [Fe(CN)₆]⁴⁻ = 5 ион (хамгийн их цахилгаан дамжуулалт)."}, {"slot": 22, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Саармаг [Pt(NH₃)₂Cl₂] (цисплатин) давсны усан уусмал AgNO₃-тэй яагаад шууд тунадас өгдөггүй вэ?", "opts": ["Цисплатин усанд уусдаггүй хий", "Cl⁻ дотоод хүрээнд ионждоггүй", "AgCl нь Pt-тэй нийлж уусдаг", "Pt нь Ag-ийг металл болгодог тул", "NH₃ нь AgNO₃-ийг задалдаг"], "ans": 1, "explain": "Цисплатин гадаад хүрээндээ ионждог Cl⁻ анионгүй тул шууд AgCl↓ үүсгэхгүй."}, {"slot": 22, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "0.020 моль K₃[Fe(C₂O₄)₃] давсыг хүчиллэг орчинд KMnO₄-ээр титрлэхэд C₂O₄²⁻ исэлдэж CO₂ болно. Хэдэн моль KMnO₄ орох вэ?", "opts": ["0.012 моль", "0.010 моль", "0.040 моль", "0.060 моль", "0.024 моль"], "ans": 4, "explain": "0.020 моль давс нь 0.060 моль C₂O₄²⁻ агуулна (Fe нь +3 тул исэлдэхгүй). 2MnO₄⁻ : 5C₂O₄²⁻ ⇒ 0.060 × (2/5) = 0.024 моль."}, {"slot": 22, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Хэрэв M³⁺ ион 2 ширхэг бидентат (en) ба 2 ширхэг SCN⁻ монодентат лигандтай бол координацын тоо ба ионы цэнэг хэд вэ?", "opts": ["К.Т. = 4, цэнэг = -1", "К.Т. = 6, цэнэг = 0", "К.Т. = 6, цэнэг = +3", "К.Т. = 6, цэнэг = +1", "К.Т. = 4, цэнэг = +1"], "ans": 3, "explain": "К.Т. = 2×2 + 2×1 = 6. Цэнэг = +3 + 2(0) + 2(-1) = +1."}, {"slot": 22, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺ урвалд 0.050 моль CuSO₄ уусмал дээр 0.16 моль NH₃ нэмбэл хамгийн ихдээ хэдэн моль [Cu(NH₃)₄]²⁺ үүсэх вэ?", "opts": ["0.040 моль", "0.050 моль", "0.200 моль", "0.010 моль", "0.160 моль"], "ans": 0, "explain": "1 Cu²⁺-д 4 NH₃ хэрэгтэй тул 0.050 Cu²⁺-д 0.20 моль NH₃ шаардлагатай. NH₃ (0.16 моль) хязгаарлагч: 0.16 / 4 = 0.040 моль."}, {"slot": 22, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "12.2.4 (ГТ IV)", "q": "Дараах ионуудаас аль нь Fe²⁺, Cu²⁺, Co²⁺-ийн аль аль нь үүсгэж ЧАДАХГҮЙ октаэдр аква-комплекс вэ?", "opts": ["[Fe(H₂O)₆]²⁺", "[Ni(H₂O)₆]²⁺", "[Ag(H₂O)₆]⁺", "[Co(H₂O)₆]²⁺", "[Cu(H₂O)₆]²⁺"], "ans": 2, "explain": "Ag⁺ нь ихэвчлэн К.Т. = 2 шугаман комплекс ([Ag(NH₃)₂]⁺) үүсгэдэг, октаэдр аква-ион үүсгэдэггүй."}];
+    const OPEN_BANK = {"A": [{"q": "Хром (₂₄Cr) ба Зэс (₂₉Cu) атомууд яагаад 4s² биш, 4s¹ электрон байгуулалттай байдгийг тайлбарлаж, Fe²⁺ болон Fe³⁺ ионуудын электрон томьёог бичнэ үү.", "keys": ["[Ar] 3d⁵ 4s¹", "[Ar] 3d¹⁰ 4s¹", "хагас дүүрсэн", "бүрэн дүүрсэн", "4s түрүүлж сална", "Fe²⁺: [Ar] 3d⁶", "Fe³⁺: [Ar] 3d⁵"], "model": "1) Cr: [Ar] 3d⁵ 4s¹ (хагас дүүрсэн 3d⁵ тогтвортой). 2) Cu: [Ar] 3d¹⁰ 4s¹ (бүрэн дүүрсэн 3d¹⁰ тогтвортой). 3) Иончлолын үед гадаад 4s электрон эхэлж салдаг тул Fe²⁺ нь [Ar] 3d⁶, Fe³⁺ нь [Ar] 3d⁵ байна."}, {"q": "Сканди (Sc) ба Цайр (Zn) нь d-блок элемент боловч ИЮПАК-аар яагаад жинхэнэ шилжилтийн металлд ордоггүй вэ? Зэс (Cu) яагаад ордог вэ?", "keys": ["Sc³⁺", "3d⁰", "Zn²⁺", "3d¹⁰", "бүрэн бус d", "Cu²⁺", "3d⁹"], "model": "Шилжилтийн металл нь бүрэн бус дүүргэгдсэн d-дэд түвшинтэй ион үүсгэх ёстой. Sc нь зөвхөн Sc³⁺ (3d⁰), Zn нь зөвхөн Zn²⁺ (3d¹⁰) үүсгэдэг тул орохгүй. Харин Cu нь тогтвортой Cu²⁺ (3d⁹) ион үүсгэдэг тул шилжилтийн металлд орно."}, {"q": "4-р үеийн шилжилтийн металлуудын (Sc → Zn) атомын радиус болон нэгдүгээр иончлолын энерги (IE₁) яагаад үеийн дагуу огцом биш, маш аажмаар өөрчлөгддөг вэ?", "keys": ["дотор 3d электрон", "халхлах нөлөө", "цөмийн цэнэг", "4s орбитал", "бараг тогтмол"], "model": "Цөмийн цэнэг +1-ээр нэмэгдэхэд шинэ электронууд дотоод 3d дэд түвшинд орж, гадаад 4s электроныг халхалдаг (экранировк). Иймд үр дүнтэй цөмийн цэнэг бага зэрэг л өсч радиус ба IE₁ маш багаар өөрчлөгдөнө."}, {"q": "Төмөр (Fe, 7.87 г/см³, х.ц. 1538 °C) болон Кальци (Ca, 1.55 г/см³, х.ц. 842 °C)-ийн нягт ба хайлах цэг яагаад ийм их ялгаатай байдаг вэ?", "keys": ["3d ба 4s", "металлын холбоо", "атомын радиус жижиг", "атом масс их", "нягт савлалт"], "model": "1) Fe-д 3d ба 4s электронууд хамтран хүчтэй металлын холбоо үүсгэдэг тул хайлах цэг өндөр. 2) Fe нь Ca-аас атом масс их (55.85 > 40.08) атал радиус жижиг тул нэгж эзлэхүүнд их масс багтаж нягт өндөр байна."}, {"q": "4-р үеийн металлуудын хайлах цэг Sc-ээс Cr (1907 °C) хүртэл өсөөд, Zn (420 °C) дээр огцом буурдаг шалтгааныг электрон байгуулалтаар тайлбарлана уу.", "keys": ["хослоогүй d-электрон", "6 хослоогүй", "3d¹⁰", "металлын холбоо сул"], "model": "Cr ([Ar] 3d⁵ 4s¹) нь хамгийн олон буюу 6 хослоогүй электронтой тул металлын холбоо хамгийн бат, хайлах цэг дээд цэгтээ хүрнэ. Zn ([Ar] 3d¹⁰ 4s²) нь 3d дүүрсэн тул зөвхөн 4s² холбоонд сул оролцож хайлах цэг эрс унадаг."}, {"q": "Fe²⁺, Fe³⁺, Mn²⁺, Sc³⁺ ионуудаас аль нь илүү тогтвортой хагас дүүрсэн буюу хоосон байгуулалттай вэ? Соронзон шинжээр нь ангилна уу.", "keys": ["Fe³⁺: 3d⁵", "Mn²⁺: 3d⁵", "парасоронзон", "Sc³⁺: 3d⁰", "диасоронзон"], "model": "Mn²⁺ ба Fe³⁺ нь хагас дүүрсэн тогтвортой 3d⁵ (5 хослоогүй e⁻, хүчтэй парасоронзон). Fe²⁺ нь 3d⁶ (4 хослоогүй e⁻, парасоронзон). Sc³⁺ нь 3d⁰ (0 хослоогүй e⁻, диасоронзон)."}, {"q": "Шилжилтийн металлуудын катализатор болдог хоёр үндсэн механизмыг (гетероген ба гомоген) тодорхой жишээтэй бичнэ үү.", "keys": ["адсорбци", "Fe", "V₂O₅", "хувьсах исэлдэлтийн хэм", "Fe²⁺/Fe³⁺"], "model": "1) Гетероген: гадаргуу дээр урвалжийг адсорбцолж идэвхжлийн энергийг бууруулна (Габерт Fe, Контакт аргад V₂O₅). 2) Гомоген: хувьсах исэлдэлтийн хэмийн хооронд шилжих (S₂O₈²⁻ + 2I⁻ урвалд Fe²⁺/Fe³⁺)."}, {"q": "V (Z=23) ба Mn (Z=25) элементүүдийн хамгийн өндөр исэлдэлтийн хэмийг олж, тэдгээрийн дээд оксидуудын хүчил-суурийн шинжийг бичнэ үү.", "keys": ["V: +5", "V₂O₅", "Mn: +7", "Mn₂O₇", "хүчиллэг оксид"], "model": "V ([Ar] 3d³ 4s²) дээд хэм +5 (V₂O₅, амфотер/сул хүчиллэг). Mn ([Ar] 3d⁵ 4s²) дээд хэм +7 (Mn₂O₇, хүчтэй хүчиллэг оксид — HMnO₄ үүсгэнэ)."}, {"q": "Хромын +2, +3, +6 исэлдэлтийн хэм дэх оксидууд (CrO, Cr₂O₃, CrO₃)-ын хүчил-суурийн шинж хэрхэн хувирах вэ? Cr₂O₃-ийн хоёр урвалыг бичнэ үү.", "keys": ["CrO суурьлаг", "Cr₂O₃ амфотер", "CrO₃ хүчиллэг", "[Cr(OH)₆]³⁻", "Cr³⁺"], "model": "Исэлдэлтийн хэм өсөхөд: CrO (суурьлаг) → Cr₂O₃ (амфотер) → CrO₃ (хүчиллэг). Амфотер урвал: Cr₂O₃ + 6H⁺ → 2Cr³⁺ + 3H₂O; Cr₂O₃ + 6OH⁻ + 3H₂O → 2[Cr(OH)₆]³⁻."}, {"q": "Зэвэрдэггүй ган ба Титаны хайлш зэврэлтэд тэсвэртэй байдаг нь d-элементүүдийн ямар шинж чанартай холбоотой вэ?", "keys": ["Cr₂O₃", "TiO₂", "идэвхгүй хальс", "оксидын бүрхүүл", "коррози"], "model": "Хром ба титан нь агаарын хүчилтөрөгчтэй урвалд орж гадаргуу дээрээ маш нягт, үл нэвтрэх Cr₂O₃ ба TiO₂ хамгаалалтын оксидын хальс (пассиваци) үүсгэдэг."}], "B": [{"q": "KMnO₄ уусмал хүчиллэг (H⁺), саармаг (H₂O), хүчтэй шүлтлэг (OH⁻) гурван орчинд ангижрахад үүсэх бүтээгдэхүүн, өнгө болон хагас урвалуудыг бичнэ үү.", "keys": ["Mn²⁺", "өнгөгүй", "MnO₂", "хүрэн тунадас", "MnO₄²⁻", "ногоон"], "model": "1) Хүчиллэг: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ (бараг өнгөгүй) + 4H₂O. 2) Саармаг: MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂↓ (хүрэн) + 4OH⁻. 3) Шүлтлэг: MnO₄⁻ + 1e⁻ → MnO₄²⁻ (ногоон)."}, {"q": "Хүчиллэг орчинд KMnO₄ уусмалаар FeSO₄-ийг исэлдүүлэх бүрэн ионы тэгшитгэлийг электрон-ионы аргаар тэнцүүлж, өнгөний өөрчлөлтийг тайлбарлана уу.", "keys": ["MnO₄⁻ + 5Fe²⁺ + 8H⁺", "Mn²⁺ + 5Fe³⁺ + 4H₂O", "ягаанаас", "шар-ногоон"], "model": "Ангижрал: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Исэлдэлт: 5Fe²⁺ → 5Fe³⁺ + 5e⁻. Нийлбэр: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O. Ягаан өнгө арилж цайвар шар (Fe³⁺) болно."}, {"q": "Шар өнгийн K₂CrO₄ болон улбар шар өнгийн K₂Cr₂O₇ уусмалууд pH-аас хамааран хэрхэн харилцан шилждэг вэ? Тэнцвэрийн тэгшитгэлийг бичиж яагаад редокс биш болохыг нотолно уу.", "keys": ["2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O", "pH бага", "+6 хэвээр", "редокс биш"], "model": "Тэгшитгэл: 2CrO₄²⁻ (шар) + 2H⁺ ⇌ Cr₂O₇²⁻ (улбар шар) + H₂O. Хүчил (H⁺) нэмэхэд улбар шар, шүлт (OH⁻) нэмэхэд шар болно. Хоёуланд нь Cr = +6 хэвээр тул редокс биш."}, {"q": "Хүчиллэг орчинд K₂Cr₂O₇ нь Fe²⁺-ийг исэлдүүлэх ионы тэгшитгэлийг тэнцүүлж, ажиглагдах өнгөний хувирлыг бичнэ үү.", "keys": ["Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺", "2Cr³⁺ + 6Fe³⁺ + 7H₂O", "улбар шараас ногоон"], "model": "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O ба 6Fe²⁺ → 6Fe³⁺ + 6e⁻. Нийлбэр: Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O. Улбар шар уусмал ногоон болно."}, {"q": "Стандарт потенциал E°(Fe³⁺/Fe²⁺)=+0.77 V, E°(I₂/I⁻)=+0.54 V, E°(S₂O₈²⁻/SO₄²⁻)=+2.01 V өгөгджээ. Fe²⁺/Fe³⁺ ион S₂O₈²⁻ + 2I⁻ → 2SO₄²⁻ + I₂ урвалыг яаж гомоген катализладаг вэ?", "keys": ["2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂", "S₂O₈²⁻ + 2Fe²⁺ → 2SO₄²⁻ + 2Fe³⁺", "электростатик түлхэлцэл", "E° завсар"], "model": "Хоёр сөрөг ион (S₂O₈²⁻ ба I⁻) шууд мөргөлдөхөд түлхэлцэл их (E_a өндөр). Эерэг Fe³⁺ нь +0.77 > +0.54 тул I⁻-ийг I₂ болгож Fe²⁺ болно; дараа нь S₂O₈²⁻ (+2.01 > +0.77) нь Fe²⁺-ийг буцааж Fe³⁺ болгоно."}, {"q": "KMnO₄-ээр Fe²⁺-ийг титрлэхэд уусмалыг хүчиллэгжүүлэхдээ яагаад HCl эсвэл HNO₃ биш, зөвхөн шингэрүүлсэн H₂SO₄ хэрэглэдэг вэ?", "keys": ["Cl⁻ исэлдэж Cl₂", "E°=+1.36 V", "HNO₃ исэлдүүлэгч", "Fe²⁺-ийг исэлдүүлнэ"], "model": "1) HCl дахь Cl⁻ (+1.36 V)-ийг MnO₄⁻ (+1.51 V) исэлдүүлж Cl₂ хий болгох тул KMnO₄ илүү зарцуулагдана. 2) HNO₃ өөрөө хүчтэй исэлдүүлэгч тул Fe²⁺-ийг урьдчилан исэлдүүлнэ. H₂SO₄ нь идэвхгүй."}, {"q": "FeSO₄ уусмал агаарт удаан хадгалахад яагаад ногооноос шар-хүрэн өнгөтэй болж булингартдаг вэ? Хоёр шалтгааныг бичнэ үү.", "keys": ["Fe²⁺ → Fe³⁺", "O₂ исэлдэлт", "3d⁵ тогтвортой", "Fe(OH)₃ тунадас"], "model": "Агаарын хүчилтөрөгч Fe²⁺ (3d⁶)-ийг илүү тогтвортой Fe³⁺ (3d⁵) болгон исэлдүүлдэг. Мөн Fe³⁺ нь усанд гидролизэд орж хүрэн Fe(OH)₃ тунадас үүсгэн булингартдаг."}, {"q": "Хүчиллэг орчинд MnO₄⁻ нь оксалат ион C₂O₄²⁻-тай урвалдахад CO₂ ялгардаг. Тэгшитгэлийг тэнцүүлж, энэ урвал яагаад эхэндээ удаан байснаа гэнэт хурдасдагийг (автокатализ) тайлбарла.", "keys": ["2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺", "2Mn²⁺ + 10CO₂ + 8H₂O", "Mn²⁺ катализатор"], "model": "2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂↑ + 8H₂O. Урвалын явцад үүсэх Mn²⁺ ион нь өөрөө урвалыг хурдасгагч автокатализатор болдог тул хурд огцом өснө."}, {"q": "Дараах ионуудын стандарт потенциалыг ашиглан аль урвал стандарт нөхцөлд аяндаа явагдахыг тооцоолно уу: E°(MnO₄⁻/Mn²⁺)=+1.51 V, E°(Cr₂O₇²⁻/Cr³⁺)=+1.33 V, E°(Cl₂/Cl⁻)=+1.36 V.", "keys": ["MnO₄⁻ + Cl⁻ явагдана", "+0.15 V", "Cr₂O₇²⁻ + Cl⁻ явагдахгүй", "-0.03 V"], "model": "1) MnO₄⁻ + Cl⁻: ΔE° = 1.51 - 1.36 = +0.15 V > 0 тул Cl₂ ялгарна. 2) Cr₂O₇²⁻ + Cl⁻: ΔE° = 1.33 - 1.36 = -0.03 V < 0 тул стандарт нөхцөлд аяндаа явагдахгүй."}, {"q": "Шүлтлэг орчинд H₂O₂ нь Cr(OH)₃-ийг исэлдүүлж шар уусмал үүсгэнэ. Ионы тэгшитгэлийг тэнцүүлнэ үү.", "keys": ["2Cr(OH)₃ + 3H₂O₂ + 4OH⁻", "2CrO₄²⁻ + 8H₂O", "шар уусмал"], "model": "Исэлдэлт: Cr(OH)₃ + 5OH⁻ → CrO₄²⁻ + 4H₂O + 3e⁻ (×2). Ангижрал: H₂O₂ + 2e⁻ → 2OH⁻ (×3). Нийлбэр: 2Cr(OH)₃ + 3H₂O₂ + 4OH⁻ → 2CrO₄²⁻ (шар) + 8H₂O."}], "C": [{"q": "Яагаад шилжилтийн металлын ихэнх усан ион (жишээ нь [Cu(H₂O)₆]²⁺) өнгөтэй, харин [Sc(H₂O)₆]³⁺ ба [Zn(H₂O)₆]²⁺ өнгөгүй байдгийг талбарын задралын онолоор тайлбарлана уу.", "keys": ["t₂g ба e_g", "Δ_o", "d–d шилжилт", "нэмэлт өнгө", "3d⁰", "3d¹⁰"], "model": "Лигандын талбараар 5 d-орбитал t₂g ба e_g болж Δ_o энергээр задарна. Бүрэн бус d-дэд түвшинтэй ион үзэгдэх гэрлийг шингээн d–d шилжилт хийж нэмэлт өнгөөр харагдана. Sc³⁺ (3d⁰) нь электронгүй, Zn²⁺ (3d¹⁰) нь хоосон орбиталгүй тул шилжилтгүй, өнгөгүй."}, {"q": "[Cu(H₂O)₆]²⁺ (цайвар цэнхэр) уусмал дээр NH₃ нэмэхэд [Cu(NH₃)₄(H₂O)₂]²⁺ (гүн хөх) болж өнгө гүнзгийрдэг. Δ_o ба шингээх λ хэрхэн өөрчлөгдсөн бэ?", "keys": ["NH₃ хүчтэй лиганд", "Δ_o өснө", "λ богиносно", "шар-улбар шар шингээнэ"], "model": "NH₃ нь спектрохимийн эгнээнд H₂O-оос хүчтэй лиганд тул d-орбиталын задрал Δ_o өснө. ΔE = hc/λ тул шингээгдэх гэрлийн долгионы урт λ богиносч (улаанаас шар-улбар шар руу), нүдэнд гүн хөх өнгө харагдана."}, {"q": "Хром(III)-ийн усан уусмалд Δ_o = 2.08×10⁵ Дж/моль (эсвэл 17400 см⁻¹) орчим байдаг. Усан ионы шингээх гэрлийн энерги Δ_o өөрчлөгдөх 3 хүчин зүйлийг нэрлэ.", "keys": ["металлын төрөл ба цэнэг", "лигандын төрөл", "координацын геометр"], "model": "Δ_o утга ба уусмалын өнгө дараах 3 хүчин зүйлээс хамаарна: 1) Төвийн металлын ион ба исэлдэлтийн хэм, 2) Лигандын талбарын хүч (спектрохимийн эгнээ), 3) Комплексын геометр (октаэдр vs тетраэдр)."}, {"q": "Октаэдр орчинд 5 ширхэг 3d орбиталын аль хоёр нь илүү өндөр энергитэй (e_g), аль гурав нь доод энергитэй (t₂g) болдог вэ? Шалтгааныг бичнэ үү.", "keys": ["d_z² ба d_x²-y²", "e_g өндөр", "тэнхлэгийн дагуу", "d_xy, d_xz, d_yz", "t₂g доод"], "model": "Октаэдр комплексын 6 лиганд x, y, z тэнхлэгийн дагуу ойртдог. Тэнхлэгийн дагуу чиглэсэн d_z² ба d_x²-y² орбиталууд лигандын электронуудтай хүчтэй түлхэлцэж өндөр энергитэй e_g болно; тэнхлэгийн завсрын d_xy, d_xz, d_yz нь доод t₂g болно."}, {"q": "KMnO₄ (Mn⁷⁺) болон K₂Cr₂O₇ (Cr⁶⁺) уусмалууд нь төвийн металл нь 3d⁰ байгуулалттай атал яагаад маш хурц ягаан болон улбар шар өнгөтэй байдаг вэ?", "keys": ["3d⁰", "d–d шилжилт биш", "цэнэг шилжих шилжилт", "O²⁻ → металл"], "model": "Mn⁷⁺ ба Cr⁶⁺ нь d-электронгүй (3d⁰) тул d–d шилжилт явагдахгүй. Харин хүчилтөрөгчийн лигандын (O²⁻) электрон металлын хоосон d-орбитал руу гэрэл шингээн шилжих (цэнэг шилжих буюу LMCT) шилжилтээр маш тод өнгө өгдөг."}, {"q": "Mn²⁺ (3d⁵) болон Fe³⁺ (3d⁵) ионууд ижил 3d⁵ байгуулалттай атал Mn²⁺ усан уусмал бараг өнгөгүй (бүдэг ягаан), харин Fe³⁺ нь шар-хүрэн харагддаг шалтгаан юу вэ?", "keys": ["спин-хоригдсон шилжилт", "Mn²⁺ сул", "Fe³⁺ гидролиз", "[Fe(H₂O)₅(OH)]²⁺", "цэнэг шилжилт"], "model": "Mn²⁺-ийн d⁵-д бүх 5 электрон ижил спинтэй тул d–d шилжилт нь хоригдсон маш сул шингээлт өгдөг. Харин Fe³⁺ нь цэнэг ихтэй тул усанд гидролизэд орж [Fe(H₂O)₅(OH)]²⁺ үүсгэн цэнэг шилжих шар-хүрэн өнгө өгдөг."}, {"q": "Дараах лигандуудаар үүссэн комплексуудын Δ_o өсөх дарааллыг бичнэ үү: [CrCl₆]³⁻, [Cr(NH₃)₆]³⁺, [Cr(CN)₆]³⁻, [Cr(H₂O)₆]³⁺.", "keys": ["Cl⁻ < H₂O < NH₃ < CN⁻", "[CrCl₆]³⁻", "[Cr(CN)₆]³⁻"], "model": "Спектрохимийн эгнээний дагуу Δ_o өсөх дараалал: [CrCl₆]³⁻ < [Cr(H₂O)₆]³⁺ < [Cr(NH₃)₆]³⁺ < [Cr(CN)₆]³⁻."}, {"q": "Хоёр комплекс өгөгдөв: А нь 620 нм (улаан) гэрэл, Б нь 420 нм (хөх ягаан) гэрэл шингээдэг. Аль нь илүү их Δ_o-той ба уусмалдаа ямар өнгөтэй харагдах вэ?", "keys": ["Б их Δ_o", "λ богино", "А цэнхэр/ногоон", "Б шар"], "model": "ΔE = hc/λ тул богино долгион (420 нм) шингээх Б нь илүү их Δ_o-той. А (улаан шингээнэ) нь цэнхэр-ногоон, Б (хөх ягаан шингээнэ) нь шар өнгөтэй харагдана."}, {"q": "Тетраэдр ба октаэдр комплексын d-орбиталын задрал хэрхэн ялгагддаг вэ? (Δ_t ба Δ_o харьцуулалт).", "keys": ["Δ_t ≈ 4/9 Δ_o", "урвуу задрал", "4 лиганд"], "model": "Тетраэдрт лигандын тоо цөөн (4) ба лигандууд орбитал руу эгц тусдаггүй тул Δ_t ≈ (4/9) Δ_o буюу бага задралтай. Мөн дээд/доод бүлгүүдийн дараалал урвуу (e доод, t₂ дээд) байна."}, {"q": "Ванадийн (V) дөрвөн ионы (VO₂⁺ шар, VO²⁺ цэнхэр, V³⁺ ногоон, V²⁺ ягаан) исэлдэлтийн хэм ба d-электроны тоог хүснэгтлэн бичнэ үү.", "keys": ["VO₂⁺: +5 (d⁰)", "VO²⁺: +4 (d¹)", "V³⁺: +3 (d²)", "V²⁺: +2 (d³)"], "model": "VO₂⁺: V(+5), 3d⁰ (шар); VO²⁺: V(+4), 3d¹ (цэнхэр); V³⁺: V(+3), 3d² (ногоон); V²⁺: V(+2), 3d³ (ягаан)."}], "D": [{"q": "Лиганд, координацын тоо, монодентат болон бидентат лигандын тодорхойлолтыг бичиж, [Co(en)₂Cl₂]⁺ комплекс дахь К.Т. ба Co-ийн исэлдэлтийн хэмийг олно уу.", "keys": ["электрон хос донор", "координацын тоо = 6", "en бидентат", "Co = +3"], "model": "Лиганд — чөлөөт электрон хосоо донор-акцептор холбоонд өгөх ион/молекул; К.Т. — төвийн атомд үүссэн нийт координацын холбооны тоо. [Co(en)₂Cl₂]⁺-д 2×2(en) + 2(Cl⁻) = 6 (К.Т.). Цэнэг: x + 0 - 2 = +1 ⇒ Co = +3."}, {"q": "[Cu(H₂O)₆]²⁺ уусмал дээр 1) бага хэмжээний NH₃, 2) илүүдэл NH₃, 3) илүүдэл конц. HCl нэмэхэд явагдах урвалуудын тэгшитгэл ба өнгийг бичнэ үү.", "keys": ["Cu(OH)₂", "цэнхэр тунадас", "[Cu(NH₃)₄(H₂O)₂]²⁺", "гүн хөх", "[CuCl₄]²⁻", "шар-ногоон"], "model": "1) Бага NH₃: [Cu(H₂O)₆]²⁺ + 2NH₃ → Cu(OH)₂(H₂O)₄↓ (цэнхэр тунадас) + 2NH₄⁺. 2) Илүүдэл NH₃: [Cu(NH₃)₄(H₂O)₂]²⁺ (гүн хөх) + 4H₂O. 3) Илүүдэл HCl: [Cu(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CuCl₄]²⁻ (шар-ногоон) + 6H₂O."}, {"q": "Хелатын эффект гэж юу вэ? [Cu(H₂O)₆]²⁺ + 3en → [Cu(en)₃]²⁺ + 6H₂O урвалыг термодинамикаар (ΔH, ΔS, ΔG) тайлбарлана уу.", "keys": ["олон шүдэт лиганд", "бөөмсийн тоо өснө", "ΔS > 0", "ΔG < 0", "K_stab их"], "model": "Монодентат лигандыг бидентат/полидентат лигандаар солиход илүү тогтвортой хелат комплекс үүсэхийг хелатын эффект гэнэ. Зүүн талд 4, баруун талд 7 бөөм үүсдэг тул энтропи эрс өсч (ΔS > 0), ΔG = ΔH - TΔS маш сөрөг болно."}, {"q": "Ягаан өнгийн [Co(H₂O)₆]²⁺ уусмал дээр конц. HCl нэмэхэд гүн хөх болдог тэнцвэрийн тэгшитгэлийг бич. Ус нэмэхэд яагаад буцаад ягаан болох вэ?", "keys": ["[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O", "ягаан", "хөх", "Ле Шателье"], "model": "[Co(H₂O)₆]²⁺ (ягаан) + 4Cl⁻ ⇌ [CoCl₄]²⁻ (гүн хөх) + 6H₂O. Их хэмжээний ус нэмэхэд Ле Шательегийн зарчмаар тэнцвэр зүүн тийш шилжиж ягаан [Co(H₂O)₆]²⁺ давамгайлна."}, {"q": "Уусмалаас Cl⁻, Br⁻, I⁻ ионыг мөнгөний нитратаар тунадасжуулсны дараа NH₃ уусмалаар яаж ялгаж таних вэ? Комплекс урвалыг бичнэ үү.", "keys": ["AgCl шингэрүүлсэн NH₃-д уусна", "AgBr конц. NH₃-д", "AgI уусахгүй", "[Ag(NH₃)₂]⁺"], "model": "AgCl (цагаан) шингэрүүлсэн NH₃-д уусч AgCl + 2NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻ үүсгэнэ. AgBr (цайвар шар) зөвхөн конц. NH₃-д уусна. AgI (шар) нь конц. NH₃-д ч уусахгүй."}, {"q": "Гексадентат EDTA⁴⁻ лиганд Cu²⁺ болон Ca²⁺-тай ямар харьцаагаар холбогддог вэ? Түүний практик хэрэглээнээс 2 жишээ бичнэ үү.", "keys": ["1 : 1", "6 холбоо", "усны хатуулаг", "хүнд металлын хордлого"], "model": "EDTA⁴⁻ нь 1 металлын ионтой 6 координацын холбоо (2 N, 4 O) үүсгэн 1 : 1 харьцаатай холбогдоно. Хэрэглээ: усны хатуулаг (Ca²⁺/Mg²⁺) тодорхойлох титрлэлт, хүнд металлын (Pb²⁺) хордлого тайлах хелат эмчилгээ."}, {"q": "Яагаад [Fe(H₂O)₆]³⁺ усан уусмал нь [Fe(H₂O)₆]²⁺ уусмалаас илүү хүчтэй хүчиллэг (pH багатай) бөгөөд Na₂CO₃-тэй CO₂ хий ялгаруулдаг вэ?", "keys": ["Fe³⁺ цэнэг их", "O–H холбоог сулруулна", "H⁺ сална", "Fe(OH)₃↓ + CO₂↑"], "model": "Fe³⁺ нь +3 цэнэгтэй, жижиг радиустай тул усны O–H холбооны электрон үүлийг хүчтэй татаж протон (H⁺) хялбар салгана. Энэ хүчиллэг шинжийн улмаас CO₃²⁻-той урвалдан 2[Fe(H₂O)₆]³⁺ + 3CO₃²⁻ → 2Fe(OH)₃↓ + 3CO₂↑ + 9H₂O болдог."}, {"q": "Цусан дахь гемоглобинд O₂-ийн оронд CO орвол яагаад аюултай вэ? K_stab-аар тайлбарлаж анхны тусламжийг дурдана уу.", "keys": ["K_stab(CO) >> K_stab(O₂)", "карбоксигемоглобин", "цэвэр O₂ амьсгалуулах", "Ле Шателье"], "model": "CO нь Fe²⁺-тэй O₂-оос ~200 дахин их K_stab-тай бат бөх карбоксигемоглобин үүсгэж хүчилтөрөгч зөөвөрлөлтийг зогсооно. Эмчилгээнд цэвэр/өндөр даралттай O₂ амьсгалуулж Ле Шательегийн зарчмаар CO-г түрдэг."}, {"q": "[Fe(H₂O)₆]³⁺ уусмал дээр KSCN нэмэхэд ямар урвал явагдах вэ? Хэрэв дараа нь NaF нэмбэл юу болох вэ?", "keys": ["[Fe(H₂O)₅(SCN)]²⁺", "цусан улаан", "[FeF₆]³⁻", "өнгөгүй болно"], "model": "SCN⁻ нэмэхэд цусан улаан [Fe(H₂O)₅(SCN)]²⁺ үүснэ. Харин F⁻ нь Fe³⁺-тай илүү тогтвортой өнгөгүй [FeF₆]³⁻ комплекс үүсгэдэг тул цусан улаан өнгө арилна."}, {"q": "Al³⁺, Cu²⁺, Fe³⁺ гурван уусмалыг зөвхөн NaOH ба NH₃ уусмал ашиглан хэрхэн ялгаж таних вэ?", "keys": ["Cu²⁺: хөх тунадас + NH₃ гүн хөх", "Fe³⁺: улаан хүрэн уусахгүй", "Al³⁺: цагаан + NaOH уусна"], "model": "1) Fe³⁺: NaOH ба NH₃ аль алинд нь уусахгүй улаан хүрэн Fe(OH)₃↓ өгнө. 2) Cu²⁺: цэнхэр Cu(OH)₂↓ ба илүүдэл NH₃-д уусаж гүн хөх уусмал болно. 3) Al³⁺: цагаан Al(OH)₃↓ нь илүүдэл NaOH-д уусна, харин NH₃-д уусахгүй."}], "E": [{"q": "25.0 мл FeSO₄ уусмалыг H₂SO₄ орчинд бүрэн титрлэхэд 0.020 М KMnO₄ уусмалаас 22.5 мл зарцуулагдлаа. FeSO₄-ийн молярь концентраци ба 100 мл уусмал дахь массыг (M=152) олно уу.", "keys": ["0.090 М", "1.368 г", "4.5×10⁻⁴ моль MnO₄⁻", "2.25×10⁻³ моль Fe²⁺"], "model": "n(MnO₄⁻) = 0.020 × 0.0225 = 4.5×10⁻⁴ моль. 1:5 харьцаагаар n(Fe²⁺) = 2.25×10⁻³ моль. C(FeSO₄) = 2.25×10⁻³ / 0.025 = 0.090 М. 100 мл-д m = 0.090 × 0.1 × 152 = 1.368 г."}, {"q": "[Pt(NH₃)₂Cl₂] комплексын цис ба транс изомерийн орон зайн бүтцийг зураглан тайлбарлаж, аль нь яагаад хорт хавдрын эсрэг эм (цисплатин) болдогийг бичнэ үү.", "keys": ["хавтгай дөрвөлжин", "90° ба 180°", "цисплатин", "ДНХ-ийн гуанин"], "model": "Pt²⁺ нь d⁸ К.Т.=4 тул хавтгай дөрвөлжин бүтэцтэй. цис-[Pt(NH₃)₂Cl₂]-д 2 Cl⁻ нь 90° зэргэлдээ тул эсийн дотор усаар солигдон ДНХ-ийн зэргэлдээ хоёр гуанин суурьтай холбогдож хуваагдлыг зогсооно; транс (180°) нь ийм холбоо үүсгэж чадахгүй."}, {"q": "[Co(en)₂Cl₂]⁺ комплекс ионы бүх стереоизомерыг тодорхойлж, яагаад цис нь оптик изомертой, харин транс нь оптик изомергүй болохыг тайлбарла.", "keys": ["нийт 3 изомер", "цис: 2 энантиомер", "транс: тэгш хэмийн хавтгай", "давхцахгүй"], "model": "1) транс-[Co(en)₂Cl₂]⁺ (2 Cl⁻ 180° эсрэг): тэгш хэмийн хавтгайтай тул толин тусгалтайгаа давхцаж оптик изомергүй (1). 2) цис-[Co(en)₂Cl₂]⁺ (2 Cl⁻ 90°): тэгш хэмийн хавтгайгүй хираль тул 2 энантиомер (d/l) үүсгэнэ. Нийт = 3."}, {"q": "0.80 г Fe₂O₃-ийн хольцтой төмрийн хүдрийг хүчилд уусгаж Fe³⁺-ийг бүрэн Fe²⁺ болгон ангижруулсны дараа 0.020 М KMnO₄-ээр титрлэхэд 18.0 мл оржээ. Хүдэр дэх Fe (M=56)-ийн массын хувийг ол.", "keys": ["1.8×10⁻³ моль Fe", "0.1008 г Fe", "12.6%"], "model": "n(MnO₄⁻) = 0.020 × 0.018 = 3.6×10⁻⁴ моль. n(Fe²⁺) = 5 × 3.6×10⁻⁴ = 1.8×10⁻³ моль. m(Fe) = 1.8×10⁻³ × 56 = 0.1008 г. % = (0.1008 / 0.80) × 100% = 12.6%."}, {"q": "2.00 г цэвэр бус CuSO₄·5H₂O (M=250)-ийг 100 мл усанд уусгав. 25.0 мл-ийг 0.025 М EDTA-аар титрлэхэд 32.0 мл орсон бол анхны давсны цэвэршил хэдэн % вэ?", "keys": ["8.0×10⁻⁴ моль", "0.0032 моль нийт", "0.80 г", "40.0%"], "model": "25 мл дэх n(Cu²⁺) = n(EDTA) = 0.025 × 0.032 = 8.0×10⁻⁴ моль. 100 мл-д = 4 × 8.0×10⁻⁴ = 0.0032 моль. m = 0.0032 × 250 = 0.80 г. Цэвэршил = (0.80 / 2.00) × 100% = 40.0%."}, {"q": "Координацын тоо 2, 4, 6 байх үеийн комплекс ионуудын орон зайн бүтэц, холбооны өнцөг ба жишээг тус бүр бичнэ үү.", "keys": ["2: шугаман 180°", "4: тетраэдр 109.5°", "4: хавтгай дөрвөлжин 90°", "6: октаэдр 90°"], "model": "К.Т.=2: Шугаман, 180° ([Ag(NH₃)₂]⁺). К.Т.=4: Тетраэдр, 109.5° ([CuCl₄]²⁻, [CoCl₄]²⁻) эсвэл Хавтгай дөрвөлжин, 90° ([Pt(NH₃)₂Cl₂], [Ni(CN)₄]²⁻). К.Т.=6: Октаэдр, 90° ([Fe(CN)₆]⁴⁻, [Co(NH₃)₆]³⁺)."}, {"q": "3.00 г FeC₂O₄ (M = 144 г/моль) ба инерт хольцын дээжийг H₂SO₄-т уусгаж 0.050 М KMnO₄-ээр титрлэхэд 30.0 мл оржээ. Дээж дэх цэвэр FeC₂O₄-ийн массын хувийг ол.", "keys": ["3e⁻ per FeC₂O₄", "0.0015 моль MnO₄⁻", "0.0025 моль FeC₂O₄", "0.36 г", "12.0%"], "model": "1 моль FeC₂O₄ → Fe³⁺ + 2CO₂ + 3e⁻ (3 моль e⁻ алдана). n(MnO₄⁻) = 0.050 × 0.030 = 0.0015 моль ⇒ e⁻ = 5 × 0.0015 = 0.0075 моль. n(FeC₂O₄) = 0.0075 / 3 = 0.0025 моль. m = 0.0025 × 144 = 0.36 г. % = 0.36 / 3.00 = 12.0%."}, {"q": "0.010 моль [Cr(NH₃)₄Cl₂]Cl болон 0.010 моль [Co(NH₃)₅SO₄]Br давсыг тус тусад нь усанд уусгаад AgNO₃ ба BaCl₂-оор шалгавал хэдэн моль ямар тунадас буух вэ?", "keys": ["0.010 моль AgCl (цагаан)", "0.010 моль AgBr (шар)", "BaSO₄ буухгүй"], "model": "1) [Cr(NH₃)₄Cl₂]Cl нь гаднаа 1 Cl⁻ тул 0.010 моль AgCl (цагаан) өгнө, BaCl₂-д урвалгүй. 2) [Co(NH₃)₅SO₄]Br нь гаднаа 1 Br⁻ тул 0.010 моль AgBr (цайвар шар) өгнө, SO₄²⁻ дотор хүрээнд тул BaSO₄ буухгүй."}, {"q": "20.0 мл 0.050 М K₂Cr₂O₇ уусмалыг хүчиллэг орчинд илүүдэл KI-тай урвалд оруулахад ялгарсан I₂-ийг титрлэхэд 0.15 М Na₂S₂O₃-аас хэдэн мл шаардагдах вэ?", "keys": ["0.0010 моль Cr₂O₇²⁻", "0.0030 моль I₂", "0.0060 моль S₂O₃²⁻", "40.0 мл"], "model": "n(Cr₂O₇²⁻) = 0.050 × 0.020 = 0.0010 моль. 1 Cr₂O₇²⁻ : 3 I₂ тул n(I₂) = 0.0030 моль. I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻ тул n(S₂O₃²⁻) = 0.0060 моль. V = 0.0060 / 0.15 = 0.040 л = 40.0 мл."}, {"q": "Никель(II)-ийн [NiCl₄]²⁻ ба [Ni(CN)₄]²⁻ комплексуудын геометр, d-электрон байрлал ба соронзон шинжийн ялгааг тайлбарлана уу.", "keys": ["[NiCl₄]²⁻ тетраэдр", "парасоронзон (2 e⁻)", "[Ni(CN)₄]²⁻ хавтгай дөрвөлжин", "диасоронзон (0 e⁻)"], "model": "Ni²⁺ нь 3d⁸. Cl⁻ сул талбарын том лиганд тул [NiCl₄]²⁻ нь тетраэдр (2 хослоогүй e⁻, парасоронзон). Харин CN⁻ хүчтэй талбарын лиганд тул бүх 8 электрон 4 орбиталд хосолж (1 хоосон d-орбитал dsp² эрлийзжилт өгч) хавтгай дөрвөлжин [Ni(CN)₄]²⁻ (диасоронзон) үүсгэнэ."}]};
+
+    const SUB_NAMES = {
+      "0": "0. d-элемент & Физик шинж",
+      A: "A. Хувьсах исэлдэлтийн хэм",
+      B: "B. Өнгөт ион & Δ₀ задрал",
+      C: "C. Лиганд & К.Т.",
+      D: "D. Комплекс бүтэц & Тооцоо"
+    };
+
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими XI (11.2.5) & 119.pdf", note: "3d/4s байгуулалт (Cr, Cu), радиус, IE₁, нягт, хайлах цэг." },
+      A: { book: "Хими XII (12.2.2) & 119.pdf", note: "MnO₄⁻/Mn²⁺, Cr₂O₇²⁻/Cr³⁺, Fe³⁺/Fe²⁺, E° потенциал." },
+      B: { book: "Хими XII (12.2.3) & 119.pdf", note: "t₂g/e_g задрал Δ₀, d–d шилжилт, d⁰/d¹⁰ өнгөгүй ион." },
+      C: { book: "Хими XII (12.2.3–12.2.4) & 119.pdf", note: "Моно/би/полидентат лиганд, хелатын эффект, K_stab." },
+      D: { book: "Хими XII (12.2.4) & 119.pdf", note: "Октаэдр/тетраэдр/хавтгай дөрвөлжин, цис/транс, титрлэлт." }
+    };
+
+    const OPEN_CFGS = [
+      { key: "A", title: "2.1 (4 оноо — d-элементийн онцлог, Бүлэг 0)", sub: "0" },
+      { key: "B", title: "2.2 (4 оноо — Хувьсах исэлдэлтийн хэм, Бүлэг A)", sub: "A" },
+      { key: "C", title: "2.3 (4 оноо — Өнгөт ион & Δ₀ задрал, Бүлэг B)", sub: "B" },
+      { key: "D", title: "2.4 (4 оноо — Лиганд & Солилцоо, Бүлэг C)", sub: "C" },
+      { key: "E", title: "2.5 (4 оноо — Комплекс бүтэц & Тооцоо, Бүлэг D)", sub: "D" }
+    ];
+
+    let activeSlots = Array.from({ length: 22 }, (_, i) => ({ slot: i + 1, variant: 1 }));
+    let openVariants = { A: 1, B: 1, C: 1, D: 1, E: 1 };
+    const testState = {
+      responses: {},
+      open: {
+        A: { submitted: false, earned: 0, confidence: null, sub: "0" },
+        B: { submitted: false, earned: 0, confidence: null, sub: "A" },
+        C: { submitted: false, earned: 0, confidence: null, sub: "B" },
+        D: { submitted: false, earned: 0, confidence: null, sub: "C" },
+        E: { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function switchMainTab(tab) {
+      ["learn", "test", "analysis"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        const b = document.getElementById(`tab-btn-${k}`);
+        b.classList.toggle("tab-main-active", k === tab);
+        b.classList.toggle("bg-slate-100", k !== tab);
+        b.classList.toggle("text-slate-700", k !== tab);
+      });
+      if (tab === "analysis") renderAnalysis();
+      if (tab === "learn") { updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD(); }
+    }
+
+    function switchSubTab(sub) {
+      document.querySelectorAll(".sub-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("sub-pane-" + sub).classList.remove("hidden");
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        btn.classList.toggle("sub-pill-active", btn.dataset.sub === sub);
+      });
+    }
+
+    // ======================== LAB 0: 4th PERIOD d-BLOCK ========================
+    const LAB0_ELS = [
+      { sym:"Sc", z:21, rad:162, ie1:633, dens:2.99, mp:1541, cfg:"[Ar] 3d¹ 4s²", note:"Зөвхөн Sc³⁺ (3d⁰, өнгөгүй) үүсгэдэг тул жинхэнэ шилжилтийн металл биш." },
+      { sym:"Ti", z:22, rad:147, ie1:659, dens:4.51, mp:1668, cfg:"[Ar] 3d² 4s²", note:"Хөнгөн, бат бөх, зэвэрдэггүй; TiO₂ нь цагаан пигмент." },
+      { sym:"V",  z:23, rad:134, ie1:651, dens:6.11, mp:1910, cfg:"[Ar] 3d³ 4s²", note:"V₂O₅ нь хүхрийн хүчлийн контакт аргын катализатор (+5)." },
+      { sym:"Cr", z:24, rad:128, ie1:653, dens:7.19, mp:1907, cfg:"[Ar] 3d⁵ 4s¹ ★", note:"Хагас дүүрсэн 3d⁵ тогтвортой тул 4s¹ гажигтай; 6 хослоогүй e⁻-оос хайлах цэг өндөр." },
+      { sym:"Mn", z:25, rad:127, ie1:717, dens:7.47, mp:1246, cfg:"[Ar] 3d⁵ 4s²", note:"+2-оос +7 (MnO₄⁻) хүртэл хамгийн олон исэлдэлтийн хэм үзүүлнэ." },
+      { sym:"Fe", z:26, rad:126, ie1:762, dens:7.87, mp:1538, cfg:"[Ar] 3d⁶ 4s²", note:"Габерын катализатор, гемоглобин дахь Fe²⁺, ферросоронзон." },
+      { sym:"Co", z:27, rad:125, ie1:760, dens:8.90, mp:1495, cfg:"[Ar] 3d⁷ 4s²", note:"Витамин B₁₂-ийн төв ион; [Co(H₂O)₆]²⁺ (ягаан) ⇄ [CoCl₄]²⁻ (хөх)." },
+      { sym:"Ni", z:28, rad:124, ie1:737, dens:8.91, mp:1455, cfg:"[Ar] 3d⁸ 4s²", note:"Устөрөгчжүүлэх катализатор; [Ni(H₂O)₆]²⁺ ногоон." },
+      { sym:"Cu", z:29, rad:128, ie1:745, dens:8.96, mp:1085, cfg:"[Ar] 3d¹⁰ 4s¹ ★", note:"Бүрэн дүүрсэн 3d¹⁰ тогтвортой тул 4s¹; Cu²⁺ (3d⁹) учир шилжилтийн металл." },
+      { sym:"Zn", z:30, rad:134, ie1:906, dens:7.14, mp:420,  cfg:"[Ar] 3d¹⁰ 4s²", note:"Зөвхөн Zn²⁺ (3d¹⁰, өнгөгүй) үүсгэдэг; хайлах цэг огцом бага (420 °C)." }
+    ];
+    let lab0Sel = 3; // Cr
+
+    function initLab0Buttons() {
+      const box = document.getElementById("lab0-btns");
+      box.innerHTML = LAB0_ELS.map((el, i) => `
+        <button type="button" onclick="lab0Sel=${i};updateLab0();" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${i===lab0Sel?'bg-indigo-600 text-white border-indigo-600':'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'}">${el.sym}</button>
+      `).join("");
+    }
+
+    function updateLab0() {
+      initLab0Buttons();
+      const metric = document.getElementById("lab0-metric").value;
+      const cv = document.getElementById("canvas-lab0");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const vals = LAB0_ELS.map(e => e[metric]);
+      const minV = Math.min(...vals) * 0.82;
+      const maxV = Math.max(...vals) * 1.1;
+      const padL = 55, padR = 25, padT = 36, padB = 45;
+      const W = cv.width - padL - padR, H = cv.height - padT - padB;
+
+      // Grid
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (H * g) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + W, y); ctx.stroke();
+        const v = maxV - ((maxV - minV) * g) / 4;
+        ctx.fillStyle = "#94a3b8"; ctx.font = "10px Inter"; ctx.textAlign = "right";
+        ctx.fillText(Math.round(v), padL - 8, y + 3);
+      }
+
+      // Line
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.beginPath();
+      LAB0_ELS.forEach((e, i) => {
+        const x = padL + (W * i) / (LAB0_ELS.length - 1);
+        const y = padT + H - ((e[metric] - minV) / (maxV - minV)) * H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Points & Labels
+      LAB0_ELS.forEach((e, i) => {
+        const x = padL + (W * i) / (LAB0_ELS.length - 1);
+        const y = padT + H - ((e[metric] - minV) / (maxV - minV)) * H;
+        ctx.fillStyle = i === lab0Sel ? "#facc15" : "#38bdf8";
+        ctx.beginPath(); ctx.arc(x, y, i === lab0Sel ? 7 : 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = i === lab0Sel ? "#facc15" : "#e2e8f0";
+        ctx.font = i === lab0Sel ? "bold 12px Inter" : "11px Inter"; ctx.textAlign = "center";
+        ctx.fillText(e.sym, x, cv.height - 18);
+        if (i === lab0Sel) ctx.fillText(e[metric], x, y - 12);
+      });
+
+      const sel = LAB0_ELS[lab0Sel];
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px Inter"; ctx.textAlign = "left";
+      ctx.fillText(`₂${sel.z}${sel.sym}: ${sel.cfg}`, padL, 20);
+
+      document.getElementById("lab0-info").innerHTML = `<b>₂${sel.z}${sel.sym} (${sel.cfg}):</b> Радиус=${sel.rad} пм | IE₁=${sel.ie1} кДж/моль | Нягт=${sel.dens} г/см³ | Х.ц.=${sel.mp} °C.<br>${sel.note}`;
+    }
+
+    // ======================== LAB A: REDOX COLOR LAB ========================
+    const LABA_DATA = {
+      mno4_acid: { c1:"#a855f7", c2:"#fde68a", l1:"MnO₄⁻ (ягаан)", l2:"Mn²⁺ + Fe³⁺", eq:"MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O", note:"Хүчиллэг орчинд Mn(+7) нь 5e⁻ авч бараг өнгөгүй Mn²⁺ болно. KMnO₄ өөрөө индикатор болдог (1:5)." },
+      mno4_neut: { c1:"#a855f7", c2:"#78350f", l1:"MnO₄⁻ (ягаан)", l2:"MnO₂↓ (хүрэн) + I₂", eq:"2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂↓ + 3I₂ + 8OH⁻", note:"Саармаг орчинд Mn(+7) нь 3e⁻ авч уусдаггүй хар хүрэн MnO₂ тунадас буулгана." },
+      mno4_base: { c1:"#a855f7", c2:"#22c55e", l1:"MnO₄⁻ (ягаан)", l2:"MnO₄²⁻ (ногоон)", eq:"2MnO₄⁻ + SO₃²⁻ + 2OH⁻ → 2MnO₄²⁻ + SO₄²⁻ + H₂O", note:"Хүчтэй шүлтлэг орчинд Mn(+7) зөвхөн 1e⁻ авч ногоон манганат MnO₄²⁻ (+6) үүсгэнэ." },
+      cr2o7_acid:{ c1:"#f97316", c2:"#16a34a", l1:"Cr₂O₇²⁻ (улбар шар)", l2:"Cr³⁺ (ногоон)", eq:"Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O", note:"Улбар шар Cr₂O₇²⁻ (+6) нь 6e⁻ авч ногоон Cr³⁺ (+3) болно. 1 Cr₂O₇²⁻ : 6 Fe²⁺." },
+      cro4_eq:   { c1:"#eab308", c2:"#f97316", l1:"CrO₄²⁻ (шар, OH⁻)", l2:"Cr₂O₇²⁻ (улбар шар, H⁺)", eq:"2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O", note:"Исэлдэлтийн хэм +6 хэвээр тул редокс БИШ, зөвхөн pH-аас хамаарсан хүчил-суурийн тэнцвэр." },
+      fe_i:      { c1:"#fde047", c2:"#b45309", l1:"Fe³⁺ (+0.77 V)", l2:"Fe²⁺ + I₂ (бор шар)", eq:"2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂  (ΔE° = +0.23 V)", note:"E°(Fe³⁺/Fe²⁺)=+0.77 V > E°(I₂/I⁻)=+0.54 V тул Fe³⁺ нь I⁻-ийг I₂ болгон исэлдүүлнэ." }
+    };
+
+    function drawTube(ctx, x, y, color, label) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(x, y + 25, 74, 130, [4, 4, 34, 34]);
+      ctx.fill();
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y, 74, 155, [4, 4, 34, 34]);
+      ctx.stroke();
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px Inter"; ctx.textAlign = "center";
+      ctx.fillText(label, x + 37, y + 178);
+    }
+
+    function updateLabA() {
+      const key = document.getElementById("labA-rxn").value;
+      const d = LABA_DATA[key];
+      const cv = document.getElementById("canvas-labA");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+
+      drawTube(ctx, 130, 55, d.c1, d.l1);
+      ctx.fillStyle = "#facc15"; ctx.font = "bold 28px Inter"; ctx.textAlign = "center";
+      ctx.fillText("→", 310, 140);
+      drawTube(ctx, 415, 55, d.c2, d.l2);
+
+      ctx.fillStyle = "#38bdf8"; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+      ctx.fillText(d.eq, 310, 30);
+
+      document.getElementById("labA-info").innerHTML = `<b>Урвал:</b> <span class="formula">${d.eq}</span><br>${d.note}`;
+    }
+
+    // ======================== LAB B: CRYSTAL FIELD & COLOR ========================
+    const LABB_IONS = {
+      sc3: { d:0, t2g:0, eg:0, col:"#e2e8f0", cname:"Өнгөгүй", abs:"Шингээхгүй (3d⁰)", note:"d-электрон байхгүй тул d–d шилжилт явагдахгүй." },
+      ti3: { d:1, t2g:1, eg:0, col:"#a855f7", cname:"Хөх ягаан", abs:"Шар-ногоон (~500 нм)", note:"1 ширхэг d-электрон t₂g-ээс e_g рүү шилжинэ." },
+      v3:  { d:2, t2g:2, eg:0, col:"#22c55e", cname:"Ногоон", abs:"Улаан ба хөх", note:"[V(H₂O)₆]³⁺ нь 3d² (2 хослоогүй электрон)." },
+      cr3: { d:3, t2g:3, eg:0, col:"#7e22ce", cname:"Хөх ягаан / Ногоон", abs:"Шар-ногоон (~570 нм)", note:"3d³: t₂g³ e_g⁰ хагас дүүрсэн t₂g маш тогтвортой." },
+      mn2: { d:5, t2g:3, eg:2, col:"#fbcfe8", cname:"Маш цайвар ягаан", abs:"Сул (спин-хоригдсон)", note:"3d⁵ сул талбарт 5 хослоогүй e⁻-той; шилжилт маш сул." },
+      fe2: { d:6, t2g:4, eg:2, col:"#86efac", cname:"Цайвар ногоон", abs:"Улаан/Ойрын ИУ", note:"3d⁶ (t₂g⁴ e_g²) — агаарт амархан Fe³⁺ (3d⁵) болно." },
+      co2: { d:7, t2g:5, eg:2, col:"#f472b6", cname:"Ягаан", abs:"Ногоон-цэнхэр (~510 нм)", note:"[Co(H₂O)₆]²⁺ ягаан; харин Cl⁻-тай хөх [CoCl₄]²⁻ болно." },
+      ni2: { d:8, t2g:6, eg:2, col:"#10b981", cname:"Ногоон", abs:"Улаан (~680 нм)", note:"[Ni(H₂O)₆]²⁺ (t₂g⁶ e_g²); 2 хослоогүй электронтой." },
+      cu2: { d:9, t2g:6, eg:3, col:"#38bdf8", cname:"Цайвар цэнхэр", abs:"Улбар шар-улаан (~650 нм)", note:"3d⁹ (1 хослоогүй e⁻). Улаан шингээж цэнхэр харагдана." },
+      zn2: { d:10,t2g:6, eg:4, col:"#e2e8f0", cname:"Өнгөгүй", abs:"Шингээхгүй (3d¹⁰)", note:"Бүх d-орбитал дүүрсэн тул d–d шилжилт боломжгүй." }
+    };
+
+    function drawElectronBoxes(ctx, x, y, count, totalBoxes, label) {
+      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 11px Inter"; ctx.textAlign = "right";
+      ctx.fillText(label, x - 12, y + 22);
+      for (let b = 0; b < totalBoxes; b++) {
+        const bx = x + b * 48;
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+        ctx.strokeRect(bx, y, 40, 36);
+        const up = count > b;
+        const dn = count > b + totalBoxes;
+        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 18px Inter"; ctx.textAlign = "center";
+        if (up) ctx.fillText("↑", bx + (dn ? 13 : 20), y + 25);
+        if (dn) { ctx.fillStyle = "#f472b6"; ctx.fillText("↓", bx + 27, y + 25); }
+      }
+    }
+
+    function updateLabB() {
+      const k = document.getElementById("labB-ion").value;
+      const d = LABB_IONS[k];
+      const cv = document.getElementById("canvas-labB");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+
+      // Energy splitting diagram
+      drawElectronBoxes(ctx, 130, 55, d.eg, 2, "e_g (өндөр)");
+      drawElectronBoxes(ctx, 106, 175, d.t2g, 3, "t₂g (доод)");
+
+      // Δo arrow
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(285, 73); ctx.lineTo(285, 193); ctx.stroke();
+      ctx.fillStyle = "#facc15"; ctx.font = "bold 13px Inter"; ctx.textAlign = "left";
+      ctx.fillText("Δ₀ = hc/λ", 295, 138);
+
+      // Solution flask
+      drawTube(ctx, 455, 55, d.col, d.cname);
+
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px Inter"; ctx.textAlign = "left";
+      ctx.fillText(`Шингээх гэрэл: ${d.abs}`, 45, 255);
+
+      document.getElementById("labB-info").innerHTML = `<b>[M(H₂O)₆]ⁿ⁺ (3d<sup>${d.d}</sup>):</b> Харагдах өнгө = <b>${d.cname}</b> | Шингээлт: ${d.abs}.<br>${d.note}`;
+    }
+
+    // ======================== LAB C: LIGAND EXCHANGE ========================
+    const LABC_DATA = {
+      cu_nh3_low: { c1:"#38bdf8", c2:"#60a5fa", l1:"[Cu(H₂O)₆]²⁺", l2:"Cu(OH)₂↓ цэнхэр тунадас", eq:"[Cu(H₂O)₆]²⁺ + 2NH₃ → Cu(OH)₂(H₂O)₄↓ + 2NH₄⁺", note:"Бага NH₃ нь суурь болж протон татан цайвар цэнхэр тунадас буулгана." },
+      cu_nh3_ex:  { c1:"#38bdf8", c2:"#1d4ed8", l1:"[Cu(H₂O)₆]²⁺", l2:"[Cu(NH₃)₄(H₂O)₂]²⁺ гүн хөх", eq:"[Cu(H₂O)₆]²⁺ + 4NH₃ ⇌ [Cu(NH₃)₄(H₂O)₂]²⁺ + 4H₂O", note:"Илүүдэл NH₃-д тунадас уусаж гүн хөх аммин комплекс үүснэ (К.Т. = 6)." },
+      cu_cl:      { c1:"#38bdf8", c2:"#a3e635", l1:"[Cu(H₂O)₆]²⁺ (К.Т.=6)", l2:"[CuCl₄]²⁻ (К.Т.=4, шар-ногоон)", eq:"[Cu(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CuCl₄]²⁻ + 6H₂O", note:"Cl⁻ том тул зөвхөн 4 лиганд багтаж тетраэдр шар-ногоон комплекс өгнө." },
+      co_cl:      { c1:"#f472b6", c2:"#2563eb", l1:"[Co(H₂O)₆]²⁺ (ягаан)", l2:"[CoCl₄]²⁻ (гүн хөх)", eq:"[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O  (ΔH > 0)", note:"Конц. HCl эсвэл халаалтаар хөх тетраэдр рүү, ус нэмэхэд ягаан октаэдр рүү шилжинэ." },
+      fe_scn:     { c1:"#fde047", c2:"#dc2626", l1:"[Fe(H₂O)₆]³⁺ (шар)", l2:"[Fe(H₂O)₅(SCN)]²⁺ (цусан улаан)", eq:"[Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(H₂O)₅(SCN)]²⁺ + H₂O", note:"Fe³⁺ ионыг маш бага концентрацид таних өвөрмөц чанарын урвал." },
+      cu_edta:    { c1:"#38bdf8", c2:"#0284c7", l1:"[Cu(H₂O)₆]²⁺ + EDTA⁴⁻ (2 бөөм)", l2:"[Cu(EDTA)]²⁻ + 6H₂O (7 бөөм)", eq:"[Cu(H₂O)₆]²⁺ + EDTA⁴⁻ ⇌ [Cu(EDTA)]²⁻ + 6H₂O  (ΔS > 0)", note:"Хелатын эффект: 2 бөөм → 7 бөөм болж энтропи эрс өсөх тул K_stab ~ 10¹⁸!" }
+    };
+
+    function updateLabC() {
+      const k = document.getElementById("labC-rxn").value;
+      const d = LABC_DATA[k];
+      const cv = document.getElementById("canvas-labC");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+
+      drawTube(ctx, 130, 55, d.c1, d.l1);
+      ctx.fillStyle = "#34d399"; ctx.font = "bold 28px Inter"; ctx.textAlign = "center";
+      ctx.fillText("⇌", 310, 140);
+      drawTube(ctx, 415, 55, d.c2, d.l2);
+
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+      ctx.fillText(d.eq, 310, 30);
+
+      document.getElementById("labC-info").innerHTML = `<b>Лиганд солилцоо:</b> <span class="formula">${d.eq}</span><br>${d.note}`;
+    }
+
+    // ======================== LAB D: GEOMETRY & TITRATION ========================
+    const LABD_DATA = {
+      oct: { pts:[[0,-80],[0,80],[-85,0],[85,0],[-38,-35],[38,35]], cols:["#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8","#38bdf8"], labels:["NH₃","NH₃","NH₃","NH₃","NH₃","NH₃"], m:"Co³⁺", note:"К.Т.=6: Октаэдр (90°). Бүх 6 орой эквивалент." },
+      tet: { pts:[[0,-75],[-70,45],[70,45],[0,15]], cols:["#a3e635","#a3e635","#a3e635","#a3e635"], labels:["Cl⁻","Cl⁻","Cl⁻","Cl⁻"], m:"Cu²⁺", note:"К.Т.=4: Тетраэдр (109.5°). Цис/транс изомер үүсэхгүй." },
+      sq_cis: { pts:[[-70,-50],[70,-50],[70,50],[-70,50]], cols:["#38bdf8","#38bdf8","#a3e635","#a3e635"], labels:["NH₃","NH₃","Cl⁻","Cl⁻"], m:"Pt²⁺", note:"цис-[Pt(NH₃)₂Cl₂] (Цисплатин): хоёр Cl⁻ 90° зэргэлдээ тул ДНХ-тэй холбогдож хавдар эмчилнэ." },
+      sq_trans: { pts:[[-70,-50],[70,-50],[70,50],[-70,50]], cols:["#38bdf8","#a3e635","#38bdf8","#a3e635"], labels:["NH₃","Cl⁻","NH₃","Cl⁻"], m:"Pt²⁺", note:"транс-[Pt(NH₃)₂Cl₂]: Cl⁻ 180° эсрэг тул туйлгүй, биологийн идэвхгүй." },
+      opt_en: { pts:[[0,-80],[0,80],[-85,0],[85,0],[-38,-35],[38,35]], cols:["#a3e635","#fbbf24","#a3e635","#fbbf24","#fbbf24","#fbbf24"], labels:["Cl⁻","en","Cl⁻","en","en","en"], m:"Co³⁺", note:"цис-[Co(en)₂Cl₂]⁺: тэгш хэмийн хавтгайгүй тул 2 толин оптик энантиомер өгнө." },
+      lin: { pts:[[-105,0],[105,0]], cols:["#38bdf8","#38bdf8"], labels:["NH₃","NH₃"], m:"Ag⁺", note:"К.Т.=2: Шугаман (180°). Альдегидийг таних Толленсийн урвалж." }
+    };
+
+    function updateLabD() {
+      const k = document.getElementById("labD-geom").value;
+      const d = LABD_DATA[k];
+      const cv = document.getElementById("canvas-labD");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const cx = 310, cy = 125;
+      d.pts.forEach((p, idx) => {
+        ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + p[0], cy + p[1]); ctx.stroke();
+        ctx.fillStyle = d.cols[idx];
+        ctx.beginPath(); ctx.arc(cx + p[0], cy + p[1], 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px Inter"; ctx.textAlign = "center";
+        ctx.fillText(d.labels[idx], cx + p[0], cy + p[1] + 4);
+      });
+
+      ctx.fillStyle = "#f43f5e";
+      ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px Inter"; ctx.textAlign = "center";
+      ctx.fillText(d.m, cx, cy + 5);
+
+      const cm = parseFloat(document.getElementById("calc-cm").value) || 0;
+      const vm = parseFloat(document.getElementById("calc-vm").value) || 0;
+      const vf = parseFloat(document.getElementById("calc-vf").value) || 1;
+      const nMn = cm * (vm / 1000);
+      const nFe = 5 * nMn;
+      const cFe = nFe / (vf / 1000);
+      document.getElementById("labD-calc-out").textContent = `n(MnO₄⁻) = ${nMn.toExponential(2)} моль  →  n(Fe²⁺) = 5×n = ${nFe.toExponential(2)} моль  →  C(Fe²⁺) = ${cFe.toFixed(4)} М`;
+      document.getElementById("labD-info").innerHTML = `<b>Геометр &amp; Изомер:</b> ${d.note}`;
+    }
+
+    // ======================== TEST ENGINE (220 MCQ + 50 OPEN) ========================
+    function renderPart1() {
+      const cont = document.getElementById("part1-container");
+      cont.innerHTML = "";
+      activeSlots.forEach((st, idx) => {
+        const qObj = QUESTION_BANK.find(x => x.slot === st.slot && x.variant === st.variant);
+        const resp = testState.responses[st.slot] || { confidence: null, selected: null, locked: false };
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3";
+
+        const confBtns = [
+          { k: "high", lbl: "🟢 Сайн мэдэж байна", cls: "border-emerald-300 bg-emerald-50 text-emerald-800" },
+          { k: "mid",  lbl: "🟡 Эргэлзэж байна",    cls: "border-amber-300 bg-amber-50 text-amber-800" },
+          { k: "low",  lbl: "🔴 Огт мэдэхгүй байна", cls: "border-rose-300 bg-rose-50 text-rose-800" }
+        ].map(c => `
+          <button type="button" onclick="setConf(${st.slot}, '${c.k}')" ${resp.locked ? 'disabled' : ''}
+            class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${resp.confidence === c.k ? c.cls + ' ring-2 ring-indigo-400' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}">${c.lbl}</button>
+        `).join("");
+
+        const letters = ["A", "B", "C", "D", "E"];
+        const optsHtml = qObj.opts.map((opt, oi) => {
+          let oCls = "border-slate-200 bg-white text-slate-800";
+          if (resp.locked) {
+            if (oi === qObj.ans) oCls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+            else if (oi === resp.selected) oCls = "border-rose-500 bg-rose-50 text-rose-900";
+          }
+          return `<button type="button" onclick="selectOpt(${st.slot}, ${oi})" ${resp.locked ? 'disabled' : ''}
+            class="opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition flex items-start gap-2.5 ${oCls}">
+            <span class="font-extrabold text-indigo-600 shrink-0">${letters[oi]}.</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-extrabold">#${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-bold">${qObj.pts} оноо</span>
+              <span class="text-[11px] font-semibold text-slate-500">${qObj.sudsh} • Бүлэг ${qObj.sub}</span>
+            </div>
+            <button type="button" onclick="cycleVariant(${st.slot})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил (${st.variant}/10)</button>
+          </div>
+          <div class="text-sm font-bold text-slate-900 leading-snug">${qObj.q}</div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5"><span class="text-[11px] font-bold text-slate-500 mr-1">Итгэл:</span>${confBtns}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+          ${resp.locked ? `<div class="p-3 rounded-xl text-xs ${resp.selected === qObj.ans ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+            <b>${resp.selected === qObj.ans ? '✅ Зөв!' : '❌ Буруу.'}</b> ${qObj.explain}
+          </div>` : ''}
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    function setConf(slot, conf) {
+      if (!testState.responses[slot]) testState.responses[slot] = { confidence: null, selected: null, locked: false };
+      if (testState.responses[slot].locked) return;
+      testState.responses[slot].confidence = conf;
+      renderPart1();
+    }
+
+    function selectOpt(slot, optIdx) {
+      const r = testState.responses[slot];
+      if (!r || !r.confidence) { showToast("Эхлээд итгэлийн түвшин (🟢/🟡/🔴) сонгоно уу!"); return; }
+      if (r.locked) return;
+      r.selected = optIdx;
+      r.locked = true;
+      renderPart1();
+      sendScoreToTeacher(true);
+    }
+
+    function cycleVariant(slot) {
+      const s = activeSlots.find(x => x.slot === slot);
+      s.variant = (s.variant % 10) + 1;
+      delete testState.responses[slot];
+      renderPart1();
+    }
+
+    function renderPart2() {
+      const cont = document.getElementById("part2-container");
+      cont.innerHTML = "";
+      OPEN_CFGS.forEach(cfg => {
+        const vIdx = openVariants[cfg.key] || 1;
+        const item = OPEN_BANK[cfg.key][vIdx - 1];
+        const st = testState.open[cfg.key];
+
+        const confBtns = [
+          { k: "high", lbl: "🟢 Сайн мэдэж байна", cls: "border-emerald-300 bg-emerald-50 text-emerald-800" },
+          { k: "mid",  lbl: "🟡 Эргэлзэж байна",    cls: "border-amber-300 bg-amber-50 text-amber-800" },
+          { k: "low",  lbl: "🔴 Огт мэдэхгүй байна", cls: "border-rose-300 bg-rose-50 text-rose-800" }
+        ].map(c => `
+          <button type="button" onclick="setOpenConf('${cfg.key}', '${c.k}')" ${st.submitted ? 'disabled' : ''}
+            class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${st.confidence === c.k ? c.cls + ' ring-2 ring-indigo-400' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}">${c.lbl}</button>
+        `).join("");
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-indigo-700">${cfg.title}</span>
+            <button type="button" onclick="cycleOpenVariant('${cfg.key}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vIdx}/10)</button>
+          </div>
+          <div class="text-sm font-bold text-slate-900 leading-snug">${item.q}</div>
+          <div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-slate-500 mr-1">Итгэл:</span>${confBtns}</div>
+          <textarea id="open-txt-${cfg.key}" rows="3" placeholder="Хариулт ба бодолтоо энд бичнэ үү..." class="w-full rounded-xl border border-slate-300 p-3 text-xs focus:ring-2 focus:ring-indigo-400 outline-none"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1">${item.keys.map(k => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${k}</span>`).join("")}</div>
+            <button type="button" onclick="submitOpen('${cfg.key}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition">Шалгах &amp; Жишиг хариу харах</button>
+          </div>
+          ${st.submitted ? `
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 space-y-2">
+              <div><b>Жишиг хариу:</b> ${item.model}</div>
+              <div class="flex items-center gap-2 pt-1">
+                <span class="font-bold">Өөрийн үнэлгээ (0–4 оноо):</span>
+                ${[0,1,2,3,4].map(pt => `<button type="button" onclick="scoreOpen('${cfg.key}', ${pt})" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${st.earned===pt?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-700 border-slate-300'}">${pt}</button>`).join("")}
+              </div>
+            </div>` : ''}
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    function setOpenConf(key, conf) {
+      if (testState.open[key].submitted) return;
+      testState.open[key].confidence = conf;
+      renderPart2();
+    }
+
+    function submitOpen(key) {
+      const st = testState.open[key];
+      if (!st.confidence) { showToast("Эхлээд итгэлийн түвшин (🟢/🟡/🔴) сонгоно уу!"); return; }
+      const txt = (document.getElementById("open-txt-" + key).value || "").trim().toLowerCase();
+      const vIdx = openVariants[key] || 1;
+      const item = OPEN_BANK[key][vIdx - 1];
+      let hits = 0;
+      item.keys.forEach(k => { if (txt.includes(k.toLowerCase().split(":")[0])) hits++; });
+      st.submitted = true;
+      st.earned = txt.length < 8 ? 0 : Math.min(4, Math.max(1, Math.round((hits / Math.max(1, item.keys.length)) * 4)));
+      renderPart2();
+      sendScoreToTeacher(true);
+    }
+
+    function scoreOpen(key, pt) {
+      testState.open[key].earned = pt;
+      renderPart2();
+      sendScoreToTeacher(true);
+    }
+
+    function cycleOpenVariant(key) {
+      openVariants[key] = (openVariants[key] % 10) + 1;
+      testState.open[key].submitted = false;
+      testState.open[key].earned = 0;
+      testState.open[key].confidence = null;
+      renderPart2();
+    }
+
+    function randomizeAll() {
+      activeSlots.forEach(s => { s.variant = Math.floor(Math.random() * 10) + 1; });
+      Object.keys(openVariants).forEach(k => { openVariants[k] = Math.floor(Math.random() * 10) + 1; });
+      testState.responses = {};
+      Object.keys(testState.open).forEach(k => { testState.open[k].submitted = false; testState.open[k].earned = 0; testState.open[k].confidence = null; });
+      renderPart1(); renderPart2();
+      showToast("Бүх 27 даалгаврын хувилбар шинэчлэгдлээ!");
+    }
+
+    function resetAllTest() {
+      testState.responses = {};
+      Object.keys(testState.open).forEach(k => { testState.open[k].submitted = false; testState.open[k].earned = 0; testState.open[k].confidence = null; });
+      renderPart1(); renderPart2();
+      showToast("Тест шинээр эхэллээ.");
+    }
+
+    // ======================== TAB 3: ANALYTICS & TEACHER SYNC ========================
+    function computeStats() {
+      const branchStats = { "0":{e:0,m:0}, A:{e:0,m:0}, B:{e:0,m:0}, C:{e:0,m:0}, D:{e:0,m:0} };
+      const matrix = { criticalGap:[], blindSpot:[], luckyCheck:[], mastered:[] };
+      let totalEarned = 0, totalMax = 0;
+
+      activeSlots.forEach((st, idx) => {
+        const q = QUESTION_BANK.find(x => x.slot === st.slot && x.variant === st.variant);
+        const r = testState.responses[st.slot];
+        totalMax += q.pts;
+        branchStats[q.sub].m += q.pts;
+        if (r && r.locked) {
+          const ok = r.selected === q.ans;
+          if (ok) { totalEarned += q.pts; branchStats[q.sub].e += q.pts; }
+          const label = `#${idx+1}`;
+          if (r.confidence === "high" && ok) matrix.mastered.push(label);
+          else if (r.confidence === "high" && !ok) matrix.blindSpot.push(label);
+          else if ((r.confidence === "mid" || r.confidence === "low") && ok) matrix.luckyCheck.push(label);
+          else matrix.criticalGap.push(label);
+        } else {
+          matrix.criticalGap.push(`#${idx+1}`);
+        }
+      });
+
+      OPEN_CFGS.forEach(cfg => {
+        const st = testState.open[cfg.key];
+        totalMax += 4;
+        branchStats[cfg.sub].m += 4;
+        if (st.submitted) {
+          totalEarned += st.earned;
+          branchStats[cfg.sub].e += st.earned;
+          const ok = st.earned >= 3;
+          if (st.confidence === "high" && ok) matrix.mastered.push(cfg.key);
+          else if (st.confidence === "high" && !ok) matrix.blindSpot.push(cfg.key);
+          else if ((st.confidence === "mid" || st.confidence === "low") && ok) matrix.luckyCheck.push(cfg.key);
+          else matrix.criticalGap.push(cfg.key);
+        } else {
+          matrix.criticalGap.push(cfg.key);
+        }
+      });
+
+      return { totalEarned, totalMax, pct: totalMax ? Math.round((totalEarned / totalMax) * 100) : 0, branchStats, matrix };
+    }
+
+    function renderAnalysis() {
+      const { totalEarned, totalMax, pct, branchStats, matrix } = computeStats();
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? 'bg-emerald-500' : (bpct >= 45 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 6).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 6).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 6).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => `
+            <div class="p-3 rounded-xl bg-white border border-rose-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold">${SUB_NAMES[k]}</div>
+                <div class="text-[11px] text-slate-600">📖 <b>Сурах бичиг:</b> ${TEXTBOOK_REFS[k].book} — ${TEXTBOOK_REFS[k].note}</div>
+              </div>
+              <button type="button" onclick="switchMainTab('learn');switchSubTab('${k}');" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-extrabold text-[11px] hover:bg-indigo-700 transition">Онол &amp; Лаб руу очих →</button>
+            </div>
+          `).join("");
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs";
+        rec.innerHTML = `<b>🏆 Гайхалтай!</b> Бүх дэд сэдвийг 75%+ буюу ЭЕШ-ийн өндөр түвшинд эзэмшсэн байна.`;
+      }
+    }
+
+    function sendScoreToTeacher(silent) {
+      const { totalEarned, totalMax, pct } = computeStats();
+      try {
+        window.parent.postMessage({ type: "SCORE_AUTO_SENT", module: "3.7-transition-complex", score: totalEarned, maxScore: totalMax, pct }, "*");
+      } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `Сүүлд илгээсэн: ${totalEarned}/${totalMax} (${pct}%)`;
+      if (!silent) showToast(`Багшид ${totalEarned}/${totalMax} дүн илгээгдлээ!`);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateLab0();
+      renderPart1();
+      renderPart2();
+    });
+  </script>
+</body>
+</html>

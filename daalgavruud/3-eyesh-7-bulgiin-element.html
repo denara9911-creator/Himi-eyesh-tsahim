@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.6 VII бүлэг (Галоген) ба Азот, Хүхэр — ЭЕШ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #0f172a; }
+    .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tab-main-active { background: #4f46e5; color: #ffffff; box-shadow: 0 4px 12px rgba(79,70,229,.25); }
+    .sub-pill-active { background: #eef2ff; color: #4338ca; border-color: #6366f1; }
+    .opt-btn:hover:not(:disabled) { border-color: #6366f1; background: #eef2ff; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-slide { animation: fadeSlide .22s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700">3. Органик биш хими</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Хими IX–XI · СҮД 11.2.3–11.2.4</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 mt-0.5">
+          VII бүлэг (Галоген) ба Азот, Хүхэр (Контакт, Габер, Экологи)
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+        <button id="tab-btn-learn" class="tab-main-active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">1. Онол &amp; Виртуал лаб</button>
+        <button id="tab-btn-test" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">2. ЭЕШ Жишиг тест</button>
+        <button id="tab-btn-analysis" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 transition">3. Анализ &amp; Дүн</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ТАБ 1: ОНОЛ & 5 ВИРТУАЛ ЛАБ -->
+  <main id="panel-learn" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="flex flex-wrap gap-2">
+      <button class="sub-tab-btn sub-pill-active px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="0">0. Суурь: Галоген &amp; E°</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="A">A. Диспропорц &amp; Галид таних</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="B">B. Азот, Аммиак &amp; Бордоо</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="C">C. Хүхэр &amp; Контакт H₂SO₄</button>
+      <button class="sub-tab-btn px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold transition" data-sub="D">D. Экологи &amp; ЭЕШ Тооцоо</button>
+    </div>
+
+    <!-- SUB 0 -->
+    <div id="sub-pane-0" class="sub-pane grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">VIIA бүлэг (<span class="formula">F₂ → I₂</span>)</div>
+        <h2 class="text-lg font-black">Исэлдүүлэх идэвх ба Халалцах урвал</h2>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
+          <li><b>Физик төлөв:</b> <span class="formula">F₂</span> (шар хий) → <span class="formula">Cl₂</span> (шар-ногоон хий) → <span class="formula">Br₂</span> (улаан шингэн) → <span class="formula">I₂</span> (хар талст, сублимаци).</li>
+          <li><b>Стандарт потенциал E°:</b> <span class="formula">F₂(+2.87V) &gt; Cl₂(+1.36V) &gt; Br₂(+1.07V) &gt; I₂(+0.54V)</span> — дээрээс доош исэлдүүлэх чадвар <b>буурна</b>!</li>
+          <li><b>Халалцах урвал:</b> Хүчтэй нь сулыгаа давснаас нь түрнэ (<span class="formula">Cl₂ + 2KBr → 2KCl + Br₂</span>; <span class="formula">Br₂ + 2KI → 2KBr + I₂</span>).</li>
+          <li><b>Галоген устөрөгчид:</b> <span class="formula">HF</span> нь устөрөгчийн холбоотой ба сул хүчил; <span class="formula">HCl, HBr, HI</span> хүчтэй хүчил.</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🧪 Виртуал Лаб #1: Галогены E° ба Төлөв</span>
+          <select id="lab0-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">F₂ — Фтор (+2.87 V)</option>
+            <option value="1">Cl₂ — Хлор (+1.36 V)</option>
+            <option value="2">Br₂ — Бром (+1.07 V)</option>
+            <option value="3">I₂ — Иод (+0.54 V)</option>
+          </select>
+        </div>
+        <canvas id="canvas-lab0" width="520" height="230" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="lab0-note" class="text-xs text-slate-700 bg-indigo-50 border border-indigo-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB A -->
+    <div id="sub-pane-A" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Диспропорц &amp; Галид ион таних</div>
+        <h2 class="text-lg font-black">Хлор + NaOH ба AgNO₃/NH₃ туршилт</h2>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
+          <li><b>Хүйтэн NaOH (15°C):</b> <span class="formula">Cl₂ + 2NaOH → NaCl + NaClO(+1) + H₂O</span>.</li>
+          <li><b>Халуун NaOH (70°C):</b> <span class="formula">3Cl₂ + 6NaOH → 5NaCl + NaClO₃(+5) + 3H₂O</span>.</li>
+          <li><b>Галид таних (HNO₃ + AgNO₃):</b> <span class="formula">AgCl↓</span> (цагаан, шингэн NH₃-т уусна) · <span class="formula">AgBr↓</span> (цайвар шар, конц. NH₃-т уусна) · <span class="formula">AgI↓</span> (шар, уусахгүй!).</li>
+          <li><b>Конц. H₂SO₄-тэй:</b> <span class="formula">NaCl</span> → HCl↑; <span class="formula">NaBr</span> → Br₂ + SO₂; <span class="formula">NaI</span> → I₂ + H₂S↑ (I⁻ хамгийн хүчтэй ангижруулагч!).</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🔬 Виртуал Лаб #2: Галид Таних &amp; Диспропорц</span>
+          <select id="laba-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">Cl⁻ + AgNO₃ → AgCl↓ (Цагаан, шинг. NH₃-т уусна)</option>
+            <option value="1">Br⁻ + AgNO₃ → AgBr↓ (Цайвар шар, конц. NH₃-т)</option>
+            <option value="2">I⁻ + AgNO₃ → AgI↓ (Шар, NH₃-т уусахгүй)</option>
+            <option value="3">Cl₂ + NaOH (Хүйтэн → NaClO vs Халуун → NaClO₃)</option>
+            <option value="4">NaI + конц. H₂SO₄ → I₂ + H₂S↑</option>
+          </select>
+        </div>
+        <canvas id="canvas-labA" width="520" height="230" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="laba-note" class="text-xs text-slate-700 bg-amber-50 border border-amber-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB B -->
+    <div id="sub-pane-B" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Азот, Габерын арга &amp; Эрдэс бордоо</div>
+        <h2 class="text-lg font-black">N₂ + 3H₂ ⇌ 2NH₃ ба Азотын эргэлт</h2>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
+          <li><b>Габерын арга:</b> <span class="formula">ΔH = -92 кДж/моль</span>. Оптимал нөхцөл: <b>200 атм, 450°C, Fe катализатор</b>.</li>
+          <li><b>NH₃ шинж:</b> Устөрөгчийн холбоотой тул усанд сайн уусна (<span class="formula">pH≈11</span>); <span class="formula">CaO</span>-аар хатаана (H₂SO₄-өөр хатаахгүй!); <span class="formula">NH₄⁺ + OH⁻ → NH₃↑</span>.</li>
+          <li><b>Бордоо (% N):</b> <b>Карбамид</b> <span class="formula">CO(NH₂)₂</span> (<b>46.7%</b>) &gt; <b>NH₄NO₃</b> (<b>35.0%</b>) &gt; <b>(NH₄)₂SO₄</b> (<b>21.2%</b>).</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🌱 Виртуал Лаб #3: Азотын Бордоо (% N) &amp; Габер</span>
+          <select id="labb-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">Бордоонуудын азотын агуулга (w% N)</option>
+            <option value="1">Габерын процесс (N₂ + 3H₂ ⇌ 2NH₃)</option>
+            <option value="2">Оствальдын арга (NH₃ → NO → HNO₃)</option>
+          </select>
+        </div>
+        <canvas id="canvas-labB" width="520" height="230" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="labb-note" class="text-xs text-slate-700 bg-sky-50 border border-sky-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB C -->
+    <div id="sub-pane-C" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Контакт аргаар <span class="formula">H₂SO₄</span> үйлдвэрлэх</div>
+        <h2 class="text-lg font-black">4 үе шат ба Олеум (<span class="formula">H₂S₂O₇</span>)</h2>
+        <ol class="text-xs text-slate-700 space-y-2 list-decimal pl-4">
+          <li><b>Шарах:</b> <span class="formula">S + O₂ → SO₂</span> эсвэл <span class="formula">4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂</span> (хийн хольцыг цэвэрлэнэ).</li>
+          <li><b>Контакт исэлдэлт:</b> <span class="formula">2SO₂ + O₂ ⇌ 2SO₃</span> (<span class="formula">V₂O₅</span>, <b>450°C</b>, 1–2 атм, 98% гарц).</li>
+          <li><b>Олеум:</b> <span class="formula">SO₃</span>-ийг усанд биш (манан үүсдэг тул) 98% <span class="formula">H₂SO₄</span>-т шингээж <span class="formula">H₂S₂O₇</span> авна.</li>
+          <li><b>Шингэрүүлэх:</b> <span class="formula">H₂S₂O₇ + H₂O → 2H₂SO₄</span>. Конц. H₂SO₄ нь ус татагч ба исэлдүүлэгч (<span class="formula">Cu → SO₂↑</span>).</li>
+        </ol>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🏭 Виртуал Лаб #4: Контакт Аргын 4 Шат</span>
+          <div class="flex gap-1.5">
+            <button type="button" class="labc-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white" data-st="0">1. SO₂</button>
+            <button type="button" class="labc-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-st="1">2. V₂O₅</button>
+            <button type="button" class="labc-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-st="2">3. Олеум</button>
+            <button type="button" class="labc-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-700" data-st="3">4. H₂SO₄</button>
+          </div>
+        </div>
+        <canvas id="canvas-labC" width="520" height="215" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="labc-note" class="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3"></div>
+      </div>
+    </div>
+
+    <!-- SUB D -->
+    <div id="sub-pane-D" class="sub-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Экологийн нөлөө &amp; ЭЕШ Тооцоо</div>
+        <h2 class="text-lg font-black">Хүчиллэг бороо, Эвтрофикаци &amp; Катализатор</h2>
+        <ul class="text-xs text-slate-700 space-y-2 list-disc pl-4">
+          <li><b>Хүчиллэг бороо (pH &lt; 5.6):</b> <span class="formula">SO₂</span> ба <span class="formula">NOₓ</span>-аас үүснэ. Хөрснөөс хортой <span class="formula">Al³⁺</span> уусгана; янданд <span class="formula">CaCO₃</span>-аар барина.</li>
+          <li><b>Эвтрофикаци:</b> Илүүдэл <span class="formula">NO₃⁻, PO₄³⁻</span> нууранд орж замаг үржүүлэн хүчилтөрөгч дуусгана.</li>
+          <li><b>Автомашины катализатор:</b> <span class="formula">2CO + 2NO → 2CO₂ + N₂</span> (Pt/Pd/Rh).</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold text-indigo-600">🌍 Виртуал Лаб #5: Экологийн Асуудал ба Шийдэл</span>
+          <select id="labd-sel" class="text-xs font-bold border border-slate-300 rounded-lg px-2 py-1 bg-slate-50">
+            <option value="0">Хүчиллэг бороо (SO₂ / NOₓ → pH &lt; 5.6)</option>
+            <option value="1">Эвтрофикаци (Бордоо → Замаг → O₂ дуусах)</option>
+            <option value="2">Автомашины катализатор (2CO + 2NO → 2CO₂ + N₂)</option>
+            <option value="3">Озоны давхарга (CFCs → Cl• + O₃)</option>
+          </select>
+        </div>
+        <canvas id="canvas-labD" width="520" height="210" class="w-full rounded-xl bg-slate-900"></canvas>
+        <div id="labd-note" class="text-xs text-slate-700 bg-rose-50 border border-rose-200 rounded-xl p-3 font-semibold"></div>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <h3 class="text-sm sm:text-base font-black text-slate-900">📌 ЭЕШ-д заавал цээжлэх 10 түлхүүр дүрэм</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>1. Исэлдүүлэгч (E°):</b> F₂(+2.87) &gt; Cl₂(+1.36) &gt; Br₂(+1.07) &gt; I₂(+0.54).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>2. Галид + AgNO₃:</b> AgCl (цагаан, шинг. NH₃), AgBr (цөцгий, конц. NH₃), AgI (шар, үгүй).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>3. NaOH + Cl₂:</b> Хүйтэнд NaCl + NaClO; Халуунд 5NaCl + NaClO₃ (5:1).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>4. Конц. H₂SO₄ + NaHal:</b> NaCl→HCl; NaBr→Br₂+SO₂; NaI→I₂+H₂S↑.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>5. Габер (NH₃):</b> N₂+3H₂⇌2NH₃ (Fe, 450°C, 200 атм); ΔV = V(NH₃).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>6. Бордоо (% N):</b> CO(NH₂)₂ (46.7%) &gt; NH₄NO₃ (35%) &gt; (NH₄)₂SO₄ (21.2%).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>7. HNO₃ + Cu:</b> Конц. → NO₂↑ (бор); Шинг. → NO↑ (өнгөгүй).</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>8. Контакт (H₂SO₄):</b> V₂O₅, 450°C, 1–2 атм; SO₃ → олеум H₂S₂O₇ → H₂SO₄.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>9. H₂S + SO₂:</b> 2H₂S + SO₂ → 3S↓ (шар) + 2H₂O.</div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><b>10. Экологи:</b> Хүчиллэг бороо (SO₂/NOₓ, pH&lt;5.6); Эвтрофикаци (NO₃⁻/PO₄³⁻).</div>
+      </div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-go-test" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">ЭЕШ Жишиг тест өгөх (27 даалгавар) ➡️</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 2: ЭЕШ ЖИШИГ ТЕСТ -->
+  <main id="panel-test" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">📝 VII бүлэг (Галоген) ба Азот, Хүхэр — ЭЕШ Жишиг сорил</h2>
+          <p class="text-xs text-slate-500">1-р хэсэг (22 даалгавар = 49 оноо, A–E тэнцүү) + 2-р хэсэг Задгай (5×4 = 20 оноо) = <b>Нийт 69 оноо</b>.</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs font-extrabold text-indigo-900" id="test-progress-pill">Бүрэн бөглөсөн: 0 / 27</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <span class="text-xs font-extrabold text-slate-700">📚 220 сонгох + 50 задгай (нийт 270 даалгаврын сан):</span>
+        <select id="variant-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+          <option value="1">Хувилбар 1</option><option value="2">Хувилбар 2</option><option value="3">Хувилбар 3</option>
+          <option value="4">Хувилбар 4</option><option value="5">Хувилбар 5</option><option value="6">Хувилбар 6</option>
+          <option value="7">Хувилбар 7</option><option value="8">Хувилбар 8</option><option value="9">Хувилбар 9</option>
+          <option value="10">Хувилбар 10</option>
+        </select>
+        <button type="button" id="btn-random-variant" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold border border-indigo-200 transition">🎲 Санамсаргүй татах</button>
+      </div>
+    </div>
+
+    <div id="part1-container" class="space-y-4"></div>
+
+    <section class="bg-white rounded-3xl border-2 border-indigo-300 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-indigo-950">2-Р ХЭСЭГ. ЗАДГАЙ ДААЛГАВАР (5 даалгавар × 4 = 20 оноо • тус бүр 10 хувилбартай)</h3>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">СҮДШ 11.2.3–11.2.4</span>
+      </div>
+      <div id="open-part2-container" class="space-y-4"></div>
+    </section>
+
+    <div class="flex justify-end">
+      <button type="button" id="btn-finish-analysis" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-lg transition">📊 Дүн гаргах &amp; Сурах бичгийн зөвлөмж харах</button>
+    </div>
+  </main>
+
+  <!-- ТАБ 3: АНАЛИЗ & ДҮН -->
+  <main id="panel-analysis" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 fade-slide">
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📊 Гүйцэтгэлийн анализ ба ЭЕШ-ийн чиглүүлэг</h2>
+          <p class="text-xs text-slate-500">Галоген, Азот, Хүхрийн сэдэв тус бүрийн эзэмшилт</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-extrabold text-indigo-600" id="ana-total-score">0 / 69</div>
+          <div class="text-xs font-bold text-slate-500" id="ana-pct">0% гүйцэтгэл</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="ana-branches-grid"></div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold text-slate-900">🧠 Өөрийн үнэлгээний матриц</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="ana-confidence-grid"></div>
+      </div>
+
+      <div id="ana-recommendation" class="rounded-2xl p-4 border"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-600" id="teacher-sync-status">Багшийн систем рүү дүн илгээхэд бэлэн.</span>
+        <button type="button" id="btn-send-teacher" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">📤 Багшид дүн илгээх</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-msg" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const QUESTION_BANK = [{"slot": 1, "variant": 1, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Галогенууд (F₂, Cl₂, Br₂, I₂)-ын 25°C дахь агрегат төлөвийн зөв дараалал?", "opts": ["Хий, хий, шингэн, хатуу", "Шингэн, хий, хатуу, хатуу", "Бүгд хий", "Хий, шингэн, шингэн, хатуу", "Бүгд хатуу"], "ans": 0, "explain": "F₂, Cl₂ хий; Br₂ улаан-хүрэн шингэн; I₂ хар талст."}, {"slot": 1, "variant": 2, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Галогенуудын буцлах цэг F₂ → Cl₂ → Br₂ → I₂ чиглэлд өсдөг гол шалтгаан?", "opts": ["Дисперсийн хүч өсдөг", "Атомын тор үүсдэг", "Устөрөгчийн холбоо", "Ионы холбоо өсдөг", "Ковалент холбоо тасардаг"], "ans": 0, "explain": "Молекул дахь электроны тоо ихсэж Лондоны дисперсийн хүч нэмэгдэнэ."}, {"slot": 1, "variant": 3, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Холбооны энерги яагаад Cl₂ (242) > Br₂ > F₂ (158 кДж/моль) гэж F₂ дээр бага байдаг вэ?", "opts": ["I₂ хамгийн их тул", "F₂ ионы тул", "Чөлөөт хосууд түлхэлцдэг", "Cl₂ жижиг тул", "F нь металл тул"], "ans": 2, "explain": "Фторын атом хэт жижиг тул чөлөөт электроны хосууд хүчтэй түлхэлцэж F–F холбоог сулруулна."}, {"slot": 1, "variant": 4, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Хатуу иодыг (I₂) халаахад ямар үзэгдэл ажиглагддаг вэ?", "opts": ["Урвал болохгүй", "Сублимацлагдан нил ягаан уур болно", "Шингэн болно", "Шатаж CO₂ гаргана", "Усанд уусна"], "ans": 1, "explain": "Хайлахгүйгээр шууд нил ягаан уур болдог."}, {"slot": 1, "variant": 5, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "HF, HCl, HBr, HI-ийн дотор яагаад HF хамгийн өндөр буцлах цэгтэй (+19.5°C) вэ?", "opts": ["Ионы тортой тул", "Молекул масс их тул", "Хлороос том тул", "Устөрөгчийн холбоотой тул", "H–F холбоо сул тул"], "ans": 3, "explain": "HF молекулуудын хооронд хүчтэй устөрөгчийн холбоо үүснэ."}, {"slot": 1, "variant": 6, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "HF → HCl → HBr → HI чиглэлд хүчлийн хүч хэрхэн өөрчлөгдөх вэ?", "opts": ["Бүгд сул хүчил", "Тасралтгүй буурна", "Тогтмол байна", "HF хамгийн хүчтэй", "Тасралтгүй өснө"], "ans": 4, "explain": "H–Hal холбоо уртсаж сулрах тул H⁺ амархан сална."}, {"slot": 1, "variant": 7, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Ундны ус халдваргүйжүүлэх ба шүд цоорохоос сэргийлэхэд ашигладаг галогены нэгдэл?", "opts": ["Br₂ ба I₂", "Зөвхөн I₂", "Cl₂ ба NaF", "At ба Br⁻", "F₂ ба I⁻"], "ans": 2, "explain": "Cl₂ ус ариутгана, NaF шүдний пааланг бэхжүүлнэ."}, {"slot": 1, "variant": 8, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Иод (I₂) нь циклогексан ба KI-ийн уусмалд тус бүр ямар өнгөтэй уусдаг вэ?", "opts": ["Шар ба хөх", "Цэнхэр ба хар", "Улаан ба ногоон", "Өнгөгүй ба шар", "Нил ягаан ба бор"], "ans": 4, "explain": "Циклогександ нил ягаан, KI-д I₃⁻ үүсгэж бор өнгөтэй уусна."}, {"slot": 1, "variant": 9, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Лабораторид цэвэр Cl₂ гаргахад конц. HCl-ийг юутай халаадаг вэ?", "opts": ["NaOH", "MnO₂", "NaCl", "CaCO₃", "Zn"], "ans": 1, "explain": "MnO₂ + 4HCl → MnCl₂ + Cl₂↑ + 2H₂O."}, {"slot": 1, "variant": 10, "type": "mcq", "sub": "0", "pts": 1, "sudsh": "9.2.3 (ГТ I)", "q": "Галогенуудын цахилгаан сөрөг чанар F → Cl → Br → I чиглэлд хэрхэн өөрчлөгдөх вэ?", "opts": ["I хамгийн их", "Cl хамгийн их", "Өснө", "Буурна", "Өөрчлөгдөхгүй"], "ans": 3, "explain": "Атом томрох тусам электрон татах чадвар буурна."}, {"slot": 2, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "E°(F₂=+2.87V, Cl₂=+1.36V, Br₂=+1.07V, I₂=+0.54V)-оор галогенуудын исэлдүүлэх идэвх?", "opts": ["Тогтмол", "Br₂ хамгийн сул", "Өснө", "I₂ хамгийн их", "Буурна"], "ans": 4, "explain": "E° буурах тусам исэлдүүлэх чадвар суларна."}, {"slot": 2, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Галид ионуудын (F⁻ → I⁻) ангижруулах чадвар ямар дарааллаар өсөх вэ?", "opts": ["I⁻ < Br⁻ < Cl⁻ < F⁻", "Cl⁻ < F⁻ < Br⁻ < I⁻", "F⁻ хамгийн их", "F⁻ < Cl⁻ < Br⁻ < I⁻", "Бүгд ижил"], "ans": 3, "explain": "I⁻ хамгийн том радиустай тул e⁻-оо амархан алдана."}, {"slot": 2, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Дараах халалцах урвалуудын аль нь бодитой явагдах вэ?", "opts": ["Br₂ + 2NaF → 2NaBr + F₂", "Cl₂ + 2KBr → 2KCl + Br₂", "I₂ + 2NaCl → 2NaI + Cl₂", "I₂ + 2KBr → 2KI + Br₂", "Br₂ + 2KCl → 2KBr + Cl₂"], "ans": 1, "explain": "Хүчтэй галоген сул галогеноо ионоос нь түрнэ."}, {"slot": 2, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ + 2KI → 2KCl + I₂ урвалын дараа циклогексан нэмэхэд дээд үе ямар өнгөтэй болох вэ?", "opts": ["Улбар шар", "Хар", "Ногоон", "Нил ягаан", "Өнгөгүй"], "ans": 3, "explain": "I₂ туйлгүй органик үед нил ягаан өнгө өгнө."}, {"slot": 2, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "NaCl, NaBr, NaI-д конц. H₂SO₄ хийхэд алин дээр нь H₂S↑ ба I₂ ялгарах вэ?", "opts": ["Зөвхөн NaCl", "Зөвхөн NaBr", "Зөвхөн NaI", "Бүгд ижил", "Зөвхөн NaF"], "ans": 2, "explain": "I⁻ нь S(+6)-ийг S(-2) хүртэл ангижруулдаг."}, {"slot": 2, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "2NaCl + H₂SO₄(конц) → Na₂SO₄ + 2HCl↑ урвал яагаад Cl₂ биш HCl өгдөг вэ?", "opts": ["Ус их тул", "Cl⁻ исэлдэхгүй тул", "H₂SO₄ сул тул", "Cl₂ уусдаг тул", "Температур бага"], "ans": 1, "explain": "Cl⁻-ийн ангижруулах чадвар сул тул H₂SO₄ исэлдүүлж чадахгүй."}, {"slot": 2, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "F₂ хийг KCl уусмалаар нэвтрүүлэхэд ямар хий ялгардаг вэ?", "opts": ["N₂", "CO₂", "O₂", "H₂", "Cl₂"], "ans": 2, "explain": "F₂ нь усыг исэлдүүлж 2F₂ + 2H₂O → 4HF + O₂↑ үүсгэнэ."}, {"slot": 2, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "E°(Fe³⁺/Fe²⁺)=+0.77V, E°(I₂/I⁻)=+0.54V тул Fe³⁺ ба I⁻ хооронд ямар урвал явагдах вэ?", "opts": ["2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂", "Fe³⁺ + 3I⁻ → FeI₃", "2Fe²⁺ + I₂ → 2Fe³⁺ + 2I⁻", "Fe + I₂", "Урвал болохгүй"], "ans": 0, "explain": "ΔE° = +0.77 - 0.54 = +0.23 V > 0."}, {"slot": 2, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂, Br₂, I₂-ийн ханасан усан уусмалуудаас хамгийн хүчтэй исэлдүүлэгч нь?", "opts": ["Хлорын ус", "Бромын ус", "Аль нь ч биш", "Иодын ус", "Бүгд тэнцүү"], "ans": 0, "explain": "E°(Cl₂/Cl⁻) = +1.36 V хамгийн их."}, {"slot": 2, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "NaI + конц. H₂SO₄ урвалд ялгарах өндөгний муудсан үнэртэй хий?", "opts": ["SO₂", "O₂", "I₂", "HI", "H₂S"], "ans": 4, "explain": "8NaI + 9H₂SO₄ → 8NaHSO₄ + 4I₂ + H₂S↑ + 4H₂O."}, {"slot": 3, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ хийг ХҮЙТЭН (15°C) NaOH уусмалд шингээхэд үүсэх давсууд?", "opts": ["NaCl + NaClO", "Зөвхөн NaCl", "NaCl + NaClO₃", "NaCl₂ + NaClO", "NaCl + NaClO₄"], "ans": 0, "explain": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O."}, {"slot": 3, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ хийг ХАЛУУН (70°C) NaOH уусмалд шингээхэд үүсэх давсууд?", "opts": ["NaCl + NaClO₃", "Зөвхөн NaCl", "NaCl + NaClO₄", "NaClO₂ + NaClO", "NaCl + NaClO"], "ans": 0, "explain": "3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O."}, {"slot": 3, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O урвалд NaCl ба NaClO₃-ийн молийн харьцаа?", "opts": ["2 : 1", "1 : 1", "6 : 1", "5 : 1", "3 : 1"], "ans": 3, "explain": "Электрон баланс: 5×1 = 1×5."}, {"slot": 3, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ + H₂O ⇌ HCl + HClO урвалд цайруулах үйлчилгээг аль нь үзүүлдэг вэ?", "opts": ["Cl⁻", "H⁺", "H₂O", "HCl", "HClO"], "ans": 4, "explain": "HClO задарч идэвхтэй [O] ялгаруулан будаг исэлдүүлнэ."}, {"slot": 3, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "AgCl, AgBr, AgI тунадасуудын өнгө харгалзан ямар байдаг вэ?", "opts": ["Бүгд хар", "Цагаан, Цөцгий, Шар", "Цагаан, Хөх, Шар", "Шар, Цагаан, Бор", "Хөх, Ногоон, Улаан"], "ans": 1, "explain": "AgCl (цагаан), AgBr (цайвар шар/цөцгий), AgI (тод шар)."}, {"slot": 3, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "AgCl, AgBr, AgI тунадасуудаас аль нь шингэрүүлсэн NH₃-т уусах вэ?", "opts": ["Аль нь ч уусахгүй", "AgBr ба AgI", "Зөвхөн AgCl", "Зөвхөн AgI", "Бүгд уусна"], "ans": 2, "explain": "AgCl шингэн NH₃-т, AgBr конц. NH₃-т уусна, AgI огт уусахгүй."}, {"slot": 3, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "AgCl тунадас аммиакийн уусмалд уусахдаа ямар комплекс ион үүсгэдэг вэ?", "opts": ["[Ag(H₂O)₄]⁺", "[Ag(NH₃)₄]²⁺", "[Ag(OH)₂]⁻", "[AgCl₂]⁻", "[Ag(NH₃)₂]⁺"], "ans": 4, "explain": "AgCl + 2NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻."}, {"slot": 3, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Галид ион танихад AgNO₃-ийн өмнө яагаад HCl биш HNO₃ нэмдэг вэ?", "opts": ["HNO₃ хямд тул", "HNO₃ тунадасжуулна", "HCl ууршдаг тул", "HCl нь Cl⁻ оруулна", "Өнгө гаргадаг тул"], "ans": 3, "explain": "HCl нэмвэл өөрөө AgCl↓ хуурамч тунадас өгнө."}, {"slot": 3, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Бертолегийн давс (KClO₃)-ыг MnO₂-той халаахад ямар хий ялгарах вэ?", "opts": ["CO₂", "Cl₂", "O₂", "H₂", "N₂"], "ans": 2, "explain": "2KClO₃ → 2KCl + 3O₂↑."}, {"slot": 3, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Хлорт шохой Ca(ClO)Cl гаргахад Cl₂-ийг юутай урвалдуулдаг вэ?", "opts": ["NaCl", "Ca(OH)₂", "CaCl₂", "H₂O", "CaCO₃"], "ans": 1, "explain": "Ca(OH)₂ + Cl₂ → Ca(ClO)Cl + H₂O."}, {"slot": 4, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Агаарын N₂ ердийн температурт маш инерт байдаг гол шалтгаан?", "opts": ["N≡N гурвалсан холбоо", "Электрон их тул", "Металл тул", "Октет дутуу тул", "Атом том тул"], "ans": 0, "explain": "Гурвалсан ковалент холбооны энерги маш өндөр (945 кДж/моль)."}, {"slot": 4, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Габерын аргын (N₂ + 3H₂ ⇌ 2NH₃, ΔH=-92 кДж) үйлдвэрийн нөхцөл?", "opts": ["1 атм, 450°C, Ni", "10 атм, 900°C, Pt", "200 атм, 25°C, Cu", "1 атм, 20°C, V₂O₅", "200 атм, 450°C, Fe"], "ans": 4, "explain": "Өндөр даралт, дунд температур, төмөр катализатор."}, {"slot": 4, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₃ яагаад усанд маш сайн уусаж шүлтлэг орчин үүсгэдэг вэ?", "opts": ["Устөрөгчийн холбоо", "Агаараас хүнд тул", "Хүчил тул", "Ионы тортой тул", "Туйлгүй молекул тул"], "ans": 0, "explain": "NH₃ ба H₂O хооронд устөрөгчийн холбоо үүснэ."}, {"slot": 4, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₃ + H⁺ → NH₄⁺ урвалд 4 дэх N–H холбоо ямар механизмаар үүсдэг вэ?", "opts": ["Ионы холбоо", "Устөрөгчийн", "Металлын", "Донор-акцепторын", "Ван-дер-Ваальсын"], "ans": 3, "explain": "N-ийн чөлөөт хос e⁻ хоосон H⁺ руу шилжинэ."}, {"slot": 4, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₄⁺ ионыг танихын тулд NaOH нэмж халаахад ямар хий ялгардаг вэ?", "opts": ["Cl₂", "NH₃", "N₂", "NO₂", "H₂"], "ans": 1, "explain": "Хурц үнэртэй NH₃↑ ялгарч чийгтэй улаан лакмусыг хөх болгоно."}, {"slot": 4, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Оствальдын аргаар NH₃-ийг NO болгоход ямар катализатор ашигладаг вэ?", "opts": ["Fe", "Pt / Rh", "CuO", "V₂O₅", "Ni"], "ans": 1, "explain": "4NH₃ + 5O₂ → 4NO + 6H₂O (~850°C)."}, {"slot": 4, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Дараах бордоонуудаас аль нь азотын агуулгаар (w% N) хамгийн баян бэ?", "opts": ["NH₄Cl", "(NH₄)₂SO₄", "CO(NH₂)₂", "NaNO₃", "NH₄NO₃"], "ans": 2, "explain": "Карбамид CO(NH₂)₂ = 46.7% N."}, {"slot": 4, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Аммонийн бордоонуудыг яагаад шохойтой (CaO) хольж БОЛОХГҮЙ вэ?", "opts": ["Хүчил үүснэ", "Дэлбэрэх аюултай", "Хөрс хатуурна", "Ус ууршина", "NH₃↑ хий алдагдана"], "ans": 4, "explain": "2NH₄⁺ + Ca(OH)₂ → Ca²⁺ + 2NH₃↑ + 2H₂O."}, {"slot": 4, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Шингэрүүлсэн ба Конц. HNO₃ зэстэй урвалдахад ялгарах хийнүүд?", "opts": ["N₂ ба NO₂", "H₂ ба NO", "NO ба NO₂", "Урвал болохгүй", "NO₂ ба NO"], "ans": 2, "explain": "Шингэрүүлсэн: өнгөгүй NO↑; Конц.: бор NO₂↑."}, {"slot": 4, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "2NO₂ (бор) ⇌ N₂O₄ (өнгөгүй), ΔH < 0 холимгийг хөргөхөд ямар өөрчлөлт гарах вэ?", "opts": ["Өөрчлөгдөхгүй", "Гүн бор болно", "Шар болно", "Цайвар өнгөтэй болно", "Ууршина"], "ans": 3, "explain": "Экзотерм тул хөргөхөд тэнцвэр баруун шилжинэ."}, {"slot": 5, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Зураг дээрх контакт аргын 2SO₂ + O₂ ⇌ 2SO₃ шатны катализатор ба T?", "opts": ["Pt, 900°C", "Катализаторгүй", "V₂O₅, 450°C", "Fe, 200°C", "Ni, 150°C"], "ans": 2, "explain": "V₂O₅ катализатор, ~450°C, 1–2 атм.", "svg": "<svg viewBox=\"0 0 320 110\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"10\" y=\"35\" width=\"60\" height=\"35\" rx=\"6\" fill=\"#1e293b\" stroke=\"#f59e0b\"/><text x=\"40\" y=\"56\" fill=\"#fde047\" font-size=\"8.5\" text-anchor=\"middle\">S/FeS₂→SO₂</text><line x1=\"70\" y1=\"52\" x2=\"90\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"90\" y=\"30\" width=\"85\" height=\"45\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\"/><text x=\"132\" y=\"49\" fill=\"#7dd3fc\" font-size=\"8\" text-anchor=\"middle\">2SO₂+O₂⇌2SO₃</text><text x=\"132\" y=\"64\" fill=\"#cbd5e1\" font-size=\"7.5\" text-anchor=\"middle\">V₂O₅, 450°C</text><line x1=\"175\" y1=\"52\" x2=\"195\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"195\" y=\"35\" width=\"60\" height=\"35\" rx=\"6\" fill=\"#1e293b\" stroke=\"#34d399\"/><text x=\"225\" y=\"56\" fill=\"#6ee7b7\" font-size=\"8\" text-anchor=\"middle\">H₂S₂O₇</text><line x1=\"255\" y1=\"52\" x2=\"270\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"270\" y=\"35\" width=\"42\" height=\"35\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"291\" y=\"56\" fill=\"#fff\" font-size=\"8\" text-anchor=\"middle\">H₂SO₄</text></svg>"}, {"slot": 5, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Яагаад SO₃-ийг шууд усанд биш 98%-ийн H₂SO₄-т шингээж олеум авдаг вэ?", "opts": ["SO₃ уусахгүй тул", "Хөлдөж царцана", "H₂SO₃ үүснэ", "Тэсэрч асгарна", "Хүчлийн манан үүсгэнэ"], "ans": 4, "explain": "SO₃ + H₂O хэт экзотерм тул манан үүсгэнэ.", "svg": "<svg viewBox=\"0 0 320 110\" class=\"w-full max-w-sm bg-slate-900 rounded-xl p-2\"><rect x=\"10\" y=\"35\" width=\"60\" height=\"35\" rx=\"6\" fill=\"#1e293b\" stroke=\"#f59e0b\"/><text x=\"40\" y=\"56\" fill=\"#fde047\" font-size=\"8.5\" text-anchor=\"middle\">S/FeS₂→SO₂</text><line x1=\"70\" y1=\"52\" x2=\"90\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"90\" y=\"30\" width=\"85\" height=\"45\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\"/><text x=\"132\" y=\"49\" fill=\"#7dd3fc\" font-size=\"8\" text-anchor=\"middle\">2SO₂+O₂⇌2SO₃</text><text x=\"132\" y=\"64\" fill=\"#cbd5e1\" font-size=\"7.5\" text-anchor=\"middle\">V₂O₅, 450°C</text><line x1=\"175\" y1=\"52\" x2=\"195\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"195\" y=\"35\" width=\"60\" height=\"35\" rx=\"6\" fill=\"#1e293b\" stroke=\"#34d399\"/><text x=\"225\" y=\"56\" fill=\"#6ee7b7\" font-size=\"8\" text-anchor=\"middle\">H₂S₂O₇</text><line x1=\"255\" y1=\"52\" x2=\"270\" y2=\"52\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"270\" y=\"35\" width=\"42\" height=\"35\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"291\" y=\"56\" fill=\"#fff\" font-size=\"8\" text-anchor=\"middle\">H₂SO₄</text></svg>"}, {"slot": 5, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "FeS₂ шарахад гарах SO₂-ийг контакт аппарат руу оруулахаас өмнө яагаад цэвэрлэдэг вэ?", "opts": ["Халаах", "Ус нэмэх", "Даралт бууруулах", "Катализатор хордуулахгүй", "Өнгө арилгах"], "ans": 3, "explain": "Тоос ба хүнцэл V₂O₅-ийг идэвхгүйжүүлнэ."}, {"slot": 5, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Контакт аргад 2SO₂ + O₂ ⇌ 2SO₃ урвалыг яагаад 1–2 атм даралтад явуулдаг вэ?", "opts": ["Даралт бууруулна", "Гарц аль хэдийн 98%", "SO₃ задарна", "V₂O₅ хайлна", "Даралт нөлөөлөхгүй"], "ans": 1, "explain": "1–2 атм-д 98% гарц өгдөг тул өндөр даралт эдийн засгийн ашиггүй."}, {"slot": 5, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Конц. H₂SO₄ (98%) нь шингэрүүлсэн H₂SO₄-өөс ямар онцгой шинжтэй вэ?", "opts": ["Зөвхөн H₂ гаргана", "Сул хүчил", "Дэгдэмхий хий", "Шүлтлэг шинжтэй", "Ус татагч, исэлдүүлэгч"], "ans": 4, "explain": "Сахарыг нүүрсжүүлнэ, Cu-тэй SO₂↑ гаргана."}, {"slot": 5, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Элсэн чихэр дээр конц. H₂SO₄ хийхэд ямар үзэгдэл ажиглагдах вэ?", "opts": ["Цэнхэр болно", "Хар нүүрс болж хөөсөрнө", "Өөрчлөгдөхгүй", "Уусаж тунгалагжина", "Цагаан тунадас бууна"], "ans": 1, "explain": "Нүүрс уснаас усыг татаж 12C үлдээнэ."}, {"slot": 5, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "2H₂S + SO₂ → ? + 2H₂O урвалаар үүсэх шар тунадас юу вэ?", "opts": ["3S↓", "H₂SO₄", "SO₃", "FeS", "H₂"], "ans": 0, "explain": "Конпропорцлох урвал: S(-2) + S(+4) → S(0)."}, {"slot": 5, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "SO₂-ийн ангижруулах шинжийг ямар урвалжаар шалгадаг вэ?", "opts": ["HCl уусмал", "NaCl уусмал", "KMnO₄ уусмал", "Шохойн ус", "Агаар"], "ans": 2, "explain": "Нил ягаан KMnO₄-ийг өнгөгүй болгоно."}, {"slot": 5, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Олеум (H₂S₂O₇)-т хүхрийн исэлдэхүйн хэм хэд вэ?", "opts": ["+5", "+2", "+4", "+6", "+7"], "ans": 3, "explain": "2(+1) + 2S + 7(-2) = 0 → S = +6."}, {"slot": 5, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂ урвалд 1 моль FeS₂-оос хэдэн моль SO₂ үүсэх вэ?", "opts": ["2 моль", "0.5 моль", "1 моль", "4 моль", "8 моль"], "ans": 0, "explain": "1 моль FeS₂-д 2 моль S бий."}, {"slot": 6, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүчиллэг бороо (pH < 5.6) үүсгэдэг хоёр үндсэн хийн бохирдуулагч?", "opts": ["CO₂ ба CH₄", "O₂ ба H₂", "N₂ ба Ar", "NH₃ ба H₂O", "SO₂ ба NOₓ"], "ans": 4, "explain": "H₂SO₄ ба HNO₃ үүсгэдэг."}, {"slot": 6, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Ердийн цэвэр борооны усны pH яагаад ~5.6 байдаг вэ?", "opts": ["O₃ уусдаг", "NaCl уусдаг", "Азот уусдаг", "CO₂ уусаж H₂CO₃ үүсгэнэ", "H₂SO₄ байдаг"], "ans": 3, "explain": "Агаар дахь байгалийн CO₂ уусаж сул хүчил үүсгэнэ."}, {"slot": 6, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүчиллэг бороо хөрснөөс ямар хортой металлын ионыг уусган загас үхүүлдэг вэ?", "opts": ["Ca²⁺", "Al³⁺", "Na⁺", "K⁺", "Mg²⁺"], "ans": 1, "explain": "Хортой Al³⁺ усанд орж загасны заламгайг гэмтээнэ."}, {"slot": 6, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Илүүдэл NO₃⁻, PO₄³⁻ нууранд орж замаг хэт үржин O₂ дуусах үзэгдэл?", "opts": ["Сублимаци", "Хүлэмжийн эффект", "Хүчиллэг бороо", "Эвтрофикаци", "Гидролиз"], "ans": 3, "explain": "Замаг ялзрахад ууссан O₂ дуусна."}, {"slot": 6, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Автомашины катализаторт 2CO + 2NO → ? урвалаар ямар хоргүй хийнүүд үүсэх вэ?", "opts": ["2CO₂ + N₂", "CH₄ + N₂", "C₂H₄ + O₂", "C + NO₂", "CO₂ + NO₂"], "ans": 0, "explain": "CO исэлдэж, NO ангижирна."}, {"slot": 6, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Ундны усанд нитрат ихсэхэд нярайд үүсдэг хортой завсрын ион?", "opts": ["NO₂⁻", "NH₄⁺", "N³⁻", "Cl⁻", "SO₄²⁻"], "ans": 0, "explain": "Нитрит нь гемоглобиныг гэмтээдэг."}, {"slot": 6, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₄NO₃ хүчтэй халах/цохилтод орвол ямар аюултай үзэгдэл болдог вэ?", "opts": ["Шүлт болно", "Тэсрэлттэй задарна", "Хөлдөнө", "Усанд уусна", "NH₃ шингэнэ"], "ans": 1, "explain": "2NH₄NO₃ → 2N₂ + O₂ + 4H₂O."}, {"slot": 6, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Азотын ямар оксид нь хүчтэй хүлэмжийн хийд тооцогддог вэ?", "opts": ["Ar", "NO₃⁻", "N₂O", "NH₃", "N₂"], "ans": 2, "explain": "N₂O нь CO₂-оос ~300 дахин хүчтэй."}, {"slot": 6, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Яндангаас SO₂ хийг барихад (FGD) ямар хямд бодис ашигладаг вэ?", "opts": ["H₂SO₄", "CO₂", "NaCl", "HCl", "CaCO₃"], "ans": 4, "explain": "CaCO₃ + SO₂ → CaSO₃ + CO₂."}, {"slot": 6, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хөдөлгүүр ба аянгын өндөр температурт N₂ + O₂ ⇌ ? урвал явагддаг вэ?", "opts": ["NH₃", "Урвалгүй", "2NO", "HNO₃", "N₂O₅"], "ans": 2, "explain": "Эндотерм урвал тул >1500°C-д явагдана."}, {"slot": 7, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "E°(Cl₂/Cl⁻)=+1.36V, E°(I₂/I⁻)=+0.54V үед Cl₂ + 2I⁻ → 2Cl⁻ + I₂ урвалын ΔE° хэд вэ?", "opts": ["+0.82 V", "+1.90 V", "-1.90 V", "-0.82 V", "0.00 V"], "ans": 0, "explain": "+1.36 - 0.54 = +0.82 V > 0 тул аяндаа явагдана."}, {"slot": 7, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "NaCl, NaBr, NaI уусмалд Cl₂ ба циклогексан нэмэхэд ямар өнгөнүүд гарах вэ?", "opts": ["Бүгд нил ягаан", "Шар, хөх, улаан", "Өнгөгүй, бор, нил ягаан", "Бүгд өнгөгүй", "Ногоон, шар, хар"], "ans": 2, "explain": "Cl₂ нь Br₂ (бор) ба I₂ (нил ягаан)-ийг түрнэ."}, {"slot": 7, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "Cl₂, Br₂, I₂-оос аль нь Fe²⁺-ийг Fe³⁺ болгон исэлдүүлж ЧАДАХГҮЙ вэ (E°(Fe³⁺/Fe²⁺)=+0.77V)?", "opts": ["Бүгд чадна", "F₂", "Cl₂", "I₂", "Br₂"], "ans": 3, "explain": "E°(I₂) = +0.54 V < +0.77 V."}, {"slot": 7, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "KIO₃ + 5KI + 3H₂SO₄ → 3I₂ + 3K₂SO₄ + 3H₂O урвал ямар төрлийн редокс вэ?", "opts": ["Диспропорц", "Конпропорц", "Гидролиз", "Задрах", "Солилцох"], "ans": 1, "explain": "I(+5) ба I(-1) нийлж I₂(0) болно."}, {"slot": 7, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆ урвалд Na₂S₂O₃ ямар үүрэгтэй вэ?", "opts": ["Индикатор", "Катализатор", "Хүчил", "Исэлдүүлэгч", "Ангижруулагч"], "ans": 4, "explain": "I₂-ийг I⁻ болгоно."}, {"slot": 7, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "AgCl ба AgBr нь Na₂S₂O₃ уусмалд уусахдаа ямар комплекс үүсгэдэг вэ?", "opts": ["Уусахгүй", "[Ag(S₂O₃)₂]³⁻", "[Ag(NH₃)₂]⁺", "[Ag(OH)₂]⁻", "[AgCl₂]⁻"], "ans": 1, "explain": "Гэрэл зургийн фиксаж."}, {"slot": 7, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "3Cl₂ + 6KOH → 5KCl + KClO₃ + 3H₂O урвалд нийт хэдэн моль электрон шилжих вэ?", "opts": ["2 моль", "1 моль", "6 моль", "5 моль", "3 моль"], "ans": 3, "explain": "1 Cl (0→+5) 5e⁻ өгч, 5 Cl (0→-1) 5e⁻ авна."}, {"slot": 7, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "HClO → HClO₂ → HClO₃ → HClO₄ чиглэлд хүчлийн хүч ба тогтвор яах вэ?", "opts": ["HClO хамгийн хүчтэй", "Тогтмол", "Тэг болно", "Буурна", "Өснө"], "ans": 4, "explain": "O-ийн тоо ихсэхэд хүч өснө."}, {"slot": 7, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O урвалд 16 моль HCl-ийн хэд нь исэлдсэн бэ?", "opts": ["8 моль", "5 моль", "10 моль", "6 моль", "16 моль"], "ans": 2, "explain": "10 моль Cl₂ болсон, 6 моль давс үүсгэсэн."}, {"slot": 7, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "NaClO уусмал агаарын CO₂-той урвалд ороход яагаад хлор үнэртдэг вэ?", "opts": ["HClO үүсэж задарна", "Шүлт нэмэгддэг тул", "NaCl болдог тул", "Ууршдаг тул", "O₂ шингээдэг тул"], "ans": 0, "explain": "NaClO + CO₂ + H₂O → NaHCO₃ + HClO."}, {"slot": 8, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "N₂ + 3H₂ ⇌ 2NH₃ тэнцвэрт [N₂]=1 М, [H₂]=2 М, [NH₃]=2 М бол K_c хэд вэ?", "opts": ["2.00", "0.50", "4.00", "1.00", "0.25"], "ans": 1, "explain": "2² / (1 × 2³) = 4 / 8 = 0.50."}, {"slot": 8, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "NH₃ + O₂ урвал: (1) Pt катализатортой ба (2) катализаторгүй. Бүтээгдэхүүн?", "opts": ["NO₂ ба NH₄NO₃", "NO ба N₂", "Хоёуланд нь NO", "Урвал болохгүй", "N₂ ба NO"], "ans": 1, "explain": "Pt-тэй NO + H₂O; катализаторгүй шатахад N₂ + H₂O."}, {"slot": 8, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "NH₄NO₂ ба (NH₄)₂Cr₂O₇-ийг халаахад ялгарах нийтлэг хий юу вэ?", "opts": ["H₂", "O₂", "NO₂", "N₂", "NH₃"], "ans": 3, "explain": "Цэвэр азот N₂↑ ялгарна."}, {"slot": 8, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "NH₄Cl халаахад задраад хүйтэн хэсэгт буцаж NH₄Cl болдог үзэгдэл?", "opts": ["Буцах сублимаци", "Гидролиз", "Исэлдэх", "Шүүлт", "Хайлах"], "ans": 0, "explain": "NH₄Cl ⇌ NH₃ + HCl."}, {"slot": 8, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Халуун конц. HNO₃-т Fe ба Al уусаад ямар хий ялгаруулдаг вэ?", "opts": ["Урвал болохгүй", "N₂", "NO₂", "NO", "H₂"], "ans": 2, "explain": "Халуунд пассивжилт эвдэрч NO₂↑ ялгарна."}, {"slot": 8, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Конц. HNO₃ гэрэлд яагаад шар/хүрэн өнгөтэй болдог вэ?", "opts": ["Ус ууршдаг тул", "Бохир шил тул", "NO₂ уусдаг тул", "Азот уусдаг тул", "Төмөр ордог"], "ans": 2, "explain": "4HNO₃ → 4NO₂↑ + O₂↑ + 2H₂O."}, {"slot": 8, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Аммиакийн хийг (NH₃) лабораторид ямар бодисоор хатаах вэ?", "opts": ["Усгүй CaCl₂", "Конц. H₂SO₄", "SiO₂", "CaO (эсвэл NaOH)", "P₂O₅"], "ans": 3, "explain": "Суурилаг хий тул хүчлээр хатаахгүй, CaCl₂-той комплекс үүсгэнэ."}, {"slot": 8, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "NO₃⁻-ийг NaOH + Al нунтагаар халааж танихад ямар хий ялгарах вэ?", "opts": ["NH₃", "NO₂", "O₂", "N₂", "H₂ зөвхөн"], "ans": 0, "explain": "Нитрат ионыг NH₃↑ болгон ангижруулж танина."}, {"slot": 8, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "(NH₄)₂SO₄-ын усан уусмалын орчин ямар байх вэ?", "opts": ["pH = 14", "Шүлтлэг", "Саармаг", "Уусахгүй", "Хүчиллэг"], "ans": 4, "explain": "NH₄⁺ гидролизоор H⁺ үүсгэнэ."}, {"slot": 8, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.2 моль N₂ ба 0.6 моль H₂ урвалд 25% гарцаар орвол хэдэн моль NH₃ үүсэх вэ?", "opts": ["0.20 моль", "0.05 моль", "0.40 моль", "0.30 моль", "0.10 моль"], "ans": 4, "explain": "0.4 × 0.25 = 0.10 моль."}, {"slot": 9, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "480 кг 75% цэвэр FeS₂ (120)-оос 100% гарцаар хэдэн кг H₂SO₄ (98) гарах вэ?", "opts": ["784 кг", "480 кг", "294 кг", "588 кг", "360 кг"], "ans": 3, "explain": "3 кмоль FeS₂ → 6 кмоль H₂SO₄ = 588 кг."}, {"slot": 9, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "100 г 20% SO₃ агуулсан олеумыг усаар шингэрүүлэхэд нийт хэдэн грамм H₂SO₄ гарах вэ?", "opts": ["120.0 г", "104.5 г", "102.0 г", "100.0 г", "98.0 г"], "ans": 1, "explain": "80 г + (20/80)×98 = 104.5 г."}, {"slot": 9, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "12.8 г Cu (64)-ийг халуун конц. H₂SO₄-т уусгахад х.н-д хэдэн литр SO₂ гарах вэ?", "opts": ["6.72 л", "1.12 л", "2.24 л", "8.96 л", "4.48 л"], "ans": 4, "explain": "0.2 моль Cu → 0.2 моль SO₂ = 4.48 л."}, {"slot": 9, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂ + 2H₂O урвалд H₂SO₄-ийн хэдэн % нь исэлдүүлэгч бэ?", "opts": ["100%", "50%", "0%", "25%", "75%"], "ans": 1, "explain": "Талыг нь исэлдүүлэхэд, талыг нь давсанд зарцуулна."}, {"slot": 9, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.1 моль H₂S ба 0.1 моль SO₂ холиход хэдэн грамм S (32) буух вэ?", "opts": ["3.2 г", "1.6 г", "6.4 г", "4.8 г", "9.6 г"], "ans": 3, "explain": "0.1 моль H₂S → 0.15 моль S = 4.8 г."}, {"slot": 9, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "11.2 л (0.5 моль) SO₂+CO₂-ийг Br₂ усаар нэвтрүүлэхэд 6.72 л үлдэв. SO₂-ийн моль?", "opts": ["0.2 моль", "0.1 моль", "0.4 моль", "0.25 моль", "0.3 моль"], "ans": 0, "explain": "11.2 - 6.72 = 4.48 л = 0.2 моль."}, {"slot": 9, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "2SO₂ + O₂ ⇌ 2SO₃ эхэнд [SO₂]=2, [O₂]=1.5; тэнцвэрт [SO₃]=1.2 бол K_c хэд вэ?", "opts": ["0.5", "3.0", "2.5", "1.0", "1.5"], "ans": 2, "explain": "1.2² / (0.8² × 0.9) = 1.44 / 0.576 = 2.5."}, {"slot": 9, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "160 г SO₃ (2 моль)-ийг 98 г H₂SO₄ (1 моль)-т шингээхэд юу үүсэх вэ?", "opts": ["1 моль олеум + 1 моль SO₃", "Урвалгүй", "H₂SO₄ илүү", "1 моль олеум", "2 моль олеум"], "ans": 0, "explain": "H₂SO₄ + SO₃ → H₂S₂O₇ тул 1 моль SO₃ илүү."}, {"slot": 9, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "H₂SO₄ ба HNO₃-ийг ялгах хамгийн найдвартай ганц урвалж?", "opts": ["Фенолфталеин", "NaOH", "BaCl₂", "Лакмус", "Na₂CO₃"], "ans": 2, "explain": "H₂SO₄-тэй цагаан BaSO₄↓ өгнө."}, {"slot": 9, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "9.8 г H₂SO₄ (98) ба 12.6 г HNO₃ (63)-ийг саармагжуулахад хэдэн моль KOH хэрэгтэй вэ?", "opts": ["0.2 моль", "0.5 моль", "0.3 моль", "0.6 моль", "0.4 моль"], "ans": 4, "explain": "0.1×2 + 0.2×1 = 0.4 моль."}, {"slot": 10, "variant": 1, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "I₂ яагаад KI-ийн уусмалд маш сайн уусдаг вэ?", "opts": ["Халаахад уусдаг", "Ионы тортой тул", "Устөрөгчийн холбоо", "HI болдог тул", "I₃⁻ ион үүсгэнэ"], "ans": 4, "explain": "I₂ + I⁻ ⇌ I₃⁻ (трииодид ион)."}, {"slot": 10, "variant": 2, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Галогенуудын атомын радиус F → Cl → Br → I чиглэлд яах вэ?", "opts": ["Жижгэрнэ", "Тэнцүү", "Эхлээд жижгэрнэ", "Томорно", "Өөрчлөгдөхгүй"], "ans": 3, "explain": "Давхрааны тоо 2 → 3 → 4 → 5 өснө."}, {"slot": 10, "variant": 3, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "NaBr ба NaI-аас цэвэр HBr, HI гаргахад H₂SO₄-ийн оронд ямар хүчил хэрэглэдэг вэ?", "opts": ["HNO₃", "CH₃COOH", "H₃PO₄", "H₂CO₃", "HClO₄"], "ans": 2, "explain": "Исэлдүүлэгч биш H₃PO₄."}, {"slot": 10, "variant": 4, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Фтор (F) бусад галогенаас ямар онцгой исэлдэхүйн хэмтэй вэ?", "opts": ["Зөвхөн 0", "Зөвхөн -1", "+7 хүртэл", "+5 ба -1", "+1 ба -1"], "ans": 1, "explain": "ЦСЧ хамгийн их (4.0) тул эерэг хэм үзүүлэхгүй."}, {"slot": 10, "variant": 5, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ хийг цуглуулахад яагаад цэвэр ус биш ханасан NaCl ашигладаг вэ?", "opts": ["Хөлдөнө", "Өнгөгүй", "Уснаас хөнгөн", "Тэсэрнэ", "Cl₂ бага уусдаг"], "ans": 4, "explain": "Cl⁻ их тул Cl₂ + H₂O тэнцвэрийг зүүн шилжүүлнэ."}, {"slot": 10, "variant": 6, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Цайруулах нунтаг Ca(ClO)Cl нь агаарын CO₂ ба чийгтэй урвалдаж юу ялгаруулдаг вэ?", "opts": ["H₂", "CaO", "O₂", "HClO", "Cl₂ зөвхөн"], "ans": 3, "explain": "Идэвхтэй HClO нян ба будгийг исэлдүүлнэ."}, {"slot": 10, "variant": 7, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Далайн уснаас Br⁻-ийг Br₂ болгоход үйлдвэрт ямар хий нэвтрүүлдэг вэ?", "opts": ["N₂", "Cl₂", "CO₂", "I₂", "O₂"], "ans": 1, "explain": "Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂."}, {"slot": 10, "variant": 8, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "3I₂ + 6OH⁻ (халуун) → ? + 3H₂O урвалаар үүсэх ионууд?", "opts": ["5I⁻ ба IO₃⁻", "I⁻ ба IO₄⁻", "Урвал болохгүй", "Зөвхөн IO₃⁻", "HI ба IO⁻"], "ans": 0, "explain": "Диспропорцлох урвал."}, {"slot": 10, "variant": 9, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "HF хүчил шилэн савыг яагаад идэж уусгадаг вэ?", "opts": ["SiF₄↑ үүсгэдэг", "Ус татдаг тул", "Хүчтэй хүчил тул", "Ионы тул", "Шатдаг тул"], "ans": 0, "explain": "SiO₂ + 4HF → SiF₄↑ + 2H₂O."}, {"slot": 10, "variant": 10, "type": "mcq", "sub": "0", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Галогенуудын хамгийн доод цацраг идэвхт элемент аль нь вэ?", "opts": ["F", "I", "At", "Cl", "Br"], "ans": 2, "explain": "Астат (At)."}, {"slot": 11, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Лабораторид хуурай NH₃ гаргахад ямар хоёр хатуу бодис хольж халаадаг вэ?", "opts": ["NaNO₃ + NaOH", "NH₄Cl + Ca(OH)₂", "NH₄Cl + H₂SO₄", "NH₄NO₃ + HCl", "N₂ + H₂"], "ans": 1, "explain": "2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃↑ + 2H₂O."}, {"slot": 11, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "CuSO₄ уусмалд илүүдэл NH₃ нэмэхэд үүсэх гүн хөх комплекс ион?", "opts": ["[Cu(NH₃)₄]²⁺", "[CuCl₄]²⁻", "[Cu(H₂O)₆]²⁺", "CuO", "[Cu(OH)₄]²⁻"], "ans": 0, "explain": "Тетраамминзэс(II) ион."}, {"slot": 11, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Байгальд N₂-ийг ургамал шингээх нитрат болгодог 2 гол хүчин зүйл?", "opts": ["Шохой ба Элс", "Төмөр ба Зэс", "Нар ба Салхи", "Нүүрс ба Ус", "Бактери ба Аянга"], "ans": 4, "explain": "Азот бэхжүүлэлт."}, {"slot": 11, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Өнгөгүй NO хий агаарт гармагц яагаад бор NO₂ болдог вэ?", "opts": ["Устай урвалдана", "N₂ болно", "O₂-оор исэлдэнэ", "Хөлдөнө", "Задарна"], "ans": 2, "explain": "2NO + O₂ → 2NO₂."}, {"slot": 11, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₃ хийд ямар уусмал ойртуулахад цагаан утаа (NH₄Cl) гардаг вэ?", "opts": ["NaOH", "H₂SO₄", "Конц. HCl", "H₂O", "NaCl"], "ans": 2, "explain": "NH₃ + HCl → NH₄Cl↓."}, {"slot": 11, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NPK цогц бордоонд азотоос гадна ямар 2 элемент ордог вэ?", "opts": ["S ба Si", "P ба K", "Ca ба Mg", "Fe ба Cu", "Na ба Cl"], "ans": 1, "explain": "Азот (N), Фосфор (P), Кали (K)."}, {"slot": 11, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "2NO₂ + H₂O → ? урвалаар үүсэх хоёр хүчил юу вэ?", "opts": ["HNO₃ ба HNO₂", "N₂ ба O₂", "Зөвхөн NH₃", "H₂SO₄ ба HCl", "Зөвхөн HNO₃"], "ans": 0, "explain": "Диспропорц: +4 → +5 ба +3."}, {"slot": 11, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "(NH₄)₂CO₃ халаахад ямар хий/уурууд болж бүрэн задрах вэ?", "opts": ["Задрахгүй", "C ба N₂", "Зөвхөн CO₂", "NH₃, H₂O, CO₂", "NH₄OH зөвхөн"], "ans": 3, "explain": "Хатуу үлдэгдэл үлдэхгүй."}, {"slot": 11, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "KNO₃ ба Pb(NO₃)₂-ийн аль нь халаахад бор NO₂ гаргах вэ?", "opts": ["Аль нь ч биш", "KNO₃", "KNO₂", "Хоёулаа", "Pb(NO₃)₂"], "ans": 4, "explain": "2Pb(NO₃)₂ → 2PbO + 4NO₂↑ + O₂↑."}, {"slot": 11, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Гидразин (N₂H₄)-д азотын исэлдэхүйн хэм хэд вэ?", "opts": ["0", "-3", "-1", "-2", "+2"], "ans": 3, "explain": "2N + 4 = 0 → N = -2."}, {"slot": 12, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүхрийн аль аллотропи нь өрөөний температурт (20°C) тогтвортой вэ?", "opts": ["Моноклин β-S₈", "Уян хүхэр", "Ромбо α-S₈", "S₂ хий", "Хүхрийн уур"], "ans": 2, "explain": "95.5°C-аас доош ромбо хүхэр тогтвортой."}, {"slot": 12, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хайлмал хүхрийг (>200°C) хүйтэн усанд асгахад яагаад уян хүхэр үүсдэг вэ?", "opts": ["H₂SO₄ болдог тул", "Ионы тортой тул", "Хөлдөж мөс болно", "Урт гинж царцдаг", "Ус шингээдэг тул"], "ans": 3, "explain": "S₈ цагираг тасарч полимер гинж болно."}, {"slot": 12, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Лабораторид H₂S гарган авах хамгийн тохиромжтой урвал?", "opts": ["FeS + 2HCl", "S + H₂O", "SO₂ + H₂O", "CuS + HCl", "Na₂SO₄ + HCl"], "ans": 0, "explain": "FeS + 2HCl → FeCl₂ + H₂S↑."}, {"slot": 12, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хатаасан жимс ба дарсыг муудахаас хамгаалахад ашигладаг хий?", "opts": ["CO", "SO₂", "H₂S", "NO₂", "Cl₂"], "ans": 1, "explain": "Нөөшлөгч E220."}, {"slot": 12, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Конц. H₂SO₄ цаас, арьсыг яагаад харлуулж түлдэг вэ?", "opts": ["Будагтай тул", "Шүлт тул", "Ууршдаг тул", "Хөлдөөдөг тул", "Ус татаж нүүрсжүүлдэг"], "ans": 4, "explain": "Дегидратац."}, {"slot": 12, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "S + 2H₂SO₄(конц) → ? + 2H₂O урвалаар гарах хий ба коэффициент?", "opts": ["H₂", "2SO₂", "SO₃", "3SO₂", "H₂S"], "ans": 3, "explain": "Конпропорцлох урвал."}, {"slot": 12, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "C + 2H₂SO₄(конц) → ? + 2H₂O урвалаар гарах хийн холимог?", "opts": ["CH₄ + H₂S", "CO₂ + 2SO₂", "CO + H₂", "Зөвхөн H₂", "Урвал болохгүй"], "ans": 1, "explain": "C (+4), S (+4) болно."}, {"slot": 12, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүйтэнд төмөр хадаасыг ямар хүчилд хийхэд урвал явагдахгүй (пассивжих) вэ?", "opts": ["HBr", "Шинг. H₂SO₄", "Шинг. HCl", "HI", "Конц. H₂SO₄"], "ans": 4, "explain": "Оксидын хальс үүсгэнэ."}, {"slot": 12, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Цэнхэр CuSO₄·5H₂O дээр конц. H₂SO₄ хийхэд яагаад цагаан болдог вэ?", "opts": ["Кристалл усыг нь татна", "Өөрчлөгдөхгүй", "Зэс уусна", "Хүхэр бууна", "CuO болно"], "ans": 0, "explain": "Усгүй CuSO₄ цагаан өнгөтэй."}, {"slot": 12, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Конц. H₂SO₄-аар ямар хоёр хийг хатааж болох вэ?", "opts": ["H₂S ба HI", "NH₃ ба HCl", "H₂ ба CO₂", "NH₃ ба H₂S", "Зөвхөн NH₃"], "ans": 2, "explain": "H₂ (саармаг) ба CO₂ (хүчлийн) урвалдахгүй."}, {"slot": 13, "variant": 1, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Стратосферийн озоны давхаргыг (O₃) задалдаг хлор агуулсан хийнүүд?", "opts": ["HCl", "CaCl₂", "Cl₂O₇", "Фреонууд (CFCs)", "NaCl"], "ans": 3, "explain": "CF₂Cl₂-оос үүсэх Cl• радикал O₃-ийг задална."}, {"slot": 13, "variant": 2, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NO₂ нь нарны гэрлээр задраад тропосферийн ямар хортой хий үүсгэдэг вэ?", "opts": ["Ar", "O₃ (утааны озон)", "H₂", "He", "N₂"], "ans": 1, "explain": "Фотохимийн утаа."}, {"slot": 13, "variant": 3, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүчиллэг нуурыг саармагжуулахад ямар бодис цацдаг вэ?", "opts": ["CaCO₃", "H₂SO₄", "NH₄NO₃", "HCl", "NaCl"], "ans": 0, "explain": "Нуур шохойжуулах арга."}, {"slot": 13, "variant": 4, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Зэс хайлуулах үйлдвэрүүд хүчиллэг борооны эх үүсвэр болдог гол шалтгаан?", "opts": ["SO₂ их ялгаруулдаг", "NH₃ гаргадаг", "O₂ гаргадаг", "CO₂ гаргадаг", "N₂ гаргадаг"], "ans": 0, "explain": "Сульфидын хүдэр шатаахад SO₂↑ гарна."}, {"slot": 13, "variant": 5, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Габерын процесст H₂ хийг үйлдвэрт юунаас гаргаж авдаг вэ?", "opts": ["Нүүрснээс зөвхөн", "HCl + Zn-ээр", "Усны электролизээр зөвхөн", "CH₄ + H₂O(уур)", "Агаараас"], "ans": 3, "explain": "Метаны уурын риформинг."}, {"slot": 13, "variant": 6, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Тариалангийн бордоог хэт их хэрэглэхэд голд үүсдэг сөрөг үр дагавар?", "opts": ["Хөрс амттай болно", "Сөрөг нөлөөгүй", "Ургамал хөлдөнө", "O₂ ихэснэ", "Эвтрофикаци"], "ans": 4, "explain": "Нитрат/фосфатын урсац."}, {"slot": 13, "variant": 7, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Габер ба Контакт процессуудын нийтлэг шинж аль нь вэ?", "opts": ["Эндотерм, катализаторгүй", "Эргэхгүй урвал", "Экзотерм, катализатортай", "0°C-д явагдана", "Шингэн фазын"], "ans": 2, "explain": "ΔH < 0, Fe ба V₂O₅ катализатор."}, {"slot": 13, "variant": 8, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Автомашины катализаторыг хордуулж эвддэг бензиний хуучин нэмэлт?", "opts": ["Этанол", "Ус", "Хар тугалга (Pb)", "Хүчилтөрөгч", "Азот"], "ans": 2, "explain": "Тиймээс хар тугалгагүй бензин хэрэглэнэ."}, {"slot": 13, "variant": 9, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Хүчиллэг бохир усыг шохойгоор саармагжуулахад хүнд металлууд яадаг вэ?", "opts": ["Уусмалд үлдэнэ", "Ууршина", "Хий болно", "Шатна", "Гидроксид болж тунана"], "ans": 4, "explain": "pH өсөхөд M(OH)ₙ↓ бууна."}, {"slot": 13, "variant": 10, "type": "mcq", "sub": "D", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Уургийн амин хүчлүүдэд заавал ордог хоёр элемент (N, S-ээс)?", "opts": ["Na ба K", "N ба S", "Cl ба Br", "F ба I", "At ба Ar"], "ans": 1, "explain": "N бүх амин хүчилд; S цистеин, метионинд."}, {"slot": 14, "variant": 1, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "HClO, HClO₂, HClO₃, HClO₄ хүчлүүдийн хүчлийн хүч ӨСӨХ дараалал?", "opts": ["HClO₂ < HClO < HClO₃ < HClO₄", "HClO₃ < HClO₄ < HClO < HClO₂", "Бүгд ижил", "HClO₄ < HClO₃ < HClO₂ < HClO", "HClO < HClO₂ < HClO₃ < HClO₄"], "ans": 4, "explain": "O-ийн тоо ихсэхэд хүч өснө."}, {"slot": 14, "variant": 2, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Эдгээрээс хүйтэн усан уусмалд хамгийн хурдан цайруулагч исэлдүүлэгч?", "opts": ["HClO", "NaCl", "KClO₄", "HCl", "HClO₄"], "ans": 0, "explain": "HClO тогтворгүй тул идэвхтэй [O] хурдан ялгаруулна."}, {"slot": 14, "variant": 3, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "NaCl, NaClO, NaClO₃, Cl₂O₇-д хлорын исэлдэхүйн хэм харгалзан хэд вэ?", "opts": ["-1, +1, +3, +5", "0, +1, +5, +7", "-1, +1, +5, +7", "+1, +3, +5, +7", "-1, +2, +4, +6"], "ans": 2, "explain": "Na=+1, O=-2."}, {"slot": 14, "variant": 4, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "4KClO₃ (400°C, катализаторгүй) → ? + KCl урвалын бүтээгдэхүүн?", "opts": ["K₂O", "KClO", "3KClO₄", "Cl₂", "O₂"], "ans": 2, "explain": "Перхлорат ба хлорид үүсэх диспропорц."}, {"slot": 14, "variant": 5, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Cl₂ + H₂ → 2HCl урвал ямар нөхцөлд тэсрэлттэй явагддаг вэ?", "opts": ["Зөвхөн NaOH-тай", "Явагдахгүй", "Харанхуйд -50°C", "Усан доор", "Гэрэл (UV) эсвэл оч"], "ans": 4, "explain": "Радикал гинжин урвал."}, {"slot": 14, "variant": 6, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "HBr болон HI-ийн уусмал агаарт удаан байхаар яагаад борлодог вэ?", "opts": ["Ууршдаг тул", "Өнгөгүй үлдэнэ", "Шил уусдаг тул", "O₂-оор исэлддэг тул", "H₂ гардаг тул"], "ans": 3, "explain": "4HI + O₂ → 2I₂ + 2H₂O."}, {"slot": 14, "variant": 7, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "AgF нь AgCl, AgBr, AgI-аас ямар шинжээрээ ялгаатай вэ?", "opts": ["Хайлдаггүй", "Усанд сайн уусдаг", "NH₃-т уусахгүй", "Шар хий", "Хар тунадас"], "ans": 1, "explain": "Цорын ганц уусдаг мөнгөний галид."}, {"slot": 14, "variant": 8, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Арьсанд бром (Br₂) хүрсэн үед угаах хамгийн зөв саармагжуулагч?", "opts": ["NaOH", "Na₂S₂O₃ уусмал", "Конц. H₂SO₄", "HCl", "Бензин"], "ans": 1, "explain": "Их усаар угааж тиосульфатаар арчина."}, {"slot": 14, "variant": 9, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "I₂ + 5Cl₂(илүүдэл) + 6H₂O → 2? + 10HCl урвалд иод ямар хүчил болох вэ?", "opts": ["Урвал болохгүй", "HIO", "HIO₄", "HIO₃", "HI"], "ans": 3, "explain": "Иодын (+5) хүчил HIO₃."}, {"slot": 14, "variant": 10, "type": "mcq", "sub": "A", "pts": 2, "sudsh": "11.2.3 (ГТ II)", "q": "Далайн уснаас 1 моль Br₂ гарган авахад доод тал нь хэдэн моль Cl₂ хэрэгтэй вэ?", "opts": ["1.0 моль", "3.0 моль", "0.25 моль", "0.5 моль", "2.0 моль"], "ans": 0, "explain": "Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂."}, {"slot": 15, "variant": 1, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NH₄NO₃ (M=80)-ийн найрлага дахь азотын (N=14) массын эзлэх хувь?", "opts": ["46.7%", "21.2%", "17.5%", "28.0%", "35.0%"], "ans": 4, "explain": "28 / 80 × 100% = 35.0%."}, {"slot": 15, "variant": 2, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "(NH₄)₂SO₄ (M=132) дахь азотын массын эзлэх хувь ойролцоогоор?", "opts": ["35.0%", "28.0%", "46.7%", "10.6%", "21.2%"], "ans": 4, "explain": "28 / 132 ≈ 21.2%."}, {"slot": 15, "variant": 3, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "50 кг карбамид CO(NH₂)₂ (M=60)-д хэдэн кг цэвэр азот бий вэ?", "opts": ["14.0 кг", "17.5 кг", "23.3 кг", "28.0 кг", "10.6 кг"], "ans": 2, "explain": "50 × 28/60 = 23.33 кг."}, {"slot": 15, "variant": 4, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "100 кг NH₄NO₃ (80) үйлдвэрлэхэд доод тал нь хэдэн кг NH₃ (17) хэрэгтэй вэ?", "opts": ["10.6 кг", "42.5 кг", "21.25 кг", "17.0 кг", "34.0 кг"], "ans": 2, "explain": "1.25 × 17 = 21.25 кг."}, {"slot": 15, "variant": 5, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "100 кг (NH₄)₂SO₄ (132) авахад хэдэн кмоль NH₃ хэрэгтэй вэ?", "opts": ["3.00 кмоль", "1.52 кмоль", "2.00 кмоль", "0.76 кмоль", "1.00 кмоль"], "ans": 1, "explain": "2 × 100 / 132 ≈ 1.52 кмоль."}, {"slot": 15, "variant": 6, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "NO (M=30)-ийн агаараас харьцангуй нягт (M_агаар=29) хэд вэ?", "opts": ["2.07", "0.52", "1.50", "1.03", "0.25"], "ans": 3, "explain": "30 / 29 ≈ 1.03."}, {"slot": 15, "variant": 7, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "4NH₃ + 5O₂ → 4NO + 6H₂O урвалд 1 моль NH₃-оос хэдэн моль NO, H₂O үүсэх вэ?", "opts": ["0.8 моль ба 1.2 моль", "1 моль ба 1 моль", "2 моль ба 3 моль", "1 моль ба 1.5 моль", "4 моль ба 6 моль"], "ans": 3, "explain": "4:4:6 = 1:1:1.5."}, {"slot": 15, "variant": 8, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "0.2 моль NH₄Cl + NaOH-аас гарсан NH₃-ийг 0.1 моль H₂SO₄-т шингээхэд юу үүсэх вэ?", "opts": ["(NH₄)₂SO₄", "Шүлт үлдэнэ", "NH₄HSO₄", "NH₄Cl", "Урвал болохгүй"], "ans": 0, "explain": "0.2 NH₃ : 0.1 H₂SO₄ = 2:1 → дунд давс."}, {"slot": 15, "variant": 9, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Дараах бодисуудаас усанд сайн уусдаг нитрат бордоо аль нь вэ?", "opts": ["Ca₃(PO₄)₂", "NaNO₃", "CaCO₃", "SiO₂", "BaSO₄"], "ans": 1, "explain": "Бүх нитратууд сайн уусдаг."}, {"slot": 15, "variant": 10, "type": "mcq", "sub": "B", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "2 моль N₂O₅-ийг усанд уусгахад хэдэн моль HNO₃ үүсэх вэ?", "opts": ["4 моль", "6 моль", "2 моль", "3 моль", "1 моль"], "ans": 0, "explain": "N₂O₅ + H₂O → 2HNO₃."}, {"slot": 16, "variant": 1, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Na₂SO₃ + H₂SO₄ → Na₂SO₄ + H₂O + ? урвалаар гарах хий?", "opts": ["Урвалгүй", "O₂↑", "SO₂↑", "H₂S↑", "SO₃↑"], "ans": 2, "explain": "Хурц үнэртэй SO₂↑."}, {"slot": 16, "variant": 2, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "H₂S хийг Pb(NO₃)₂ уусмалаар нэвтрүүлэхэд ямар өнгийн тунадас буух вэ?", "opts": ["Шар", "Улаан", "Хар", "Цагаан", "Хөх"], "ans": 2, "explain": "PbS↓ хар тунадас."}, {"slot": 16, "variant": 3, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "CuSO₄ + H₂S → CuS↓ + H₂SO₄ урвал яагаад хүчил үүссэн ч явагддаг вэ?", "opts": ["Урвал болохгүй", "CuS маш бага K_sp-тэй", "O₂ нэмэгддэг тул", "H₂S хүчтэй тул", "CuSO₄ шүлт тул"], "ans": 1, "explain": "CuS хүчилд уусдаггүй тул тэнцвэрийг баруун тийш шилжүүлнэ."}, {"slot": 16, "variant": 4, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Na₂S₂O₃ дээр HCl дусаахад ямар хоёр үзэгдэл ажиглагдах вэ?", "opts": ["Зөвхөн H₂↑", "Улаан тунадас", "Урвал болохгүй", "Зөвхөн цэнхэр өнгө", "S↓ ба SO₂↑"], "ans": 4, "explain": "S₂O₃²⁻ + 2H⁺ → S↓ + SO₂↑ + H₂O."}, {"slot": 16, "variant": 5, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "0.1 М NaHSO₄ уусмалын орчин ямар байх вэ?", "opts": ["pH = 14", "Саармаг", "Шүлтлэг", "Хүчиллэг", "Буфер"], "ans": 3, "explain": "HSO₄⁻ ⇌ H⁺ + SO₄²⁻ (pH ≈ 1.5–2)."}, {"slot": 16, "variant": 6, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "BaCl₂-аар SO₄²⁻ танихад яагаад HCl нэмж хүчиллэгжүүлдэг вэ?", "opts": ["CO₃²⁻, SO₃²⁻ арилгах", "Ba²⁺ устгах гэж", "Cl⁻ нэмэх гэж", "Өнгө өгөх гэж", "Хурдасгах гэж"], "ans": 0, "explain": "BaCO₃, BaSO₃ тунадас үүсэхээс сэргийлнэ."}, {"slot": 16, "variant": 7, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "H₂SO₃ уусмалыг агаарт удаан орхивол pH яагаад бага зэрэг буурдаг вэ?", "opts": ["Ус ууршдаг тул", "SO₂ ууршдаг тул", "CO₂ уусдаг тул", "Шүлт болдог тул", "H₂SO₄ болж исэлдэнэ"], "ans": 4, "explain": "2H₂SO₃ + O₂ → 2H₂SO₄."}, {"slot": 16, "variant": 8, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "0.1 моль FeS₂-ийг бүрэн шатаахад хэдэн грамм Fe₂O₃ (160) үүсэх вэ?", "opts": ["32.0 г", "16.0 г", "4.0 г", "8.0 г", "12.0 г"], "ans": 3, "explain": "0.05 моль Fe₂O₃ = 8.0 г."}, {"slot": 16, "variant": 9, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "Mg ба Zn конц. H₂SO₄-тэй урвалд ороход голчлон ямар хий хүртэл ангижруулах вэ?", "opts": ["H₂S", "H₂ зөвхөн", "Cl₂", "SO₃", "O₂"], "ans": 0, "explain": "Идэвхтэй металлууд S(+6)-ийг S(-2) болгоно."}, {"slot": 16, "variant": 10, "type": "mcq", "sub": "C", "pts": 2, "sudsh": "11.2.4 (ГТ II)", "q": "H₂S + 4Br₂ + 4H₂O → H₂SO₄ + 8HBr урвалд Br₂ : H₂S харьцаа?", "opts": ["8 : 1", "4 : 1", "1 : 1", "1 : 4", "2 : 1"], "ans": 1, "explain": "8e⁻ шилжинэ."}, {"slot": 17, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Цахилгаан станцын SO₂ хаягдлыг бууруулах хоёр үндсэн технологи?", "opts": ["Хөргөж шингэлэх", "Усаар угаах", "Өндөр яндан барих", "CO₂ нэмэх", "FGD ба Контакт H₂SO₄"], "ans": 4, "explain": "CaCO₃-аар барих ба H₂SO₄ үйлдвэрлэх."}, {"slot": 17, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Автомашины катализаторт яагаад O₂-ийн хэмжээг λ-мэдрэгчээр нарийн барьдаг вэ?", "opts": ["CO исэлдэх, NO ангижрах", "Ус ихэсгэх", "Түлш хэмнэх зөвхөн", "Азот шатаах", "Хөдөлгүүр хөрөх"], "ans": 0, "explain": "O₂ их бол NO ангижрахгүй, бага бол CO исэлдэхгүй."}, {"slot": 17, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "2CO + 2NO → 2CO₂ + N₂ урвалд 0.2 моль CO ба 0.2 моль NO ороход нийт хий хэд болох вэ?", "opts": ["0.5 моль", "0.4 моль", "0.2 моль", "0.3 моль", "0.1 моль"], "ans": 3, "explain": "0.2 CO₂ + 0.1 N₂ = 0.3 моль."}, {"slot": 17, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "1 га талбайд 140 кг N өгөхөд аль бордоо хамгийн бага массаар орж хэмнэх вэ?", "opts": ["NH₄Cl", "(NH₄)₂SO₄", "CO(NH₂)₂ (Карбамид)", "NaNO₃", "NH₄NO₃"], "ans": 2, "explain": "46.7% N тул ~300 кг хангалттай."}, {"slot": 17, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "pH=4.0 байгаа 10⁶ л нуурын усыг саармагжуулахад хэдэн моль Ca(OH)₂ хэрэгтэй вэ?", "opts": ["10 моль", "100 моль", "50 моль", "200 моль", "1000 моль"], "ans": 2, "explain": "n(H⁺)=100 моль → n(Ca(OH)₂)=50 моль."}, {"slot": 17, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Хаягдал ус дахь хортой Cr₂O₇²⁻-ийг ногоон Cr³⁺ болгоход юу ашигладаг вэ?", "opts": ["BaSO₄", "SO₂ / Na₂SO₃", "H₂SO₄", "NaCl", "SF₆"], "ans": 1, "explain": "SO₂(+4) ангижруулагч."}, {"slot": 17, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Cl₂ хийн аваарын алдагдлыг саармагжуулахад ямар уусмал шүрждэг вэ?", "opts": ["NaOH уусмал", "Цэвэр ус", "NaCl уусмал", "HCl уусмал", "H₂SO₄ уусмал"], "ans": 0, "explain": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O."}, {"slot": 17, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Ургамал хөрснөөс азотыг ямар хоёр ионоор шингээдэг вэ?", "opts": ["NO₂⁻ ба N₂O", "Зөвхөн N₂", "N³⁻ ба CN⁻", "NH₄⁺ ба NO₃⁻", "N₂ ба NO₂"], "ans": 3, "explain": "Аммони ба нитрат ион."}, {"slot": 17, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Контакт ба Оствальдын үйлдвэрлэлийн нийтлэг экологийн эрсдэл?", "opts": ["CH₄ алдагдах", "Хүчиллэг оксид алдагдах", "Ar алдагдах", "H₂ алдагдах", "CO алдагдах"], "ans": 1, "explain": "SO₂ ба NOₓ."}, {"slot": 17, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "2NH₄NO₃ → 2N₂ + O₂ + 4H₂O урвалд 2 моль давснаас нийт хэдэн моль хий/уур гарах вэ?", "opts": ["5 моль", "3 моль", "2 моль", "4 моль", "7 моль"], "ans": 4, "explain": "2 + 1 + 4 = 7 моль."}, {"slot": 18, "variant": 1, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "NaCl (58.5) ба NaBr (103)-ийн 16.15 г холимгоос 0.2 моль AgHal буув. NaBr-ийн моль?", "opts": ["0.05 моль", "0.15 моль", "0.10 моль", "0.02 моль", "0.20 моль"], "ans": 2, "explain": "0.1×58.5 + 0.1×103 = 16.15 г."}, {"slot": 18, "variant": 2, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "KBr ба KI уусмалд 2.24 л (х.н) Cl₂ шингээхэд хэдэн моль KCl үүсэх вэ?", "opts": ["0.40 моль", "0.20 моль", "0.05 моль", "0.30 моль", "0.10 моль"], "ans": 1, "explain": "0.1 моль Cl₂ → 0.2 моль Cl⁻."}, {"slot": 18, "variant": 3, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "17.4 г MnO₂ (87)-ийг илүүдэл HCl-тэй халаахад х.н-д хэдэн литр Cl₂ гарах вэ?", "opts": ["8.96 л", "4.48 л", "2.24 л", "6.72 л", "1.12 л"], "ans": 1, "explain": "0.2 моль MnO₂ → 0.2 моль Cl₂ = 4.48 л."}, {"slot": 18, "variant": 4, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "0.3 моль Cl₂-ийг халуун KOH-д шингээхэд хэдэн грамм KClO₃ (122.5) үүсэх вэ?", "opts": ["61.25 г", "6.13 г", "24.50 г", "12.25 г", "36.75 г"], "ans": 3, "explain": "3:1 харьцаа тул 0.1 моль KClO₃ = 12.25 г."}, {"slot": 18, "variant": 5, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "0.1 моль KClO₃-ийг бүрэн задлахад х.н-д хэдэн литр O₂ ялгарах вэ?", "opts": ["6.72 л", "4.48 л", "3.36 л", "2.24 л", "1.12 л"], "ans": 2, "explain": "0.15 моль O₂ = 3.36 л."}, {"slot": 18, "variant": 6, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "100 мл 0.2 М NaCl + 100 мл 0.3 М KBr-т илүүдэл AgNO₃ хийхэд хэдэн моль тунадас буух вэ?", "opts": ["0.03 моль", "0.10 моль", "0.02 моль", "0.05 моль", "0.50 моль"], "ans": 3, "explain": "0.02 + 0.03 = 0.05 моль."}, {"slot": 18, "variant": 7, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "25.4 г I₂ (254)-ийг өнгөгүйжүүлэхэд 0.5 М Na₂S₂O₃-аас хэдэн мл хэрэгтэй вэ?", "opts": ["400 мл", "500 мл", "100 мл", "300 мл", "200 мл"], "ans": 0, "explain": "0.2 моль / 0.5 М = 0.4 л = 400 мл."}, {"slot": 18, "variant": 8, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "20.85 г NaI (150) + NaCl (58.5) холимгоос Cl₂-оор 11.7 г NaCl үлдэв. NaI-ийн моль?", "opts": ["0.10 моль", "0.30 моль", "0.05 моль", "0.15 моль", "0.20 моль"], "ans": 0, "explain": "Δm = 9.15 г → 9.15/91.5 = 0.10 моль."}, {"slot": 18, "variant": 9, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "Cl₂ + H₂S → 2HCl + S↓ урвалд 3.2 г S буухад х.н-д хэдэн литр Cl₂ орсон бэ?", "opts": ["4.48 л", "0.22 л", "1.12 л", "3.36 л", "2.24 л"], "ans": 4, "explain": "0.1 моль Cl₂ = 2.24 л."}, {"slot": 18, "variant": 10, "type": "mcq", "sub": "A", "pts": 3, "sudsh": "11.2.3 (ГТ III)", "q": "11.2 г Fe (56)-ийг илүүдэл Cl₂-т шатаахад хэдэн грамм FeCl₃ (162.5) үүсэх вэ?", "opts": ["11.20 г", "16.25 г", "25.40 г", "48.75 г", "32.50 г"], "ans": 4, "explain": "0.2 × 162.5 = 32.5 г."}, {"slot": 19, "variant": 1, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.2 моль NH₄Cl + (NH₄)₂SO₄ холимгоос 6.72 л (0.3 моль) NH₃ гарчээ. (NH₄)₂SO₄-ийн моль?", "opts": ["0.20 моль", "0.02 моль", "0.10 моль", "0.15 моль", "0.05 моль"], "ans": 2, "explain": "x+y=0.2; x+2y=0.3 → y=0.10 моль."}, {"slot": 19, "variant": 2, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "6.4 г Cu (64)-ийг илүүдэл конц. HNO₃-т уусгахад х.н-д хэдэн литр NO₂ гарах вэ?", "opts": ["8.96 л", "2.24 л", "4.48 л", "6.72 л", "1.12 л"], "ans": 2, "explain": "0.1 Cu → 0.2 NO₂ = 4.48 л."}, {"slot": 19, "variant": 3, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "9.6 г Cu (0.15 моль)-ийг шингэрүүлсэн HNO₃-т уусгахад х.н-д хэдэн литр NO гарах вэ?", "opts": ["3.36 л", "2.24 л", "6.72 л", "4.48 л", "1.12 л"], "ans": 1, "explain": "3Cu : 2NO → 0.10 моль NO = 2.24 л."}, {"slot": 19, "variant": 4, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "8.5 г NH₃ (17)-ийг 11.2 л (х.н) HCl-той холиход хэдэн грамм NH₄Cl (53.5) үүсэх вэ?", "opts": ["40.0 г", "53.5 г", "19.7 г", "13.38 г", "26.75 г"], "ans": 4, "explain": "0.5 × 53.5 = 26.75 г."}, {"slot": 19, "variant": 5, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "100 л NH₃-ийг Оствальдын 1-р шатанд 90% гарцаар исэлдүүлэхэд хэдэн литр NO гарах вэ?", "opts": ["90 л", "100 л", "112.5 л", "80 л", "45 л"], "ans": 0, "explain": "1:1 харьцаа × 0.90 = 90 л."}, {"slot": 19, "variant": 6, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "17.0 г NaNO₃ (M=85)-ийг бүрэн задлахад х.н-д хэдэн литр O₂ ялгарах вэ?", "opts": ["2.24 л", "3.36 л", "4.48 л", "0.56 л", "1.12 л"], "ans": 0, "explain": "0.2 моль NaNO₃ → 0.1 моль O₂ = 2.24 л."}, {"slot": 19, "variant": 7, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.1 моль N₂O₄-ийн 60% нь NO₂ болж задарсан бол нийт хэдэн моль хий болох вэ?", "opts": ["0.14 моль", "0.16 моль", "0.10 моль", "0.20 моль", "0.12 моль"], "ans": 1, "explain": "0.04 N₂O₄ + 0.12 NO₂ = 0.16 моль."}, {"slot": 19, "variant": 8, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "6.4 г NH₄NO₂ (M=64)-ийг халааж задлахад х.н-д хэдэн литр N₂ ялгарах вэ?", "opts": ["3.36 л", "0.22 л", "4.48 л", "1.12 л", "2.24 л"], "ans": 4, "explain": "0.1 моль N₂ = 2.24 л."}, {"slot": 19, "variant": 9, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "NaNO₃ (85) ба Cu(NO₃)₂ (188)-ийн 27.3 г холимог задрахад 6.72 л хий гарав. Cu(NO₃)₂=0.1 моль бол NaNO₃?", "opts": ["0.15 моль", "0.05 моль", "0.30 моль", "0.10 моль", "0.20 моль"], "ans": 3, "explain": "(27.3 - 18.8)/85 = 0.10 моль."}, {"slot": 19, "variant": 10, "type": "mcq", "sub": "B", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "25.2 г (NH₄)₂Cr₂O₇ (M=252) задрахад хэдэн грамм Cr₂O₃ (152) үлдэх вэ?", "opts": ["30.4 г", "25.2 г", "7.6 г", "15.2 г", "10.0 г"], "ans": 3, "explain": "0.1 × 152 = 15.2 г."}, {"slot": 20, "variant": 1, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "200 г 4.9% H₂SO₄ дээр 16 г SO₃ нэмж уусгав. Шинэ H₂SO₄ уусмалын концентрац?", "opts": ["13.6%", "9.8%", "15.0%", "20.0%", "10.0%"], "ans": 0, "explain": "(9.8 + 19.6) / 216 = 13.6%."}, {"slot": 20, "variant": 2, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "100 г 98% H₂SO₄-ийг 10%-ийн уусмал болгоход хэдэн грамм ус нэмэх вэ?", "opts": ["900 г", "780 г", "980 г", "880 г", "1000 г"], "ans": 3, "explain": "980 - 100 = 880 г."}, {"slot": 20, "variant": 3, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "100 г 20% олеум дээр 4.5 г ус нэмэхэд ямар концентрацтай H₂SO₄ гарах вэ?", "opts": ["Олеум хэвээр", "98%", "50%", "80%", "100%"], "ans": 4, "explain": "0.25 моль SO₃ + 0.25 моль H₂O → 100% H₂SO₄."}, {"slot": 20, "variant": 4, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "1200 кг 80% FeS₂ (120)-оос 90% гарцаар хэдэн кг H₂SO₄ (98) гарах вэ?", "opts": ["1411.2 кг", "1200 кг", "1960 кг", "705.6 кг", "1568 кг"], "ans": 0, "explain": "8 кмоль FeS₂ → 16 кмоль × 98 × 0.90 = 1411.2 кг."}, {"slot": 20, "variant": 5, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.2 моль Cu ба 0.2 моль Fe-ийг шинг. H₂SO₄-т хийхэд х.н-д хэдэн литр H₂ гарах вэ?", "opts": ["2.24 л", "6.72 л", "4.48 л", "0.00 л", "8.96 л"], "ans": 2, "explain": "Зөвхөн 0.2 моль Fe урвалдана."}, {"slot": 20, "variant": 6, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.2 моль Cu ба 0.2 моль Fe-ийг халуун конц. H₂SO₄-т уусгахад хэдэн литр SO₂ гарах вэ?", "opts": ["4.48 л", "13.44 л", "11.20 л", "8.96 л", "6.72 л"], "ans": 2, "explain": "0.2 + 0.3 = 0.5 моль SO₂ = 11.2 л."}, {"slot": 20, "variant": 7, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "50 г 19.6% H₂SO₄ дээр илүүдэл BaCl₂ хийхэд хэдэн грамм BaSO₄ (233) буух вэ?", "opts": ["11.65 г", "19.6 г", "46.6 г", "23.3 г", "2.33 г"], "ans": 3, "explain": "0.1 × 233 = 23.3 г."}, {"slot": 20, "variant": 8, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "Na₂SO₃ (126) ба Na₂SO₄ (142)-ийн 26.8 г холимгоос HCl-ээр 2.24 л SO₂ гарав. Na₂SO₄-ийн масс?", "opts": ["7.1 г", "14.2 г", "26.8 г", "6.3 г", "12.6 г"], "ans": 1, "explain": "26.8 - 12.6 = 14.2 г."}, {"slot": 20, "variant": 9, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "0.4 моль H₂S ба 0.4 моль O₂-ийг шатаахад ямар бүтээгдэхүүн үүсэх вэ?", "opts": ["0.4 моль SO₂", "0.2 моль S + 0.2 моль SO₂", "0.4 моль S", "0.4 моль H₂SO₄", "Урвал болохгүй"], "ans": 1, "explain": "1:1 харьцаанд S ба SO₂ тэнцүү үүснэ."}, {"slot": 20, "variant": 10, "type": "mcq", "sub": "C", "pts": 3, "sudsh": "11.2.4 (ГТ III)", "q": "100 г 4.9% H₂SO₄-ийг саармагжуулахад 0.1 М KOH-аас хэдэн литр хэрэгтэй вэ?", "opts": ["0.5 л", "0.25 л", "0.1 л", "2.0 л", "1.0 л"], "ans": 4, "explain": "0.10 моль / 0.1 М = 1.0 л."}, {"slot": 21, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "Дараах хийнүүдээс аль нь KMnO₄-ийн хүчиллэг уусмалыг өнгөгүйжүүлэх вэ?", "opts": ["N₂", "Cl₂", "Ar", "CO₂", "SO₂"], "ans": 4, "explain": "SO₂ нь MnO₄⁻-ийг ангижруулна."}, {"slot": 21, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль NH₄Cl + 0.1 моль NaCl уусмалд илүүдэл AgNO₃ хийхэд хэдэн моль AgCl буух вэ?", "opts": ["0.1 моль", "0.0 моль", "0.3 моль", "0.2 моль", "0.4 моль"], "ans": 3, "explain": "Нийт Cl⁻ = 0.2 моль."}, {"slot": 21, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "6NO₂ + 8NH₃ → 7N₂ + 12H₂O урвалаар 1.2 моль NO₂-т хэдэн моль NH₃ хэрэгтэй вэ?", "opts": ["1.2 моль", "1.6 моль", "0.8 моль", "2.4 моль", "0.9 моль"], "ans": 1, "explain": "1.2 × 8/6 = 1.6 моль."}, {"slot": 21, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "1:1 молийн H₂SO₄ + HNO₃ уусмалд [H⁺]=0.003 М бол тус бүрийн концентрац?", "opts": ["0.0005 М", "0.002 М", "0.003 М", "0.0015 М", "0.001 М"], "ans": 4, "explain": "2x + x = 0.003 → x = 0.001 М."}, {"slot": 21, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "44.8 л (х.н) HCl хийг 127 г усанд уусгахад үүсэх уусмалын w% хэд вэ?", "opts": ["36.5%", "40.0%", "20.0%", "18.25%", "25.0%"], "ans": 0, "explain": "73 / (127 + 73) = 36.5%."}, {"slot": 21, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль FeBr₂-ийг бүрэн исэлдүүлэхэд (2FeBr₂ + 3Cl₂) хэдэн моль Cl₂ орно вэ?", "opts": ["0.05 моль", "0.15 моль", "0.10 моль", "0.20 моль", "0.30 моль"], "ans": 1, "explain": "0.1 × 1.5 = 0.15 моль."}, {"slot": 21, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "NH₄NO₃ давсанд BaCl₂, NaOH, Al+NaOH нэмэхэд зөвхөн аль нь NH₃↑ гаргах вэ?", "opts": ["AgNO₃", "Зөвхөн BaCl₂", "Зөвхөн Al+HCl", "NaOH ба Al+NaOH", "Аль нь ч биш"], "ans": 3, "explain": "NaOH нь NH₄⁺-аас, Al+NaOH нь NO₃⁻-аас NH₃ гаргана."}, {"slot": 21, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "H₂SO₄(конц)-аас H₂S↑ гаргаж авахад ямар металл ашиглаж болох вэ?", "opts": ["Mg", "Ag", "Au", "Pt", "Cu"], "ans": 0, "explain": "Идэвхтэй Mg/Zn нь H₂S хүртэл ангижруулна."}, {"slot": 21, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.2 моль Br₂ + 0.2 моль KI урвалаас хэдэн моль I₂ үүсэж, хэдэн моль Br₂ үлдэх вэ?", "opts": ["0.1 моль I₂, 0 моль Br₂", "0.2 моль I₂, 0.1 моль Br₂", "0.1 моль I₂, 0.1 моль Br₂", "0.2 моль I₂, 0 моль Br₂", "Урвал болохгүй"], "ans": 2, "explain": "Br₂ + 2KI → 2KBr + I₂."}, {"slot": 21, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "N₂ + 3H₂ (1:3, 40 л) → 32 л болсон бол хэдэн хувь нь NH₃ болсон бэ?", "opts": ["20%", "25%", "40%", "80%", "50%"], "ans": 2, "explain": "ΔV = 8 л NH₃ / 20 л = 40%."}, {"slot": 22, "variant": 1, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль Ca(ClO)₂ + 4HCl → CaCl₂ + 2Cl₂↑ + 2H₂O урвалаар хэдэн моль Cl₂ гарах вэ?", "opts": ["0.05 моль", "0.2 моль", "0.4 моль", "0.3 моль", "0.1 моль"], "ans": 1, "explain": "1:2 харьцаа."}, {"slot": 22, "variant": 2, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль (NH₄)₂CO₃ задрахад нийт хэдэн моль хий/уур үүсэх вэ?", "opts": ["0.4 моль", "0.2 моль", "0.1 моль", "0.5 моль", "0.3 моль"], "ans": 0, "explain": "0.2 NH₃ + 0.1 H₂O + 0.1 CO₂ = 0.4 моль."}, {"slot": 22, "variant": 3, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль Na₂SO₃ + 0.1 моль Na₂CO₃ + илүүдэл HCl-ээс хэдэн литр хий гарах вэ?", "opts": ["8.96 л", "2.24 л", "1.12 л", "6.72 л", "4.48 л"], "ans": 4, "explain": "0.1 SO₂ + 0.1 CO₂ = 0.2 моль = 4.48 л."}, {"slot": 22, "variant": 4, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "Дээрх 0.2 моль (SO₂ + CO₂)-ийг KMnO₄-аар нэвтрүүлэхэд хэдэн литр хий үлдэх вэ?", "opts": ["0.00 л", "2.24 л", "3.36 л", "4.48 л", "1.12 л"], "ans": 1, "explain": "0.1 моль CO₂ шингэхгүй гарна."}, {"slot": 22, "variant": 5, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.3 моль H₂S + 0.2 моль SO₂ холимгоос ямар хий хэдэн моль илүү үлдэх вэ?", "opts": ["Илүү үлдэхгүй", "0.10 моль H₂S", "0.05 моль H₂S", "0.05 моль SO₂", "0.10 моль SO₂"], "ans": 3, "explain": "0.3 H₂S нь 0.15 SO₂-той урвалдана → 0.05 SO₂ үлдэнэ."}, {"slot": 22, "variant": 6, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "Cl₂+2KBr ба Br₂+2KI урвалуудын алинд нь ΔE° илүү их вэ?", "opts": ["Эхнийх сөрөг", "Ижил (0.40 V)", "Хоёр дахь сөрөг", "Хоёр дахь урвалд (0.53 V)", "Эхний урвалд (0.29 V)"], "ans": 3, "explain": "1.07 - 0.54 = 0.53 V > 1.36 - 1.07 = 0.29 V."}, {"slot": 22, "variant": 7, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль NaOH (хүйтэн)-д 0.1 моль Cl₂ хийхэд хэдэн грамм NaClO (74.5) үүсэх вэ?", "opts": ["5.850 г", "14.90 г", "3.725 г", "7.450 г", "1.863 г"], "ans": 2, "explain": "Хязгаарлагч нь NaOH → 0.05 моль NaClO = 3.725 г."}, {"slot": 22, "variant": 8, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль HNO₃ + 0.1 моль H₂SO₄ саармагжуулахад хэдэн грамм KOH (56) хэрэгтэй вэ?", "opts": ["5.6 г", "8.4 г", "16.8 г", "22.4 г", "11.2 г"], "ans": 2, "explain": "0.3 × 56 = 16.8 г."}, {"slot": 22, "variant": 9, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "0.1 моль PCl₅ + 0.1 моль SiCl₄ гидролизээс гарах HCl-ээр хэдэн моль AgCl буух вэ?", "opts": ["0.9 моль", "0.2 моль", "0.4 моль", "0.5 моль", "1.0 моль"], "ans": 0, "explain": "0.5 + 0.4 = 0.9 моль."}, {"slot": 22, "variant": 10, "type": "mcq", "sub": "D", "pts": 3, "sudsh": "11.2.4 (ГТ IV)", "q": "Чийглэг хөх лакмусыг эхлээд УЛААН болгоод, тэр дороо ЦАЙРУУЛДАГ хий?", "opts": ["SO₂", "NO₂", "NH₃", "HCl", "Cl₂"], "ans": 4, "explain": "HCl улаан болгоно, HClO цайруулна."}];
+    const OPEN_BANK = {"A": [{"variant": 1, "sub": "0", "sudsh": "11.2.3 (ГТ I)", "title": "Галогены төлөв ба буцлах цэг", "body": "<b>F₂, Cl₂, Br₂, I₂</b> ба <b>HF, HCl, HBr, HI</b>.", "inputs": [{"id": "a", "label": "1) Ердийн нөхцөлд шингэн галоген (томьёо)", "ans": "Br2", "tol": 0}, {"id": "b", "label": "2) Халаахад сублимацлагдаж нил ягаан уур болдог галоген (томьёо)", "ans": "I2", "tol": 0}, {"id": "c", "label": "3) HF-ийн буцлах цэг яагаад HCl-аас өндөр вэ: устөрөгчийн (Холбоо/Ион)?", "ans": "Холбоо", "tol": 0}, {"id": "d", "label": "4) Эдгээрээс сул хүчил нь аль вэ (HF/HI)?", "ans": "HF", "tol": 0}], "explain": "Br₂ шингэн, I₂ сублимацлагддаг; HF устөрөгчийн холбоотой ба сул хүчил."}, {"variant": 2, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Галогены исэлдэх идэвх ба халалцах", "body": "E°(F₂)=+2.87V, Cl₂=+1.36V, Br₂=+1.07V, I₂=+0.54V.", "inputs": [{"id": "a", "label": "1) Хамгийн хүчтэй исэлдүүлэгч галоген (томьёо)", "ans": "F2", "tol": 0}, {"id": "b", "label": "2) Хамгийн хүчтэй ангижруулагч галид ион (жишээ нь I-)", "ans": "I-", "tol": 0}, {"id": "c", "label": "3) Cl₂ + 2KBr → 2KCl + ? (томьёо)", "ans": "Br2", "tol": 0}, {"id": "d", "label": "4) Br₂ нь KCl-оос Cl₂ түрж гаргаж чадах уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Их E°-тай нь бага E°-тай ионоос түрж гаргана."}, {"variant": 3, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Галид ион таних (AgNO₃ + NH₃)", "body": "Cl⁻, Br⁻, I⁻ ионуудыг HNO₃ + AgNO₃-аар танив.", "inputs": [{"id": "a", "label": "1) AgCl тунадасны өнгө", "ans": "Цагаан", "tol": 0}, {"id": "b", "label": "2) AgI тунадасны өнгө", "ans": "Шар", "tol": 0}, {"id": "c", "label": "3) Шингэрүүлсэн NH₃-т бүрэн уусдаг тунадас (томьёо)", "ans": "AgCl", "tol": 0}, {"id": "d", "label": "4) Конц. NH₃-т ч уусдаггүй тунадас (томьёо)", "ans": "AgI", "tol": 0}], "explain": "AgCl шингэн NH₃-т, AgBr конц. NH₃-т уусна, AgI уусахгүй."}, {"variant": 4, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Хлорын диспропорцлох урвал", "body": "Хүйтэн: Cl₂ + 2NaOH → NaCl + NaClO + H₂O; Халуун: 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O.", "inputs": [{"id": "a", "label": "1) NaClO дахь Cl-ийн исэлдэхүйн хэм (+ тоо)", "ans": "1", "tol": 0}, {"id": "b", "label": "2) NaClO₃ дахь Cl-ийн исэлдэхүйн хэм (+ тоо)", "ans": "5", "tol": 0}, {"id": "c", "label": "3) Халуун урвалд NaCl ба NaClO₃-ийн молийн харьцаа (5:1)", "ans": "5:1", "tol": 0}, {"id": "d", "label": "4) Cl₂ + H₂O урвалд үүсдэг цайруулагч хүчил (HClO)", "ans": "HClO", "tol": 0}], "explain": "Хүйтэнд +1 (NaClO), халуунд +5 (NaClO₃) үүснэ."}, {"variant": 5, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Галид + Конц. H₂SO₄", "body": "NaCl, NaBr, NaI + конц. H₂SO₄.", "inputs": [{"id": "a", "label": "1) NaCl + конц. H₂SO₄ урвалаар гарах хий (томьёо)", "ans": "HCl", "tol": 0}, {"id": "b", "label": "2) NaBr + конц. H₂SO₄ урвалаар гарах бор уур (томьёо)", "ans": "Br2", "tol": 0}, {"id": "c", "label": "3) NaI + конц. H₂SO₄ урвалаар гарах өндөгний үнэртэй хий (H2S)", "ans": "H2S", "tol": 0}, {"id": "d", "label": "4) HBr-ийг бохирдуулахгүй гаргахад конц. H₂SO₄-ийн оронд ямар хүчил хэрэглэх вэ (H3PO4)?", "ans": "H3PO4", "tol": 0}], "explain": "I⁻ нь H₂SO₄-ийг H₂S хүртэл гүн ангижруулна."}, {"variant": 6, "sub": "0", "sudsh": "9.2.3 (ГТ I)", "title": "Хлор гаргах ба таних", "body": "MnO₂ + 4HCl → MnCl₂ + Cl₂↑ + 2H₂O.", "inputs": [{"id": "a", "label": "1) Cl₂ нь агаараас (Хүнд/Хөнгөн) хий вэ?", "ans": "Хүнд", "tol": 0}, {"id": "b", "label": "2) Чийглэг хөх лакмус Cl₂-т эхлээд (Улаан/Хөх) болоод дараа нь цайх вэ?", "ans": "Улаан", "tol": 0}, {"id": "c", "label": "3) 0.2 моль MnO₂-оос хэдэн моль Cl₂ үүсэх вэ?", "ans": "0.2", "tol": 0.01}, {"id": "d", "label": "4) Х.н-д Cl₂-ийн эзэлхүүн (л)", "ans": "4.48", "tol": 0.1}], "explain": "0.2 × 22.4 = 4.48 л."}, {"variant": 7, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "F₂ ба Усны урвал", "body": "2F₂ + 2H₂O → 4HF + O₂↑.", "inputs": [{"id": "a", "label": "1) F нь нэгдэлдээ ямар тогтмол исэлдэхүйн хэмтэй вэ (-1)?", "ans": "-1", "tol": 0}, {"id": "b", "label": "2) F₂ устай урвалдахад ялгарах хий (томьёо)", "ans": "O2", "tol": 0}, {"id": "c", "label": "3) 2 моль F₂-оос хэдэн моль HF үүсэх вэ?", "ans": "4", "tol": 0}, {"id": "d", "label": "4) AgF усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "F₂ нь усыг хүртэл исэлдүүлнэ; AgF уусдаг."}, {"variant": 8, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Бертолегийн давс ба Цайруулагч", "body": "2KClO₃ → 2KCl + 3O₂↑ ба 4KClO₃ → 3KClO₄ + KCl.", "inputs": [{"id": "a", "label": "1) KClO₃ дахь Cl-ийн исэлдэхүйн хэм (+ тоо)", "ans": "5", "tol": 0}, {"id": "b", "label": "2) KClO₄ дахь Cl-ийн исэлдэхүйн хэм (+ тоо)", "ans": "7", "tol": 0}, {"id": "c", "label": "3) 2KClO₃ → 2KCl + 3O₂ урвалын катализатор (MnO2)", "ans": "MnO2", "tol": 0}, {"id": "d", "label": "4) 0.2 моль KClO₃-аас хэдэн моль O₂ гарах вэ?", "ans": "0.3", "tol": 0.01}], "explain": "0.2 × 1.5 = 0.3 моль O₂."}, {"variant": 9, "sub": "A", "sudsh": "11.2.3 (ГТ II)", "title": "Иодометрийн урвал", "body": "I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆.", "inputs": [{"id": "a", "label": "1) Энэ урвалд I₂ нь (Исэлдүүлэгч/Ангижруулагч) вэ?", "ans": "Исэлдүүлэгч", "tol": 0}, {"id": "b", "label": "2) Иодыг танихад ямар хөх өнгө өгдөг индикатор нэмдэг вэ (Цардуул/Лакмус)?", "ans": "Цардуул", "tol": 0}, {"id": "c", "label": "3) 0.1 моль I₂-той урвалдах Na₂S₂O₃-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "d", "label": "4) 0.1 моль I₂-ийн масс (г, I=127)", "ans": "25.4", "tol": 0.2}], "explain": "M(I₂) = 254 г/моль."}, {"variant": 10, "sub": "0", "sudsh": "11.2.3 (ГТ I)", "title": "Хлорын хүчлүүдийн хүч", "body": "HClO, HClO₂, HClO₃, HClO₄.", "inputs": [{"id": "a", "label": "1) Хамгийн хүчтэй хүчил (томьёо)", "ans": "HClO4", "tol": 0}, {"id": "b", "label": "2) Хамгийн сул хүчил (томьёо)", "ans": "HClO", "tol": 0}, {"id": "c", "label": "3) HClO₂ дахь Cl-ийн исэлдэхүйн хэм (+ тоо)", "ans": "3", "tol": 0}, {"id": "d", "label": "4) Cl₂ + 2KI → 2KCl + I₂ урвалаар үүссэн I₂ органик үеийг ямар өнгөөр будах вэ (Нил ягаан/Улаан)?", "ans": "Нил ягаан", "tol": 0}], "explain": "O-ийн тоо ихсэхэд хүчлийн хүч өснө."}], "B": [{"variant": 1, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Габерын процесс (Аммиак)", "body": "N₂ + 3H₂ ⇌ 2NH₃, ΔH = -92 кДж/моль.", "inputs": [{"id": "a", "label": "1) Хэрэглэдэг катализатор (тэмдэг)", "ans": "Fe", "tol": 0}, {"id": "b", "label": "2) Даралтыг өсгөхөд тэнцвэр (Баруун/Зүүн) шилжих вэ?", "ans": "Баруун", "tol": 0}, {"id": "c", "label": "3) Оновчтой температур (~450 °C)", "ans": "450", "tol": 50}, {"id": "d", "label": "4) NH₃ + H⁺ → NH₄⁺ урвалд үүсэх холбоо (Донор-акцептор/Ионы)?", "ans": "Донор-акцептор", "tol": 0}], "explain": "Өндөр даралт, дунд T=450°C, Fe катализатор."}, {"variant": 2, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Аммонийн давс ба Бордоо", "body": "NH₄NO₃ (80), (NH₄)₂SO₄ (132), CO(NH₂)₂ (60).", "inputs": [{"id": "a", "label": "1) Эдгээрээс азотын эзлэх хувь хамгийн өндөр (46.7%) бордоо (Карбамид/Шүү)?", "ans": "Карбамид", "tol": 0}, {"id": "b", "label": "2) NH₄NO₃ дахь N-ийн эзлэх хувь (%)", "ans": "35", "tol": 0.5}, {"id": "c", "label": "3) NH₄⁺ танихад NaOH нэмж халаахад ялгарах хий (томьёо)", "ans": "NH3", "tol": 0}, {"id": "d", "label": "4) Аммонийн бордоог шохойтой хольж болох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Шохой NH₃↑ хийг алдагдуулна."}, {"variant": 3, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Азотын хүчил ба Оствальд", "body": "4NH₃ + 5O₂ → 4NO + 6H₂O; 2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃.", "inputs": [{"id": "a", "label": "1) Эхний шатны катализатор (Pt/Fe)?", "ans": "Pt", "tol": 0}, {"id": "b", "label": "2) NO₂ хийн өнгө (Бор/Өнгөгүй)?", "ans": "Бор", "tol": 0}, {"id": "c", "label": "3) Cu + 4HNO₃(конц) урвалаар гарах хий (томьёо)", "ans": "NO2", "tol": 0}, {"id": "d", "label": "4) 3Cu + 8HNO₃(шинг) урвалаар гарах хий (томьёо)", "ans": "NO", "tol": 0}], "explain": "Конц. HNO₃ → NO₂↑; шинг. HNO₃ → NO↑."}, {"variant": 4, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Аммиакийн физик ба химийн шинж", "body": "NH₃ (M=17) нь усанд сайн уусдаг хий.", "inputs": [{"id": "a", "label": "1) NH₃-ийг лабораторид юугаар хатаах вэ (CaO/H2SO4)?", "ans": "CaO", "tol": 0}, {"id": "b", "label": "2) NH₃·H₂O уусмалын орчин (Шүлтлэг/Хүчиллэг)?", "ans": "Шүлтлэг", "tol": 0}, {"id": "c", "label": "3) Илүүдэл NH₃ нь Cu(OH)₂ тунадасыг уусгаж үүсгэх комплекс [Cu(NH₃)₄]²⁺-ийн өнгө (Гүн хөх/Шар)?", "ans": "Гүн хөх", "tol": 0}, {"id": "d", "label": "4) NH₃ + HCl урвалд үүсэх цагаан утааны томьёо", "ans": "NH4Cl", "tol": 0}], "explain": "Суурилаг хий тул CaO/NaOH-аар хатаана."}, {"variant": 5, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Нитрат ион ба Дулааны задрал", "body": "NH₄NO₂ (t°) → N₂ + 2H₂O; (NH₄)₂Cr₂O₇ (t°) → Cr₂O₃ + N₂ + 4H₂O.", "inputs": [{"id": "a", "label": "1) Хоёр урвалд ялгарах нийтлэг хий (томьёо)", "ans": "N2", "tol": 0}, {"id": "b", "label": "2) Шүлтлэг орчинд Al нунтгаар NO₃⁻-ийг ангижруулахад ялгарах хий (томьёо)", "ans": "NH3", "tol": 0}, {"id": "c", "label": "3) Бор шилэнд HNO₃-ийг хадгалдаг нь задрахаас сэргийлэх үү (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "d", "label": "4) N₂H₄ дахь N-ийн исэлдэхүйн хэм (жишээ нь -2)", "ans": "-2", "tol": 0}], "explain": "Нитрат + Al + NaOH → NH₃↑."}, {"variant": 6, "sub": "B", "sudsh": "11.2.4 (ГТ III)", "title": "Габер ба K_c тооцоо", "body": "N₂ + 3H₂ ⇌ 2NH₃. Тэнцвэрт [N₂]=1 M, [H₂]=2 M, [NH₃]=4 M.", "inputs": [{"id": "a", "label": "1) Тэнцвэрийн тогтмол K_c-ийн утга (16 / 8)", "ans": "2", "tol": 0.05}, {"id": "b", "label": "2) 0.5 моль N₂-оос 100% гарцаар хэдэн моль NH₃ үүсэх вэ?", "ans": "1", "tol": 0.02}, {"id": "c", "label": "3) Гарц 30% бол бодитоор хэдэн моль NH₃ үүсэх вэ?", "ans": "0.3", "tol": 0.01}, {"id": "d", "label": "4) 0.3 моль NH₃-ийн масс (г, M=17)", "ans": "5.1", "tol": 0.1}], "explain": "K_c = 4² / (1×2³) = 2."}, {"variant": 7, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "NO₂ ⇌ N₂O₄ тэнцвэр", "body": "2NO₂ (бор) ⇌ N₂O₄ (өнгөгүй), ΔH = -57 кДж.", "inputs": [{"id": "a", "label": "1) Хөргөхөд холимог ямар өнгөтэй болох вэ (Цайвар/Гүн бор)?", "ans": "Цайвар", "tol": 0}, {"id": "b", "label": "2) Даралт ихэсгэхэд тэнцвэр аль тийш шилжих вэ (Баруун/Зүүн)?", "ans": "Баруун", "tol": 0}, {"id": "c", "label": "3) Энэ урвал экзотерм үү (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "d", "label": "4) NO₂ + H₂O урвалаар үүсэх 2 хүчил: HNO₃ ба (HNO2)?", "ans": "HNO2", "tol": 0}], "explain": "Хөргөх ба даралт ихэсгэхэд N₂O₄ үүснэ."}, {"variant": 8, "sub": "B", "sudsh": "11.2.4 (ГТ III)", "title": "NH₄Cl ба (NH₄)₂SO₄ холимог", "body": "0.1 моль NH₄Cl ба 0.2 моль (NH₄)₂SO₄-ийг илүүдэл NaOH-тай халаав.", "inputs": [{"id": "a", "label": "1) NH₄Cl-аас гарах NH₃-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) (NH₄)₂SO₄-аас гарах NH₃-ийн моль", "ans": "0.4", "tol": 0.01}, {"id": "c", "label": "3) Нийт ялгарах NH₃-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "d", "label": "4) Х.н-д эзэлхүүн (л)", "ans": "11.2", "tol": 0.2}], "explain": "0.1 + 0.4 = 0.5 моль = 11.2 л."}, {"variant": 9, "sub": "B", "sudsh": "11.2.4 (ГТ II)", "title": "Аммиак гарган авах лаборатори", "body": "2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃↑ + 2H₂O.", "inputs": [{"id": "a", "label": "1) NH₃ агаараас (Хөнгөн/Хүнд) хий вэ?", "ans": "Хөнгөн", "tol": 0}, {"id": "b", "label": "2) Хуруу шилийг (Амыг доош/Дээш) харуулж цуглуулах вэ?", "ans": "Амыг доош", "tol": 0}, {"id": "c", "label": "3) 2 моль NH₄Cl-оос хэдэн моль NH₃ үүсэх вэ?", "ans": "2", "tol": 0}, {"id": "d", "label": "4) NH₄⁺ давсууд бүгд усанд уусдаг уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "M(NH₃) = 17 < 29 тул амыг доош харуулна."}, {"variant": 10, "sub": "B", "sudsh": "11.2.4 (ГТ III)", "title": "Бордооны тооцоо", "body": "200 кг NH₄NO₃ (M=80) vs 150 кг CO(NH₂)₂ (M=60).", "inputs": [{"id": "a", "label": "1) 200 кг NH₄NO₃ дахь цэвэр N-ийн масс (кг, 35%)", "ans": "70", "tol": 0.5}, {"id": "b", "label": "2) 150 кг CO(NH₂)₂ дахь цэвэр N-ийн масс (кг, 28/60)", "ans": "70", "tol": 0.5}, {"id": "c", "label": "3) Аль нь илүү их N агуулсан бэ (Тэнцүү/Карбамид)?", "ans": "Тэнцүү", "tol": 0}, {"id": "d", "label": "4) 1 моль NH₄NO₃-т хэдэн моль N атом бий вэ?", "ans": "2", "tol": 0}], "explain": "2.5 кмоль × 28 = 70 кг; 2.5 кмоль × 28 = 70 кг."}], "C": [{"variant": 1, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "Контакт аргаар H₂SO₄ үйлдвэрлэх", "body": "S/FeS₂ → SO₂ → SO₃ → H₂S₂O₇ → H₂SO₄.", "inputs": [{"id": "a", "label": "1) 2SO₂ + O₂ ⇌ 2SO₃ урвалын катализатор (томьёо)", "ans": "V2O5", "tol": 0}, {"id": "b", "label": "2) Оновчтой температур (~450 °C)", "ans": "450", "tol": 50}, {"id": "c", "label": "3) Олеумын томьёо (H2S2O7)", "ans": "H2S2O7", "tol": 0}, {"id": "d", "label": "4) SO₃-ийг шууд усанд шингээвэл үүсэх сөрөг зүйл (Манан/Тунадас)?", "ans": "Манан", "tol": 0}], "explain": "V₂O₅, 450°C, олеумаар дамжуулна."}, {"variant": 2, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "Конц. H₂SO₄-ийн онцгой шинж", "body": "Cu + 2H₂SO₄(конц) → CuSO₄ + SO₂↑ + 2H₂O.", "inputs": [{"id": "a", "label": "1) Ялгарах хурц үнэртэй хий (томьёо)", "ans": "SO2", "tol": 0}, {"id": "b", "label": "2) 0.2 моль Cu-д хэдэн моль H₂SO₄ зарцуулагдах вэ?", "ans": "0.4", "tol": 0.01}, {"id": "c", "label": "3) Элсэн чихрийг хар нүүрс болгодог нь (Ус татах/Исэлдүүлэх) шинж вэ?", "ans": "Ус татах", "tol": 0}, {"id": "d", "label": "4) Хүйтэн конц. H₂SO₄-т Fe уусдаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "Конц. H₂SO₄ бол хүчтэй ус татагч ба исэлдүүлэгч."}, {"variant": 3, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "H₂S ба SO₂-ийн шинж", "body": "2H₂S + SO₂ → 3S↓ + 2H₂O.", "inputs": [{"id": "a", "label": "1) Үүсэх шар тунадас (тэмдэг)", "ans": "S", "tol": 0}, {"id": "b", "label": "2) FeS + 2HCl урвалаар гарах хий (томьёо)", "ans": "H2S", "tol": 0}, {"id": "c", "label": "3) SO₂ нь KMnO₄-ийг (Өнгөгүйжүүлнэ/Шар болгоно)?", "ans": "Өнгөгүйжүүлнэ", "tol": 0}, {"id": "d", "label": "4) 0.2 моль H₂S + илүүдэл SO₂-аас хэдэн моль S буух вэ?", "ans": "0.3", "tol": 0.01}], "explain": "2H₂S : 3S → 0.2 : 0.3 моль."}, {"variant": 4, "sub": "C", "sudsh": "11.2.4 (ГТ III)", "title": "Пиритээс H₂SO₄ авах #1", "body": "240 кг цэвэр FeS₂ (M=120)-ээс 100% гарцаар H₂SO₄ (M=98) гаргав.", "inputs": [{"id": "a", "label": "1) FeS₂-ийн кмоль", "ans": "2", "tol": 0.05}, {"id": "b", "label": "2) Үүсэх SO₂-ийн кмоль", "ans": "4", "tol": 0.05}, {"id": "c", "label": "3) Үүсэх H₂SO₄-ийн кмоль", "ans": "4", "tol": 0.05}, {"id": "d", "label": "4) H₂SO₄-ийн масс (кг)", "ans": "392", "tol": 2}], "explain": "4 × 98 = 392 кг."}, {"variant": 5, "sub": "C", "sudsh": "11.2.4 (ГТ III)", "title": "Олеум шингэрүүлэлт #2", "body": "100 г 40%-ийн SO₃ агуулсан олеумыг (60 г H₂SO₄ + 40 г SO₃) усаар шингэрүүлэв (SO₃=80, H₂SO₄=98).", "inputs": [{"id": "a", "label": "1) SO₃-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "b", "label": "2) SO₃-аас нэмж үүсэх H₂SO₄-ийн масс (г)", "ans": "49", "tol": 0.3}, {"id": "c", "label": "3) Нийт H₂SO₄-ийн масс (г, 60 + 49)", "ans": "109", "tol": 0.5}, {"id": "d", "label": "4) 0.5 моль SO₃-т яг хэдэн грамм ус (M=18) хэрэгтэй вэ?", "ans": "9", "tol": 0.2}], "explain": "0.5 × 98 = 49 г; 60+49 = 109 г."}, {"variant": 6, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "Тиосульфат ба Сульфит", "body": "Na₂S₂O₃ + 2HCl → 2NaCl + S↓ + SO₂↑ + H₂O.", "inputs": [{"id": "a", "label": "1) Уусмалыг булингартуулж буух тунадас (тэмдэг)", "ans": "S", "tol": 0}, {"id": "b", "label": "2) Ялгарах хий (томьёо)", "ans": "SO2", "tol": 0}, {"id": "c", "label": "3) BaSO₄ нь HCl хүчилд уусдаг уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) BaSO₃ нь HCl хүчилд уусдаг уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "BaSO₄ уусахгүй, BaSO₃ уусаж SO₂↑ гаргана."}, {"variant": 7, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "Хүхрийн аллотропи", "body": "Ромбо (α-S₈), Моноклин (β-S₈), Уян хүхэр.", "inputs": [{"id": "a", "label": "1) Өрөөний температурт тогтвортой хүхрийн молекулын томьёо (S8)", "ans": "S8", "tol": 0}, {"id": "b", "label": "2) Уян хүхэр нь урт полимер гинж үүсгэдэг үү (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}, {"id": "c", "label": "3) Хүхрийг агаарт шатаахад ямар өнгөтэй дөлөөр шатах вэ (Хөх/Улаан)?", "ans": "Хөх", "tol": 0}, {"id": "d", "label": "4) H₂SO₄ уусмалаас усгүй CuSO₄-ийг цагаан болгодог шинж (Ус татах/Исэлдүүлэх)", "ans": "Ус татах", "tol": 0}], "explain": "S₈ цэнхэр дөлөөр шатаж SO₂ үүсгэнэ."}, {"variant": 8, "sub": "C", "sudsh": "11.2.4 (ГТ III)", "title": "SO₂ ба CO₂ ялгах #3", "body": "11.2 л (0.5 моль) SO₂ ба CO₂ холимгийг бромын усаар нэвтрүүлэхэд 4.48 л (0.2 моль) хий үлдэв.", "inputs": [{"id": "a", "label": "1) Бромын усанд шингээгүй үлдсэн хий (томьёо)", "ans": "CO2", "tol": 0}, {"id": "b", "label": "2) SO₂-ийн моль", "ans": "0.3", "tol": 0.01}, {"id": "c", "label": "3) SO₂-ийн масс (г, M=64)", "ans": "19.2", "tol": 0.2}, {"id": "d", "label": "4) Холимог дахь SO₂-ийн эзлэх хувь (%)", "ans": "60", "tol": 1}], "explain": "0.3 / 0.5 = 60%."}, {"variant": 9, "sub": "C", "sudsh": "11.2.4 (ГТ III)", "title": "K_c тооцоо (Контакт) #4", "body": "2SO₂ + O₂ ⇌ 2SO₃. Тэнцвэрт [SO₂]=1 M, [O₂]=1 M, [SO₃]=2 M.", "inputs": [{"id": "a", "label": "1) K_c-ийн утга (2² / (1² × 1))", "ans": "4", "tol": 0.1}, {"id": "b", "label": "2) Даралтыг өсгөхөд SO₃-ийн гарц (Өснө/Буурна)?", "ans": "Өснө", "tol": 0}, {"id": "c", "label": "3) V₂O₅ катализатор K_c-ийг өөрчлөх үү (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}, {"id": "d", "label": "4) V₂O₅-ийн V-ийн исэлдэхүйн хэм (+ тоо)", "ans": "5", "tol": 0}], "explain": "Катализатор зөвхөн хурдыг нэмнэ, K_c-ийг өөрчлөхгүй."}, {"variant": 10, "sub": "C", "sudsh": "11.2.4 (ГТ II)", "title": "S ба C + конц. H₂SO₄", "body": "C + 2H₂SO₄(конц) → CO₂↑ + 2SO₂↑ + 2H₂O.", "inputs": [{"id": "a", "label": "1) 0.1 моль C урвалд ороход ялгарах нийт хийн моль (CO₂+SO₂)", "ans": "0.3", "tol": 0.01}, {"id": "b", "label": "2) Х.н-д нийт хийн эзэлхүүн (л)", "ans": "6.72", "tol": 0.1}, {"id": "c", "label": "3) S + 2H₂SO₄(конц) → ?SO₂ + 2H₂O (коэффициент)", "ans": "3", "tol": 0}, {"id": "d", "label": "4) H₂S хийг конц. H₂SO₄-аар хатааж болох уу (Тийм/Үгүй)?", "ans": "Үгүй", "tol": 0}], "explain": "0.1 CO₂ + 0.2 SO₂ = 0.3 моль = 6.72 л."}], "D": [{"variant": 1, "sub": "D", "sudsh": "11.2.4 (ГТ II)", "title": "Экологи ба Хүчиллэг бороо", "body": "SO₂, NOₓ, CO₂, NH₄NO₃.", "inputs": [{"id": "a", "label": "1) Хүчиллэг бороо pH хэдээс бага байх вэ (5.6)?", "ans": "5.6", "tol": 0.1}, {"id": "b", "label": "2) Нуурт замаг хэт үржиж O₂ дуусах үзэгдэл (Эвтрофикаци/Адсорбц)", "ans": "Эвтрофикаци", "tol": 0}, {"id": "c", "label": "3) Яндангаас SO₂ барих хямд чулуу (CaCO3)", "ans": "CaCO3", "tol": 0}, {"id": "d", "label": "4) Автомашины катализаторт 2CO + 2NO → 2CO₂ + ? (хий)", "ans": "N2", "tol": 0}], "explain": "Байгаль орчны химийн гол ойлголтууд."}, {"variant": 2, "sub": "D", "sudsh": "11.2.4 (ГТ II)", "title": "Озон ба Утаа", "body": "CF₂Cl₂ (CFC), NO₂, O₃.", "inputs": [{"id": "a", "label": "1) Стратосферийн озоны давхаргыг задалдаг хий (Фреон/CO2)?", "ans": "Фреон", "tol": 0}, {"id": "b", "label": "2) Озоны томьёо (O3)", "ans": "O3", "tol": 0}, {"id": "c", "label": "3) Аянга цахилгаанаар N₂ + O₂ → 2? (хий)", "ans": "NO", "tol": 0}, {"id": "d", "label": "4) Хар тугалгатай бензин яндангийн катализаторыг хордуулдаг уу (Тийм/Үгүй)?", "ans": "Тийм", "tol": 0}], "explain": "CFC-ийн Cl• радикал O₃-ийг задална."}, {"variant": 3, "sub": "D", "sudsh": "11.2.4 (ГТ III)", "title": "Нуур саармагжуулах тооцоо", "body": "10⁶ л нуурын ус pH=4.0 ([H⁺]=10⁻⁴ M) байна.", "inputs": [{"id": "a", "label": "1) Нийт H⁺ ионы моль", "ans": "100", "tol": 1}, {"id": "b", "label": "2) Саармагжуулахад хэрэгтэй Ca(OH)₂-ийн моль (2H⁺-т 1 Ca(OH)₂)", "ans": "50", "tol": 1}, {"id": "c", "label": "3) Ca(OH)₂-ийн масс (г, M=74)", "ans": "3700", "tol": 50}, {"id": "d", "label": "4) Килограммаар (кг)", "ans": "3.7", "tol": 0.1}], "explain": "50 × 74 = 3700 г = 3.7 кг."}, {"variant": 4, "sub": "D", "sudsh": "11.2.4 (ГТ III)", "title": "SCR Катализатор (NO₂ + NH₃)", "body": "6NO₂ + 8NH₃ → 7N₂ + 12H₂O.", "inputs": [{"id": "a", "label": "1) 0.6 моль NO₂-ийг хоргүйжүүлэхэд хэдэн моль NH₃ хэрэгтэй?", "ans": "0.8", "tol": 0.02}, {"id": "b", "label": "2) Үүсэх N₂-ийн моль", "ans": "0.7", "tol": 0.02}, {"id": "c", "label": "3) Х.н-д N₂-ийн эзэлхүүн (л)", "ans": "15.68", "tol": 0.2}, {"id": "d", "label": "4) NO₂ дахь N-ийн исэлдэхүйн хэм (+ тоо)", "ans": "4", "tol": 0}], "explain": "0.7 × 22.4 = 15.68 л."}, {"variant": 5, "sub": "D", "sudsh": "11.2.4 (ГТ III)", "title": "3-замын катализатор (CO + NO)", "body": "2CO + 2NO → 2CO₂ + N₂. 0.4 моль CO ба 0.4 моль NO урвалд оров.", "inputs": [{"id": "a", "label": "1) Үүсэх CO₂-ийн моль", "ans": "0.4", "tol": 0.01}, {"id": "b", "label": "2) Үүсэх N₂-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "c", "label": "3) Анхны нийт хийн моль (0.4 + 0.4)", "ans": "0.8", "tol": 0.01}, {"id": "d", "label": "4) Эцсийн нийт хийн моль (0.4 + 0.2)", "ans": "0.6", "tol": 0.01}], "explain": "0.8 → 0.6 моль болж буурна."}, {"variant": 6, "sub": "D", "sudsh": "11.2.4 (ГТ II)", "title": "Хөрсний NPK ба Нитратын хор", "body": "N, P, K бордоо ба NO₃⁻.", "inputs": [{"id": "a", "label": "1) NPK-ийн K нь ямар элемент вэ (тэмдэг)?", "ans": "K", "tol": 0}, {"id": "b", "label": "2) Усанд нитрат ихсэхэд нярайд үүсдэг хортой ион (NO2-)?", "ans": "NO2-", "tol": 0}, {"id": "c", "label": "3) Хүчиллэг бороо хөрснөөс хортой ямар ионыг уусган загасыг үхүүлдэг вэ (Al3+)?", "ans": "Al3+", "tol": 0}, {"id": "d", "label": "4) Эвтрофикаци нь усанд ууссан O₂-ийг (Бууруулна/Өсгөнө)?", "ans": "Бууруулна", "tol": 0}], "explain": "Хүчиллэг бороо Al³⁺-ийг чөлөөлдөг."}, {"variant": 7, "sub": "D", "sudsh": "11.2.4 (ГТ III)", "title": "FGD (SO₂ барих)", "body": "CaCO₃ + SO₂ → CaSO₃ + CO₂. 320 кг SO₂ (M=64) ялгарчээ.", "inputs": [{"id": "a", "label": "1) SO₂-ийн кмоль", "ans": "5", "tol": 0.1}, {"id": "b", "label": "2) Шаардагдах CaCO₃-ийн масс (кг, M=100)", "ans": "500", "tol": 2}, {"id": "c", "label": "3) Үүсэх CaSO₃ (M=120)-ийн масс (кг)", "ans": "600", "tol": 2}, {"id": "d", "label": "4) Хэрэв агаараар исэлдүүлж гипс (CaSO₄, M=136) болговол масс (кг)", "ans": "680", "tol": 2}], "explain": "5 × 100 = 500 кг CaCO₃."}, {"variant": 8, "sub": "D", "sudsh": "11.2.4 (ГТ II)", "title": "Аваарын Cl₂ саармагжуулалт", "body": "Cl₂ + 2NaOH → NaCl + NaClO + H₂O.", "inputs": [{"id": "a", "label": "1) 7.1 кг Cl₂ (M=71)-ийн кмоль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) Зарцуулагдах NaOH-ийн кмоль", "ans": "0.2", "tol": 0.01}, {"id": "c", "label": "3) NaOH-ийн масс (кг, M=40)", "ans": "8", "tol": 0.2}, {"id": "d", "label": "4) Cl₂ + H₂S → 2HCl + S↓ урвалаар 0.1 кмоль Cl₂ хэдэн кг S (32) өгөх вэ?", "ans": "3.2", "tol": 0.1}], "explain": "0.2 × 40 = 8 кг NaOH."}, {"variant": 9, "sub": "D", "sudsh": "11.2.4 (ГТ II)", "title": "Хүлэмжийн хий ба Нитрат дэлбэрэлт", "body": "2NH₄NO₃ → 2N₂ + O₂ + 4H₂O.", "inputs": [{"id": "a", "label": "1) 2 моль NH₄NO₃ задрахад нийт хэдэн моль хий/уур үүсэх вэ?", "ans": "7", "tol": 0}, {"id": "b", "label": "2) 1 моль NH₄NO₃ (80 г)-аас хэдэн моль хий/уур гарах вэ?", "ans": "3.5", "tol": 0.1}, {"id": "c", "label": "3) Азотын хүлэмжийн хий (N2O/NO)?", "ans": "N2O", "tol": 0}, {"id": "d", "label": "4) N₂O-ийг 'инээдмийн хий' гэдэг, N-ийн исэлдэхүйн хэм (+ тоо)", "ans": "1", "tol": 0}], "explain": "N₂O нь CO₂-оос 300 дахин хүчтэй хүлэмжийн хий."}, {"variant": 10, "sub": "D", "sudsh": "11.2.4 (ГТ III)", "title": "Хүчиллэг борооны pH", "body": "1000 л борооны усанд 0.05 моль H₂SO₄ ба 0.1 моль HNO₃ ууссан (бүрэн диссоциац).", "inputs": [{"id": "a", "label": "1) H₂SO₄-аас үүсэх H⁺-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) HNO₃-аас үүсэх H⁺-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "c", "label": "3) Нийт [H⁺] концентрац (М, 0.2 / 1000)", "ans": "0.0002", "tol": 2e-05}, {"id": "d", "label": "4) Энэ бороо хүчиллэг бороо мөн үү (Тийм/Үгүй, pH≈3.7)?", "ans": "Тийм", "tol": 0}], "explain": "pH = 3.7 < 5.6 тул хүчиллэг бороо."}], "E": [{"variant": 1, "sub": "D", "sudsh": "11.2.3 (ГТ IV)", "title": "NaCl ба NaBr холимог #1", "body": "16.15 г NaCl (58.5) ба NaBr (103)-ийн холимгийг усанд уусгаж илүүдэл AgNO₃ хийхэд 0.2 моль тунадас буув.", "inputs": [{"id": "a", "label": "1) NaBr-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "b", "label": "2) NaCl-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "c", "label": "3) NaBr-ийн масс (г)", "ans": "10.3", "tol": 0.2}, {"id": "d", "label": "4) Буусан AgCl (143.5) + AgBr (188)-ийн нийт масс (г)", "ans": "33.15", "tol": 0.3}], "explain": "14.35 + 18.80 = 33.15 г."}, {"variant": 2, "sub": "D", "sudsh": "11.2.3 (ГТ IV)", "title": "NaI ба NaCl + Cl₂ #2", "body": "20.85 г NaI (150) ба NaCl (58.5)-ийн холимгийг усанд уусгаад илүүдэл Cl₂ хийж ууршуулан хатаахад 11.7 г NaCl үлдэв.", "inputs": [{"id": "a", "label": "1) Үлдсэн нийт NaCl-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "b", "label": "2) Массын бууралт Δm (г)", "ans": "9.15", "tol": 0.1}, {"id": "c", "label": "3) Анхны NaI-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "d", "label": "4) Анхны NaI-ийн масс (г)", "ans": "15", "tol": 0.2}], "explain": "1 моль NaI → NaCl болоход Δm = 91.5 г."}, {"variant": 3, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "Габерын эзэлхүүний бууралт #3", "body": "N₂ + 3H₂ ⇌ 2NH₃. 1:3 харьцаатай 80 л холимгийг урвалд оруулахад 64 л болов.", "inputs": [{"id": "a", "label": "1) Эзэлхүүний бууралт ΔV (л)", "ans": "16", "tol": 0.2}, {"id": "b", "label": "2) Үүссэн NH₃-ийн эзэлхүүн (л)", "ans": "16", "tol": 0.2}, {"id": "c", "label": "3) Онолоор 80 л-ээс үүсэх NH₃-ийн эзэлхүүн (л)", "ans": "40", "tol": 0.5}, {"id": "d", "label": "4) Урвалын гарц (%)", "ans": "40", "tol": 1}], "explain": "16 / 40 = 40%."}, {"variant": 4, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "Cu ба Fe + конц. H₂SO₄ #4", "body": "0.2 моль Cu ба 0.2 моль Fe-ийн холимгийг халуун илүүдэл конц. H₂SO₄-т бүрэн уусгав.", "inputs": [{"id": "a", "label": "1) Cu-аас ялгарах SO₂-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "b", "label": "2) Fe-ээс ялгарах SO₂-ийн моль (2Fe+6H₂SO₄→Fe₂(SO₄)₃+3SO₂)", "ans": "0.3", "tol": 0.01}, {"id": "c", "label": "3) Нийт SO₂-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "d", "label": "4) Х.н-д нийт SO₂-ийн эзэлхүүн (л)", "ans": "11.2", "tol": 0.2}], "explain": "0.2 + 0.3 = 0.5 моль = 11.2 л."}, {"variant": 5, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "Олеум + Ус #5", "body": "200 г 20%-ийн SO₃ агуулсан олеумыг (160 г H₂SO₄ + 40 г SO₃) 9 г усаар шингэрүүлэв (SO₃=80, H₂SO₄=98, H₂O=18).", "inputs": [{"id": "a", "label": "1) SO₃-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "b", "label": "2) Усны моль", "ans": "0.5", "tol": 0.01}, {"id": "c", "label": "3) SO₃-аас үүсэх H₂SO₄-ийн масс (г)", "ans": "49", "tol": 0.3}, {"id": "d", "label": "4) Нийт 100%-ийн H₂SO₄-ийн масс (г)", "ans": "209", "tol": 0.5}], "explain": "160 + 49 = 209 г цэвэр H₂SO₄."}, {"variant": 6, "sub": "D", "sudsh": "11.2.3 (ГТ IV)", "title": "FeBr₂ + Cl₂ #6", "body": "0.2 моль FeBr₂-ийг усанд уусгаад илүүдэл Cl₂ хий нэвтрүүлэв (2FeBr₂ + 3Cl₂ → 2FeCl₃ + 2Br₂).", "inputs": [{"id": "a", "label": "1) Зарцуулагдах Cl₂-ийн моль", "ans": "0.3", "tol": 0.01}, {"id": "b", "label": "2) Х.н-д Cl₂-ийн эзэлхүүн (л)", "ans": "6.72", "tol": 0.1}, {"id": "c", "label": "3) Үүсэх Br₂-ийн моль", "ans": "0.2", "tol": 0.01}, {"id": "d", "label": "4) Үүсэх FeCl₃-ийн масс (г, M=162.5)", "ans": "32.5", "tol": 0.2}], "explain": "0.2 моль FeCl₃ = 32.5 г."}, {"variant": 7, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "H₂S ба SO₂ хязгаарлагч #7", "body": "0.6 моль H₂S ба 0.4 моль SO₂ холимгийг урвалд оруулав (2H₂S + SO₂ → 3S↓ + 2H₂O).", "inputs": [{"id": "a", "label": "1) Хязгаарлагч урвалж (H2S/SO2)?", "ans": "H2S", "tol": 0}, {"id": "b", "label": "2) Урвалд орсон SO₂-ийн моль", "ans": "0.3", "tol": 0.01}, {"id": "c", "label": "3) Илүү үлдсэн SO₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "d", "label": "4) Үүссэн S тунадасны масс (г, S=32)", "ans": "28.8", "tol": 0.3}], "explain": "0.6 моль H₂S → 0.9 моль S = 28.8 г."}, {"variant": 8, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "KMnO₄ + HCl (Электрон ба Орчин) #8", "body": "2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 5Cl₂↑ + 8H₂O. 0.2 моль KMnO₄ авчээ.", "inputs": [{"id": "a", "label": "1) Нийт зарцуулагдах HCl-ийн моль", "ans": "1.6", "tol": 0.02}, {"id": "b", "label": "2) Ялгарах Cl₂-ийн моль", "ans": "0.5", "tol": 0.01}, {"id": "c", "label": "3) Исэлдсэн (Cl₂ болсон) HCl-ийн моль", "ans": "1", "tol": 0.02}, {"id": "d", "label": "4) Орчин (давс) болсон HCl-ийн моль", "ans": "0.6", "tol": 0.02}], "explain": "1.0 исэлдэж, 0.6 нь KCl ба MnCl₂ болно."}, {"variant": 9, "sub": "D", "sudsh": "11.2.4 (ГТ IV)", "title": "Пирит ба Контакт #9", "body": "2000 кг 60% цэвэр FeS₂ (120) агуулсан хүдрээс 80% гарцаар H₂SO₄ (98) үйлдвэрлэв.", "inputs": [{"id": "a", "label": "1) Цэвэр FeS₂-ийн масс (кг)", "ans": "1200", "tol": 5}, {"id": "b", "label": "2) FeS₂-ийн кмоль", "ans": "10", "tol": 0.1}, {"id": "c", "label": "3) Онолын H₂SO₄-ийн масс (кг, 20 кмоль)", "ans": "1960", "tol": 5}, {"id": "d", "label": "4) 80% гарцаар гарах H₂SO₄-ийн масс (кг)", "ans": "1568", "tol": 5}], "explain": "1960 × 0.80 = 1568 кг."}, {"variant": 10, "sub": "D", "sudsh": "11.2.3 (ГТ IV)", "title": "Хүйтэн NaOH + Cl₂ #10", "body": "8.0 г NaOH (0.2 моль) агуулсан хүйтэн уусмалд 4.48 л (0.2 моль) Cl₂ хийг нэвтрүүлэв.", "inputs": [{"id": "a", "label": "1) Хязгаарлагч бодис (NaOH/Cl2)?", "ans": "NaOH", "tol": 0}, {"id": "b", "label": "2) Урвалд орох Cl₂-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "c", "label": "3) Үүсэх NaClO-ийн моль", "ans": "0.1", "tol": 0.01}, {"id": "d", "label": "4) Үүсэх NaClO-ийн масс (г, M=74.5)", "ans": "7.45", "tol": 0.1}], "explain": "0.2 NaOH нь 0.1 Cl₂-той урвалдаж 0.1 NaClO = 7.45 г өгнө."}]};
+    const TOTAL_MAX_SCORE = 69;
+    const TOTAL_TASKS = 27;
+
+    const SUB_NAMES = {
+      "0": "0. Галоген & Физик/Химийн шинж",
+      A: "A. Исэлдүүлэх идэвх, Диспропорц & Галид",
+      B: "B. Азот, Аммиак (Габер) & Бордоо",
+      C: "C. Хүхэр & Контакт аргаар H₂SO₄",
+      D: "D. Экологи & ЭЕШ Тооцоо"
+    };
+
+    const TEXTBOOK_REFS = {
+      "0": { book: "Хими IX (9.2.3) & XI (11.2.3)", note: "F₂→I₂ агрегат төлөв, буцлах цэг, HHal хүчлийн хүч." },
+      A: { book: "Хими XI (11.2.3) & 119.pdf", note: "E° потенциал, Cl₂+NaOH диспропорц, AgNO₃+NH₃ галид таних." },
+      B: { book: "Хими XI (11.2.4) & 119.pdf", note: "Габерын арга, Оствальд, NH₄⁺ таних, карбамид/нитратын %N." },
+      C: { book: "Хими XI (11.2.4) & 119.pdf", note: "Контакт арга (V₂O₅, 450°C, олеум), конц. H₂SO₄ шинж." },
+      D: { book: "Хими XI (11.2.4) & 119.pdf", note: "Хүчиллэг бороо, эвтрофикаци, 3-замын катализатор, холимгийн тооцоо." }
+    };
+
+    const OPEN_CFGS = [
+      { key: "A", title: "2.1 (4 оноо — Галоген & Галид таних, Бүлэг 0/A)", sub: "A" },
+      { key: "B", title: "2.2 (4 оноо — Азот, Аммиак & Бордоо, Бүлэг B)", sub: "B" },
+      { key: "C", title: "2.3 (4 оноо — Хүхэр & Контакт арга, Бүлэг C)", sub: "C" },
+      { key: "D", title: "2.4 (4 оноо — Экологи & Үйлдвэр, Бүлэг D)", sub: "D" },
+      { key: "E", title: "2.5 (4 оноо — ЭЕШ Холимог & Нарийн тооцоо, Бүлэг D)", sub: "D" }
+    ];
+
+    let activeSlots = Array.from({ length: 22 }, (_, i) => ({ slot: i + 1, variant: 1 }));
+    let openVariants = { A: 1, B: 1, C: 1, D: 1, E: 1 };
+    const testState = {
+      responses: {},
+      open: {
+        A: { submitted: false, earned: 0, confidence: null, sub: "A" },
+        B: { submitted: false, earned: 0, confidence: null, sub: "B" },
+        C: { submitted: false, earned: 0, confidence: null, sub: "C" },
+        D: { submitted: false, earned: 0, confidence: null, sub: "D" },
+        E: { submitted: false, earned: 0, confidence: null, sub: "D" }
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast-msg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function switchMainTab(tab) {
+      ["learn", "test", "analysis"].forEach(k => {
+        document.getElementById(`panel-${k}`).classList.toggle("hidden", k !== tab);
+        const b = document.getElementById(`tab-btn-${k}`);
+        b.classList.toggle("tab-main-active", k === tab);
+        b.classList.toggle("bg-slate-100", k !== tab);
+        b.classList.toggle("text-slate-700", k !== tab);
+      });
+      if (tab === "analysis") renderAnalysis();
+      if (tab === "learn") { updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD(); }
+    }
+
+    function switchSubTab(sub) {
+      document.querySelectorAll(".sub-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById("sub-pane-" + sub).classList.remove("hidden");
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => {
+        btn.classList.toggle("sub-pill-active", btn.dataset.sub === sub);
+      });
+    }
+
+    // ======================== LAB 0: HALOGEN E° & STATE ========================
+    const LAB0_H = [
+      { sym:"F₂", state:"Цайвар шар хий", e:"+2.87 V", col:"#fef08a", displace:"Cl⁻, Br⁻, I⁻ ба Усыг ч исэлдүүлнэ (O₂↑)!", note:"Хамгийн хүчтэй исэлдүүлэгч; F–F холбоо сул (158 кДж/моль) тул хэт идэвхтэй." },
+      { sym:"Cl₂", state:"Шар-ногоон хий", e:"+1.36 V", col:"#a3e635", displace:"Br⁻ ба I⁻-ийг түрж гаргана", note:"Ус ариутгалд ашиглана; агаараас хүнд (M=71)." },
+      { sym:"Br₂", state:"Улаан-хүрэн шингэн", e:"+1.07 V", col:"#ea580c", displace:"Зөвхөн I⁻-ийг түрж гаргана", note:"Ердийн температурт шингэн байдаг цорын ганц металл биш!" },
+      { sym:"I₂", state:"Хар-саарал талст", e:"+0.54 V", col:"#a855f7", displace:"Бусад галогенийг түрж чадахгүй", note:"Халаахад нил ягаан уур болж сублимацлагдана; цардуулыг хөх болгоно." }
+    ];
+    function updateLab0() {
+      const d = LAB0_H[Number(document.getElementById("lab0-sel").value)];
+      const cv = document.getElementById("canvas-lab0"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = d.col; ctx.beginPath(); ctx.arc(95, 115, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 22px Inter"; ctx.textAlign = "center";
+      ctx.fillText(d.sym, 95, 123);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 14px Inter"; ctx.textAlign = "left";
+      ctx.fillText(`Төлөв: ${d.state}`, 170, 62);
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "800 15px ui-monospace";
+      ctx.fillText(`E°(X₂/X⁻) = ${d.e}`, 170, 102);
+      ctx.fillStyle = "#fde047"; ctx.font = "700 12px Inter";
+      ctx.fillText("Халалцах: " + d.displace, 170, 144);
+      document.getElementById("lab0-note").innerHTML = `<b>${d.sym}:</b> ${d.note}`;
+    }
+
+    // ======================== LAB A: HALIDE & DISPROPORTIONATION ========================
+    const LABA_D = [
+      { title:"Cl⁻ + AgNO₃ → AgCl↓", col:"#f8fafc", eq:"Ag⁺ + Cl⁻ → AgCl↓ (Цагаан)", nh3:"Шингэрүүлсэн NH₃-т бүрэн уусна ([Ag(NH₃)₂]⁺)", note:"HNO₃-аар урьдчилж хүчиллэгжүүлнэ (CO₃²⁻ тунахаас сэргийлж)." },
+      { title:"Br⁻ + AgNO₃ → AgBr↓", col:"#fef08a", eq:"Ag⁺ + Br⁻ → AgBr↓ (Цайвар шар)", nh3:"Зөвхөн КОНЦЕНТРАЦТАЙ NH₃-т уусна", note:"Гэрэлд мэдрэг тул фото хальсанд ашигладаг байсан." },
+      { title:"I⁻ + AgNO₃ → AgI↓", col:"#facc15", eq:"Ag⁺ + I⁻ → AgI↓ (Тод шар)", nh3:"NH₃ уусмалд ОГТ УУСАХГҮЙ!", note:"Хамгийн бага K_sp-тэй мөнгөний галид." },
+      { title:"Cl₂ + NaOH (Температур)", col:"#38bdf8", eq:"15°C: NaCl+NaClO | 70°C: 5NaCl+NaClO₃", nh3:"Диспропорц: 0 → -1 ба +1 / +5", note:"Температур өндөр бол хлорат (+5) руу шилжинэ." },
+      { title:"NaI + конц. H₂SO₄", col:"#a855f7", eq:"8NaI + 9H₂SO₄ → 8NaHSO₄ + 4I₂ + H₂S↑ + 4H₂O", nh3:"I⁻ нь S(+6)-ийг S(-2) болтол ангижруулна", note:"Cl⁻ исэлдэхгүй (HCl↑), Br⁻ нь Br₂+SO₂ өгнө." }
+    ];
+    function updateLabA() {
+      const d = LABA_D[Number(document.getElementById("laba-sel").value)];
+      const cv = document.getElementById("canvas-labA"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.strokeRect(55, 50, 90, 140);
+      ctx.fillStyle = d.col; ctx.fillRect(58, 155, 84, 32);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 15px Inter"; ctx.textAlign = "left";
+      ctx.fillText(d.title, 175, 65);
+      ctx.fillStyle = "#34d399"; ctx.font = "800 12.5px ui-monospace";
+      ctx.fillText(d.eq, 175, 110);
+      ctx.fillStyle = "#fde047"; ctx.font = "700 11.5px Inter";
+      ctx.fillText(d.nh3, 175, 155);
+      document.getElementById("laba-note").innerHTML = `<b>Дүгнэлт:</b> ${d.note}`;
+    }
+
+    // ======================== LAB B: FERTILIZER & HABER ========================
+    function updateLabB() {
+      const idx = Number(document.getElementById("labb-sel").value);
+      const cv = document.getElementById("canvas-labB"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      if (idx === 0) {
+        const items = [["CO(NH₂)₂ (Карбамид)", 46.7, "#34d399"], ["NH₄NO₃ (Шүү)", 35.0, "#38bdf8"], ["NH₄Cl", 26.2, "#f59e0b"], ["(NH₄)₂SO₄", 21.2, "#fb7185"]];
+        ctx.fillStyle = "#f8fafc"; ctx.font = "800 13px Inter"; ctx.textAlign = "center";
+        ctx.fillText("Бордоон дахь Азотын эзлэх хувь (w% N)", 260, 26);
+        items.forEach(([nm, v, col], i) => {
+          const y = 55 + i * 42;
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(160, y, 310, 24);
+          ctx.fillStyle = col; ctx.fillRect(160, y, (v / 50) * 310, 24);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 11px Inter"; ctx.textAlign = "right";
+          ctx.fillText(nm, 150, y + 16);
+          ctx.textAlign = "left"; ctx.fillText(v + "%", 168 + (v / 50) * 310, y + 16);
+        });
+        document.getElementById("labb-note").innerHTML = `<b>Карбамид CO(NH₂)₂ (46.7% N):</b> Хамгийн их азот агуулсан хатуу бордоо.`;
+      } else if (idx === 1) {
+        ctx.fillStyle = "#fde047"; ctx.font = "900 16px ui-monospace"; ctx.textAlign = "center";
+        ctx.fillText("N₂(г) + 3H₂(г) ⇌ 2NH₃(г)   ΔH = -92 кДж", 260, 62);
+        ctx.fillStyle = "#7dd3fc"; ctx.font = "800 13px Inter";
+        ctx.fillText("Катализатор: Fe  |  T = 450°C  |  P = 200 атм", 260, 112);
+        ctx.fillStyle = "#34d399"; ctx.font = "700 12px Inter";
+        ctx.fillText("4 моль хий → 2 моль хий (Өндөр даралт баруун тийш шилжүүлнэ)", 260, 160);
+        document.getElementById("labb-note").innerHTML = `<b>Габерын арга:</b> 450°C нь хурд ба гарцын оновчтой тэнцвэрийн цэг.`;
+      } else {
+        ctx.fillStyle = "#fde047"; ctx.font = "900 14px ui-monospace"; ctx.textAlign = "center";
+        ctx.fillText("1) 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt/Rh, 850°C)", 260, 62);
+        ctx.fillText("2) 2NO + O₂ → 2NO₂ (бор хий)", 260, 110);
+        ctx.fillText("3) 4NO₂ + O₂ + 2H₂O → 4HNO₃", 260, 158);
+        document.getElementById("labb-note").innerHTML = `<b>Оствальдын арга:</b> Азотын хүчил үйлдвэрлэх 3 үе шат.`;
+      }
+    }
+
+    // ======================== LAB C: CONTACT PROCESS ========================
+    const LABC_ST = [
+      { name:"1. Шарах (SO₂ гаргах)", eq:"S + O₂ → SO₂  |  4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂", msg:"Хийг тоос ба хүнцлээс цэвэрлэнэ (V₂O₅ катализаторыг хордуулахгүйн тулд)." },
+      { name:"2. Контакт исэлдэлт", eq:"2SO₂ + O₂ ⇌ 2SO₃  (V₂O₅, 450°C, 1–2 атм)", msg:"ΔH = -196 кДж/моль; 98–99% гарцтай эргэх урвал." },
+      { name:"3. Олеум үүсгэх", eq:"SO₃ + H₂SO₄(98%) → H₂S₂O₇ (Олеум)", msg:"SO₃-ийг шууд усанд уусгавал хүчлийн манан үүсдэг тул 98% хүчилд шингээнэ!" },
+      { name:"4. Шингэрүүлэх", eq:"H₂S₂O₇ + H₂O → 2H₂SO₄", msg:"Олеумыг усаар шингэрүүлж цэвэр H₂SO₄ гарган авна." }
+    ];
+    let labCIdx = 0;
+    function updateLabC() {
+      const d = LABC_ST[labCIdx];
+      const cv = document.getElementById("canvas-labC"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      const boxes = ["SO₂", "V₂O₅ (SO₃)", "H₂S₂O₇", "H₂SO₄"];
+      boxes.forEach((b, i) => {
+        const x = 68 + i * 128, hot = (i === labCIdx);
+        ctx.fillStyle = hot ? "#4f46e5" : "#1e293b"; ctx.strokeStyle = hot ? "#818cf8" : "#475569"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x - 45, 28, 90, 38, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "800 12px Inter"; ctx.textAlign = "center";
+        ctx.fillText(b, x, 52);
+      });
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.roundRect(24, 92, 472, 95, 12); ctx.fill();
+      ctx.fillStyle = "#fde047"; ctx.font = "800 13px Inter"; ctx.fillText(d.name, 260, 122);
+      ctx.fillStyle = "#34d399"; ctx.font = "800 12.5px ui-monospace"; ctx.fillText(d.eq, 260, 158);
+      document.querySelectorAll(".labc-btn").forEach(b => {
+        const act = Number(b.dataset.st) === labCIdx;
+        b.classList.toggle("bg-indigo-600", act); b.classList.toggle("text-white", act);
+        b.classList.toggle("bg-slate-200", !act); b.classList.toggle("text-slate-700", !act);
+      });
+      document.getElementById("labc-note").innerHTML = `<b>Шат ${labCIdx + 1}:</b> ${d.msg}`;
+    }
+
+    // ======================== LAB D: ECOLOGY ========================
+    const LABD_D = [
+      { title:"Хүчиллэг бороо (pH < 5.6)", eq:"SO₂/NOₓ + H₂O/O₂ → H₂SO₄ / HNO₃", msg:"Ой мод, гантиг хөшөөг гэмтээж Al³⁺ уусгана; янданд CaCO₃-аар барина." },
+      { title:"Эвтрофикаци (Замагжилт)", eq:"Илүүдэл NO₃⁻, PO₄³⁻ → Замаг → O₂ = 0", msg:"Усанд ууссан хүчилтөрөгч дуусаж загас, усны амьтад үхнэ." },
+      { title:"3-замын катализатор (Pt/Pd/Rh)", eq:"2CO + 2NO → 2CO₂ + N₂", msg:"Хар тугалгатай бензин катализаторыг хордуулж эвддэг тул хар тугалгагүй бензин хэрэглэнэ." },
+      { title:"Озоны давхарга задрах", eq:"CF₂Cl₂ + hν → Cl•; Cl• + O₃ → ClO• + O₂", msg:"Нэг Cl• радикал олон мянган O₃ молекулыг гинжин урвалаар устгана." }
+    ];
+    function updateLabD() {
+      const d = LABD_D[Number(document.getElementById("labd-sel").value)];
+      const cv = document.getElementById("canvas-labD"), ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(30, 30, 460, 150, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fde047"; ctx.font = "800 15px Inter"; ctx.textAlign = "center";
+      ctx.fillText(d.title, 260, 74);
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "900 13.5px ui-monospace";
+      ctx.fillText(d.eq, 260, 124);
+      document.getElementById("labd-note").innerHTML = `<b>Тайлбар:</b> ${d.msg}`;
+    }
+
+    // ======================== TEST ENGINE ========================
+    function getActivePart1() {
+      return activeSlots.map(s => {
+        const q = QUESTION_BANK.find(x => x.slot === s.slot && x.variant === s.variant);
+        return { ...q, id: `p1-${s.slot}`, title: `Даалгавар ${s.slot}` };
+      });
+    }
+
+    function updateTestCounter() {
+      const p1Done = getActivePart1().filter(q => testState.responses[q.id]?.confidence).length;
+      const p2Done = OPEN_CFGS.filter(c => testState.open[c.key]?.confidence).length;
+      document.getElementById("test-progress-pill").textContent = `Бүрэн бөглөсөн: ${p1Done + p2Done} / ${TOTAL_TASKS}`;
+    }
+
+    function renderConfidenceBar(id, container, onPick) {
+      container.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2"><div class="text-xs font-extrabold text-amber-950">Хариултаа илгээхдээ хэр итгэлтэй байсан бэ? (Заавал сонгоно уу)</div><div class="flex flex-wrap gap-2"><button type="button" data-conf="high" class="conf-btn px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">🟢 Сайн мэдэж байна</button><button type="button" data-conf="mid" class="conf-btn px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold">🟡 Эргэлзэж байна</button><button type="button" data-conf="low" class="conf-btn px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold">🔴 Огт мэдэхгүй байна</button></div></div>`;
+      container.querySelectorAll(".conf-btn").forEach(b => b.addEventListener("click", () => onPick(b.dataset.conf)));
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1-container");
+      container.innerHTML = "";
+      getActivePart1().forEach(item => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">${item.title}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 text-[10px] font-bold">Бүлэг ${item.sub} • ${item.pts} оноо</span>
+              <span class="text-[10px] font-bold text-slate-400">СҮДШ ${item.sudsh}</span>
+            </div>
+            <button type="button" class="swap-var-btn px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 text-[10px] font-extrabold transition">🔁 Ижил (${item.variant}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">${item.q}</p>
+          ${item.svg ? `<div class="py-1">${item.svg}</div>` : ""}
+          <div class="q-body space-y-2"></div>
+          <div class="q-actions pt-1"></div>
+          <div class="q-feedback hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+        `;
+
+        const body = card.querySelector(".q-body");
+        const actions = card.querySelector(".q-actions");
+        const fb = card.querySelector(".q-feedback");
+        let tempSel = null;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn text-left px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-400 text-xs font-semibold transition";
+          btn.textContent = `${["A", "B", "C", "D", "E"][oIdx]}) ${opt}`;
+          btn.addEventListener("click", () => {
+            if (testState.responses[item.id]?.submitted) return;
+            tempSel = oIdx;
+            grid.querySelectorAll(".opt-btn").forEach((b, k) => {
+              b.classList.toggle("bg-indigo-600", k === oIdx);
+              b.classList.toggle("text-white", k === oIdx);
+              b.classList.toggle("border-indigo-600", k === oIdx);
+            });
+          });
+          grid.appendChild(btn);
+        });
+        body.appendChild(grid);
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition";
+        submitBtn.textContent = "Хариулт илгээх";
+        submitBtn.addEventListener("click", () => {
+          if (tempSel === null) { showToast("Эхлээд хариултаа сонгоно уу."); return; }
+          const isCorrect = tempSel === item.ans;
+          testState.responses[item.id] = { submitted: true, isCorrect, earned: isCorrect ? item.pts : 0, confidence: null };
+          renderConfidenceBar(item.id, actions, (conf) => {
+            testState.responses[item.id].confidence = conf;
+            const lbl = conf === "high" ? "🟢 Сайн мэдэж байна" : (conf === "mid" ? "🟡 Эргэлзэж байна" : "🔴 Огт мэдэхгүй байна");
+            actions.innerHTML = `<div class="text-[11px] font-bold text-slate-500">Тэмдэглэсэн төлөв: ${lbl}</div>`;
+            fb.classList.remove("hidden");
+            fb.className = `q-feedback rounded-xl p-3 text-xs leading-relaxed border ${isCorrect ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-rose-50 border-rose-300 text-rose-900"}`;
+            fb.innerHTML = `<b>${isCorrect ? `✅ Зөв! (+${item.pts} оноо)` : "❌ Буруу."}</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        actions.appendChild(submitBtn);
+
+        card.querySelector(".swap-var-btn").addEventListener("click", () => {
+          const sl = activeSlots.find(s => s.slot === item.slot);
+          sl.variant = (sl.variant % 10) + 1;
+          delete testState.responses[item.id];
+          renderPart1();
+          updateTestCounter();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function normAns(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, "").replace(/,/g, ".");
+    }
+    function checkOpenInput(userVal, inp) {
+      if (inp.tol > 0) {
+        const u = parseFloat(normAns(userVal)), t = parseFloat(inp.ans);
+        return !isNaN(u) && Math.abs(u - t) <= inp.tol;
+      }
+      return normAns(userVal) === normAns(inp.ans);
+    }
+
+    function renderOpenPart2() {
+      const wrap = document.getElementById("open-part2-container");
+      wrap.innerHTML = "";
+      OPEN_CFGS.forEach(cfg => {
+        const vNum = openVariants[cfg.key];
+        const item = OPEN_BANK[cfg.key].find(x => x.variant === vNum) || OPEN_BANK[cfg.key][0];
+        const st = testState.open[cfg.key];
+        const box = document.createElement("div");
+        box.className = "rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-indigo-800">${cfg.title} — ${item.title}</div>
+            <button type="button" class="swap-open-btn px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-[11px] font-extrabold transition">🔁 Ижил задгай (${vNum}/10)</button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.body}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.inputs.map(inp => `<div><label class="text-[11px] font-bold">${inp.label}</label><input id="${cfg.key}-${inp.id}" type="text" class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white" placeholder="Хариу..." /></div>`).join("")}
+          </div>
+          <div class="open-actions space-y-2"></div>
+        `;
+        box.querySelector(".swap-open-btn").addEventListener("click", () => {
+          openVariants[cfg.key] = (openVariants[cfg.key] % 10) + 1;
+          testState.open[cfg.key] = { submitted: false, earned: 0, confidence: null, sub: cfg.sub };
+          renderOpenPart2();
+          updateTestCounter();
+        });
+        const act = box.querySelector(".open-actions");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition";
+        btn.textContent = "Задгай даалгавар илгээх";
+        btn.addEventListener("click", () => {
+          let earned = 0;
+          for (let i = 0; i < item.inputs.length; i++) {
+            const inp = item.inputs[i];
+            const v = document.getElementById(`${cfg.key}-${inp.id}`).value.trim();
+            if (!v) { showToast("Бүх нүдийг бөглөнө үү."); return; }
+            if (checkOpenInput(v, inp)) earned += 1;
+          }
+          st.submitted = true;
+          st.earned = earned;
+          act.innerHTML = `<div class="conf-slot"></div><div class="fb-slot"></div>`;
+          renderConfidenceBar(cfg.key, act.querySelector(".conf-slot"), (conf) => {
+            st.confidence = conf;
+            act.querySelector(".conf-slot").innerHTML = `<div class="text-[11px] font-bold text-slate-500">Итгэлтэй байдал хадгалагдлаа.</div>`;
+            const fb = act.querySelector(".fb-slot");
+            fb.className = "rounded-xl p-3 text-xs border bg-indigo-50 border-indigo-200 text-indigo-950";
+            fb.innerHTML = `<b>Авсан оноо: ${earned} / 4.</b> ${item.explain}`;
+            updateTestCounter();
+          });
+          updateTestCounter();
+        });
+        act.appendChild(btn);
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderAnalysis() {
+      let totalEarned = 0;
+      const totalMax = TOTAL_MAX_SCORE;
+      const branchStats = { "0": { e: 0, m: 0 }, A: { e: 0, m: 0 }, B: { e: 0, m: 0 }, C: { e: 0, m: 0 }, D: { e: 0, m: 0 } };
+      const matrix = { blindSpot: [], criticalGap: [], luckyCheck: [], mastered: [] };
+
+      getActivePart1().forEach(q => {
+        branchStats[q.sub].m += q.pts;
+        const r = testState.responses[q.id];
+        if (r && r.submitted) {
+          totalEarned += r.earned;
+          branchStats[q.sub].e += r.earned;
+          if (!r.isCorrect && r.confidence === "high") matrix.blindSpot.push(q.title);
+          else if (!r.isCorrect) matrix.criticalGap.push(q.title);
+          else if (r.isCorrect && r.confidence !== "high") matrix.luckyCheck.push(q.title);
+          else matrix.mastered.push(q.title);
+        }
+      });
+
+      Object.values(testState.open).forEach(o => {
+        branchStats[o.sub].m += 4;
+        if (o.submitted) {
+          totalEarned += o.earned;
+          branchStats[o.sub].e += o.earned;
+          if (o.earned < 3) matrix.criticalGap.push(`Задгай (Бүлэг ${o.sub})`);
+          else matrix.mastered.push(`Задгай (Бүлэг ${o.sub})`);
+        }
+      });
+
+      const pct = Math.round((totalEarned / totalMax) * 100);
+      document.getElementById("ana-total-score").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("ana-pct").textContent = `${pct}% гүйцэтгэл`;
+
+      const bGrid = document.getElementById("ana-branches-grid");
+      bGrid.innerHTML = "";
+      const weakKeys = [];
+      ["0", "A", "B", "C", "D"].forEach(s => {
+        const st = branchStats[s];
+        const bpct = st.m ? Math.round((st.e / st.m) * 100) : 0;
+        if (bpct < 75) weakKeys.push(s);
+        bGrid.innerHTML += `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50 space-y-2">
+            <div class="flex justify-between text-xs font-extrabold"><span>${SUB_NAMES[s]}</span><span>${st.e}/${st.m} (${bpct}%)</span></div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${bpct >= 75 ? "bg-emerald-500" : (bpct >= 45 ? "bg-amber-500" : "bg-rose-500")}" style="width:${bpct}%"></div></div>
+          </div>
+        `;
+      });
+
+      document.getElementById("ana-confidence-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="font-extrabold text-rose-800">🔴 Заавал нэмж судлах (${matrix.criticalGap.length})</div><p class="text-[11px] text-rose-700 mt-1">${matrix.criticalGap.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="font-extrabold text-amber-800">⚠️ Буруу ойлголт (${matrix.blindSpot.length})</div><p class="text-[11px] text-amber-700 mt-1">${matrix.blindSpot.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="font-extrabold text-sky-800">🔁 Бататгах сэдэв (${matrix.luckyCheck.length})</div><p class="text-[11px] text-sky-700 mt-1">${matrix.luckyCheck.slice(0, 4).join(", ") || "Байхгүй"}</p></div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="font-extrabold text-emerald-800">✅ Бүрэн эзэмшсэн (${matrix.mastered.length})</div><p class="text-[11px] text-emerald-700 mt-1">Итгэлтэй бөгөөд зөв</p></div>
+      `;
+
+      const rec = document.getElementById("ana-recommendation");
+      if (weakKeys.length > 0) {
+        rec.className = "rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-950 text-xs space-y-3";
+        rec.innerHTML = `<div class="font-extrabold text-sm">📌 Нэмж судлах шаардлагатай агуулга ба Сурах бичгийн чиглүүлэг</div>` +
+          weakKeys.map(k => {
+            const ref = TEXTBOOK_REFS[k];
+            return `<div class="bg-white rounded-xl p-3 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-extrabold text-slate-900">${SUB_NAMES[k]}</div>
+                <div class="text-slate-700">📖 <b>Сурах бичиг:</b> ${ref.book}</div>
+                <div class="text-slate-500">${ref.note}</div>
+              </div>
+              <button type="button" class="jump-sub-btn shrink-0 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition" data-sub="${k}">Онол &amp; Лаб руу очих →</button>
+            </div>`;
+          }).join("");
+        rec.querySelectorAll(".jump-sub-btn").forEach(btn => {
+          btn.addEventListener("click", () => { switchMainTab("learn"); switchSubTab(btn.dataset.sub); });
+        });
+      } else {
+        rec.className = "rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm";
+        rec.innerHTML = `<b>🎉 Маш сайн!</b> Та VII бүлэг ба Азот, Хүхрийн сэдвийг жигд сайн эзэмшсэн байна.`;
+      }
+      return { totalEarned, totalMax, pct, weakTopics: weakKeys.map(k => SUB_NAMES[k]) };
+    }
+
+    function sendToTeacher() {
+      const s = renderAnalysis();
+      try { window.parent.postMessage({ type: "SCORE_AUTO_SENT", moduleId: "eyesh-3-6-galogen-n-s", score: s.totalEarned, maxScore: s.totalMax, pct: s.pct, weakTopics: s.weakTopics }, "*"); } catch (e) {}
+      document.getElementById("teacher-sync-status").textContent = `✅ Багшид илгээгдлээ: ${s.totalEarned}/${s.totalMax} (${s.pct}%)`;
+      showToast("📤 Дүн болон анализ багш руу илгээгдлээ!");
+    }
+
+    function resetOpenState() {
+      OPEN_CFGS.forEach(c => { testState.open[c.key] = { submitted: false, earned: 0, confidence: null, sub: c.sub }; });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-btn-learn").addEventListener("click", () => switchMainTab("learn"));
+      document.getElementById("tab-btn-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("tab-btn-analysis").addEventListener("click", () => switchMainTab("analysis"));
+      document.getElementById("btn-go-test").addEventListener("click", () => switchMainTab("test"));
+      document.getElementById("btn-finish-analysis").addEventListener("click", () => { switchMainTab("analysis"); sendToTeacher(); });
+      document.getElementById("btn-send-teacher").addEventListener("click", sendToTeacher);
+      document.querySelectorAll(".sub-tab-btn").forEach(b => b.addEventListener("click", () => switchSubTab(b.dataset.sub)));
+
+      document.getElementById("lab0-sel").addEventListener("change", updateLab0);
+      document.getElementById("laba-sel").addEventListener("change", updateLabA);
+      document.getElementById("labb-sel").addEventListener("change", updateLabB);
+      document.querySelectorAll(".labc-btn").forEach(b => b.addEventListener("click", () => { labCIdx = Number(b.dataset.st); updateLabC(); }));
+      document.getElementById("labd-sel").addEventListener("change", updateLabD);
+
+      document.getElementById("variant-select").addEventListener("change", (e) => {
+        const v = Number(e.target.value);
+        activeSlots.forEach(s => s.variant = v);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = v);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+      });
+      document.getElementById("btn-random-variant").addEventListener("click", () => {
+        activeSlots.forEach(s => s.variant = Math.floor(Math.random() * 10) + 1);
+        OPEN_CFGS.forEach(c => openVariants[c.key] = Math.floor(Math.random() * 10) + 1);
+        testState.responses = {};
+        resetOpenState();
+        renderPart1(); renderOpenPart2(); updateTestCounter();
+        showToast("🎲 270 бодлогын сангаас шинэ багц татлаа!");
+      });
+
+      updateLab0(); updateLabA(); updateLabB(); updateLabC(); updateLabD();
+      renderPart1(); renderOpenPart2(); updateTestCounter();
+    });
+  </script>
+</body>
+</html>
