@@ -156,7 +156,7 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div id="branch-tabs" class="flex flex-wrap gap-1.5"></div>
         <div class="relative w-full md:w-72">
-          <input id="search-input" type="text" placeholder="Сэдэв, дугаар (1.1, 4.3), түлхүүр үг..."
+          <input id="search-input" name="eyesh-topic-filter" autocomplete="off" type="search" placeholder="Сэдэв, дугаар (1.1, 4.3), түлхүүр үг..."
             class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:outline-none focus:border-indigo-500 focus:bg-white transition" />
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -923,6 +923,8 @@
       doneIds: [],
       scores: {},
       variants: {},
+      variantScores: {},
+      maxScores: {},
       unlockedBranches: [], // ["1"] эсвэл ["1","2","3","4"]
       role: "guest",        // "guest" | "student" | "teacher" | "admin"
       user: null,           // { name, phone }
@@ -950,6 +952,8 @@
           state.doneIds = parsed.doneIds || [];
           state.scores = parsed.scores || {};
           state.variants = parsed.variants || {};
+          state.variantScores = parsed.variantScores || {};
+          state.maxScores = parsed.maxScores || {};
           if (parsed.sig && parsed.sig === computeStateSig(parsed)) {
             state.unlockedBranches = Array.isArray(parsed.unlockedBranches) ? parsed.unlockedBranches : [];
             state.role = parsed.role || "guest";
@@ -970,6 +974,8 @@
           doneIds: state.doneIds,
           scores: state.scores,
           variants: state.variants,
+          variantScores: state.variantScores,
+          maxScores: state.maxScores,
           unlockedBranches: state.unlockedBranches,
           role: state.role,
           user: state.user
@@ -1050,11 +1056,13 @@
       document.getElementById("stat-total-modules").textContent = MODULES.length;
       document.getElementById("stat-unlocked-modules").textContent = MODULES.filter(hasAccess).length;
       document.getElementById("stat-done-modules").textContent = state.doneIds.length;
-      const pct = MODULES.length ? Math.round((state.doneIds.length / MODULES.length) * 100) : 0;
+      const totalVars = MODULES.length * 10;
+      const doneVars = MODULES.reduce((s, m) => s + Math.min(10, Number(state.variants[m.id] || 0)), 0);
+      const pct = totalVars ? Math.round((doneVars / totalVars) * 100) : 0;
       const bar = document.getElementById("hero-progress-bar");
       const lbl = document.getElementById("hero-progress-pct");
       if (bar) bar.style.width = pct + "%";
-      if (lbl) lbl.textContent = `${pct}% (${state.doneIds.length} / ${MODULES.length} сэдэв)`;
+      if (lbl) lbl.textContent = `${pct}% (${doneVars} / ${totalVars} хувилбар • ${state.doneIds.length} сэдэв)`;
 
       const userLabel = state.user ? state.user.name : "Зочин";
       let badgeText = `${userLabel} • Үнэгүй`;
@@ -1126,6 +1134,8 @@
           const isDone = state.doneIds.includes(m.id);
           const unlocked = hasAccess(m);
           const bestScore = state.scores[m.id];
+          const vDoneCount = Math.min(10, Number(state.variants[m.id] || 0));
+          const modMax = Number(state.maxScores[m.id] || 69);
           const card = document.createElement("div");
           card.className = `card-hover bg-white rounded-2xl border ${isDone ? "border-emerald-300 ring-1 ring-emerald-200" : unlocked ? "border-slate-200" : "border-slate-200 bg-slate-50/70"} p-4 flex flex-col justify-between gap-3`;
 
@@ -1146,7 +1156,7 @@
             </div>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-[11px] font-semibold text-slate-400">
-                ${bestScore !== undefined ? `Сүүлийн дүн: <b class="text-indigo-600">${bestScore}/69</b>` : "5 лаб • 250 даалгавар"}
+                ${bestScore !== undefined ? `Дээд оноо: <b class="text-indigo-600">${bestScore}/${modMax}</b> • <b class="text-emerald-700">${vDoneCount}/10</b> хувилбар` : "5 лаб • 10 хувилбар"}
               </span>
               <button type="button" class="open-mod-btn px-3 py-1.5 rounded-xl ${unlocked ? "bg-slate-900 hover:bg-indigo-600 text-white" : "bg-amber-500 hover:bg-amber-600 text-white"} text-xs font-bold transition">
                 ${unlocked ? "Нээх →" : "🔒 Эрх нээх"}
@@ -1354,18 +1364,21 @@
       grid.innerHTML = "";
       BRANCHES.filter(b => b.id !== "all").forEach(b => {
         const mods = MODULES.filter(m => m.branch === b.id);
-        const done = mods.filter(m => state.doneIds.includes(m.id)).length;
-        const pct = Math.round((done / mods.length) * 100);
+        const totalVars = mods.length * 10;
+        const doneVars = mods.reduce((s, m) => s + Math.min(10, Number(state.variants[m.id] || 0)), 0);
+        const doneMods = mods.filter(m => state.doneIds.includes(m.id)).length;
+        const pct = totalVars ? Math.round((doneVars / totalVars) * 100) : 0;
         const div = document.createElement("div");
         div.className = "rounded-2xl border border-slate-200 p-4 space-y-2.5 bg-slate-50";
         div.innerHTML = `
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-extrabold text-slate-900">${b.icon} ${b.name}</span>
-            <span class="text-xs font-extrabold text-indigo-700">${done}/${mods.length} (${pct}%)</span>
+            <span class="text-xs font-extrabold text-indigo-700">${doneVars}/${totalVars} хувилбар (${pct}%)</span>
           </div>
           <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
             <div class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
           </div>
+          <div class="text-[11px] font-semibold text-slate-500">Бүрэн дууссан сэдэв (5+ хувилбар): ${doneMods}/${mods.length}</div>
         `;
         grid.appendChild(div);
       });
@@ -1462,21 +1475,39 @@
 
     window.addEventListener("message", (ev) => {
       if (ev.data && ev.data.type === "SCORE_AUTO_SENT") {
-        const mod = MODULES.find(m => document.getElementById("player-iframe").src.includes(m.file));
+        const iframe = document.getElementById("player-iframe");
+        const mod = MODULES.find(m => iframe.src.includes(m.file));
         if (mod && typeof ev.data.score === "number") {
+          let activeVar = Number(ev.data.variant || 0);
+          if (!activeVar) {
+            try {
+              const vsel = iframe.contentDocument && iframe.contentDocument.getElementById("variant-select");
+              if (vsel) activeVar = Number(vsel.value);
+            } catch (e) {}
+          }
+          if (!activeVar || activeVar < 1 || activeVar > 10) activeVar = 1;
+
+          if (!state.variantScores[mod.id]) state.variantScores[mod.id] = {};
+          const vKey = String(activeVar);
+          const prevVarScore = Number(state.variantScores[mod.id][vKey] || 0);
+          state.variantScores[mod.id][vKey] = Math.max(prevVarScore, ev.data.score);
+
+          if (ev.data.maxScore) state.maxScores[mod.id] = Number(ev.data.maxScore);
+
+          const vMap = state.variantScores[mod.id];
+          const vDone = Object.keys(vMap).filter(k => Number(vMap[k]) > 0).length;
           const prevScore = state.scores[mod.id] || 0;
           const bestScore = Math.max(prevScore, ev.data.score);
-          const vDone = Number(ev.data.variantsDone ?? (ev.data.score > 0 ? 1 : 0));
-          const prevVar = state.variants[mod.id] || 0;
-          const bestVar = Math.max(prevVar, vDone);
+          const bestVar = Math.max(state.variants[mod.id] || 0, vDone);
 
           state.scores[mod.id] = bestScore;
           state.variants[mod.id] = bestVar;
-          if (bestScore > 0 && !state.doneIds.includes(mod.id)) state.doneIds.push(mod.id);
+          if (bestVar >= 5 && !state.doneIds.includes(mod.id)) state.doneIds.push(mod.id);
           saveState();
           renderStats();
           renderModules();
-          sendScoreToSheet(mod, bestScore, bestVar, Number(ev.data.variantsTotal || 10), ev.data.variantScores || {});
+          if (!document.getElementById("view-progress").classList.contains("hidden")) renderProgressView();
+          sendScoreToSheet(mod, bestScore, bestVar, Number(ev.data.variantsTotal || 10), vMap);
         }
       }
     });
@@ -1587,7 +1618,7 @@
         document.getElementById("sim-timer").textContent = "10:00"; renderSim();
       });
       document.getElementById("btn-reset-progress").addEventListener("click", () => {
-        state.doneIds = []; state.scores = {}; saveState(); renderStats(); renderModules(); renderProgressView();
+        state.doneIds = []; state.scores = {}; state.variants = {}; state.variantScores = {}; state.maxScores = {}; saveState(); renderStats(); renderModules(); renderProgressView();
       });
 
       // Нэвтрэх цонх ба 3 үүрэг
