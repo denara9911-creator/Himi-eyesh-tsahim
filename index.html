@@ -237,6 +237,14 @@
         <ul id="modal-topics" class="space-y-1.5 text-xs text-slate-700 list-disc pl-5"></ul>
       </div>
 
+      <div class="bg-indigo-50/60 rounded-2xl border border-indigo-200 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-extrabold text-indigo-950">📊 10 хувилбарын гүйцэтгэл ба зарцуулсан хугацаа:</div>
+          <div id="modal-var-summary" class="text-[11px] font-extrabold text-indigo-700">0/10 хийсэн</div>
+        </div>
+        <div id="modal-var-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px]"></div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
         <div class="text-[11px] text-slate-500 font-medium">
           Зам: <code id="modal-filepath" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold"></code>
@@ -342,6 +350,7 @@
         <div id="player-title" class="text-xs sm:text-sm font-extrabold truncate"></div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <span id="player-timer" class="px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 text-xs font-extrabold tabular-nums">⏱️ 00:00</span>
         <select id="player-folder-sel" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-bold text-white">
           <option value="daalgavruud/" selected>daalgavruud/ (үндсэн)</option>
           <option value="daalgavaruud/">daalgavaruud/</option>
@@ -444,33 +453,42 @@
         </button>
       </div>
 
-      <!-- ТАБ 2: БАГШ -->
-      <div id="auth-panel-teacher" class="hidden space-y-3">
-        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-800 font-semibold">
-          Багшийн лицензээр нэвтэрснээр бүх 4 бүлгийн 24 сэдэв нээгдэж, хичээл заах горим идэвхжинэ.
+      <!-- ТАБ 2: БАГШ (14 ХОНОГИЙН ШУУД ТУРШИЛТ + УТАС/НУУЦ ҮГ) -->
+      <div id="auth-panel-teacher" class="hidden space-y-2.5">
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 font-semibold leading-snug">
+          🎁 Бүртгүүлсэн даруйд <b>14 хоног бүх 24 сэдэв ҮНЭГҮЙ</b> нээгдэнэ (код хүлээх шаардлагагүй). 14 хоногийн дотор 5+ сурагч таны утсаар бүртгүүлбэл эрх тань бүрэн баталгаажна.
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-1.5 bg-indigo-50 p-1 rounded-xl">
+          <button type="button" id="subtab-t-register" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition">📝 Багшаар бүртгүүлэх</button>
+          <button type="button" id="subtab-t-login" class="py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 transition">🔑 Бүртгэлээр нэвтрэх</button>
+        </div>
+        <div id="teacher-reg-fields" class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Багшийн нэр *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Багшийн нэр *</label>
             <input id="auth-teacher-name" type="text" placeholder="С.Болд багш" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Багшийн утас *</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Сургууль / Аймаг *</label>
+            <input id="auth-teacher-school" type="text" placeholder="Ж.нь: Дорнод 1-р сур" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Багшийн утас *</label>
             <input id="auth-teacher-phone" type="tel" maxlength="8" placeholder="88112233" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Нууц үг (4+ тэмдэгт) *</label>
+            <input id="auth-teacher-pass" type="password" placeholder="••••••" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Багшийн лиценз код *</label>
-          <input id="auth-teacher-code" type="password" placeholder="Багшийн тусгай код" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold uppercase focus:outline-none focus:border-indigo-500" />
+          <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Багшийн тусгай код (сонголтоор — хэрэв байгаа бол)</label>
+          <input id="auth-teacher-code" type="text" placeholder="Заавал биш" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold uppercase focus:outline-none focus:border-indigo-500" />
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="btn-request-teacher-code" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
-            📩 Багшийн код хүсэх
-          </button>
-          <button type="button" id="btn-login-teacher" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
-            Багшаар нэвтрэх
-          </button>
-        </div>
+        <button type="button" id="btn-login-teacher" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+          👨‍🏫 Бүртгүүлээд 14 хоног үнэгүй эхлэх
+        </button>
       </div>
 
       <!-- ТАБ 3: АДМИН / ХӨГЖҮҮЛЭГЧ -->
@@ -553,7 +571,7 @@
           <select id="t-filter-module" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
             <option value="">Бүх сэдэв (Агуулга)</option>
           </select>
-          <div class="flex gap-1.5">
+          <div class="flex gap-1.5 items-center">
             <button type="button" id="btn-teacher-fetch" class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
               🔄 Шинэчлэх
             </button>
@@ -561,6 +579,13 @@
               📥 CSV
             </button>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+          <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
+            <input id="t-auto-refresh" type="checkbox" class="rounded border-slate-300 text-emerald-600" />
+            ⏱️ 30 сек тутам автоматаар шинэчлэх (Сурагчийн идэвх хянах)
+          </label>
+          <span id="t-last-sync-lbl" class="text-slate-500 font-semibold"></span>
         </div>
         <div id="teacher-students-list" class="max-h-72 overflow-y-auto space-y-2 text-xs text-slate-600">
           Ачаалж байна...
@@ -924,13 +949,17 @@
       scores: {},
       variants: {},
       variantScores: {},
+      variantDetails: {},   // { [modId]: { "1": { score, maxScore, spentSec, at } } }
       maxScores: {},
       unlockedBranches: [], // ["1"] эсвэл ["1","2","3","4"]
       role: "guest",        // "guest" | "student" | "teacher" | "admin"
-      user: null,           // { name, phone }
+      user: null,           // { name, phone, school, ... }
+      trialStartedAt: 0,    // Багшийн 14 хоногийн туршилт эхэлсэн timestamp
+      teacherVerified: false,
       simAnswers: {},
       simSubmitted: false
     };
+    const TEACHER_TRIAL_DAYS = 14;
     let currentModalModId = null;
     let simSeconds = 600;
     let simTimerId = null;
@@ -939,9 +968,30 @@
       const payload = JSON.stringify({
         role: s.role,
         unlockedBranches: (s.unlockedBranches || []).slice().sort(),
-        user: s.user || null
+        user: s.user || null,
+        trialStartedAt: s.trialStartedAt || 0,
+        teacherVerified: Boolean(s.teacherVerified)
       });
       return sha256Hex(utf8ToBinaryStr("SIG_KEY_#8472_" + navigator.userAgent.slice(0, 40) + "_" + payload));
+    }
+
+    function getTeacherTrialInfo() {
+      if (state.role !== "teacher") return { active: false, daysLeft: 0, expired: false };
+      if (state.teacherVerified) return { active: true, daysLeft: 999, expired: false, verified: true };
+      const start = Number(state.trialStartedAt || 0);
+      if (!start) return { active: true, daysLeft: TEACHER_TRIAL_DAYS, expired: false, verified: false };
+      const elapsedMs = Date.now() - start;
+      const totalMs = TEACHER_TRIAL_DAYS * 24 * 60 * 60 * 1000;
+      const leftMs = Math.max(0, totalMs - elapsedMs);
+      const daysLeft = Math.ceil(leftMs / (24 * 60 * 60 * 1000));
+      return { active: leftMs > 0, daysLeft, expired: leftMs <= 0, verified: false };
+    }
+
+    function formatDurationSec(sec) {
+      const s = Math.max(0, Math.round(Number(sec || 0)));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return m > 0 ? `${m}м ${r}с` : `${r}с`;
     }
 
     function loadState() {
@@ -953,16 +1003,27 @@
           state.scores = parsed.scores || {};
           state.variants = parsed.variants || {};
           state.variantScores = parsed.variantScores || {};
+          state.variantDetails = parsed.variantDetails || {};
           state.maxScores = parsed.maxScores || {};
-          if (parsed.sig && parsed.sig === computeStateSig(parsed)) {
-            state.unlockedBranches = Array.isArray(parsed.unlockedBranches) ? parsed.unlockedBranches : [];
-            state.role = parsed.role || "guest";
-            state.user = parsed.user || null;
+          const candidateSig = {
+            role: parsed.role || "guest",
+            unlockedBranches: Array.isArray(parsed.unlockedBranches) ? parsed.unlockedBranches : [],
+            user: parsed.user || null,
+            trialStartedAt: parsed.trialStartedAt || 0,
+            teacherVerified: Boolean(parsed.teacherVerified)
+          };
+          if (parsed.sig && parsed.sig === computeStateSig(candidateSig)) {
+            state.unlockedBranches = candidateSig.unlockedBranches;
+            state.role = candidateSig.role;
+            state.user = candidateSig.user;
+            state.trialStartedAt = candidateSig.trialStartedAt;
+            state.teacherVerified = candidateSig.teacherVerified;
           } else {
-            // LocalStorage өөрчилсөн бол эрхийг автоматаар түгжинэ
             state.unlockedBranches = [];
             state.role = "guest";
             state.user = null;
+            state.trialStartedAt = 0;
+            state.teacherVerified = false;
           }
         }
       } catch (e) {}
@@ -975,10 +1036,13 @@
           scores: state.scores,
           variants: state.variants,
           variantScores: state.variantScores,
+          variantDetails: state.variantDetails,
           maxScores: state.maxScores,
           unlockedBranches: state.unlockedBranches,
           role: state.role,
-          user: state.user
+          user: state.user,
+          trialStartedAt: state.trialStartedAt,
+          teacherVerified: state.teacherVerified
         };
         toSave.sig = computeStateSig(toSave);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
@@ -987,7 +1051,11 @@
 
     function hasAccess(mod) {
       if (mod.isFree) return true;
-      if (state.role === "admin" || state.role === "teacher") return true;
+      if (state.role === "admin") return true;
+      if (state.role === "teacher") {
+        const t = getTeacherTrialInfo();
+        return t.active || t.verified;
+      }
       return state.unlockedBranches.includes(mod.branch);
     }
 
@@ -1067,7 +1135,10 @@
       const userLabel = state.user ? state.user.name : "Зочин";
       let badgeText = `${userLabel} • Үнэгүй`;
       if (state.role === "admin") badgeText = "🛡️ Админ (Бүх эрх)";
-      else if (state.role === "teacher") badgeText = `👨‍🏫 ${userLabel} (Багш)`;
+      else if (state.role === "teacher") {
+        const ti = getTeacherTrialInfo();
+        badgeText = ti.verified ? `👨‍🏫 ${userLabel} (Баталгаажсан багш)` : (ti.active ? `👨‍🏫 ${userLabel} (${ti.daysLeft} хоног үлдсэн)` : `👨‍🏫 ${userLabel} (Туршилт дууссан)`);
+      }
       else if (state.unlockedBranches.length === 4) badgeText = `👑 ${userLabel} (Бүтэн багц)`;
       else if (state.unlockedBranches.length > 0) badgeText = `📦 ${userLabel} (Бүлэг: ${state.unlockedBranches.join(",")})`;
       document.getElementById("stat-user-badge").textContent = badgeText;
@@ -1154,9 +1225,19 @@
               <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${m.title}</h4>
               <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${m.desc}</p>
             </div>
+            <div class="flex items-center gap-1 pt-1" title="1–10 хувилбарын гүйцэтгэл">
+              ${Array.from({length: 10}, (_, idx) => {
+                const v = String(idx + 1);
+                const vd = state.variantDetails?.[m.id]?.[v];
+                const vs = vd ? vd.score : state.variantScores?.[m.id]?.[v];
+                const doneV = Number(vs || 0) > 0;
+                const tip = vd ? `Хувилбар ${v}: ${vd.score}/${vd.maxScore || modMax} (${formatDurationSec(vd.spentSec)})` : (doneV ? `Хувилбар ${v}: ${vs}/${modMax}` : `Хувилбар ${v}: Хийгээгүй`);
+                return `<span title="${tip}" class="flex-1 text-center py-0.5 rounded text-[9px] font-extrabold ${doneV ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-400"}">${v}</span>`;
+              }).join("")}
+            </div>
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-[11px] font-semibold text-slate-400">
-                ${bestScore !== undefined ? `Дээд оноо: <b class="text-indigo-600">${bestScore}/${modMax}</b> • <b class="text-emerald-700">${vDoneCount}/10</b> хувилбар` : "5 лаб • 10 хувилбар"}
+                ${bestScore !== undefined ? `Дээд: <b class="text-indigo-600">${bestScore}/${modMax}</b> • <b class="text-emerald-700">${vDoneCount}/10</b> хув.` : "5 лаб • 10 хувилбар"}
               </span>
               <button type="button" class="open-mod-btn px-3 py-1.5 rounded-xl ${unlocked ? "bg-slate-900 hover:bg-indigo-600 text-white" : "bg-amber-500 hover:bg-amber-600 text-white"} text-xs font-bold transition">
                 ${unlocked ? "Нээх →" : "🔒 Эрх нээх"}
@@ -1197,6 +1278,28 @@
       document.getElementById("modal-filepath").textContent = state.role === "admin" ? m.file : "Хамгаалагдсан модуль";
       document.getElementById("modal-topics").innerHTML = m.topics.map(t => `<li>${t}</li>`).join("");
 
+      const vGrid = document.getElementById("modal-var-grid");
+      const vSum = document.getElementById("modal-var-summary");
+      if (vGrid && vSum) {
+        const modMax = Number(state.maxScores[m.id] || 69);
+        let doneC = 0;
+        let totalSec = 0;
+        vGrid.innerHTML = Array.from({length: 10}, (_, idx) => {
+          const v = String(idx + 1);
+          const vd = state.variantDetails?.[m.id]?.[v];
+          const vs = vd ? vd.score : state.variantScores?.[m.id]?.[v];
+          const isDoneV = Number(vs || 0) > 0;
+          if (isDoneV) doneC++;
+          if (vd?.spentSec) totalSec += vd.spentSec;
+          return `
+            <div class="rounded-xl border px-2 py-1.5 ${isDoneV ? "bg-emerald-50 border-emerald-300 text-emerald-900" : "bg-white border-slate-200 text-slate-400"}">
+              <div class="font-extrabold flex justify-between"><span>#${v}</span><span>${isDoneV ? `${vs}/${vd?.maxScore || modMax}` : "-"}</span></div>
+              <div class="text-[10px] font-semibold">${vd?.spentSec ? `⏱ ${formatDurationSec(vd.spentSec)}` : (isDoneV ? "Хийсэн" : "Хийгээгүй")}</div>
+            </div>
+          `;
+        }).join("");
+        vSum.textContent = `${doneC}/10 хувилбар • Нийт: ${formatDurationSec(totalSec)}`;
+      }
       syncModalDoneBtn();
       document.getElementById("module-modal").classList.remove("hidden");
     }
@@ -1210,6 +1313,26 @@
       document.getElementById("player-ext-link").href = target;
     }
 
+    let playerStartMs = 0;
+    let playerTimerId = null;
+
+    function startPlayerTimer() {
+      playerStartMs = Date.now();
+      if (playerTimerId) clearInterval(playerTimerId);
+      const el = document.getElementById("player-timer");
+      if (el) el.textContent = "⏱️ 00:00";
+      playerTimerId = setInterval(() => {
+        const sec = Math.floor((Date.now() - playerStartMs) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        if (el) el.textContent = `⏱️ ${mm}:${ss}`;
+      }, 1000);
+    }
+
+    function stopPlayerTimer() {
+      if (playerTimerId) { clearInterval(playerTimerId); playerTimerId = null; }
+    }
+
     function launchModule(modId) {
       const m = MODULES.find(x => x.id === modId);
       if (!m) return;
@@ -1218,6 +1341,7 @@
         return;
       }
       currentLaunchMod = m;
+      startPlayerTimer();
       document.getElementById("module-modal").classList.add("hidden");
       document.getElementById("player-title").textContent = `${m.code} — ${m.title}`;
       const sel = document.getElementById("player-folder-sel");
@@ -1453,7 +1577,7 @@
       if (document.visibilityState === "hidden") flushPendingEyeshScore(true);
     });
 
-    function sendScoreToSheet(mod, score, variantsDone, variantsTotal, variantScores) {
+    function sendScoreToSheet(mod, score, variantsDone, variantsTotal, variantScores, lastVariant, spentSec, variantDetails) {
       pendingScorePayload = {
         event: "score",
         studentName: state.user?.name || "Зочин",
@@ -1465,9 +1589,13 @@
         moduleTitle: mod.title,
         score: score,
         maxScore: 69,
+        lastVariant: lastVariant || 1,
+        spentSec: spentSec || 0,
+        completedAt: new Date().toISOString(),
         variantsDone: variantsDone,
         variantsTotal: variantsTotal || 10,
-        variantScores: variantScores || {}
+        variantScores: variantScores || {},
+        variantDetails: variantDetails || {}
       };
       if (scoreDebounceTimer) clearTimeout(scoreDebounceTimer);
       scoreDebounceTimer = setTimeout(() => flushPendingEyeshScore(false), 8000);
@@ -1488,11 +1616,22 @@
           if (!activeVar || activeVar < 1 || activeVar > 10) activeVar = 1;
 
           if (!state.variantScores[mod.id]) state.variantScores[mod.id] = {};
+          if (!state.variantDetails[mod.id]) state.variantDetails[mod.id] = {};
           const vKey = String(activeVar);
           const prevVarScore = Number(state.variantScores[mod.id][vKey] || 0);
           state.variantScores[mod.id][vKey] = Math.max(prevVarScore, ev.data.score);
 
-          if (ev.data.maxScore) state.maxScores[mod.id] = Number(ev.data.maxScore);
+          const spentSec = Number(ev.data.timeSpentSec || 0) || (playerStartMs ? Math.max(1, Math.round((Date.now() - playerStartMs) / 1000)) : 0);
+          playerStartMs = Date.now();
+          const modMax = Number(ev.data.maxScore || state.maxScores[mod.id] || 69);
+          if (ev.data.maxScore) state.maxScores[mod.id] = modMax;
+
+          state.variantDetails[mod.id][vKey] = {
+            score: ev.data.score,
+            maxScore: modMax,
+            spentSec: spentSec,
+            at: new Date().toISOString()
+          };
 
           const vMap = state.variantScores[mod.id];
           const vDone = Object.keys(vMap).filter(k => Number(vMap[k]) > 0).length;
@@ -1507,7 +1646,9 @@
           renderStats();
           renderModules();
           if (!document.getElementById("view-progress").classList.contains("hidden")) renderProgressView();
-          sendScoreToSheet(mod, bestScore, bestVar, Number(ev.data.variantsTotal || 10), vMap);
+          const pctV = Math.round((ev.data.score / modMax) * 100);
+          showToast(`✅ Хувилбар #${vKey}: ${ev.data.score}/${modMax} (${pctV}%) • ⏱ ${formatDurationSec(spentSec)}`);
+          sendScoreToSheet(mod, bestScore, bestVar, Number(ev.data.variantsTotal || 10), vMap, activeVar, spentSec, state.variantDetails[mod.id]);
         }
       }
     });
@@ -1542,6 +1683,7 @@
       document.getElementById("btn-launch-module").addEventListener("click", () => launchModule(currentModalModId));
       document.getElementById("player-folder-sel").addEventListener("change", (e) => applyPlayerFolder(e.target.value));
       document.getElementById("btn-close-player").addEventListener("click", () => {
+        stopPlayerTimer();
         flushPendingEyeshScore(false);
         document.getElementById("player-modal").classList.add("hidden");
         document.getElementById("player-iframe").src = "about:blank";
@@ -1901,7 +2043,12 @@
                 </div>
               </div>
               <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div></div>
-              <div class="text-[11px] text-slate-700"><b>Явц:</b> ${s.modCount}/24 сэдэв (${pct}%) • <b>Дундаж:</b> ${s.avgScore || 0}/69 • <b>Дундаж хувилбар:</b> ${s.avgVariants || 0}/10 • <b>Оноонууд:</b> ${s.modSummary || "Бөглөөгүй"}</div>
+              <div class="text-[11px] text-slate-700">
+                <b>Явц:</b> ${s.modCount}/24 сэдэв (${pct}%) • <b>Дундаж:</b> ${s.avgScore || 0}/69 • <b>Хувилбар:</b> ${s.avgVariants || 0}/10
+                ${s.totalSpentSec ? ` • <b>Нийт хугацаа:</b> ${formatDurationSec(s.totalSpentSec)}` : ""}
+                ${s.lastActiveAt ? ` • <span class="text-emerald-700 font-bold">🟢 Сүүлд: ${s.lastActiveAt}</span>` : ""}
+              </div>
+              <div class="text-[11px] text-slate-600"><b>Сэдэв/Хувилбар оноо:</b> ${s.modSummary || "Бөглөөгүй"}</div>
               ${weakHtml}
             </div>
           `;
@@ -1940,14 +2087,22 @@
           document.getElementById("t-stat-avg").textContent = `${totalAvg} / 69`;
           document.getElementById("t-stat-bonus").textContent = `${(data.bonusAmount || 0).toLocaleString()}₮`;
 
+          const syncLbl = document.getElementById("t-last-sync-lbl");
+          if (syncLbl) syncLbl.textContent = `Шинэчилсэн: ${new Date().toLocaleTimeString("mn-MN", {hour12:false})}`;
           const banner = document.getElementById("t-status-banner");
-          if (data.freeTeacherUnlocked) {
-            banner.textContent = `✅ Таны ${data.paidStudents} сурагч төлбөрөө төлсөн тул багшийн эрх ҮНЭГҮЙ болж, 6 дахь сурагчаас 10% урамшуулал бодогдож байна.`;
+          const ti = getTeacherTrialInfo();
+          if (data.freeTeacherUnlocked || (data.paidStudents || 0) >= 5) {
+            state.teacherVerified = true;
+            saveState(); renderStats();
+            banner.textContent = `✅ Таны ${data.paidStudents} сурагч төлбөрөө төлсөн тул багшийн эрх БҮРЭН БАТАЛГААЖИЖ, 6 дахь сурагчаас 10% урамшуулал бодогдож байна.`;
             banner.className = "rounded-xl bg-emerald-50 border border-emerald-300 px-3.5 py-2 text-xs font-bold text-emerald-900";
-          } else {
+          } else if (ti.active) {
             const left = Math.max(0, 5 - (data.paidStudents || 0));
-            banner.textContent = `Дахиад ${left} төлбөртэй сурагч бүртгүүлбэл таны багшийн эрх ҮНЭГҮЙ болж, 6 дахь сурагчаас 10% урамшуулал авна.`;
+            banner.textContent = `🎁 14 хоногийн үнэгүй туршилт (${ti.daysLeft} хоног үлдсэн). Дахиад ${left} төлбөртэй сурагч бүртгүүлбэл таны эрх хугацаагүй нээгдэнэ.`;
             banner.className = "rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-bold text-indigo-900";
+          } else {
+            banner.textContent = `⏳ 14 хоногийн туршилт дууссан байна. 5 төлбөртэй сурагч бүртгүүлэх эсвэл админтай холбогдож эрхээ сунгана уу.`;
+            banner.className = "rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2 text-xs font-bold text-amber-900";
           }
 
           renderTeacherStudentsList();
@@ -2092,37 +2247,107 @@
       document.getElementById("btn-close-teacher").addEventListener("click", () => document.getElementById("teacher-modal").classList.add("hidden"));
       document.getElementById("btn-teacher-fetch").addEventListener("click", loadTeacherDashboard);
 
-      document.getElementById("btn-request-teacher-code").addEventListener("click", () => {
-        const name = document.getElementById("auth-teacher-name").value.trim();
-        const phone = document.getElementById("auth-teacher-phone").value.trim();
-        if (!name || !/^\d{8}$/.test(phone)) {
-          showToast("Багшийн нэр болон 8 оронтой утасны дугаараа оруулна уу.");
-          return;
-        }
-        sendSheetEvent("payment_request", {
-          studentName: name,
-          phone: phone,
-          pkgKey: "TEACHER",
-          pkgLabel: "👨‍🏫 Багшийн лиценз"
+      let teacherAuthMode = "register";
+      const TEACHER_ACCS_KEY = "eyesh_chem_teacher_accs_v1";
+      function getTeacherAccs() {
+        try { return JSON.parse(localStorage.getItem(TEACHER_ACCS_KEY) || "{}"); } catch (e) { return {}; }
+      }
+      function saveTeacherAcc(acc) {
+        const all = getTeacherAccs();
+        all[acc.phone] = acc;
+        localStorage.setItem(TEACHER_ACCS_KEY, JSON.stringify(all));
+      }
+      function setTeacherSubtab(mode) {
+        teacherAuthMode = mode;
+        const isReg = mode === "register";
+        document.getElementById("teacher-reg-fields").classList.toggle("hidden", !isReg);
+        document.getElementById("subtab-t-register").className = isReg
+          ? "py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition"
+          : "py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 transition";
+        document.getElementById("subtab-t-login").className = !isReg
+          ? "py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition"
+          : "py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 transition";
+        document.getElementById("btn-login-teacher").textContent = isReg
+          ? "👨‍🏫 Бүртгүүлээд 14 хоног үнэгүй эхлэх"
+          : "🔑 Багшаар нэвтрэх";
+      }
+      document.getElementById("subtab-t-register").addEventListener("click", () => setTeacherSubtab("register"));
+      document.getElementById("subtab-t-login").addEventListener("click", () => setTeacherSubtab("login"));
+
+      let tAutoRefreshTimer = null;
+      const tAutoChk = document.getElementById("t-auto-refresh");
+      if (tAutoChk) {
+        tAutoChk.addEventListener("change", () => {
+          if (tAutoRefreshTimer) { clearInterval(tAutoRefreshTimer); tAutoRefreshTimer = null; }
+          if (tAutoChk.checked) {
+            tAutoRefreshTimer = setInterval(() => {
+              if (!document.getElementById("teacher-modal").classList.contains("hidden")) loadTeacherDashboard();
+            }, 30000);
+          }
         });
-        showToast("📩 Багшийн код хүсэх хүсэлт илгээгдлээ! Админ шалгаад код өгнө.");
-      });
+      }
 
       document.getElementById("btn-login-teacher").addEventListener("click", async () => {
-        const name = document.getElementById("auth-teacher-name").value.trim();
         const phone = document.getElementById("auth-teacher-phone").value.trim();
+        const pass = document.getElementById("auth-teacher-pass").value.trim();
         const code = document.getElementById("auth-teacher-code").value.trim();
-        if (!name || !/^\d{8}$/.test(phone) || !code) {
-          showToast("Багшийн нэр, 8 оронтой утасны дугаар болон лиценз кодоо оруулна уу.");
+        if (!/^\d{8}$/.test(phone)) {
+          showToast("8 оронтой багшийн утасны дугаараа оруулна уу.");
           return;
         }
-        showToast("⏳ Шалгаж байна...");
-        const res = await activateLicenseCode(code, "teacher", phone, name);
-        if (!res) { showToast("❌ Багшийн лиценз код буруу байна."); return; }
-        state.user = { name, phone };
+        if (pass.length < 4 && !code) {
+          showToast("Нууц үг багадаа 4 тэмдэгт байх ёстой.");
+          return;
+        }
+
+        const passHash = hashSecret(pass || code);
+        const all = getTeacherAccs();
+        let profile = null;
+
+        if (teacherAuthMode === "register") {
+          const name = document.getElementById("auth-teacher-name").value.trim();
+          const school = document.getElementById("auth-teacher-school").value.trim();
+          if (!name || !school) {
+            showToast("Багшийн нэр болон сургууль/аймгаа оруулна уу.");
+            return;
+          }
+          profile = { name, school, phone, passHash, trialStartedAt: Date.now(), verified: false };
+          if (code) {
+            const res = await activateLicenseCode(code, "teacher", phone, name);
+            if (res) profile.verified = true;
+          }
+          saveTeacherAcc(profile);
+          sendSheetEvent("teacher_register", { studentName: name, phone, school, passHash, trialDays: TEACHER_TRIAL_DAYS });
+          showToast(`👨‍🏫 Амжилттай! ${name} багшид 14 хоногийн бүтэн эрх нээгдлээ.`);
+        } else {
+          if (code) {
+            const res = await activateLicenseCode(code, "teacher", phone, all[phone]?.name || "Багш");
+            if (!res) { showToast("❌ Багшийн тусгай код буруу байна."); return; }
+            profile = all[phone] || { name: "Багш", school: "-", phone, passHash, trialStartedAt: Date.now(), verified: true };
+            profile.verified = true;
+            saveTeacherAcc(profile);
+          } else {
+            const saved = all[phone];
+            if (!saved) {
+              showToast("Энэ төхөөрөмжид багшийн бүртгэл олдсонгүй. 'Багшаар бүртгүүлэх' хэсгээр орно уу.");
+              setTeacherSubtab("register");
+              return;
+            }
+            if (saved.passHash !== passHash) {
+              showToast("❌ Нууц үг буруу байна.");
+              return;
+            }
+            profile = saved;
+          }
+          showToast(`👨‍🏫 Тавтай морил, ${profile.name}!`);
+        }
+
+        state.user = { name: profile.name, phone: profile.phone, school: profile.school };
+        state.role = "teacher";
+        state.trialStartedAt = profile.trialStartedAt || Date.now();
+        state.teacherVerified = Boolean(profile.verified);
         saveState(); renderStats(); renderModules();
         document.getElementById("auth-modal").classList.add("hidden");
-        showToast(`👨‍🏫 Тавтай морил, ${name}!`);
         document.getElementById("teacher-modal").classList.remove("hidden");
         loadTeacherDashboard();
       });
