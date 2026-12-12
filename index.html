@@ -94,8 +94,9 @@
       <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center text-2xl shadow-md">🧪</div>
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Хими ЭЕШ Цогц Платформ</h2>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Үнэгүй туршилтын <b>5 сэдэв</b> болон бусад даалгавруудыг ажиллахын тулд эхлээд утасны дугаараараа бүртгүүлж нэвтэрнэ үү.
+        Үнэгүй туршилтын <b>5 сэдэв</b> болон бусад даалгавруудыг ажиллахын тулд эхлээд өөрийн мэдээлэл болон бэлтгэдэг багшийнхаа утасны дугаарыг оруулж бүртгүүлнэ үү.
       </p>
+      <div id="gate-invite-banner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs font-bold text-emerald-900"></div>
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
         <button type="button" id="btn-gate-register" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
           📝 Шинээр бүртгүүлэх
@@ -123,7 +124,7 @@
             <span class="text-xs font-bold text-indigo-600">Чи чадна!</span>
           </div>
           <div>
-            <h2 id="student-welcome-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Чамд баяр хүргэе, эрхэм сурагч аа!</h2>
+            <h2 id="student-welcome-title" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">Тавтай морил, эрхэм сурагч аа!</h2>
             <p class="text-sm text-slate-700 leading-relaxed mt-2">Бие даан өөрийгөө хөгжүүлж, ирээдүйнхээ төлөө хичээн суралцаж байгаа чамд баяр хүргэе!</p>
           </div>
           <div class="rounded-2xl bg-white/90 border border-blue-100 p-3 sm:p-4">
@@ -156,6 +157,14 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- 1 ЖИЛИЙН ЛИЦЕНЗИЙН ТӨЛӨВ / СУНГАХ МЭДЭГДЭЛ -->
+    <section id="license-status-banner" class="hidden rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-bold shadow-xs">
+      <div id="license-status-text"></div>
+      <button type="button" id="btn-renew-license" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition">
+        🔄 Эрхээ сунгана уу
+      </button>
     </section>
 
     <!-- БАГШИЙН ӨГСӨН ДААЛГАВАР (СУРАГЧИД ХАРАГДАНА) -->
@@ -449,6 +458,7 @@
 
       <!-- ТАБ 1: СУРАГЧ -->
       <div id="auth-panel-student" class="space-y-2.5">
+        <div id="auth-invite-banner" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-900"></div>
         <div class="grid grid-cols-2 gap-1.5 bg-indigo-50 p-1 rounded-xl">
           <button type="button" id="subtab-register" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition">📝 Шинээр бүртгүүлэх</button>
           <button type="button" id="subtab-login" class="py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 transition">🔑 Бүртгэлээр нэвтрэх</button>
@@ -492,8 +502,8 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Бэлтгэдэг багшийн утас</label>
-            <input id="auth-student-teacher" type="tel" maxlength="8" placeholder="Сонголтоор (8 орон)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+            <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Багшийн утас * <span class="font-normal text-slate-400">(багшгүй бол 00000000)</span></label>
+            <input id="auth-student-teacher" type="tel" maxlength="8" placeholder="8 оронтой утас" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-0.5">Идэвхжүүлэх код</label>
@@ -516,11 +526,19 @@
         </button>
       </div>
 
-      <!-- ТАБ 2: БАГШ (14 ХОНОГИЙН ШУУД ТУРШИЛТ + УТАС/НУУЦ ҮГ) -->
+      <!-- ТАБ 2: БАГШ (14 ХОНОГИЙН ШУУД ТУРШИЛТ + УТАС/НУУЦ ҮГ + ТӨХӨӨРӨМЖИЙН НЭВТРЭЛТ) -->
       <div id="auth-panel-teacher" class="hidden space-y-2.5">
         <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 font-semibold leading-snug">
-          🎁 Бүртгүүлсэн даруйд <b>14 хоног бүх 24 сэдэв ҮНЭГҮЙ</b> нээгдэнэ (код хүлээх шаардлагагүй). 14 хоногийн дотор 5+ сурагч таны утсаар бүртгүүлбэл эрх тань бүрэн баталгаажна.
+          🎁 Бүртгүүлсэн даруйд <b>14 хоног бүх 24 сэдэв ҮНЭГҮЙ</b> нээгдэнэ. Эхний <b>5 төлбөртэй сурагчаар</b> таны 1 жилийн эрх үнэгүй болж, 6 дахь сурагчаас <b>10% урамшуулал</b> бодогдоно.
         </div>
+        <details class="rounded-xl border border-indigo-200 bg-indigo-50/60 px-3 py-2 text-[11px] text-slate-700">
+          <summary class="cursor-pointer font-extrabold text-indigo-800">📖 Багшид зориулсан танилцуулга ба зөвлөмж</summary>
+          <ul class="mt-1.5 space-y-1 list-disc pl-4 leading-relaxed">
+            <li><b>Сурагч урих холбоос:</b> Нэвтэрсний дараа "🎁 Эрх &amp; Урамшуулал" цэсээс өөрийн урилгын холбоосоо хуулж сурагчдадаа өгнө. Тэр холбоосоор бүртгүүлсэн хүүхэд бүр таны нэр дээр шууд холбогдоно.</li>
+            <li><b>Сурагчдын хяналт &amp; PDF шалгалт:</b> 24 сэдвийн явц, оноо, цагийг харж, даалгавар оноож, хэвлэх шалгалтын PDF бэлтгэнэ.</li>
+            <li><b>Нууц үг мартсан бол:</b> Өмнө нь бүртгүүлсэн төхөөрөмж дээрээ утасны дугаараа оруулаад шууд нэвтрэх эсвэл шинэчлэх боломжтой.</li>
+          </ul>
+        </details>
         <div class="grid grid-cols-2 gap-1.5 bg-indigo-50 p-1 rounded-xl">
           <button type="button" id="subtab-t-register" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition">📝 Багшаар бүртгүүлэх</button>
           <button type="button" id="subtab-t-login" class="py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600 transition">🔑 Бүртгэлээр нэвтрэх</button>
@@ -548,6 +566,11 @@
         <div>
           <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Багшийн тусгай код (сонголтоор — хэрэв байгаа бол)</label>
           <input id="auth-teacher-code" type="text" placeholder="Заавал биш" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold uppercase focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="flex items-center justify-end text-[11px]">
+          <button type="button" id="btn-teacher-forgot-pass" class="font-bold text-indigo-600 hover:underline">
+            📱 Нууц үг мартсан / Бүртгэлтэй төхөөрөмжөөр нэвтрэх
+          </button>
         </div>
         <button type="button" id="btn-login-teacher" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
           👨‍🏫 Бүртгүүлээд 14 хоног үнэгүй эхлэх
@@ -611,12 +634,13 @@
         5 төлбөртэй сурагч бүрдмэгц багшийн эрх үнэгүй болж, 6 дахь сурагчаас эхлэн 10% урамшуулал бодогдоно.
       </div>
 
-      <!-- БАГШИЙН 3 ТАБ -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl">
-        <button type="button" data-t-tab="progress" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs">📊 Явц, Шүүлт &amp; CSV</button>
-        <button type="button" data-t-tab="assign" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📌 Даалгавар оноох</button>
-        <button type="button" data-t-tab="quiz" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">⏱️ Сорил &amp; Анализ</button>
-        <button type="button" data-t-tab="exam" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📝 Шалгалт авах</button>
+      <!-- БАГШИЙН 5 ТАБ -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button type="button" data-t-tab="progress" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs">📊 Явц &amp; CSV</button>
+        <button type="button" data-t-tab="assign" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📌 Даалгавар</button>
+        <button type="button" data-t-tab="quiz" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">⏱️ Сорил</button>
+        <button type="button" data-t-tab="exam" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📝 Шалгалт</button>
+        <button type="button" data-t-tab="rewards" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">🎁 Эрх &amp; Урамшуулал</button>
       </div>
 
       <!-- ТАБ 1: СУРАГЧДЫН ЯВЦ, ШҮҮЛТҮҮР, CSV ТАТАХ -->
@@ -755,6 +779,56 @@
           <div id="t-quiz-results-list" class="max-h-36 overflow-y-auto space-y-1 text-[11px] text-slate-600"></div>
         </div>
       </div>
+
+      <!-- ТАБ 5: БАГШИЙН ЭРХ, УРИЛГЫН ХОЛБООС & 10% УРАМШУУЛАЛ -->
+      <div id="t-panel-rewards" class="hidden space-y-3">
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-2">
+          <div class="text-xs font-extrabold text-indigo-950">🔗 Сурагч урих багшийн тусгай холбоос</div>
+          <p class="text-[11px] text-slate-600">Энэ холбоосыг сурагчдадаа хуваалцаарай. Холбоосоор орж бүртгүүлсэн сурагч бүр таны нэр дээр автоматаар бүртгэгдэнэ.</p>
+          <div class="flex gap-2">
+            <input id="t-invite-link-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-indigo-700" />
+            <button type="button" id="btn-t-copy-invite" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 Хуулах</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-emerald-950">🎁 Багшийн 1 жилийн эрх ба 10% Урамшуулал</div>
+            <span id="t-bonus-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">⏳ Аваагүй</span>
+          </div>
+          <div id="t-rewards-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Төлсөн сурагч</div><div id="t-rw-paid-cnt" class="text-base font-black text-emerald-700">0 / 5</div></div>
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">5-аас илүү сурагч</div><div id="t-rw-extra-cnt" class="text-base font-black text-indigo-700">0</div></div>
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Нийт төлбөр (5+)</div><div id="t-rw-extra-sum" class="text-base font-black text-slate-900">0₮</div></div>
+            <div class="bg-white rounded-xl border border-amber-200 p-2.5"><div class="text-[10px] text-amber-800 font-bold">10% Урамшуулал</div><div id="t-rw-bonus-sum" class="text-base font-black text-amber-700">0₮</div></div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white border border-emerald-200 overflow-hidden">
+            <div id="t-rw-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="t-rw-license-note" class="text-[11px] text-emerald-900 font-semibold">Эхний 5 төлбөртэй сурагчаар багшийн 1 жилийн эрх үнэгүй идэвхжинэ.</div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-slate-900">🏦 Урамшуулал хүлээн авах дансны мэдээлэл</div>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Автомат гүйлгээнд бэлтгэгдсэн</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Цаашид сурагч таны холбоосоор орж төлбөрөө баталгаажуулахад 10% урамшууллыг автоматаар шилжүүлэхэд ашиглагдах данс.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="t-payout-bank" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+              <option value="Хаан банк">Хаан банк</option>
+              <option value="Голомт банк">Голомт банк</option>
+              <option value="Төрийн банк">Төрийн банк</option>
+              <option value="ХХБ (TDB)">ХХБ (TDB)</option>
+              <option value="Хас банк">Хас банк</option>
+              <option value="М банк">М банк</option>
+            </select>
+            <input id="t-payout-account" type="text" placeholder="Дансны дугаар / IBAN" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+            <input id="t-payout-owner" type="text" placeholder="Хүлээн авагчийн нэр" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+          </div>
+          <button type="button" id="btn-t-save-payout" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">💾 Дансны мэдээлэл хадгалах</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -833,6 +907,40 @@
       </div>
     </div>
   </div>
+
+  <!-- ПЛАТФОРМЫН САНАЛ ХҮСЭЛТ БА СЭТГЭЛ ХАНАМЖИЙН СУДАЛГАА -->
+  <section id="platform-feedback-section" class="hidden max-w-5xl w-full mx-auto px-4 pb-6">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">💬 Сэтгэл ханамжийн судалгаа ба Хөгжүүлэлтийн санал</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500">Платформын бүтэц, үйл ажиллагааг сайжруулах санал болон шинээр нэмүүлэх даалгаврын хүсэлтээ илгээнэ үү.</p>
+        </div>
+        <div class="flex items-center gap-1" id="fb-rating-stars" aria-label="Үнэлгээ">
+          <button type="button" data-rate="1" class="fb-star px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-500 hover:bg-amber-50">1★</button>
+          <button type="button" data-rate="2" class="fb-star px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-500 hover:bg-amber-50">2★</button>
+          <button type="button" data-rate="3" class="fb-star px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-500 hover:bg-amber-50">3★</button>
+          <button type="button" data-rate="4" class="fb-star px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-500 hover:bg-amber-50">4★</button>
+          <button type="button" data-rate="5" class="fb-star px-2 py-1 rounded-lg border border-amber-400 bg-amber-100 text-xs font-extrabold text-amber-800">5★</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <select id="fb-category" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold focus:outline-none focus:border-indigo-500">
+          <option value="Платформын бүтэц, үйл ажиллагаа">🏗️ Платформын бүтэц, үйл ажиллагаа</option>
+          <option value="Нэмж оруулах даалгаврын санал">📝 Нэмж оруулах даалгаврын санал</option>
+          <option value="Сэтгэл ханамжийн судалгаа">⭐ Сэтгэл ханамжийн судалгаа</option>
+          <option value="Техникийн алдаа / Бусад">🛠️ Техникийн алдаа / Бусад</option>
+        </select>
+        <input id="fb-text" type="text" placeholder="Таны санал, хүсэлт эсвэл нэмүүлэх даалгаврын сэдэв..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold focus:outline-none focus:border-indigo-500 focus:bg-white" />
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="fb-status-msg" class="text-[11px] font-semibold text-emerald-700"></span>
+        <button type="button" id="btn-submit-feedback" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">
+          📨 Санал илгээх
+        </button>
+      </div>
+    </div>
+  </section>
 
   <footer class="mt-auto border-t border-slate-200 bg-white py-4 px-4 text-center text-[11px] text-slate-500">
     Химийн ЭЕШ-ийн Бэлтгэлийн Платформ • Оюуны өмч хуулиар хамгаалагдсан © 2026 М.Дэлгэрнаран
@@ -1046,10 +1154,14 @@
       user: null,           // { name, phone, school, ... }
       trialStartedAt: 0,    // Багшийн 14 хоногийн туршилт эхэлсэн timestamp
       teacherVerified: false,
+      licenseStartedAt: 0,
+      licenseExpiresAt: 0,
       simAnswers: {},
       simSubmitted: false
     };
     const TEACHER_TRIAL_DAYS = 14;
+    const LICENSE_DAYS = 365;
+    const LICENSE_MS = LICENSE_DAYS * 24 * 60 * 60 * 1000;
     let currentModalModId = null;
     let simSeconds = 600;
     let simTimerId = null;
@@ -1060,14 +1172,35 @@
         unlockedBranches: (s.unlockedBranches || []).slice().sort(),
         user: s.user || null,
         trialStartedAt: s.trialStartedAt || 0,
-        teacherVerified: Boolean(s.teacherVerified)
+        teacherVerified: Boolean(s.teacherVerified),
+        licenseStartedAt: s.licenseStartedAt || 0,
+        licenseExpiresAt: s.licenseExpiresAt || 0
       });
       return sha256Hex(utf8ToBinaryStr("SIG_KEY_#8472_" + navigator.userAgent.slice(0, 40) + "_" + payload));
     }
 
+    function getLicenseStatus() {
+      const hasPaid = (state.role === "student" && (state.unlockedBranches || []).length > 0) ||
+                      (state.role === "teacher" && Boolean(state.teacherVerified));
+      if (!hasPaid) return { hasPaid: false, expired: false, daysLeft: 0, expiresAt: 0 };
+      const exp = Number(state.licenseExpiresAt || 0);
+      if (!exp) return { hasPaid: true, expired: false, daysLeft: LICENSE_DAYS, expiresAt: 0 };
+      const leftMs = exp - Date.now();
+      return {
+        hasPaid: true,
+        expired: leftMs <= 0,
+        daysLeft: Math.max(0, Math.ceil(leftMs / (24 * 60 * 60 * 1000))),
+        expiresAt: exp
+      };
+    }
+
     function getTeacherTrialInfo() {
       if (state.role !== "teacher") return { active: false, daysLeft: 0, expired: false };
-      if (state.teacherVerified) return { active: true, daysLeft: 999, expired: false, verified: true };
+      if (state.teacherVerified) {
+        const lic = getLicenseStatus();
+        if (lic.expired) return { active: false, daysLeft: 0, expired: true, verified: false, licenseExpired: true };
+        return { active: true, daysLeft: lic.daysLeft || LICENSE_DAYS, expired: false, verified: true };
+      }
       const start = Number(state.trialStartedAt || 0);
       if (!start) return { active: true, daysLeft: TEACHER_TRIAL_DAYS, expired: false, verified: false };
       const elapsedMs = Date.now() - start;
@@ -1100,7 +1233,9 @@
             unlockedBranches: Array.isArray(parsed.unlockedBranches) ? parsed.unlockedBranches : [],
             user: parsed.user || null,
             trialStartedAt: parsed.trialStartedAt || 0,
-            teacherVerified: Boolean(parsed.teacherVerified)
+            teacherVerified: Boolean(parsed.teacherVerified),
+            licenseStartedAt: parsed.licenseStartedAt || 0,
+            licenseExpiresAt: parsed.licenseExpiresAt || 0
           };
           if (parsed.sig && parsed.sig === computeStateSig(candidateSig)) {
             state.unlockedBranches = candidateSig.unlockedBranches;
@@ -1108,12 +1243,16 @@
             state.user = candidateSig.user;
             state.trialStartedAt = candidateSig.trialStartedAt;
             state.teacherVerified = candidateSig.teacherVerified;
+            state.licenseStartedAt = candidateSig.licenseStartedAt;
+            state.licenseExpiresAt = candidateSig.licenseExpiresAt;
           } else {
             state.unlockedBranches = [];
             state.role = "guest";
             state.user = null;
             state.trialStartedAt = 0;
             state.teacherVerified = false;
+            state.licenseStartedAt = 0;
+            state.licenseExpiresAt = 0;
           }
         }
       } catch (e) {}
@@ -1132,7 +1271,9 @@
           role: state.role,
           user: state.user,
           trialStartedAt: state.trialStartedAt,
-          teacherVerified: state.teacherVerified
+          teacherVerified: state.teacherVerified,
+          licenseStartedAt: state.licenseStartedAt || 0,
+          licenseExpiresAt: state.licenseExpiresAt || 0
         };
         toSave.sig = computeStateSig(toSave);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
@@ -1140,12 +1281,14 @@
     }
 
     function hasAccess(mod) {
+      if (state.role === "guest") return false;
       if (mod.isFree) return true;
       if (state.role === "admin") return true;
       if (state.role === "teacher") {
         const t = getTeacherTrialInfo();
         return t.active || t.verified;
       }
+      if (getLicenseStatus().expired) return false;
       return state.unlockedBranches.includes(mod.branch);
     }
 
@@ -1184,17 +1327,65 @@
       const logoutWrap = document.getElementById("auth-logout-wrap");
       if (logoutWrap) logoutWrap.classList.toggle("hidden", !state.user && state.role === "guest");
 
+      const isGuest = state.role === "guest" && !state.user;
       const gate = document.getElementById("guest-gate");
       const study = document.getElementById("view-study");
       const sim = document.getElementById("view-sim");
       const prog = document.getElementById("view-progress");
-      if (gate) gate.classList.add("hidden");
-      if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden")) {
+      const fbSec = document.getElementById("platform-feedback-section");
+
+      if (gate) gate.classList.toggle("hidden", !isGuest);
+      if (fbSec) fbSec.classList.toggle("hidden", isGuest);
+      if (isGuest) {
+        if (study) study.classList.add("hidden");
+        if (sim) sim.classList.add("hidden");
+        if (prog) prog.classList.add("hidden");
+      } else if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden")) {
         study.classList.remove("hidden");
+      }
+
+      // Нэрээр угтах мэндчилгээ
+      const welcomeTitle = document.getElementById("student-welcome-title");
+      if (welcomeTitle) {
+        if (state.user && state.user.name) {
+          welcomeTitle.textContent = state.role === "teacher"
+            ? `Тавтай морил, ${state.user.name} багш аа!`
+            : `Тавтай морил, ${state.user.name} аа!`;
+        } else {
+          welcomeTitle.textContent = "Тавтай морил, эрхэм сурагч аа!";
+        }
+      }
+
+      // 1 жилийн лицензийн төлөв / сунгах мэдэгдэл
+      const licBanner = document.getElementById("license-status-banner");
+      const licText = document.getElementById("license-status-text");
+      const licBtn = document.getElementById("btn-renew-license");
+      if (licBanner && licText && licBtn) {
+        const lic = getLicenseStatus();
+        if (!isGuest && lic.hasPaid) {
+          licBanner.classList.remove("hidden");
+          if (lic.expired) {
+            licBanner.className = "rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-rose-900 shadow-xs";
+            licText.textContent = "⏳ Таны 1 жилийн лицензийн эрхийн хугацаа дууссан байна. Бүх сэдвээ үргэлжлүүлэн ашиглахын тулд эрхээ сунгана уу.";
+            licBtn.classList.remove("hidden");
+          } else {
+            const expStr = lic.expiresAt ? new Date(lic.expiresAt).toLocaleDateString("mn-MN") : "1 жил";
+            licBanner.className = "rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-emerald-900 shadow-xs";
+            licText.textContent = `👑 1 жилийн эрх идэвхтэй • Дуусах хугацаа: ${expStr} (${lic.daysLeft} хоног үлдсэн)`;
+            licBtn.classList.add("hidden");
+          }
+        } else {
+          licBanner.classList.add("hidden");
+        }
       }
     }
 
     function switchView(viewName) {
+      if (state.role === "guest" && !state.user) {
+        document.getElementById("auth-modal").classList.remove("hidden");
+        showToast("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
+        return;
+      }
       ["study", "sim", "progress"].forEach(v => {
         document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
         const btn = document.getElementById("nav-" + v);
@@ -1490,6 +1681,10 @@
         if (entry.sessionToken) setSessionToken(expectedRole, entry.sessionToken);
         const merged = new Set([...(state.unlockedBranches || []), ...(entry.branches || [])]);
         state.unlockedBranches = Array.from(merged);
+        if (!state.licenseStartedAt || getLicenseStatus().expired) {
+          state.licenseStartedAt = Date.now();
+          state.licenseExpiresAt = Date.now() + LICENSE_MS;
+        }
         saveState();
         renderStats();
         renderModules();
@@ -1755,6 +1950,29 @@
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
       syncPaymentUI();
+
+      // Багшийн урилгын холбоос (?teacher=XXXXXXXX) шалгах
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTeacher = (urlParams.get("teacher") || urlParams.get("invite") || "").trim();
+      if (/^\d{8}$/.test(urlTeacher)) {
+        localStorage.setItem("eyesh_chem_invited_teacher", urlTeacher);
+      }
+      const invitedTeacher = localStorage.getItem("eyesh_chem_invited_teacher") || "";
+      if (/^\d{8}$/.test(invitedTeacher)) {
+        const tInp = document.getElementById("auth-student-teacher");
+        if (tInp && !tInp.value) tInp.value = invitedTeacher;
+        const gateInv = document.getElementById("gate-invite-banner");
+        if (gateInv) {
+          gateInv.textContent = `👨‍🏫 Багшийн урилга (${invitedTeacher}): Бүртгүүлмэгц та автоматаар тухайн багшийн сурагчаар холбогдоно!`;
+          gateInv.classList.remove("hidden");
+        }
+        const authInv = document.getElementById("auth-invite-banner");
+        if (authInv) {
+          authInv.textContent = `👨‍🏫 Багшийн урилгаар бүртгүүлж байна (Багшийн утас: ${invitedTeacher})`;
+          authInv.classList.remove("hidden");
+        }
+      }
+
       renderStats();
       renderBranchTabs();
       renderModules();
@@ -1762,6 +1980,46 @@
       startSimTimer();
       syncStudentTeacherContent();
       checkMyAccess(true);
+
+      if (state.role === "guest" && !state.user && /^\d{8}$/.test(invitedTeacher)) {
+        document.getElementById("auth-modal").classList.remove("hidden");
+        selectRoleTab("student");
+      }
+
+      const renewBtn = document.getElementById("btn-renew-license");
+      if (renewBtn) renewBtn.addEventListener("click", () => openPaywall(null));
+
+      // Санал хүсэлт ба Сэтгэл ханамжийн судалгаа
+      let fbRating = 5;
+      document.querySelectorAll(".fb-star").forEach(btn => {
+        btn.addEventListener("click", () => {
+          fbRating = Number(btn.dataset.rate || 5);
+          document.querySelectorAll(".fb-star").forEach(b => {
+            const active = Number(b.dataset.rate) <= fbRating;
+            b.className = active
+              ? "fb-star px-2 py-1 rounded-lg border border-amber-400 bg-amber-100 text-xs font-extrabold text-amber-800"
+              : "fb-star px-2 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-500 hover:bg-amber-50";
+          });
+        });
+      });
+      const fbSubmitBtn = document.getElementById("btn-submit-feedback");
+      if (fbSubmitBtn) {
+        fbSubmitBtn.addEventListener("click", () => {
+          const category = document.getElementById("fb-category").value;
+          const message = document.getElementById("fb-text").value.trim();
+          if (!message) { showToast("Санал эсвэл даалгаврын хүсэлтээ бичнэ үү."); return; }
+          sendSheetEvent("platform_feedback", { role: state.role, rating: fbRating, category, message });
+          try {
+            const list = JSON.parse(localStorage.getItem("eyesh_chem_feedbacks_v1") || "[]");
+            list.unshift({ time: new Date().toLocaleString("mn-MN", { hour12: false }), name: state.user?.name || "Хэрэглэгч", phone: state.user?.phone || "-", role: state.role, rating: fbRating, category, message });
+            localStorage.setItem("eyesh_chem_feedbacks_v1", JSON.stringify(list.slice(0, 30)));
+          } catch (e) {}
+          document.getElementById("fb-text").value = "";
+          const msgEl = document.getElementById("fb-status-msg");
+          if (msgEl) msgEl.textContent = "✅ Таны үнэлгээ, санал амжилттай илгээгдлээ. Баярлалаа!";
+          showToast("📨 Таны санал амжилттай илгээгдлээ!");
+        });
+      }
 
       document.getElementById("btn-gate-register").addEventListener("click", () => {
         document.getElementById("auth-modal").classList.remove("hidden");
@@ -1972,6 +2230,10 @@
             showToast("Овог нэр, анги болон аймаг/сумаа бүрэн бөглөнө үү.");
             return;
           }
+          if (!/^\d{8}$/.test(teacherPhone)) {
+            showToast("Багшийн 8 оронтой утасны дугаар (багшгүй бол 00000000) оруулна уу.");
+            return;
+          }
 
           // Эхлээд сурагчийн бүртгэлийг серверт үүсгэнэ. Кодыг нэвтэрсний дараа идэвхжүүлнэ.
           let preBranches = [];
@@ -2055,7 +2317,7 @@
           saveState(); renderStats(); renderModules();
           showToast(`🎓 Сайн байна уу, ${profile.name}!`);
         }
-        sendSheetEvent("student_login", { grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "", hasCode: !!(code || state.unlockedBranches.length) });
+        sendSheetEvent("student_login", { grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "", hasCode: !!(code || state.unlockedBranches.length), joinedAt: profile.joinedAt || new Date().toISOString() });
         syncStudentTeacherContent();
         document.getElementById("auth-modal").classList.add("hidden");
       });
@@ -2090,8 +2352,9 @@
             ? "t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs"
             : "t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition";
         });
-        ["progress", "assign", "quiz", "exam"].forEach(p => {
-          document.getElementById("t-panel-" + p).classList.toggle("hidden", p !== tabName);
+        ["progress", "assign", "quiz", "exam", "rewards"].forEach(p => {
+          const el = document.getElementById("t-panel-" + p);
+          if (el) el.classList.toggle("hidden", p !== tabName);
         });
       }
       document.querySelectorAll(".t-tab").forEach(b => b.addEventListener("click", () => selectTeacherTab(b.dataset.tTab)));
@@ -2182,29 +2445,31 @@
 
         printWin.document.open();
         printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variantLabel}</title>${headAssets || ""}<style>
-          @page{size:A4 landscape;margin:8mm 10mm}
+          @page{size:A4 portrait;margin:7mm 8mm}
           *{box-sizing:border-box}
-          body{font-family:Inter,Arial,Helvetica,sans-serif;color:#111;margin:0;padding:4mm;font-size:9.5pt;line-height:1.4;background:#fff!important}
-          .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:8px 14px;margin-bottom:5mm;border-radius:6px}
-          .toolbar button{background:#10b981;color:#fff;border:0;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:10pt}
-          .exam-head{border-bottom:1.5px solid #334155;padding-bottom:3mm;margin-bottom:4mm}
-          .exam-head h1{font-size:14pt;font-weight:800;margin:0 0 2.5mm;letter-spacing:.2px;color:#0f172a}
-          .meta{display:flex;gap:3mm 8mm;flex-wrap:wrap;font-size:9.5pt}
-          .exam-list{display:flex;flex-direction:column;gap:4mm}
-          .exam-row{display:grid;grid-template-columns:1.2fr 0.8fr;gap:5mm;break-inside:avoid;page-break-inside:avoid;align-items:stretch}
+          body{font-family:Inter,Arial,Helvetica,sans-serif;color:#111;margin:0;padding:3mm;font-size:8.4pt;line-height:1.32;background:#fff!important}
+          .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:8px 14px;margin-bottom:4mm;border-radius:6px}
+          .toolbar button{background:#10b981;color:#fff;border:0;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:9.5pt}
+          .exam-head{border-bottom:1.5px solid #334155;padding-bottom:2mm;margin-bottom:2.5mm}
+          .exam-head h1{font-size:12pt;font-weight:800;margin:0 0 1.5mm;letter-spacing:.2px;color:#0f172a}
+          .meta{display:flex;gap:1.5mm 5mm;flex-wrap:wrap;font-size:8.2pt}
+          .exam-list{display:flex;flex-direction:column;gap:2.4mm}
+          .exam-row{display:grid;grid-template-columns:1.2fr 0.8fr;gap:3.5mm;break-inside:avoid;page-break-inside:avoid;align-items:stretch}
           .q-col{min-width:0;overflow-wrap:anywhere;position:relative}
-          .q-src-tag{display:inline-block;margin-bottom:1.5mm;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-size:7.5pt;font-weight:700;color:#475569}
-          .a-col{display:flex;flex-direction:column;min-height:42mm}
-          .a-box{flex:1;width:100%;min-height:42mm;border:1px solid #1e293b;border-radius:2px;background:#ffffff;padding:2.5mm 3.5mm}.a-box-title{font-size:9pt;font-weight:600;color:#334155}
-          .sheet{display:grid;grid-template-columns:1.2fr 0.8fr;gap:6mm;align-items:stretch}
+          .q-src-tag{display:inline-block;margin-bottom:1mm;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:0.5px 5px;font-size:7pt;font-weight:700;color:#475569}
+          .a-col{display:flex;flex-direction:column;min-height:28mm;align-self:stretch}
+          .a-box{flex:1;width:100%;min-height:28mm;border:1px solid #1e293b;border-radius:2px;background:#ffffff;padding:2mm 2.5mm}.a-box-title{font-size:8pt;font-weight:600;color:#334155}
+          .sheet{display:grid;grid-template-columns:1.2fr 0.8fr;gap:4mm;align-items:stretch}
           .questions{min-width:0;overflow-wrap:anywhere}
           .work{display:flex;flex-direction:column}
           img{max-width:100%;height:auto}
-          table{max-width:100%;border-collapse:collapse;margin:2mm 0}
-          td,th{border:1px solid #94a3b8;padding:2px 4px;font-size:8.5pt}
-          .q-col>div{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:3mm 3.5mm}
-          .q-col svg{max-width:100%;height:auto;background:#0f172a;border-radius:8px;padding:4px}
-          .q-col input[type="text"]{border:1px solid #94a3b8;border-radius:6px;padding:3px 8px;background:#fff;min-height:7mm}
+          table{max-width:100%;border-collapse:collapse;margin:1.5mm 0}
+          td,th{border:1px solid #94a3b8;padding:1.5px 3px;font-size:7.6pt}
+          .q-col>div{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:2.2mm 2.8mm!important}
+          .q-col p{font-size:8.4pt!important;line-height:1.32!important;margin-bottom:1.5mm!important}
+          .q-col .opt-btn{padding:1.2mm 2mm!important;font-size:7.8pt!important;line-height:1.25!important}
+          .q-col svg{max-width:100%;max-height:30mm;height:auto;background:#0f172a;border-radius:6px;padding:3px}
+          .q-col input[type="text"]{border:1px solid #94a3b8;border-radius:5px;padding:2px 6px;background:#fff;min-height:6mm;font-size:8pt}
           @media print{body{padding:0}.no-print{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
         </style></head><body>
           <div class="toolbar no-print">
@@ -2388,6 +2653,7 @@
                     ${s.paidAmount > 0 ? `👑 ${s.paidAmount.toLocaleString()}₮` : "🎁 Үнэгүй"}
                   </span>
                   <button type="button" onclick="quickAssignToStudent('${s.phone}')" class="px-2 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold">📌 Даалгавар</button>
+                  <button type="button" onclick="teacherResetStudentPass('${s.phone}','${String(s.name || "").replace(/'/g, "")}')" class="px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold" title="Сурагчийн нууц үг сэргээх">🔑 Нууц үг</button>
                 </div>
               </div>
               <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div></div>
@@ -2450,6 +2716,41 @@
         document.getElementById("t-assign-phone").value = phone;
       };
 
+      window.teacherResetStudentPass = async function(studentPhone, studentName) {
+        const newPass = prompt(`${studentName || studentPhone} (${studentPhone}) сурагчийн шинэ нууц үгийг оруулна уу (багадаа 4 тэмдэгт):`);
+        if (!newPass) return;
+        const cleanPass = newPass.trim();
+        if (cleanPass.length < 4) {
+          showToast("Нууц үг багадаа 4 тэмдэгт байх ёстой.");
+          return;
+        }
+        const newHash = hashSecret(cleanPass);
+        const accs = getSavedAccounts();
+        if (accs[studentPhone]) {
+          accs[studentPhone].passHash = newHash;
+          saveAccountRecord(accs[studentPhone]);
+        }
+        sendSheetEvent("teacher_reset_student_pass", {
+          teacherPhone: state.user?.phone || "",
+          studentPhone,
+          newPassHash: newHash
+        });
+        const url = getSheetUrl();
+        if (url) {
+          try {
+            const qs = new URLSearchParams({
+              action: "teacher_reset_student_pass",
+              teacherPhone: state.user?.phone || "",
+              studentPhone,
+              newPassHash: newHash,
+              sessionToken: getSessionToken()
+            });
+            await fetch(`${url}?${qs.toString()}`);
+          } catch (e) {}
+        }
+        showToast(`✅ ${studentName || studentPhone} сурагчийн шинэ нууц үг "${cleanPass}" болж шинэчлэгдлээ!`);
+      };
+
       async function loadTeacherDashboard() {
         const box = document.getElementById("teacher-students-list");
         const url = getSheetUrl();
@@ -2478,19 +2779,66 @@
 
           const syncLbl = document.getElementById("t-last-sync-lbl");
           if (syncLbl) syncLbl.textContent = `Шинэчилсэн: ${new Date().toLocaleTimeString("mn-MN", {hour12:false})}`;
+          const paidCnt = Number(data.paidStudents || 0);
+          const extraPaidStudents = students.filter(s => (s.paidAmount || 0) > 0).slice(5);
+          const extraPaidSum = extraPaidStudents.reduce((acc, s) => acc + Number(s.paidAmount || 0), 0);
+          const computedBonus = data.bonusAmount !== undefined ? Number(data.bonusAmount || 0) : Math.round(extraPaidSum * 0.1);
+          document.getElementById("t-stat-bonus").textContent = `${computedBonus.toLocaleString()}₮`;
+
+          // Урилгын холбоос ба Эрх/Урамшуулал таб шинэчлэх
+          const invInput = document.getElementById("t-invite-link-input");
+          if (invInput && tPhone) {
+            const baseHref = window.location.href.split("?")[0].split("#")[0];
+            invInput.value = `${baseHref}?teacher=${tPhone}`;
+          }
+          const rwPaidEl = document.getElementById("t-rw-paid-cnt");
+          const rwExtraCntEl = document.getElementById("t-rw-extra-cnt");
+          const rwExtraSumEl = document.getElementById("t-rw-extra-sum");
+          const rwBonusEl = document.getElementById("t-rw-bonus-sum");
+          const rwBarEl = document.getElementById("t-rw-progress-bar");
+          const rwLicNote = document.getElementById("t-rw-license-note");
+          const rwBadge = document.getElementById("t-bonus-status-badge");
+          if (rwPaidEl) rwPaidEl.textContent = `${paidCnt} / 5`;
+          if (rwExtraCntEl) rwExtraCntEl.textContent = String(Math.max(0, paidCnt - 5));
+          if (rwExtraSumEl) rwExtraSumEl.textContent = `${extraPaidSum.toLocaleString()}₮`;
+          if (rwBonusEl) rwBonusEl.textContent = `${computedBonus.toLocaleString()}₮`;
+          if (rwBarEl) rwBarEl.style.width = `${Math.min(100, Math.round((paidCnt / 5) * 100))}%`;
+          let bonusPaidMap = {};
+          try { bonusPaidMap = JSON.parse(localStorage.getItem("eyesh_chem_bonus_paid_v1") || "{}"); } catch (e) {}
+          const isBonusPaid = Boolean(data.bonusPaid || bonusPaidMap[tPhone]);
+          if (rwBadge) {
+            rwBadge.textContent = isBonusPaid ? "✅ Урамшуулал авсан" : "⏳ Аваагүй";
+            rwBadge.className = isBonusPaid
+              ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800"
+              : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800";
+          }
+          try {
+            const payoutSaved = JSON.parse(localStorage.getItem("eyesh_chem_teacher_payout_v1") || "{}");
+            if (payoutSaved[tPhone]) {
+              document.getElementById("t-payout-bank").value = payoutSaved[tPhone].bankName || "Хаан банк";
+              document.getElementById("t-payout-account").value = payoutSaved[tPhone].accountNo || "";
+              document.getElementById("t-payout-owner").value = payoutSaved[tPhone].ownerName || "";
+            }
+          } catch (e) {}
+
           const banner = document.getElementById("t-status-banner");
           const ti = getTeacherTrialInfo();
-          if (data.freeTeacherUnlocked || (data.paidStudents || 0) >= 5) {
-            state.teacherVerified = true;
+          if (data.freeTeacherUnlocked || paidCnt >= 5) {
+            if (!state.teacherVerified) {
+              state.teacherVerified = true;
+              state.licenseStartedAt = Date.now();
+              state.licenseExpiresAt = Date.now() + LICENSE_MS;
+            }
             saveState(); renderStats();
-            banner.textContent = `✅ Таны ${data.paidStudents} сурагч төлбөрөө төлсөн тул багшийн эрх БҮРЭН БАТАЛГААЖИЖ, 6 дахь сурагчаас 10% урамшуулал бодогдож байна.`;
+            banner.textContent = `✅ Таны ${paidCnt} сурагч төлбөрөө төлсөн тул багшийн 1 жилийн эрх ҮНЭГҮЙ нээгдэж, 6 дахь сурагчаас 10% урамшуулал бодогдож байна.`;
             banner.className = "rounded-xl bg-emerald-50 border border-emerald-300 px-3.5 py-2 text-xs font-bold text-emerald-900";
+            if (rwLicNote) rwLicNote.textContent = "✅ Та 5+ төлбөртэй сурагчийн босгыг давсан тул 1 жилийн эрх тань ҮНЭГҮЙ идэвхтэй байна.";
           } else if (ti.active) {
-            const left = Math.max(0, 5 - (data.paidStudents || 0));
-            banner.textContent = `🎁 14 хоногийн үнэгүй туршилт (${ti.daysLeft} хоног үлдсэн). Дахиад ${left} төлбөртэй сурагч бүртгүүлбэл таны эрх хугацаагүй нээгдэнэ.`;
+            const left = Math.max(0, 5 - paidCnt);
+            banner.textContent = `🎁 14 хоногийн үнэгүй туршилт (${ti.daysLeft} хоног үлдсэн). Дахиад ${left} төлбөртэй сурагч бүртгүүлбэл таны 1 жилийн эрх үнэгүй нээгдэнэ.`;
             banner.className = "rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-bold text-indigo-900";
           } else {
-            banner.textContent = `⏳ 14 хоногийн туршилт дууссан байна. 5 төлбөртэй сурагч бүртгүүлэх эсвэл админтай холбогдож эрхээ сунгана уу.`;
+            banner.textContent = `⏳ Таны эрхийн хугацаа дууссан байна. 5 төлбөртэй сурагч бүртгүүлэх эсвэл эрхээ сунгана уу.`;
             banner.className = "rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2 text-xs font-bold text-amber-900";
           }
 
@@ -2635,6 +2983,32 @@
       });
       document.getElementById("btn-close-teacher").addEventListener("click", () => document.getElementById("teacher-modal").classList.add("hidden"));
       document.getElementById("btn-teacher-fetch").addEventListener("click", loadTeacherDashboard);
+      const copyInvBtn = document.getElementById("btn-t-copy-invite");
+      if (copyInvBtn) {
+        copyInvBtn.addEventListener("click", async () => {
+          const val = document.getElementById("t-invite-link-input").value;
+          if (!val) { showToast("Багшийн 8 оронтой утас бүртгэгдсэний дараа холбоос үүснэ."); return; }
+          try { await navigator.clipboard.writeText(val); showToast("📋 Урилгын холбоос хуулагдлаа!"); }
+          catch (e) { showToast("Холбоос: " + val); }
+        });
+      }
+      const savePayoutBtn = document.getElementById("btn-t-save-payout");
+      if (savePayoutBtn) {
+        savePayoutBtn.addEventListener("click", () => {
+          const tPhone = state.user?.phone || "";
+          const bankName = document.getElementById("t-payout-bank").value;
+          const accountNo = document.getElementById("t-payout-account").value.trim();
+          const ownerName = document.getElementById("t-payout-owner").value.trim();
+          if (!accountNo || !ownerName) { showToast("Дансны дугаар болон хүлээн авагчийн нэрээ оруулна уу."); return; }
+          try {
+            const allP = JSON.parse(localStorage.getItem("eyesh_chem_teacher_payout_v1") || "{}");
+            allP[tPhone] = { bankName, accountNo, ownerName, updatedAt: new Date().toISOString() };
+            localStorage.setItem("eyesh_chem_teacher_payout_v1", JSON.stringify(allP));
+          } catch (e) {}
+          sendSheetEvent("teacher_payout_info", { teacherPhone: tPhone, bankName, accountNo, ownerName });
+          showToast("💾 Дансны мэдээлэл амжилттай хадгалагдлаа!");
+        });
+      }
 
       let teacherAuthMode = "register";
       const TEACHER_ACCS_KEY = "eyesh_chem_teacher_accs_v1";
@@ -2676,6 +3050,46 @@
         });
       }
 
+      const tForgotBtn = document.getElementById("btn-teacher-forgot-pass");
+      if (tForgotBtn) {
+        tForgotBtn.addEventListener("click", () => {
+          const phone = document.getElementById("auth-teacher-phone").value.trim();
+          if (!/^\d{8}$/.test(phone)) {
+            showToast("Эхлээд бүртгэлтэй 8 оронтой утасны дугаараа оруулна уу.");
+            return;
+          }
+          const all = getTeacherAccs();
+          const saved = all[phone];
+          if (saved && (!saved.deviceId || saved.deviceId === getDeviceId())) {
+            state.user = { name: saved.name, phone: saved.phone, school: saved.school };
+            state.role = "teacher";
+            state.trialStartedAt = saved.trialStartedAt || Date.now();
+            state.teacherVerified = Boolean(saved.verified);
+            saveState(); renderStats(); renderModules();
+            document.getElementById("auth-modal").classList.add("hidden");
+            document.getElementById("teacher-modal").classList.remove("hidden");
+            loadTeacherDashboard();
+            showToast(`📱 Бүртгэлтэй төхөөрөмжөөр шууд нэвтэрлээ, ${saved.name}!`);
+          } else {
+            const newPass = prompt(`${phone} дугаарын шинэ нууц үгээ оруулна уу (багадаа 4 тэмдэгт):`);
+            if (newPass && newPass.trim().length >= 4) {
+              const newHash = hashSecret(newPass.trim());
+              if (saved) {
+                saved.passHash = newHash;
+                saved.deviceId = getDeviceId();
+                saveTeacherAcc(saved);
+              }
+              sendSheetEvent("teacher_reset_pass_request", { phone, newPassHash: newHash });
+              document.getElementById("auth-teacher-pass").value = newPass.trim();
+              showToast("✅ Шинэ нууц үг тохируулагдлаа! Одоо 'Багшаар нэвтрэх' дарна уу.");
+            } else {
+              sendSheetEvent("teacher_reset_pass_request", { phone });
+              showToast("📩 Админд багшийн нууц үг сэргээх хүсэлт илгээгдлээ.");
+            }
+          }
+        });
+      }
+
       document.getElementById("btn-login-teacher").addEventListener("click", async () => {
         const phone = document.getElementById("auth-teacher-phone").value.trim();
         const pass = document.getElementById("auth-teacher-pass").value.trim();
@@ -2684,7 +3098,9 @@
           showToast("8 оронтой багшийн утасны дугаараа оруулна уу.");
           return;
         }
-        if (pass.length < 4 && !code) {
+        const allSavedTeachers = getTeacherAccs();
+        const deviceTrusted = teacherAuthMode === "login" && allSavedTeachers[phone] && (!allSavedTeachers[phone].deviceId || allSavedTeachers[phone].deviceId === getDeviceId());
+        if (pass.length < 4 && !code && !deviceTrusted) {
           showToast("Нууц үг багадаа 4 тэмдэгт байх ёстой.");
           return;
         }
@@ -2700,7 +3116,7 @@
             showToast("Багшийн нэр болон сургууль/аймгаа оруулна уу.");
             return;
           }
-          profile = { name, school, phone, passHash, trialStartedAt: Date.now(), verified: false };
+          profile = { name, school, phone, passHash, trialStartedAt: Date.now(), verified: false, deviceId: getDeviceId(), joinedAt: new Date().toISOString() };
           if (code) {
             const res = await activateLicenseCode(code, "teacher", phone, name);
             if (!res) { showToast("❌ Багшийн лицензийн код буруу байна."); return; }
@@ -2744,7 +3160,7 @@
                 setTeacherSubtab("register");
                 return;
               }
-              if (saved.passHash !== passHash) { showToast("❌ Нууц үг буруу байна."); return; }
+              if (!deviceTrusted && saved.passHash !== passHash) { showToast("❌ Нууц үг буруу байна."); return; }
               profile = saved;
             }
           }
@@ -2890,6 +3306,16 @@
 
       document.getElementById("btn-check-my-access").addEventListener("click", () => checkMyAccess(false));
 
+      window.adminToggleTeacherBonus = function(teacherPhone) {
+        let map = {};
+        try { map = JSON.parse(localStorage.getItem("eyesh_chem_bonus_paid_v1") || "{}"); } catch (e) {}
+        map[teacherPhone] = !map[teacherPhone];
+        localStorage.setItem("eyesh_chem_bonus_paid_v1", JSON.stringify(map));
+        sendSheetEvent("admin_mark_bonus_paid", { teacherPhone, bonusPaid: map[teacherPhone] });
+        showToast(map[teacherPhone] ? `✅ ${teacherPhone} багшийн урамшуулал "Авсан" боллоо.` : `⏳ ${teacherPhone} багшийн урамшуулал "Аваагүй" боллоо.`);
+        loadAdminRequests();
+      };
+
       async function loadAdminRequests() {
         const box = document.getElementById("admin-sheet-list");
         const url = getSheetUrl();
@@ -2922,18 +3348,42 @@
             <div class="bg-white border border-amber-200 rounded-xl p-2 text-center"><div class="text-[10px] text-amber-700 font-bold">Төлбөртэй</div><div class="text-base font-black text-amber-700">${kpi.paidStudents}</div></div>
           </div>
         `;
+        let bonusPaidMap = {};
+        try { bonusPaidMap = JSON.parse(localStorage.getItem("eyesh_chem_bonus_paid_v1") || "{}"); } catch (e) {}
+        const regionCounts = {};
+        teachers.forEach(t => {
+          const r = (t.school || t.region || "").trim();
+          if (r) regionCounts[r] = (regionCounts[r] || 0) + 1;
+        });
+        if (Object.keys(regionCounts).length) {
+          out += '<div class="font-extrabold text-slate-800 mb-1">🗺️ Хаанаас (Аймаг / Сургууль):</div>';
+          out += '<div class="flex flex-wrap gap-1 mb-2.5">' + Object.entries(regionCounts).map(([reg, cnt]) =>
+            `<span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-bold text-indigo-800">${reg}: ${cnt}</span>`
+          ).join("") + '</div>';
+        }
         if (teachers.length) {
-          out += '<div class="font-extrabold text-slate-800 mb-1">👨‍🏫 Багш нарын ашиглалтын тайлан:</div>';
-          out += '<div class="space-y-1 mb-2.5">' + teachers.map(t => `
-            <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
-              <div><b>${t.name}</b> (${t.phone})<br><span class="text-[10px] text-slate-400">Сүүлд: ${t.lastLoginAt}</span></div>
-              <div class="flex items-center gap-2 text-[10px] font-extrabold">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">🔑 ${t.loginCount} удаа</span>
-                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">🎓 ${t.studentCount} сурагч (${t.paidStudentCount} төл.)</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">📈 ${t.usagePct}%</span>
+          out += '<div class="font-extrabold text-slate-800 mb-1">👨‍🏫 Багш нарын ашиглалт, Сурагчийн тоо ба 10% Урамшуулал:</div>';
+          out += '<div class="space-y-1.5 mb-2.5">' + teachers.map(t => {
+            const freeCnt = Math.max(0, Number(t.studentCount || 0) - Number(t.paidStudentCount || 0));
+            const bonusAmt = Number(t.bonusAmount || 0);
+            const isPaid = Boolean(t.bonusPaid || bonusPaidMap[t.phone]);
+            const joined = t.joinedAt || t.createdAt || "-";
+            return `
+            <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <b>${t.name}</b> (${t.phone}) ${t.school ? `<span class="text-[10px] text-indigo-600 font-bold">• ${t.school}</span>` : ""}
+                <br><span class="text-[10px] text-slate-400">Эхэлж орсон: ${joined} • Сүүлд: ${t.lastLoginAt || "-"}</span>
               </div>
-            </div>
-          `).join("") + '</div>';
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">🎁 ${freeCnt} үнэгүй</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">👑 ${t.paidStudentCount || 0} төлбөртэй</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">💰 ${bonusAmt.toLocaleString()}₮</span>
+                <button type="button" onclick="adminToggleTeacherBonus('${t.phone}')" class="px-2 py-0.5 rounded ${isPaid ? "bg-emerald-600 text-white" : "bg-rose-100 text-rose-700 hover:bg-rose-200"} transition">
+                  ${isPaid ? "✅ Авсан" : "⏳ Аваагүй"}
+                </button>
+              </div>
+            </div>`;
+          }).join("") + '</div>';
         }
         if (reqs.length) {
           out += '<div class="font-extrabold text-emerald-800 mb-1">📩 Төлбөр &amp; Багшийн эрхийн хүсэлтүүд:</div>';
