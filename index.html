@@ -612,10 +612,11 @@
       </div>
 
       <!-- БАГШИЙН 3 ТАБ -->
-      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl">
         <button type="button" data-t-tab="progress" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs">📊 Явц, Шүүлт &amp; CSV</button>
         <button type="button" data-t-tab="assign" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📌 Даалгавар оноох</button>
         <button type="button" data-t-tab="quiz" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">⏱️ Сорил &amp; Анализ</button>
+        <button type="button" data-t-tab="exam" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📝 Шалгалт авах</button>
       </div>
 
       <!-- ТАБ 1: СУРАГЧДЫН ЯВЦ, ШҮҮЛТҮҮР, CSV ТАТАХ -->
@@ -690,6 +691,28 @@
           </button>
         </div>
         <div id="t-assigned-history" class="max-h-28 overflow-y-auto space-y-1 text-[11px] text-slate-600"></div>
+      </div>
+
+      <!-- ТАБ 4: ХЭВЛЭМЭЛ ШАЛГАЛТ -->
+      <div id="t-panel-exam" class="hidden space-y-3">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-3">
+          <div>
+            <div class="text-sm font-extrabold text-emerald-950">📝 Хэвлэмэл шалгалт үүсгэх</div>
+            <p class="text-[11px] text-emerald-800 mt-1">Сэдэв болон хувилбараа сонгоод шалгалтын материалыг хэвлэх эсвэл PDF болгон хадгална. Зөв хариу хэвлэгдэхгүй.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын сэдэв</label><select id="t-exam-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Хувилбар</label><select id="t-exam-variant" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"><option value="1">1-р хувилбар</option><option value="2">2-р хувилбар</option><option value="3">3-р хувилбар</option><option value="4">4-р хувилбар</option><option value="5">5-р хувилбар</option><option value="6">6-р хувилбар</option><option value="7">7-р хувилбар</option><option value="8">8-р хувилбар</option><option value="9">9-р хувилбар</option><option value="10">10-р хувилбар</option><option value="random">🎲 Санамсаргүй хувилбар</option></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын хугацаа (минут)</label><input id="t-exam-minutes" type="number" min="10" max="240" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Оноо / тайлбар (сонголтоор)</label><input id="t-exam-note" type="text" placeholder="Жишээ: 40 оноо" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" /></div>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button type="button" id="btn-t-exam-print" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📄 Шалгалтын материал бэлтгэх</button>
+            <span id="t-exam-status" class="text-[11px] font-semibold text-slate-600">Сонгосон сэдвийн бодит даалгаврыг ачаална.</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Асуулт зүүн талд, сурагчийн бодолт ба тайлбар бичих зай баруун талд байна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
+        <iframe id="t-exam-source-frame" title="Шалгалтын даалгавар ачаалах" class="hidden" aria-hidden="true"></iframe>
       </div>
 
       <!-- ТАБ 3: ТҮРГЭН СОРИЛ БЭЛТГЭХ & АНАЛИЗ -->
@@ -2063,11 +2086,58 @@
             ? "t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs"
             : "t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition";
         });
-        ["progress", "assign", "quiz"].forEach(p => {
+        ["progress", "assign", "quiz", "exam"].forEach(p => {
           document.getElementById("t-panel-" + p).classList.toggle("hidden", p !== tabName);
         });
       }
       document.querySelectorAll(".t-tab").forEach(b => b.addEventListener("click", () => selectTeacherTab(b.dataset.tTab)));
+
+      // Багшийн хэвлэмэл шалгалт: үндсэн платформын RAW_MODULES жагсаалтаас бодит сэдэв ачаална.
+      const examModuleSelect = document.getElementById("t-exam-module");
+      if (examModuleSelect) {
+        examModuleSelect.innerHTML = MODULES.map((m, i) => `<option value="${i}">${m.code} — ${m.title}</option>`).join("");
+      }
+      document.getElementById("btn-t-exam-print")?.addEventListener("click", () => {
+        const mod = MODULES[Number(document.getElementById("t-exam-module").value)];
+        if (!mod) return;
+        const rawChoice = document.getElementById("t-exam-variant").value;
+        const variant = rawChoice === "random" ? String(1 + Math.floor(Math.random() * 10)) : rawChoice;
+        const mins = Math.max(10, Math.min(240, Number(document.getElementById("t-exam-minutes").value) || 60));
+        const note = document.getElementById("t-exam-note").value.trim();
+        const status = document.getElementById("t-exam-status");
+        const frame = document.getElementById("t-exam-source-frame");
+        status.textContent = `${mod.title} — ${variant}-р хувилбарыг ачаалж байна...`;
+        frame.onload = () => {
+          try {
+            const doc = frame.contentDocument;
+            if (!doc) throw new Error("Агуулгад хандах боломжгүй байна.");
+            const vsel = doc.getElementById("variant-select");
+            if (vsel) {
+              vsel.value = variant;
+              vsel.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            // Хувилбарын сонголтын дараа тухайн хуудасны скрипт шинэчлэгдэх хугацаа өгнө.
+            setTimeout(() => {
+              try {
+                const sourceDoc = frame.contentDocument;
+                const clone = sourceDoc.body.cloneNode(true);
+                clone.querySelectorAll("script, button, nav, header, footer, .no-print, #variant-select").forEach(el => el.remove());
+                const content = clone.innerHTML;
+                const safeTitle = mod.title.replace(/[<>]/g, "");
+                const printWin = window.open("", "_blank");
+                if (!printWin) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
+                printWin.document.open();
+                printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variant}-р хувилбар</title><style>
+                  @page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0;font-size:10pt}h1{font-size:16pt;margin:0 0 4mm}.meta{display:flex;gap:12mm;flex-wrap:wrap;border-bottom:1px solid #777;padding:0 0 3mm;margin-bottom:4mm;font-size:10pt}.meta span{min-width:45mm}.sheet{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:stretch}.questions{border-right:1px solid #aaa;padding-right:5mm;min-width:0;overflow-wrap:anywhere}.work{border:1px solid #999;min-height:170mm;padding:4mm;position:relative}.work:before{content:'Сурагчийн бодолт, тайлбар';font-weight:bold;display:block;margin-bottom:4mm}.work:after{content:'';display:block;height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,#ddd 8.1mm,#ddd 8.25mm)}img{max-width:100%;height:auto}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:3px} .questions>*{max-width:100%} .questions button,.questions input,.questions select{display:none!important} .questions .question,.questions [class*=question],.questions [class*=task]{break-inside:avoid} @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}} </style></head><body><h1>ХИМИ ЭЕШ — ШАЛГАЛТЫН МАТЕРИАЛ</h1><div class="meta"><span><b>Сэдэв:</b> ${safeTitle}</span><span><b>Хувилбар:</b> ${variant}</span><span><b>Хугацаа:</b> ${mins} минут</span><span><b>Нэр:</b> ____________________</span><span><b>Анги:</b> __________</span><span><b>Огноо:</b> __________</span><span><b>${note.replace(/[<>]/g, "")}</b></span></div><div class="sheet"><section class="questions">${content}</section><section class="work"></section></div><script>window.onload=()=>setTimeout(()=>window.print(),700);<\/script></body></html>`);
+                printWin.document.close();
+                status.textContent = `Бэлэн: ${variant}-р хувилбар. Хэвлэх цонхноос PDF болгон хадгална.`;
+              } catch (err) { status.textContent = "Шалгалтын хуудсыг боловсруулахад алдаа гарлаа: " + err.message; }
+            }, 1200);
+          } catch (err) { status.textContent = "Сэдвийн файлыг уншиж чадсангүй: " + err.message; }
+        };
+        frame.onerror = () => { status.textContent = "Сэдвийн файл ачаалж чадсангүй. GitHub Pages дээрх даалгаврын файлыг шалгана уу."; };
+        frame.src = new URL(mod.file, window.location.href).href;
+      });
 
       function getFilteredTeacherStudents() {
         const q = (document.getElementById("t-filter-query")?.value || "").trim().toLowerCase();
