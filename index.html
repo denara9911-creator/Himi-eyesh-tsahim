@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Хими ЭЕШ — 4 Бүлгийн Цогц Платформ</title>
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -1794,8 +1796,7 @@
         } else {
           qs = new URLSearchParams({ action: "activate_code", phone, code: cleanCode, sessionToken: getSessionToken() });
         }
-        const resp = await fetch(`${url}?${qs.toString()}`);
-        const entry = await resp.json();
+        const entry = await fetchJsonWithTimeout(`${url}?${qs.toString()}`, {}, 10000);
         if (!entry || !entry.ok) return null;
 
         state.role = entry.role;
@@ -1918,6 +1919,27 @@
     const LOCAL_LOG_KEY = "eyesh_chem_local_logs_v1";
     function getSheetUrl() {
       return SHEET_WEBAPP_URL || localStorage.getItem("eyesh_chem_sheet_url") || "";
+    }
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const resp = await fetch(url, { ...options, signal: controller.signal });
+        return await resp.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    let lastWarmupAt = 0;
+    function warmUpServer() {
+      const url = getSheetUrl();
+      if (!url) return;
+      const now = Date.now();
+      if (now - lastWarmupAt < 60000) return;
+      lastWarmupAt = now;
+      try {
+        fetch(`${url}?action=ping&t=${now}`, { mode: "no-cors", keepalive: true }).catch(() => {});
+      } catch (e) {}
     }
     function getSessionToken() {
       return sessionStorage.getItem("eyesh_" + (state.role || "guest") + "_session") || "";
@@ -2111,6 +2133,7 @@
       renderSim();
       startSimTimer();
       syncStudentTeacherContent();
+      warmUpServer();
       if (!window.__isInviteLinkMode) {
         checkMyAccess(true);
         if (state.role === "teacher") {
@@ -2249,11 +2272,13 @@
       }
 
       document.getElementById("btn-gate-register").addEventListener("click", () => {
+        warmUpServer();
         document.getElementById("auth-modal").classList.remove("hidden");
         selectRoleTab("student");
         setStudentSubtab("register");
       });
       document.getElementById("btn-gate-login").addEventListener("click", () => {
+        warmUpServer();
         document.getElementById("auth-modal").classList.remove("hidden");
         selectRoleTab("student");
         setStudentSubtab("login");
@@ -2307,6 +2332,7 @@
       });
 
       document.getElementById("btn-activate-code").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-activate-code");
         const code = document.getElementById("promo-code-input").value.trim();
         if (!state.user || !state.user.phone) {
           showToast("Эхлээд '🔑 Нэвтрэх' дээр сурагчийн нэр, утасны дугаараа оруулна уу!");
@@ -2315,13 +2341,25 @@
           selectRoleTab("student");
           return;
         }
-        const res = await activateLicenseCode(code, "student");
-        if (res) {
-          document.getElementById("paywall-modal").classList.add("hidden");
-          document.getElementById("promo-code-input").value = "";
-          showToast(`👑 Амжилттай! ${res.label} нээгдлээ.`);
-        } else {
-          showToast("❌ Идэвхжүүлэх код буруу байна.");
+        if (!code) {
+          showToast("Идэвхжүүлэх кодоо оруулна уу.");
+          return;
+        }
+        const prevTxt = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "⏳ Шалгаж байна...";
+        try {
+          const res = await activateLicenseCode(code, "student");
+          if (res) {
+            document.getElementById("paywall-modal").classList.add("hidden");
+            document.getElementById("promo-code-input").value = "";
+            showToast(`👑 Амжилттай! ${res.label} нээгдлээ.`);
+          } else {
+            showToast("❌ Идэвхжүүлэх код буруу эсвэл холболт удааширлаа.");
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = prevTxt;
         }
       });
 
@@ -2356,6 +2394,7 @@
       });
 
       document.getElementById("btn-open-auth").addEventListener("click", () => {
+        warmUpServer();
         if (state.user && !window.__isInviteLinkMode) {
           document.getElementById("auth-student-name").value = state.user.name || "";
           document.getElementById("auth-student-phone").value = state.user.phone || "";
@@ -2423,6 +2462,45 @@
         }
       });
 
+      async function verifyStudentInBackground(loginId, rawPass, passHash, sheetUrl, remember) {
+        if (!sheetUrl) return;
+        try {
+          const qs = new URLSearchParams({
+            action: "login", loginId, rawPass, passHash, deviceId: getDeviceId()
+          });
+          const data = await fetchJsonWithTimeout(`${sheetUrl}?${qs.toString()}`, {}, 11000);
+          if (!data) return;
+          if (!data.ok) {
+            if (data.error && /нууц үг|олдсонгүй|буруу/i.test(data.error)) {
+              showToast("⚠️ Сервер дээрх нууц үг өөрчлөгдсөн байна. Дахин нэвтэрнэ үү.");
+            }
+            return;
+          }
+          if (data.sessionToken) setSessionToken("student", data.sessionToken);
+          const freshBranches = data.profile?.branches || [];
+          const mergedProfile = { ...(data.profile || {}), passHash, branches: freshBranches };
+          if (remember) saveAccountRecord(mergedProfile);
+          if (state.user && state.user.phone === mergedProfile.phone) {
+            state.user = {
+              name: mergedProfile.name || state.user.name,
+              phone: mergedProfile.phone,
+              grade: mergedProfile.grade || state.user.grade,
+              region: mergedProfile.region || state.user.region,
+              teacherPhone: mergedProfile.teacherPhone || state.user.teacherPhone || ""
+            };
+            const beforeLen = (state.unlockedBranches || []).length;
+            if (freshBranches.length) {
+              state.unlockedBranches = Array.from(new Set([...(state.unlockedBranches || []), ...freshBranches]));
+            }
+            saveState();
+            if ((state.unlockedBranches || []).length > beforeLen) {
+              renderStats(); renderModules();
+            }
+            syncStudentTeacherContent();
+          }
+        } catch (e) {}
+      }
+
       document.getElementById("btn-login-student").addEventListener("click", async () => {
         const phone = document.getElementById("auth-student-phone").value.trim();
         const pass = document.getElementById("auth-student-pass").value.trim();
@@ -2450,6 +2528,7 @@
         const sheetUrl = getSheetUrl();
         let profile = null;
         let cloudBranches = [];
+        let fastCachedLogin = false;
 
         if (studentAuthMode === "register") {
           const name = document.getElementById("auth-student-name").value.trim();
@@ -2465,61 +2544,71 @@
             return;
           }
 
-          // Эхлээд сурагчийн бүртгэлийг серверт үүсгэнэ. Кодыг нэвтэрсний дараа идэвхжүүлнэ.
           let preBranches = [];
-
           if (sheetUrl) {
-            btn.disabled = true; btn.textContent = "Бүртгэж байна...";
+            btn.disabled = true; btn.textContent = "⏳ Бүртгэж байна...";
             try {
               const qs = new URLSearchParams({
                 action: "register", phone, name, grade, region, passHash, teacherPhone,
-                branches: preBranches.join(","), paidAmount: preBranches.length >= 4 ? 28000 : preBranches.length * 12000, deviceId: getDeviceId()
+                branches: preBranches.join(","), paidAmount: 0, deviceId: getDeviceId()
               });
-              const resp = await fetch(`${sheetUrl}?${qs.toString()}`);
-              const data = await resp.json();
+              const data = await fetchJsonWithTimeout(`${sheetUrl}?${qs.toString()}`, {}, 11000);
               if (!data.ok) {
-                btn.disabled = false; btn.textContent = prevBtnText;
                 showToast("❌ " + (data.error || "Бүртгэхэд алдаа гарлаа."));
                 return;
               }
               setSessionToken("student", data.sessionToken);
             } catch (e) {
-              btn.disabled = false; btn.textContent = prevBtnText;
-              showToast("❌ Сервертэй холбогдож чадсангүй. Бүртгэл хадгалагдаагүй тул интернетээ шалгаад дахин оролдоно уу.");
+              const isTimeout = e && e.name === "AbortError";
+              showToast(isTimeout
+                ? "⏱️ Сервер хариу өгөхдөө удааширлаа. Интернетээ шалгаад дахин оролдоно уу."
+                : "❌ Сервертэй холбогдож чадсангүй. Бүртгэл хадгалагдаагүй тул интернетээ шалгаад дахин оролдоно уу.");
               return;
+            } finally {
+              btn.disabled = false; btn.textContent = prevBtnText;
             }
-            btn.disabled = false; btn.textContent = prevBtnText;
           }
-          profile = { name, phone, grade, region, teacherPhone, passHash };
+          profile = { name, phone, grade, region, teacherPhone, passHash, branches: preBranches };
           cloudBranches = preBranches;
           if (remember) saveAccountRecord(profile);
         } else {
-          if (sheetUrl) {
-            btn.disabled = true; btn.textContent = "Шалгаж байна...";
+          // Хурдан кэш нэвтрэлт: Энэ төхөөрөмж дээр өмнө нь нэвтэрсэн бол хүлээлгүй шууд оруулна
+          const saved = all[phone];
+          if (saved && saved.passHash === passHash && !code && !isCodeLogin) {
+            profile = saved;
+            cloudBranches = Array.isArray(saved.branches) ? saved.branches : [];
+            fastCachedLogin = true;
+          } else if (sheetUrl) {
+            btn.disabled = true; btn.textContent = "⏳ Шалгаж байна...";
             try {
               const qs = new URLSearchParams({
                 action: "login", loginId: phone, rawPass: pass, passHash, deviceId: getDeviceId()
               });
-              const resp = await fetch(`${sheetUrl}?${qs.toString()}`);
-              const data = await resp.json();
-              btn.disabled = false; btn.textContent = prevBtnText;
+              const data = await fetchJsonWithTimeout(`${sheetUrl}?${qs.toString()}`, {}, 11000);
               if (!data.ok) {
                 showToast("❌ " + (data.error || "Нэвтрэхэд алдаа гарлаа."));
                 return;
               }
-              profile = { ...data.profile, passHash };
-              setSessionToken("student", data.sessionToken);
               cloudBranches = data.profile.branches || [];
+              profile = { ...data.profile, passHash, branches: cloudBranches };
+              setSessionToken("student", data.sessionToken);
               if (remember) saveAccountRecord(profile);
             } catch (e) {
+              if (saved && saved.passHash === passHash) {
+                profile = saved;
+                cloudBranches = Array.isArray(saved.branches) ? saved.branches : [];
+                fastCachedLogin = true;
+              } else {
+                const isTimeout = e && e.name === "AbortError";
+                showToast(isTimeout
+                  ? "⏱️ Сервер удааширлаа. Интернетээ шалгаад дахин оролдоно уу."
+                  : "❌ Сервертэй холбогдож чадсангүй. Интернетээ шалгаад дахин нэвтэрнэ үү.");
+                return;
+              }
+            } finally {
               btn.disabled = false; btn.textContent = prevBtnText;
-              showToast("❌ Сервертэй холбогдож чадсангүй. Интернетээ шалгаад дахин нэвтэрнэ үү.");
-              return;
             }
-          }
-
-          if (!profile) {
-            const saved = all[phone];
+          } else {
             if (!saved) {
               showToast("Бүртгэл олдсонгүй. 'Шинээр бүртгүүлэх' хэсгийг ашиглана уу.");
               setStudentSubtab("register");
@@ -2554,17 +2643,31 @@
         }
 
         if (code) {
-          const res = await activateLicenseCode(code, "student", phone);
-          if (!res) { showToast("❌ Оруулсан идэвхжүүлэх код буруу байна."); return; }
-          renderProgressView();
-          showToast(`👑 Сайн байна уу, ${profile.name}! ${res.label} нээгдлээ.`);
+          btn.disabled = true; btn.textContent = "⏳ Код идэвхжүүлж байна...";
+          try {
+            const res = await activateLicenseCode(code, "student", phone);
+            if (!res) { showToast("❌ Оруулсан идэвхжүүлэх код буруу байна."); return; }
+            if (remember) {
+              profile.branches = state.unlockedBranches;
+              saveAccountRecord(profile);
+            }
+            renderProgressView();
+            showToast(`👑 Сайн байна уу, ${profile.name}! ${res.label} нээгдлээ.`);
+          } finally {
+            btn.disabled = false; btn.textContent = prevBtnText;
+          }
         } else {
           saveState(); renderStats(); renderModules(); renderProgressView();
           showToast(`🎓 Сайн байна уу, ${profile.name}!`);
         }
-        sendSheetEvent("student_login", { grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "", hasCode: !!(code || state.unlockedBranches.length), joinedAt: profile.joinedAt || new Date().toISOString() });
-        syncStudentTeacherContent();
+
         document.getElementById("auth-modal").classList.add("hidden");
+        sendSheetEvent("student_login", { grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "", hasCode: !!(code || state.unlockedBranches.length), joinedAt: profile.joinedAt || new Date().toISOString() });
+        if (fastCachedLogin) {
+          verifyStudentInBackground(phone, pass, passHash, sheetUrl, remember);
+        } else {
+          syncStudentTeacherContent();
+        }
       });
 
       let cachedTeacherData = { students: [], quizResults: [], assignedTasks: [] };
@@ -3207,8 +3310,7 @@
         const tPhone = state.user && state.user.teacherPhone;
         if (!url || !tPhone || state.role !== "student") return;
         try {
-          const r = await fetch(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}&sessionToken=${encodeURIComponent(getSessionToken())}`);
-          const data = await r.json();
+          const data = await fetchJsonWithTimeout(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}&sessionToken=${encodeURIComponent(getSessionToken())}`, {}, 9000);
           const tasks = (data.tasks || []).filter(t =>
             t.target === "Бүх сурагч" || t.target === state.user.grade || t.target === state.user.phone
           );
@@ -3352,6 +3454,18 @@
         });
       }
 
+      async function verifyTeacherInBackground(phone, passHash, teacherUrl) {
+        if (!teacherUrl) return;
+        try {
+          const qs = new URLSearchParams({ action: "teacher_auth", phone, passHash });
+          const data = await fetchJsonWithTimeout(`${teacherUrl}?${qs.toString()}`, {}, 11000);
+          if (data && data.ok && data.sessionToken) {
+            setSessionToken("teacher", data.sessionToken);
+            loadTeacherDashboard();
+          }
+        } catch (e) {}
+      }
+
       document.getElementById("btn-login-teacher").addEventListener("click", async () => {
         const phone = document.getElementById("auth-teacher-phone").value.trim();
         const pass = document.getElementById("auth-teacher-pass").value.trim();
@@ -3367,9 +3481,12 @@
           return;
         }
 
+        const btn = document.getElementById("btn-login-teacher");
+        const prevBtnText = btn.textContent;
         const passHash = hashSecret(pass || code);
         const all = getTeacherAccs();
         let profile = null;
+        let fastTeacherLogin = false;
 
         if (teacherAuthMode === "register") {
           const name = document.getElementById("auth-teacher-name").value.trim();
@@ -3379,51 +3496,73 @@
             return;
           }
           profile = { name, school, phone, passHash, trialStartedAt: Date.now(), verified: false, deviceId: getDeviceId(), joinedAt: new Date().toISOString() };
-          if (code) {
-            const res = await activateLicenseCode(code, "teacher", phone, name);
-            if (!res) { showToast("❌ Багшийн лицензийн код буруу байна."); return; }
-            profile.verified = true;
-          }
-          const teacherUrl = getSheetUrl();
-          if (teacherUrl) {
-            try {
+          btn.disabled = true; btn.textContent = "⏳ Бүртгэж байна...";
+          try {
+            const teacherUrl = getSheetUrl();
+            const tasks = [];
+            if (code) tasks.push(activateLicenseCode(code, "teacher", phone, name));
+            if (teacherUrl) {
               const qs = new URLSearchParams({ action: "teacher_register", name, phone, school, passHash });
-              const resp = await fetch(`${teacherUrl}?${qs.toString()}`);
-              const data = await resp.json();
-              if (!data.ok) { showToast("❌ " + (data.error || "Багшийн бүртгэл амжилтгүй.")); return; }
+              tasks.push(fetchJsonWithTimeout(`${teacherUrl}?${qs.toString()}`, {}, 11000));
+            }
+            const results = await Promise.all(tasks);
+            let idx = 0;
+            if (code) {
+              const res = results[idx++];
+              if (!res) { showToast("❌ Багшийн лицензийн код буруу байна."); return; }
+              profile.verified = true;
+            }
+            if (teacherUrl) {
+              const data = results[idx];
+              if (!data || !data.ok) { showToast("❌ " + (data?.error || "Багшийн бүртгэл амжилтгүй.")); return; }
               setSessionToken("teacher", data.sessionToken);
-            } catch (e) { showToast("❌ Серверт багшийн бүртгэл хадгалагдсангүй. Интернетээ шалгана уу."); return; }
+            }
+          } catch (e) {
+            const isTimeout = e && e.name === "AbortError";
+            showToast(isTimeout ? "⏱️ Сервер удааширлаа. Дахин оролдоно уу." : "❌ Серверт багшийн бүртгэл хадгалагдсангүй. Интернетээ шалгана уу.");
+            return;
+          } finally {
+            btn.disabled = false; btn.textContent = prevBtnText;
           }
           saveTeacherAcc(profile);
           showToast(`👨‍🏫 Амжилттай! ${name} багшид 14 хоногийн бүтэн эрх нээгдлээ.`);
         } else {
-          if (code) {
-            const res = await activateLicenseCode(code, "teacher", phone, all[phone]?.name || "Багш");
-            if (!res) { showToast("❌ Багшийн тусгай код буруу байна."); return; }
-            profile = all[phone] || { name: "Багш", school: "-", phone, passHash, trialStartedAt: Date.now(), verified: true };
-            profile.verified = true;
-            saveTeacherAcc(profile);
+          const saved = all[phone];
+          const teacherUrl = getSheetUrl();
+          if (!code && saved && (deviceTrusted || saved.passHash === passHash)) {
+            profile = saved;
+            fastTeacherLogin = true;
           } else {
-            const saved = all[phone];
-            const teacherUrl = getSheetUrl();
-            if (teacherUrl) {
-              try {
+            btn.disabled = true; btn.textContent = "⏳ Нэвтэрч байна...";
+            try {
+              if (code) {
+                const res = await activateLicenseCode(code, "teacher", phone, saved?.name || "Багш");
+                if (!res) { showToast("❌ Багшийн тусгай код буруу байна."); return; }
+                profile = saved || { name: "Багш", school: "-", phone, passHash, trialStartedAt: Date.now(), verified: true };
+                profile.verified = true;
+                saveTeacherAcc(profile);
+              } else if (teacherUrl) {
                 const qs = new URLSearchParams({ action: "teacher_auth", phone, passHash });
-                const resp = await fetch(`${teacherUrl}?${qs.toString()}`);
-                const data = await resp.json();
+                const data = await fetchJsonWithTimeout(`${teacherUrl}?${qs.toString()}`, {}, 11000);
                 if (!data.ok) { showToast("❌ " + (data.error || "Багш нэвтэрч чадсангүй.")); return; }
                 setSessionToken("teacher", data.sessionToken);
                 profile = saved || { name: data.name || "Багш", school: "-", phone, passHash, trialStartedAt: Date.now(), verified: false };
                 saveTeacherAcc(profile);
-              } catch (e) { showToast("❌ Сервертэй холбогдож чадсангүй. Дахин оролдоно уу."); return; }
-            } else {
-              if (!saved) {
-                showToast("Энэ төхөөрөмжид багшийн бүртгэл олдсонгүй. Интернеттэй үед эхлээд бүртгүүлнэ үү.");
-                setTeacherSubtab("register");
-                return;
+              } else {
+                if (!saved) {
+                  showToast("Энэ төхөөрөмжид багшийн бүртгэл олдсонгүй. Интернеттэй үед эхлээд бүртгүүлнэ үү.");
+                  setTeacherSubtab("register");
+                  return;
+                }
+                if (!deviceTrusted && saved.passHash !== passHash) { showToast("❌ Нууц үг буруу байна."); return; }
+                profile = saved;
               }
-              if (!deviceTrusted && saved.passHash !== passHash) { showToast("❌ Нууц үг буруу байна."); return; }
-              profile = saved;
+            } catch (e) {
+              const isTimeout = e && e.name === "AbortError";
+              showToast(isTimeout ? "⏱️ Сервер удааширлаа. Дахин оролдоно уу." : "❌ Сервертэй холбогдож чадсангүй. Дахин оролдоно уу.");
+              return;
+            } finally {
+              btn.disabled = false; btn.textContent = prevBtnText;
             }
           }
           showToast(`👨‍🏫 Тавтай морил, ${profile.name}!`);
@@ -3436,7 +3575,11 @@
         saveState(); renderStats(); renderModules();
         document.getElementById("auth-modal").classList.add("hidden");
         document.getElementById("teacher-modal").classList.remove("hidden");
-        loadTeacherDashboard();
+        if (fastTeacherLogin) {
+          verifyTeacherInBackground(phone, passHash, getSheetUrl());
+        } else {
+          loadTeacherDashboard();
+        }
       });
 
       // Лого дээр 5 удаа хурдан дарвал Админ цонх нээгдэнэ (Утас болон компьютерт)
@@ -3466,8 +3609,18 @@
           return;
         }
 
+        const adminBtn = document.getElementById("btn-login-admin");
+        const prevAdminTxt = adminBtn.textContent;
         const pin = document.getElementById("auth-admin-pin").value.trim();
-        const res = await activateLicenseCode(pin, "admin");
+        adminBtn.disabled = true;
+        adminBtn.textContent = "⏳ Шалгаж байна...";
+        let res = null;
+        try {
+          res = await activateLicenseCode(pin, "admin");
+        } finally {
+          adminBtn.disabled = false;
+          adminBtn.textContent = prevAdminTxt;
+        }
         if (!res) {
           lockInfo.fails = (lockInfo.fails || 0) + 1;
           if (lockInfo.fails >= 3) {
@@ -3551,8 +3704,7 @@
         const url = getSheetUrl();
         if (!url || !state.user || !/^\d{8}$/.test(state.user.phone || "") || state.role !== "student") return;
         try {
-          const r = await fetch(`${url}?action=check_my_access&phone=${encodeURIComponent(state.user.phone)}&sessionToken=${encodeURIComponent(getSessionToken())}`);
-          const data = await r.json();
+          const data = await fetchJsonWithTimeout(`${url}?action=check_my_access&phone=${encodeURIComponent(state.user.phone)}&sessionToken=${encodeURIComponent(getSessionToken())}`, {}, 9000);
           if (Array.isArray(data.branches) && data.branches.length) {
             const before = (state.unlockedBranches || []).length;
             state.unlockedBranches = Array.from(new Set([...(state.unlockedBranches || []), ...data.branches]));
