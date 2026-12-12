@@ -2344,7 +2344,10 @@
         document.getElementById("sim-timer").textContent = "10:00"; renderSim();
       });
       document.getElementById("btn-reset-progress").addEventListener("click", () => {
-        state.doneIds = []; state.scores = {}; state.variants = {}; state.variantScores = {}; state.maxScores = {}; saveState(); renderStats(); renderModules(); renderProgressView();
+        state.doneIds = []; state.scores = {}; state.variants = {}; state.variantScores = {}; state.variantDetails = {}; state.maxScores = {};
+        if (state.user?.phone) saveUserProgressSnapshot(state.user.phone);
+        saveState(); renderStats(); renderModules(); renderProgressView();
+        showToast("🗑️ Бэлтгэлийн ахиц тэглэгдлээ.");
       });
 
       // Нэвтрэх цонх ба 3 үүрэг
@@ -2553,9 +2556,10 @@
         if (code) {
           const res = await activateLicenseCode(code, "student", phone);
           if (!res) { showToast("❌ Оруулсан идэвхжүүлэх код буруу байна."); return; }
+          renderProgressView();
           showToast(`👑 Сайн байна уу, ${profile.name}! ${res.label} нээгдлээ.`);
         } else {
-          saveState(); renderStats(); renderModules();
+          saveState(); renderStats(); renderModules(); renderProgressView();
           showToast(`🎓 Сайн байна уу, ${profile.name}!`);
         }
         sendSheetEvent("student_login", { grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "", hasCode: !!(code || state.unlockedBranches.length), joinedAt: profile.joinedAt || new Date().toISOString() });
