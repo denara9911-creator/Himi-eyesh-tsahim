@@ -2104,17 +2104,33 @@
 
       function cleanQuestionClone(el) {
         const c = el.cloneNode(true);
-        c.querySelectorAll("script, select, textarea, nav, footer, .no-print, #variant-select, .answer-box, .solution, .explanation, [data-solution], [data-answer-reveal]").forEach(n => n.remove());
+        const ownerDoc = el.ownerDocument || document;
+        c.querySelectorAll("script, textarea, nav, footer, .no-print, #variant-select, .swap-var-btn, .swap-open-btn, .q-actions, .q-feedback, .open-actions, .conf-slot, .fb-slot, .answer-box, .solution, .explanation, [data-solution], [data-answer-reveal]").forEach(n => n.remove());
+        c.querySelectorAll("select").forEach(sel => {
+          if (sel.id === "variant-select") { sel.remove(); return; }
+          const opts = Array.from(sel.options || [])
+            .filter(o => o.value !== "" && !/^--\s*Сонгох\s*--$/i.test((o.textContent || "").trim()))
+            .map((o, idx) => `${String.fromCharCode(65 + idx)}) ${(o.textContent || "").trim()}`);
+          const wrap = ownerDoc.createElement("div");
+          wrap.className = "mt-1 text-[11px] font-semibold text-slate-700";
+          wrap.innerHTML = `<span class="inline-block border border-slate-400 rounded px-2 py-0.5 mr-2 bg-white">Хариу: _____</span>` +
+            (opts.length ? `<span class="text-slate-600">${opts.join(" &nbsp;•&nbsp; ")}</span>` : "");
+          sel.replaceWith(wrap);
+        });
         c.querySelectorAll("button").forEach(btn => {
           const txt = (btn.innerText || btn.textContent || "").trim();
-          const isOption = /^[A-EА-Д1-5][).\s]/i.test(txt) || btn.closest(".options, .opts, [class*='opt'], [class*='grid']");
-          const isControl = /^(Шалгах|Хариу|Тайлбар|Бодолт|Шинэчлэх|Илгээх|Дахин|Өмнөх|Дараах|Оноо)/i.test(txt);
+          const isOption = /^[A-EА-Д1-5][).\s]/i.test(txt) || btn.classList.contains("opt-btn") || btn.closest(".options, .opts, [class*='opt']");
+          const isControl = /^(Шалгах|Хариу|Тайлбар|Бодолт|Шинэчлэх|Илгээх|Дахин|Өмнөх|Дараах|Оноо|Задгай)/i.test(txt) || /Ижил/i.test(txt);
           if (!isOption || isControl) {
             btn.remove();
           } else {
             btn.removeAttribute("onclick");
             btn.disabled = false;
           }
+        });
+        c.querySelectorAll("input").forEach(inp => {
+          inp.removeAttribute("value");
+          inp.value = "";
         });
         c.querySelectorAll("[class]").forEach(n => {
           n.classList.remove("correct", "wrong", "selected", "is-correct", "is-wrong", "bg-emerald-50", "bg-emerald-100", "bg-rose-50", "bg-rose-100", "border-emerald-500", "border-rose-500", "ring-emerald-500", "ring-rose-500");
@@ -2123,20 +2139,25 @@
       }
 
       function extractQuestionNodes(doc) {
+        const part1 = Array.from(doc.querySelectorAll("#part1-container > div")).filter(el => (el.textContent || "").trim().length > 12);
+        const part2 = Array.from(doc.querySelectorAll("#open-part2-container > div")).filter(el => (el.textContent || "").trim().length > 12);
+        if (part1.length > 0 || part2.length > 0) {
+          return [...part1, ...part2];
+        }
         const selectors = [
           ".question-card", ".question-box", ".question-item", ".question",
           ".task-card", ".task-item", ".quiz-card", ".quiz-question",
           "[data-question]", "[data-q]"
         ];
         for (const sel of selectors) {
-          const found = Array.from(doc.body.querySelectorAll(sel)).filter(el => el.innerText && el.innerText.trim().length > 12);
+          const found = Array.from(doc.body.querySelectorAll(sel)).filter(el => (el.textContent || "").trim().length > 12);
           if (found.length >= 2) return found;
         }
-        const containers = ["#quiz-container", "#questions-container", "#questions", "#tasks", "#quiz", "main"];
+        const containers = ["#quiz-container", "#questions-container", "#questions", "#tasks", "#quiz", "#panel-test", "main"];
         for (const cSel of containers) {
           const container = doc.body.querySelector(cSel);
-          if (container) {
-            const kids = Array.from(container.children).filter(el => !/^(SCRIPT|STYLE|BUTTON|HEADER|FOOTER|NAV)$/i.test(el.tagName) && el.innerText && el.innerText.trim().length > 20);
+          if (container && container.id !== "panel-learn" && container.id !== "panel-analysis") {
+            const kids = Array.from(container.children).filter(el => !/^(SCRIPT|STYLE|BUTTON|HEADER|FOOTER|NAV)$/i.test(el.tagName) && (el.textContent || "").trim().length > 20);
             if (kids.length >= 2) return kids;
           }
         }
@@ -2200,7 +2221,7 @@
             </div>
           </div>
           ${bodyContent}
-          <script>window.onload=()=>setTimeout(()=>window.print(),650);<\/script>
+          <script>window.onload=()=>setTimeout(()=>window.print(),900);<\/script>
         </body></html>`);
         printWin.document.close();
         return true;
@@ -2300,7 +2321,10 @@
             if (!opened) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
             status.textContent = `Бэлэн: ${variant}-р хувилбар. Хэвлэх цонхноос PDF болгон хадгална.`;
           } catch (err) {
-            status.textContent = "Шалгалтын хуудсыг боловсруулахад алдаа гарлаа: " + err.message;
+            const isLocal = window.location.protocol === "file:";
+            status.textContent = isLocal
+              ? "Анхаар: Компьютер дээрээс (file://) шууд нээхэд хөтөч даалгаврын файлыг уншихыг хориглодог. GitHub Pages эсвэл локал сервер (Live Server / http://localhost) ашиглана уу."
+              : "Шалгалтын хуудсыг боловсруулахад алдаа гарлаа: " + err.message;
           }
         };
         frame.onerror = () => { status.textContent = "Сэдвийн файл ачаалж чадсангүй. GitHub Pages дээрх даалгаврын файлыг шалгана уу."; };
