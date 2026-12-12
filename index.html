@@ -715,7 +715,7 @@
             <span id="t-exam-status" class="text-[11px] font-semibold text-slate-600">Сонгосон сэдвийн бодит даалгаврыг ачаална.</span>
           </div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Даалгавар бүр мөрөөр хуваагдаж, <b>зүүн талд тест даалгавар</b>, <b>баруун талд сурагчийн өөрийн үгээр тайлбар бичих шугамтай зай</b> гарна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
+        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Даалгавар бүр мөрөөр хуваагдаж, <b>зүүн талд тест даалгавар (өөрийнх нь хэвээр)</b>, <b>баруун талд сурагчийн тайлбар бичих хоосон дөрвөлжин зай</b> гарна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
         <iframe id="t-exam-source-frame" title="Шалгалтын даалгавар ачаалах" class="hidden" aria-hidden="true"></iframe>
       </div>
 
@@ -2104,9 +2104,20 @@
 
       function cleanQuestionClone(el) {
         const c = el.cloneNode(true);
-        c.querySelectorAll("script, button, input, select, textarea, nav, header, footer, .no-print, #variant-select, .answer-box, .solution, .explanation, [data-solution], [data-answer-reveal]").forEach(n => n.remove());
+        c.querySelectorAll("script, select, textarea, nav, footer, .no-print, #variant-select, .answer-box, .solution, .explanation, [data-solution], [data-answer-reveal]").forEach(n => n.remove());
+        c.querySelectorAll("button").forEach(btn => {
+          const txt = (btn.innerText || btn.textContent || "").trim();
+          const isOption = /^[A-EА-Д1-5][).\s]/i.test(txt) || btn.closest(".options, .opts, [class*='opt'], [class*='grid']");
+          const isControl = /^(Шалгах|Хариу|Тайлбар|Бодолт|Шинэчлэх|Илгээх|Дахин|Өмнөх|Дараах|Оноо)/i.test(txt);
+          if (!isOption || isControl) {
+            btn.remove();
+          } else {
+            btn.removeAttribute("onclick");
+            btn.disabled = false;
+          }
+        });
         c.querySelectorAll("[class]").forEach(n => {
-          n.classList.remove("correct", "wrong", "selected", "is-correct", "is-wrong", "bg-emerald-50", "bg-emerald-100", "bg-rose-50", "bg-rose-100", "border-emerald-500", "border-rose-500");
+          n.classList.remove("correct", "wrong", "selected", "is-correct", "is-wrong", "bg-emerald-50", "bg-emerald-100", "bg-rose-50", "bg-rose-100", "border-emerald-500", "border-rose-500", "ring-emerald-500", "ring-rose-500");
         });
         return c;
       }
@@ -2134,43 +2145,43 @@
 
       function waitMs(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-      function openExamPrintWindow({ title, variantLabel, mins, note, rowsHtml, fallbackHtml }) {
+      function extractHeadStyles(doc) {
+        if (!doc || !doc.head) return "";
+        return Array.from(doc.head.querySelectorAll("style, link[rel='stylesheet'], script[src*='tailwind']")).map(n => n.outerHTML).join("\n");
+      }
+
+      function openExamPrintWindow({ title, variantLabel, mins, note, rowsHtml, fallbackHtml, headAssets }) {
         const printWin = window.open("", "_blank");
         if (!printWin) return false;
         const safeTitle = String(title || "").replace(/[<>]/g, "");
         const safeNote = String(note || "").replace(/[<>]/g, "");
         const bodyContent = rowsHtml
           ? `<div class="exam-list">${rowsHtml}</div>`
-          : `<div class="sheet"><section class="questions">${fallbackHtml}</section><section class="work"></section></div>`;
+          : `<div class="sheet"><section class="questions">${fallbackHtml}</section><section class="work"><div class="a-box" style="min-height:165mm"></div></section></div>`;
 
         printWin.document.open();
-        printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variantLabel}</title><style>
-          @page{size:A4 landscape;margin:9mm 10mm}
+        printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variantLabel}</title>${headAssets || ""}<style>
+          @page{size:A4 landscape;margin:8mm 10mm}
           *{box-sizing:border-box}
-          body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;font-size:9.5pt;line-height:1.42;background:#fff}
+          body{font-family:Inter,Arial,Helvetica,sans-serif;color:#111;margin:0;padding:4mm;font-size:9.5pt;line-height:1.4;background:#fff!important}
           .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:8px 14px;margin-bottom:5mm;border-radius:6px}
           .toolbar button{background:#10b981;color:#fff;border:0;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:10pt}
           .exam-head{border-bottom:1.5px solid #334155;padding-bottom:3mm;margin-bottom:4mm}
-          h1{font-size:14pt;margin:0 0 2.5mm;letter-spacing:.2px}
-          .meta{display:flex;gap:4mm 9mm;flex-wrap:wrap;font-size:9.5pt}
+          .exam-head h1{font-size:14pt;font-weight:800;margin:0 0 2.5mm;letter-spacing:.2px;color:#0f172a}
+          .meta{display:flex;gap:3mm 8mm;flex-wrap:wrap;font-size:9.5pt}
           .exam-list{display:flex;flex-direction:column;gap:4mm}
-          .exam-row{display:grid;grid-template-columns:1.12fr 0.88fr;gap:5mm;border:1px solid #cbd5e1;border-radius:5px;padding:3.5mm;break-inside:avoid;page-break-inside:avoid;align-items:stretch}
-          .q-col{min-width:0;overflow-wrap:anywhere;border-right:1px dashed #cbd5e1;padding-right:4mm}
-          .q-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2mm;padding-bottom:1.5mm;border-bottom:1px solid #e2e8f0;font-size:8.5pt;font-weight:700;color:#334155}
-          .q-src{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-size:8pt;color:#475569}
+          .exam-row{display:grid;grid-template-columns:1.2fr 0.8fr;gap:5mm;break-inside:avoid;page-break-inside:avoid;align-items:stretch}
+          .q-col{min-width:0;overflow-wrap:anywhere;position:relative}
+          .q-src-tag{display:inline-block;margin-bottom:1.5mm;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-size:7.5pt;font-weight:700;color:#475569}
           .a-col{display:flex;flex-direction:column;min-height:42mm}
-          .a-title{font-size:8.5pt;font-weight:700;color:#334155;margin-bottom:2mm}
-          .a-lines{flex:1;min-height:35mm;border:1px solid #cbd5e1;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 6.8mm,#cbd5e1 6.9mm,#cbd5e1 7.1mm)}
-          .sheet{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6mm;align-items:stretch}
-          .questions{border-right:1px solid #aaa;padding-right:5mm;min-width:0;overflow-wrap:anywhere}
-          .work{border:1px solid #999;min-height:165mm;padding:4mm}
-          .work:before{content:'Сурагчийн бодолт, тайлбар (өөрийн үгээр)';font-weight:bold;display:block;margin-bottom:3mm}
-          .work:after{content:'';display:block;height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.5mm,#ddd 7.6mm,#ddd 7.8mm)}
+          .a-box{flex:1;width:100%;min-height:42mm;border:1px solid #1e293b;border-radius:2px;background:#ffffff;padding:2.5mm 3.5mm}.a-box-title{font-size:9pt;font-weight:600;color:#334155}
+          .sheet{display:grid;grid-template-columns:1.2fr 0.8fr;gap:6mm;align-items:stretch}
+          .questions{min-width:0;overflow-wrap:anywhere}
+          .work{display:flex;flex-direction:column}
           img{max-width:100%;height:auto}
           table{max-width:100%;border-collapse:collapse;margin:2mm 0}
           td,th{border:1px solid #94a3b8;padding:2px 4px;font-size:8.5pt}
-          .q-col button,.q-col input,.q-col select,.questions button,.questions input,.questions select{display:none!important}
-          @media print{.no-print{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+          @media print{body{padding:0}.no-print{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
         </style></head><body>
           <div class="toolbar no-print">
             <span>📄 Хэвлэх цонх нээгдэхэд <b>“PDF болгон хадгалах”</b> сонголтыг дарна уу.</span>
@@ -2234,22 +2245,18 @@
                   rowsHtml += `
                     <div class="exam-row">
                       <div class="q-col">
-                        <div class="q-head">
-                          <span>Даалгавар ${i + 1}</span>
-                          ${showSrc ? `<span class="q-src">Хувилбар #${rv}</span>` : ""}
-                        </div>
+                        ${showSrc ? `<div class="q-src-tag">Даалгавар ${i + 1} • Хувилбар #${rv}</div>` : ""}
                         ${qNode.outerHTML}
                       </div>
                       <div class="a-col">
-                        <div class="a-title">Тайлбар / Бодолт (өөрийн үгээр):</div>
-                        <div class="a-lines"></div>
+                        <div class="a-box"><div class="a-box-title">Хариултын тайлбар хэсэг</div></div>
                       </div>
                     </div>`;
                 }
                 const opened = openExamPrintWindow({
                   title: mod.title,
                   variantLabel: "Санамсаргүй холимог (1–10)",
-                  mins, note, rowsHtml
+                  mins, note, rowsHtml, headAssets: extractHeadStyles(doc)
                 });
                 if (!opened) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
                 status.textContent = `Бэлэн (${qCount} даалгавар): ${picks.slice(0, 6).join(", ")}${picks.length > 6 ? "..." : ""}`;
@@ -2273,15 +2280,11 @@
               rowsHtml = qNodes.map((qNode, i) => `
                 <div class="exam-row">
                   <div class="q-col">
-                    <div class="q-head">
-                      <span>Даалгавар ${i + 1}</span>
-                      ${showSrc ? `<span class="q-src">Хувилбар #${variant}</span>` : ""}
-                    </div>
+                    ${showSrc ? `<div class="q-src-tag">Даалгавар ${i + 1} • Хувилбар #${variant}</div>` : ""}
                     ${qNode.outerHTML}
                   </div>
                   <div class="a-col">
-                    <div class="a-title">Тайлбар / Бодолт (өөрийн үгээр):</div>
-                    <div class="a-lines"></div>
+                    <div class="a-box"><div class="a-box-title">Хариултын тайлбар хэсэг</div></div>
                   </div>
                 </div>`).join("");
             } else {
@@ -2292,7 +2295,7 @@
             const opened = openExamPrintWindow({
               title: mod.title,
               variantLabel: `${variant}-р хувилбар`,
-              mins, note, rowsHtml, fallbackHtml
+              mins, note, rowsHtml, fallbackHtml, headAssets: extractHeadStyles(doc)
             });
             if (!opened) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
             status.textContent = `Бэлэн: ${variant}-р хувилбар. Хэвлэх цонхноос PDF болгон хадгална.`;
