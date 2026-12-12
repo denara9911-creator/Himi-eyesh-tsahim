@@ -159,6 +159,44 @@
       </div>
     </section>
 
+    <!-- БАГШИЙН ЗӨВХӨН БАГШИД ЗОРИУЛСАН МЭДЭЭЛЭЛ, СУРАГЧИЙН ТОО, ЯВЦ, УРАМШУУЛАЛ -->
+    <section id="teacher-welcome" class="hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-emerald-50 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">👨‍🏫 Багшийн ажлын талбар</span>
+          <h2 id="teacher-welcome-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Тавтай морил, багш аа!</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Та сурагчдынхаа явцыг хянах, даалгавар оноох, А4 шалгалтын PDF бэлтгэх болон урилгын урамшууллаа эндээс шууд удирдана уу.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-tw-open-panel" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">👨‍🏫 Багшийн самбар →</button>
+          <button type="button" id="btn-tw-copy-invite" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold transition">🔗 Урилга хуулах</button>
+          <button type="button" id="btn-tw-open-chat" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">💬 Систем рүү чатлах</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-2xl bg-white border border-slate-200 p-3">
+          <div class="text-[11px] font-bold text-slate-500">Миний нийт сурагч</div>
+          <div id="tw-total-students" class="text-xl font-black text-slate-900 mt-0.5">0</div>
+        </div>
+        <div class="rounded-2xl bg-white border border-indigo-200 p-3">
+          <div class="text-[11px] font-bold text-indigo-700">Сурагчдын дундаж явц</div>
+          <div id="tw-avg-progress" class="text-xl font-black text-indigo-700 mt-0.5">0 / 69</div>
+        </div>
+        <div class="rounded-2xl bg-white border border-emerald-200 p-3">
+          <div class="text-[11px] font-bold text-emerald-700">Төлбөртэй сурагч</div>
+          <div id="tw-paid-students" class="text-xl font-black text-emerald-700 mt-0.5">0 / 5</div>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-bold text-amber-800">Таны урамшуулал</span>
+            <span id="tw-bonus-status" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-200 text-amber-900">⏳ Аваагүй</span>
+          </div>
+          <div id="tw-bonus-amount" class="text-xl font-black text-amber-700 mt-0.5">0₮</div>
+        </div>
+      </div>
+    </section>
+
     <!-- 1 ЖИЛИЙН ЛИЦЕНЗИЙН ТӨЛӨВ / СУНГАХ МЭДЭГДЭЛ -->
     <section id="license-status-banner" class="hidden rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-bold shadow-xs">
       <div id="license-status-text"></div>
@@ -942,6 +980,29 @@
     </div>
   </section>
 
+  <!-- БАГШИЙН СИСТЕМ / АДМИН РУУ ШУУД ЧАТ БИЧИХ ТАЛБАР -->
+  <div id="teacher-chat-widget" class="hidden fixed bottom-5 left-5 z-40">
+    <div id="teacher-chat-box" class="hidden mb-2 w-80 sm:w-96 bg-white rounded-3xl border border-indigo-200 shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold">💬 Систем / Админ руу шууд чат</div>
+          <div id="teacher-chat-identity" class="text-[10px] text-cyan-300 font-semibold">Багшийн нэр, утастайгаа илгээгдэнэ</div>
+        </div>
+        <button type="button" id="btn-close-teacher-chat" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+      </div>
+      <div id="teacher-chat-history" class="max-h-56 overflow-y-auto p-3 space-y-2 bg-slate-50 text-xs">
+        <div class="text-[11px] text-slate-500 text-center py-3">Системийн талаарх санал, хүсэлтээ шууд бичээрэй. Админд таны нэр болон утасны дугаартай хамт очно.</div>
+      </div>
+      <div class="p-2.5 border-t border-slate-200 bg-white flex gap-2">
+        <input id="teacher-chat-input" type="text" placeholder="Санал, хүсэлтээ бичих..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+        <button type="button" id="btn-send-teacher-chat" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">Илгээх</button>
+      </div>
+    </div>
+    <button type="button" id="btn-toggle-teacher-chat" class="px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition">
+      💬 Админ / Систем рүү чатлах
+    </button>
+  </div>
+
   <footer class="mt-auto border-t border-slate-200 bg-white py-4 px-4 text-center text-[11px] text-slate-500">
     Химийн ЭЕШ-ийн Бэлтгэлийн Платформ • Оюуны өмч хуулиар хамгаалагдсан © 2026 М.Дэлгэрнаран
   </footer>
@@ -1344,13 +1405,29 @@
         study.classList.remove("hidden");
       }
 
-      // Нэрээр угтах мэндчилгээ
+      const stuWelcome = document.getElementById("student-welcome");
+      const teaWelcome = document.getElementById("teacher-welcome");
+      const teaChatWidget = document.getElementById("teacher-chat-widget");
+      const isTeacher = state.role === "teacher";
+
+      if (stuWelcome) stuWelcome.classList.toggle("hidden", isTeacher);
+      if (teaWelcome) teaWelcome.classList.toggle("hidden", !isTeacher);
+      if (teaChatWidget) teaChatWidget.classList.toggle("hidden", !isTeacher);
+
+      const teaTitle = document.getElementById("teacher-welcome-title");
+      if (teaTitle && state.user && state.user.name) {
+        teaTitle.textContent = `Тавтай морил, ${state.user.name} багш аа!`;
+      }
+      const chatIdent = document.getElementById("teacher-chat-identity");
+      if (chatIdent && state.user) {
+        chatIdent.textContent = `${state.user.name || "Багш"} • ${state.user.phone || "-"}`;
+      }
+
+      // Сурагчийн нэрээр угтах мэндчилгээ
       const welcomeTitle = document.getElementById("student-welcome-title");
       if (welcomeTitle) {
         if (state.user && state.user.name) {
-          welcomeTitle.textContent = state.role === "teacher"
-            ? `Тавтай морил, ${state.user.name} багш аа!`
-            : `Тавтай морил, ${state.user.name} аа!`;
+          welcomeTitle.textContent = `Тавтай морил, ${state.user.name} аа!`;
         } else {
           welcomeTitle.textContent = "Тавтай морил, эрхэм сурагч аа!";
         }
@@ -1951,24 +2028,32 @@
       loadState();
       syncPaymentUI();
 
-      // Багшийн урилгын холбоос (?teacher=XXXXXXXX) шалгах
+      // Багшийн урилгын холбоос (?teacher=XXXXXXXX&tname=...) шалгах
       const urlParams = new URLSearchParams(window.location.search);
       const urlTeacher = (urlParams.get("teacher") || urlParams.get("invite") || "").trim();
+      const urlTeacherName = (urlParams.get("tname") || "").trim();
       if (/^\d{8}$/.test(urlTeacher)) {
         localStorage.setItem("eyesh_chem_invited_teacher", urlTeacher);
+        if (urlTeacherName) localStorage.setItem("eyesh_chem_invited_teacher_name", urlTeacherName);
       }
       const invitedTeacher = localStorage.getItem("eyesh_chem_invited_teacher") || "";
+      const invitedTeacherName = localStorage.getItem("eyesh_chem_invited_teacher_name") || "";
+      const teacherDisplay = invitedTeacherName ? `${invitedTeacherName} (${invitedTeacher})` : invitedTeacher;
       if (/^\d{8}$/.test(invitedTeacher)) {
         const tInp = document.getElementById("auth-student-teacher");
-        if (tInp && !tInp.value) tInp.value = invitedTeacher;
+        if (tInp) {
+          tInp.value = invitedTeacher;
+          tInp.readOnly = true;
+          tInp.classList.add("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+        }
         const gateInv = document.getElementById("gate-invite-banner");
         if (gateInv) {
-          gateInv.textContent = `👨‍🏫 Багшийн урилга (${invitedTeacher}): Бүртгүүлмэгц та автоматаар тухайн багшийн сурагчаар холбогдоно!`;
+          gateInv.textContent = `👨‍🏫 ${teacherDisplay} багшийн урилга: Бүртгүүлмэгц та шууд тухайн багшийн ангийн сурагч болно!`;
           gateInv.classList.remove("hidden");
         }
         const authInv = document.getElementById("auth-invite-banner");
         if (authInv) {
-          authInv.textContent = `👨‍🏫 Багшийн урилгаар бүртгүүлж байна (Багшийн утас: ${invitedTeacher})`;
+          authInv.textContent = `👨‍🏫 Та ${teacherDisplay} багшийн ангийн сурагчаар бүртгүүлж байна`;
           authInv.classList.remove("hidden");
         }
       }
@@ -1980,10 +2065,98 @@
       startSimTimer();
       syncStudentTeacherContent();
       checkMyAccess(true);
+      if (state.role === "teacher") {
+        loadTeacherDashboard();
+      }
+
+      // Багшийн нүүр хэсгийн товчууд & Шууд чат
+      const twPanelBtn = document.getElementById("btn-tw-open-panel");
+      if (twPanelBtn) twPanelBtn.addEventListener("click", () => {
+        document.getElementById("teacher-modal").classList.remove("hidden");
+        loadTeacherDashboard();
+      });
+      const twInvBtn = document.getElementById("btn-tw-copy-invite");
+      if (twInvBtn) twInvBtn.addEventListener("click", async () => {
+        const tPhone = state.user?.phone || "";
+        if (!/^\d{8}$/.test(tPhone)) { showToast("Багшийн 8 оронтой утас бүртгэгдээгүй байна."); return; }
+        const tNameParam = state.user?.name ? `&tname=${encodeURIComponent(state.user.name)}` : "";
+        const link = `${window.location.href.split("?")[0].split("#")[0]}?teacher=${tPhone}${tNameParam}`;
+        try { await navigator.clipboard.writeText(link); showToast("📋 Багшийн урилгын холбоос хуулагдлаа!"); }
+        catch (e) { showToast("Холбоос: " + link); }
+      });
+
+      function renderTeacherChatHistory() {
+        const box = document.getElementById("teacher-chat-history");
+        if (!box) return;
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem("eyesh_chem_teacher_chats_v1") || "[]"); } catch (e) {}
+        const mine = list.filter(c => !state.user?.phone || c.teacherPhone === state.user.phone);
+        if (!mine.length) {
+          box.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-3">Системийн талаарх санал, хүсэлтээ шууд бичээрэй. Админд таны нэр болон утасны дугаартай хамт очно.</div>';
+          return;
+        }
+        box.innerHTML = mine.slice(0, 20).reverse().map(c => `
+          <div class="bg-indigo-600 text-white rounded-2xl rounded-br-xs px-3 py-2 ml-6">
+            <div class="text-[11px] leading-snug">${c.message}</div>
+            <div class="text-[9px] text-indigo-200 mt-1 text-right">${c.sentAt}</div>
+          </div>
+        `).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      const chatBox = document.getElementById("teacher-chat-box");
+      const toggleChatBtn = document.getElementById("btn-toggle-teacher-chat");
+      const twChatBtn = document.getElementById("btn-tw-open-chat");
+      const closeChatBtn = document.getElementById("btn-close-teacher-chat");
+      function openTeacherChat() {
+        if (chatBox) {
+          chatBox.classList.remove("hidden");
+          renderTeacherChatHistory();
+        }
+      }
+      if (toggleChatBtn) toggleChatBtn.addEventListener("click", () => {
+        if (!chatBox) return;
+        const willOpen = chatBox.classList.contains("hidden");
+        chatBox.classList.toggle("hidden");
+        if (willOpen) renderTeacherChatHistory();
+      });
+      if (twChatBtn) twChatBtn.addEventListener("click", openTeacherChat);
+      if (closeChatBtn) closeChatBtn.addEventListener("click", () => chatBox && chatBox.classList.add("hidden"));
+
+      function sendTeacherChatMessage() {
+        const inp = document.getElementById("teacher-chat-input");
+        const msg = (inp?.value || "").trim();
+        if (!msg) return;
+        const entry = {
+          teacherName: state.user?.name || "Багш",
+          teacherPhone: state.user?.phone || "-",
+          school: state.user?.school || "",
+          message: msg,
+          sentAt: new Date().toLocaleString("mn-MN", { hour12: false })
+        };
+        try {
+          const list = JSON.parse(localStorage.getItem("eyesh_chem_teacher_chats_v1") || "[]");
+          list.unshift(entry);
+          localStorage.setItem("eyesh_chem_teacher_chats_v1", JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+        sendSheetEvent("teacher_chat", entry);
+        inp.value = "";
+        renderTeacherChatHistory();
+        showToast("📨 Таны чат админд амжилттай илгээгдлээ!");
+      }
+      const sendChatBtn = document.getElementById("btn-send-teacher-chat");
+      if (sendChatBtn) sendChatBtn.addEventListener("click", sendTeacherChatMessage);
+      const chatInp = document.getElementById("teacher-chat-input");
+      if (chatInp) chatInp.addEventListener("keydown", (e) => { if (e.key === "Enter") sendTeacherChatMessage(); });
 
       if (state.role === "guest" && !state.user && /^\d{8}$/.test(invitedTeacher)) {
         document.getElementById("auth-modal").classList.remove("hidden");
         selectRoleTab("student");
+        setTimeout(() => {
+          setStudentSubtab("register");
+          const tInp = document.getElementById("auth-student-teacher");
+          if (tInp) tInp.value = invitedTeacher;
+        }, 0);
       }
 
       const renewBtn = document.getElementById("btn-renew-license");
@@ -2165,7 +2338,7 @@
       // Энэ төхөөрөмжид бүртгэл байгаа бол нэвтрэх табыг автоматаар бэлдэнэ
       const existingAccs = getSavedAccounts();
       const firstPhone = Object.keys(existingAccs)[0];
-      if (firstPhone && !state.user) {
+      if (firstPhone && !state.user && !/^\d{8}$/.test(urlTeacher || "")) {
         setStudentSubtab("login");
         document.getElementById("auth-student-phone").value = firstPhone;
       }
@@ -2777,6 +2950,13 @@
           document.getElementById("t-stat-avg").textContent = `${totalAvg} / 69`;
           document.getElementById("t-stat-bonus").textContent = `${(data.bonusAmount || 0).toLocaleString()}₮`;
 
+          const twTotal = document.getElementById("tw-total-students");
+          const twAvg = document.getElementById("tw-avg-progress");
+          const twPaid = document.getElementById("tw-paid-students");
+          if (twTotal) twTotal.textContent = data.totalStudents || 0;
+          if (twAvg) twAvg.textContent = `${totalAvg} / 69`;
+          if (twPaid) twPaid.textContent = `${data.paidStudents || 0} / 5`;
+
           const syncLbl = document.getElementById("t-last-sync-lbl");
           if (syncLbl) syncLbl.textContent = `Шинэчилсэн: ${new Date().toLocaleTimeString("mn-MN", {hour12:false})}`;
           const paidCnt = Number(data.paidStudents || 0);
@@ -2789,7 +2969,8 @@
           const invInput = document.getElementById("t-invite-link-input");
           if (invInput && tPhone) {
             const baseHref = window.location.href.split("?")[0].split("#")[0];
-            invInput.value = `${baseHref}?teacher=${tPhone}`;
+            const tNameParam = state.user?.name ? `&tname=${encodeURIComponent(state.user.name)}` : "";
+            invInput.value = `${baseHref}?teacher=${tPhone}${tNameParam}`;
           }
           const rwPaidEl = document.getElementById("t-rw-paid-cnt");
           const rwExtraCntEl = document.getElementById("t-rw-extra-cnt");
@@ -2811,6 +2992,15 @@
             rwBadge.className = isBonusPaid
               ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800"
               : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800";
+          }
+          const twBonusAmt = document.getElementById("tw-bonus-amount");
+          const twBonusSt = document.getElementById("tw-bonus-status");
+          if (twBonusAmt) twBonusAmt.textContent = `${computedBonus.toLocaleString()}₮`;
+          if (twBonusSt) {
+            twBonusSt.textContent = isBonusPaid ? "✅ Авсан" : "⏳ Аваагүй";
+            twBonusSt.className = isBonusPaid
+              ? "px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800"
+              : "px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-200 text-amber-900";
           }
           try {
             const payoutSaved = JSON.parse(localStorage.getItem("eyesh_chem_teacher_payout_v1") || "{}");
@@ -3325,6 +3515,7 @@
 
         let reqs = [];
         let teachers = [];
+        let teacherChats = [];
         let kpi = { totalTeachers: 0, activeTeachers: 0, totalStudents: 0, paidStudents: 0 };
 
         if (url) {
@@ -3335,10 +3526,18 @@
             const data = await r.json();
             if (Array.isArray(data.requests)) reqs = data.requests;
             if (Array.isArray(data.teachers)) teachers = data.teachers;
+            if (Array.isArray(data.teacherChats)) teacherChats = data.teacherChats;
             if (data.kpi) kpi = data.kpi;
             renderIssuedCodesList(data.issuedCodes || []);
           } catch (err) { renderIssuedCodesList(); }
         } else { renderIssuedCodesList(); }
+        try {
+          const localChats = JSON.parse(localStorage.getItem("eyesh_chem_teacher_chats_v1") || "[]");
+          if (localChats.length) {
+            const seen = new Set(teacherChats.map(c => (c.teacherPhone || "") + "|" + (c.sentAt || "") + "|" + (c.message || "")));
+            teacherChats = teacherChats.concat(localChats.filter(c => !seen.has((c.teacherPhone || "") + "|" + (c.sentAt || "") + "|" + (c.message || ""))));
+          }
+        } catch (e) {}
 
         let out = `
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5">
@@ -3396,6 +3595,18 @@
                 </div>
               </div>`;
           });
+        }
+        if (teacherChats.length) {
+          out += '<div class="font-extrabold text-indigo-900 mt-2 mb-1">💬 Багш нарын шууд чат ба санал (Нэр, утастай):</div>';
+          out += '<div class="space-y-1.5 mb-2">' + teacherChats.slice(0, 20).map(c => `
+            <div class="bg-white border border-indigo-200 rounded-lg px-2.5 py-2">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="font-extrabold text-slate-900">👨‍🏫 ${c.teacherName || c.name || "Багш"} • <span class="text-indigo-700">${c.teacherPhone || c.phone || "-"}</span></span>
+                <span class="text-slate-400">${c.sentAt || c.time || ""}</span>
+              </div>
+              <div class="text-[11px] text-slate-700 mt-1">${c.message || ""}</div>
+            </div>
+          `).join("") + '</div>';
         }
         box.innerHTML = out || "Одоогоор багшийн бүртгэл болон хүсэлт алга байна.";
       }
