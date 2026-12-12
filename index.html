@@ -72,7 +72,7 @@
           📊 Миний ахиц
         </button>
         <button type="button" id="btn-teacher-panel" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
-          👨‍🏫 Сурагчид хянах
+          👨‍🏫 Сурагчид &amp; Сорил
         </button>
         <button type="button" id="btn-admin-panel" class="hidden px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shadow-sm transition">
           🛡️ Админ самбар
@@ -167,10 +167,11 @@
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">👨‍🏫 Багшийн ажлын талбар</span>
           <h2 id="teacher-welcome-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Тавтай морил, багш аа!</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Та сурагчдынхаа явцыг хянах, даалгавар оноох, А4 шалгалтын PDF бэлтгэх болон урилгын урамшууллаа эндээс шууд удирдана уу.</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Та бүртгэлтэй сурагчид, сорилын дүн анализ, даалгавар оноох болон урилгын урамшууллаа эндээс шууд хянана уу.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="btn-tw-open-panel" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs transition">👨‍🏫 Багшийн самбар →</button>
+          <button type="button" id="btn-tw-jump-quiz" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition">📈 Сорилын дүн &amp; Анализ</button>
           <button type="button" id="btn-tw-copy-invite" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold transition">🔗 Урилга хуулах</button>
           <button type="button" id="btn-tw-open-chat" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">💬 Систем рүү чатлах</button>
         </div>
@@ -195,6 +196,40 @@
             <span id="tw-bonus-status" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-200 text-amber-900">⏳ Аваагүй</span>
           </div>
           <div id="tw-bonus-amount" class="text-xl font-black text-amber-700 mt-0.5">0₮</div>
+        </div>
+      </div>
+
+      <!-- ДЭЛГЭЦ ДЭЭР ШУУД ХАРАГДАХ СУРАГЧИД & СОРИЛЫН АНАЛИЗ -->
+      <div id="teacher-inline-panel" class="rounded-2xl bg-white border border-indigo-200 p-3.5 sm:p-4 space-y-3 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="tw-tab-students" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition">👥 Бүртгэлтэй сурагчид (<span id="tw-tab-stu-cnt">0</span>)</button>
+            <button type="button" id="tw-tab-quiz" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">📈 Сорилын дүн &amp; Анализ (<span id="tw-tab-quiz-cnt">0</span>)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="tw-last-sync-lbl" class="text-[11px] font-semibold text-slate-500"></span>
+            <button type="button" id="btn-tw-refresh" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">🔄 Шинэчлэх</button>
+          </div>
+        </div>
+
+        <div id="tw-pane-students" class="space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <input id="tw-filter-query" type="text" placeholder="Сурагчийн нэр эсвэл утсаар хайх..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+            <button type="button" id="btn-tw-open-modal-progress" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">📥 CSV / Шүүлтүүр →</button>
+          </div>
+          <div id="tw-inline-students" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">
+            Сурагчдын мэдээллийг татаж байна...
+          </div>
+        </div>
+
+        <div id="tw-pane-quiz" class="hidden space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="tw-inline-quiz-kpi" class="text-xs font-extrabold text-indigo-800"></div>
+            <button type="button" id="btn-tw-open-modal-quiz" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">➕ Шинэ сорил бэлтгэх →</button>
+          </div>
+          <div id="tw-inline-quiz" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">
+            Сорилын дүн татаж байна...
+          </div>
         </div>
       </div>
     </section>
@@ -2954,8 +2989,10 @@
         }, 25);
       });
 
-      function getFilteredTeacherStudents() {
-        const q = (document.getElementById("t-filter-query")?.value || "").trim().toLowerCase();
+      function getFilteredTeacherStudents(overrideQuery) {
+        const modalQ = (document.getElementById("t-filter-query")?.value || "").trim().toLowerCase();
+        const inlineQ = (document.getElementById("tw-filter-query")?.value || "").trim().toLowerCase();
+        const q = overrideQuery !== undefined ? overrideQuery : (modalQ || inlineQ);
         const grade = document.getElementById("t-filter-grade")?.value || "";
         const modCode = document.getElementById("t-filter-module")?.value || "";
         return (cachedTeacherData.students || []).filter(s => {
@@ -2966,10 +3003,7 @@
         });
       }
 
-      function renderTeacherStudentsList() {
-        const box = document.getElementById("teacher-students-list");
-        const list = getFilteredTeacherStudents();
-        const modAn = cachedTeacherData.moduleAnalysis || [];
+      function buildTeacherStudentsHtml(list, modAn, totalRegistered) {
         const analysisHtml = modAn.length ? `
           <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3 mb-2 space-y-1.5">
             <div class="text-[11px] font-extrabold text-indigo-950">📊 Сэдэв бүрийн ангийн нэгдсэн анализ (Дундаж оноо ба 10 хувилбарын гүйцэтгэл)</div>
@@ -2984,10 +3018,15 @@
           </div>
         ` : "";
         if (!list.length) {
-          box.innerHTML = analysisHtml + '<div class="text-slate-500 p-4 text-center bg-slate-50 rounded-xl">Шүүлтүүрт тохирох сурагч олдсонгүй.</div>';
-          return;
+          if (!totalRegistered) {
+            return analysisHtml + `<div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-2">
+              <div class="text-xs font-extrabold text-amber-900">Одоогоор таны дугаар (${state.user?.phone || "-"}) дээр бүртгэлтэй сурагч хараахан алга байна.</div>
+              <div class="text-[11px] text-amber-800">Сурагчид бүртгүүлэхдээ таны 8 оронтой утасны дугаарыг оруулах эсвэл дээрх <b>“🔗 Урилга хуулах”</b> холбоосоор орж бүртгүүлмэгц энд автоматаар харагдана.</div>
+            </div>`;
+          }
+          return analysisHtml + '<div class="text-slate-500 p-4 text-center bg-slate-50 rounded-xl">Шүүлтүүрт тохирох сурагч олдсонгүй.</div>';
         }
-        box.innerHTML = analysisHtml + list.map(s => {
+        return analysisHtml + list.map(s => {
           const pct = Math.round(((s.modCount || 0) / MODULES.length) * 100);
           const weakHtml = (s.weakMods && s.weakMods.length)
             ? `<div class="text-[11px] text-rose-700 font-bold">⚠️ Давтах шаардлагатай (&lt;40 оноо): ${s.weakMods.join(", ")}</div>`
@@ -3058,6 +3097,84 @@
         }).join("");
       }
 
+      function renderTeacherStudentsList() {
+        const box = document.getElementById("teacher-students-list");
+        const inlineBox = document.getElementById("tw-inline-students");
+        const totalRegistered = (cachedTeacherData.students || []).length;
+        const modAn = cachedTeacherData.moduleAnalysis || [];
+        const modalList = getFilteredTeacherStudents();
+        if (box) box.innerHTML = buildTeacherStudentsHtml(modalList, modAn, totalRegistered);
+
+        if (inlineBox) {
+          const inlineQ = (document.getElementById("tw-filter-query")?.value || "").trim().toLowerCase();
+          const inlineList = (cachedTeacherData.students || []).filter(s =>
+            !inlineQ || String(s.name).toLowerCase().includes(inlineQ) || String(s.phone).includes(inlineQ)
+          );
+          inlineBox.innerHTML = buildTeacherStudentsHtml(inlineList, modAn, totalRegistered);
+        }
+        const stuCntEl = document.getElementById("tw-tab-stu-cnt");
+        if (stuCntEl) stuCntEl.textContent = String(totalRegistered);
+      }
+
+      function renderTeacherQuizAnalysis(qRes) {
+        const qBox = document.getElementById("t-quiz-results-list");
+        const kpiEl = document.getElementById("t-quiz-analysis-kpi");
+        const inBox = document.getElementById("tw-inline-quiz");
+        const inKpi = document.getElementById("tw-inline-quiz-kpi");
+        const qCntEl = document.getElementById("tw-tab-quiz-cnt");
+        if (qCntEl) qCntEl.textContent = String((qRes || []).length);
+
+        if (!qRes || !qRes.length) {
+          if (kpiEl) kpiEl.textContent = "";
+          if (inKpi) inKpi.textContent = "";
+          const emptyMsg = '<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-600">Одоогоор сурагчдын сорилын дүн ирээгүй байна. Багшийн самбарын “⏱️ Сорил” хэсгээс сорил илгээсний дараа сурагчдын дүн ба анализ энд харагдана.</div>';
+          if (qBox) qBox.innerHTML = emptyMsg;
+          if (inBox) inBox.innerHTML = emptyMsg;
+          return;
+        }
+
+        const avgPct = Math.round(qRes.reduce((a, b) => a + (b.total ? (b.score / b.total) * 100 : 0), 0) / qRes.length);
+        const passCnt = qRes.filter(x => x.total && (x.score / x.total) >= 0.6).length;
+        const kpiText = `Нийт: ${qRes.length} оролдлого • Дундаж: ${avgPct}% • Тэнцсэн (60%+): ${passCnt}/${qRes.length}`;
+        if (kpiEl) kpiEl.textContent = kpiText;
+        if (inKpi) inKpi.textContent = kpiText;
+
+        // Сорилын нэр бүрээр бүлэглэсэн анализ
+        const byTitle = {};
+        qRes.forEach(x => {
+          const t = String(x.title || "Түргэн сорил");
+          if (!byTitle[t]) byTitle[t] = [];
+          byTitle[t].push(x);
+        });
+
+        const groupedHtml = Object.keys(byTitle).map(title => {
+          const items = byTitle[title];
+          const tAvg = Math.round(items.reduce((a, b) => a + (b.total ? (b.score / b.total) * 100 : 0), 0) / items.length);
+          const tPass = items.filter(x => x.total && (x.score / x.total) >= 0.6).length;
+          return `
+            <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-indigo-950">📝 ${title}</div>
+                <div class="text-[11px] font-bold text-indigo-700">${items.length} сурагч • Дундаж: ${tAvg}% • Тэнцсэн: ${tPass}/${items.length}</div>
+              </div>
+              <div class="space-y-1">
+                ${items.map(x => {
+                  const p = x.total ? Math.round((x.score / x.total) * 100) : 0;
+                  const badgeCls = p >= 70 ? "bg-emerald-100 text-emerald-800" : p >= 60 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800";
+                  return `<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span><b>${x.name}</b> <span class="text-slate-500">(${x.phone})</span>${x.time ? ` • <span class="text-[10px] text-slate-400">${x.time}</span>` : ""}</span>
+                    <span class="px-2 py-0.5 rounded-full font-extrabold ${badgeCls}">${x.score}/${x.total} (${p}%)</span>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        if (qBox) qBox.innerHTML = groupedHtml;
+        if (inBox) inBox.innerHTML = groupedHtml;
+      }
+
       window.quickAssignToStudent = function(phone) {
         selectTeacherTab("assign");
         document.getElementById("t-assign-target").value = "PHONE";
@@ -3099,23 +3216,38 @@
         showToast(`✅ ${studentName || studentPhone} сурагчийн шинэ нууц үг "${cleanPass}" болж шинэчлэгдлээ!`);
       };
 
-      async function loadTeacherDashboard() {
+      async function loadTeacherDashboard(forceFresh = false) {
         const box = document.getElementById("teacher-students-list");
+        const inlineBox = document.getElementById("tw-inline-students");
+        const inlineQuiz = document.getElementById("tw-inline-quiz");
         const url = getSheetUrl();
         const tPhone = (state.user && /^\d{8}$/.test(state.user.phone || "")) ? state.user.phone : "";
         if (!url) {
-          box.innerHTML = '<div class="text-rose-600 font-bold">Google Sheets холбоогүй байна.</div>';
+          const msg = '<div class="text-rose-600 font-bold p-3 bg-rose-50 rounded-xl">Google Sheets холбоогүй байна.</div>';
+          if (box) box.innerHTML = msg;
+          if (inlineBox) inlineBox.innerHTML = msg;
           return;
         }
         if (!tPhone && state.role !== "admin") {
-          box.innerHTML = '<div class="text-amber-700 font-bold">Багшийн 8 оронтой утасны дугаар бүртгэгдээгүй байна.</div>';
+          const msg = '<div class="text-amber-700 font-bold p-3 bg-amber-50 rounded-xl">Багшийн 8 оронтой утасны дугаар бүртгэгдээгүй байна.</div>';
+          if (box) box.innerHTML = msg;
+          if (inlineBox) inlineBox.innerHTML = msg;
           return;
         }
-        box.innerHTML = "Сурагчдын мэдээллийг татаж байна...";
+        if (box) box.innerHTML = "Сурагчдын мэдээллийг татаж байна...";
+        if (inlineBox) inlineBox.innerHTML = "Сурагчдын мэдээллийг татаж байна...";
         try {
-          const qs = new URLSearchParams({ action: "teacher_dashboard", teacherPhone: tPhone, sessionToken: getSessionToken() });
-          const r = await fetch(`${url}?${qs.toString()}`);
-          const data = await r.json();
+          const params = { action: "teacher_dashboard", teacherPhone: tPhone, sessionToken: getSessionToken() };
+          if (forceFresh) params.nocache = "1";
+          const qs = new URLSearchParams(params);
+          const data = await fetchJsonWithTimeout(`${url}?${qs.toString()}`, {}, 15000);
+          if (!data || !data.ok) {
+            const errMsg = `<div class="text-rose-600 font-bold p-3 bg-rose-50 rounded-xl">❌ ${data?.error || "Серверээс багшийн мэдээлэл ирсэнгүй."}</div>`;
+            if (box) box.innerHTML = errMsg;
+            if (inlineBox) inlineBox.innerHTML = errMsg;
+            if (inlineQuiz) inlineQuiz.innerHTML = errMsg;
+            return;
+          }
           cachedTeacherData = data;
           const students = data.students || [];
           const totalAvg = students.length ? Math.round(students.reduce((a, b) => a + (b.avgScore || 0), 0) / students.length) : 0;
@@ -3132,8 +3264,11 @@
           if (twAvg) twAvg.textContent = `${totalAvg} / 69`;
           if (twPaid) twPaid.textContent = `${data.paidStudents || 0} / 5`;
 
+          const syncTimeStr = `Шинэчилсэн: ${new Date().toLocaleTimeString("mn-MN", {hour12:false})}`;
           const syncLbl = document.getElementById("t-last-sync-lbl");
-          if (syncLbl) syncLbl.textContent = `Шинэчилсэн: ${new Date().toLocaleTimeString("mn-MN", {hour12:false})}`;
+          if (syncLbl) syncLbl.textContent = syncTimeStr;
+          const twSyncLbl = document.getElementById("tw-last-sync-lbl");
+          if (twSyncLbl) twSyncLbl.textContent = syncTimeStr;
           const paidCnt = Number(data.paidStudents || 0);
           const extraPaidStudents = students.filter(s => (s.paidAmount || 0) > 0).slice(5);
           const extraPaidSum = extraPaidStudents.reduce((acc, s) => acc + Number(s.paidAmount || 0), 0);
@@ -3216,21 +3351,13 @@
             ? tasks.map(t => `<div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1"><b>${t.target}:</b> ${t.modulesText} ${t.dueDate ? `(${t.dueDate})` : ""}</div>`).join("")
             : "Одоогоор оноосон даалгавар алга.";
 
-          // Сорилын дүн ба Анализ
-          const qRes = data.quizResults || [];
-          const qBox = document.getElementById("t-quiz-results-list");
-          const kpiEl = document.getElementById("t-quiz-analysis-kpi");
-          if (qRes.length) {
-            const avgPct = Math.round(qRes.reduce((a, b) => a + (b.total ? (b.score / b.total) * 100 : 0), 0) / qRes.length);
-            const passCnt = qRes.filter(x => x.total && (x.score / x.total) >= 0.6).length;
-            kpiEl.textContent = `Нийт: ${qRes.length} сурагч • Дундаж: ${avgPct}% • Тэнцсэн (60%+): ${passCnt}`;
-            qBox.innerHTML = qRes.map(x => `<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1 flex justify-between"><span><b>${x.name}</b> (${x.phone}) — ${x.title}</span><b class="text-indigo-700">${x.score}/${x.total}</b></div>`).join("");
-          } else {
-            kpiEl.textContent = "";
-            qBox.innerHTML = "Одоогоор сорилын дүн ирээгүй байна.";
-          }
+          // Сорилын дүн ба Анализ (Модал + Нүүр дэлгэц хоёуланг шинэчлэх)
+          renderTeacherQuizAnalysis(data.quizResults || []);
         } catch (e) {
-          box.innerHTML = '<div class="text-rose-600 font-bold">Мэдээлэл татахад алдаа гарлаа. Apps Script-ээ New version болгож Deploy хийсэн эсэхээ шалгана уу.</div>';
+          const errHtml = '<div class="text-rose-600 font-bold p-3 bg-rose-50 rounded-xl">Мэдээлэл татахад алдаа гарлаа. Apps Script-ээ New version болгож Deploy хийсэн эсэхээ шалгана уу.</div>';
+          if (box) box.innerHTML = errHtml;
+          if (inlineBox) inlineBox.innerHTML = errHtml;
+          if (inlineQuiz) inlineQuiz.innerHTML = errHtml;
         }
       }
 
@@ -3341,12 +3468,45 @@
         showToast(`📝 "${activeTeacherQuiz.title}" сорил ачааллаа!`);
       });
 
+      function selectTwInlineTab(tab) {
+        const isStu = tab === "students";
+        const sBtn = document.getElementById("tw-tab-students");
+        const qBtn = document.getElementById("tw-tab-quiz");
+        const sPane = document.getElementById("tw-pane-students");
+        const qPane = document.getElementById("tw-pane-quiz");
+        if (sPane) sPane.classList.toggle("hidden", !isStu);
+        if (qPane) qPane.classList.toggle("hidden", isStu);
+        if (sBtn) sBtn.className = isStu
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        if (qBtn) qBtn.className = !isStu
+          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      }
+      document.getElementById("tw-tab-students")?.addEventListener("click", () => selectTwInlineTab("students"));
+      document.getElementById("tw-tab-quiz")?.addEventListener("click", () => selectTwInlineTab("quiz"));
+      document.getElementById("tw-filter-query")?.addEventListener("input", renderTeacherStudentsList);
+      document.getElementById("btn-tw-refresh")?.addEventListener("click", () => loadTeacherDashboard(true));
+      document.getElementById("btn-tw-jump-quiz")?.addEventListener("click", () => {
+        switchView("study");
+        selectTwInlineTab("quiz");
+        document.getElementById("teacher-inline-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      document.getElementById("btn-tw-open-modal-progress")?.addEventListener("click", () => {
+        document.getElementById("teacher-modal").classList.remove("hidden");
+        selectTeacherTab("progress");
+      });
+      document.getElementById("btn-tw-open-modal-quiz")?.addEventListener("click", () => {
+        document.getElementById("teacher-modal").classList.remove("hidden");
+        selectTeacherTab("quiz");
+      });
+
       document.getElementById("btn-teacher-panel").addEventListener("click", () => {
         document.getElementById("teacher-modal").classList.remove("hidden");
-        loadTeacherDashboard();
+        loadTeacherDashboard(true);
       });
       document.getElementById("btn-close-teacher").addEventListener("click", () => document.getElementById("teacher-modal").classList.add("hidden"));
-      document.getElementById("btn-teacher-fetch").addEventListener("click", loadTeacherDashboard);
+      document.getElementById("btn-teacher-fetch").addEventListener("click", () => loadTeacherDashboard(true));
       const copyInvBtn = document.getElementById("btn-t-copy-invite");
       if (copyInvBtn) {
         copyInvBtn.addEventListener("click", async () => {
@@ -3576,9 +3736,10 @@
         document.getElementById("auth-modal").classList.add("hidden");
         document.getElementById("teacher-modal").classList.remove("hidden");
         if (fastTeacherLogin) {
+          loadTeacherDashboard();
           verifyTeacherInBackground(phone, passHash, getSheetUrl());
         } else {
-          loadTeacherDashboard();
+          loadTeacherDashboard(true);
         }
       });
 
