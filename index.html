@@ -697,21 +697,25 @@
       <div id="t-panel-exam" class="hidden space-y-3">
         <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-3">
           <div>
-            <div class="text-sm font-extrabold text-emerald-950">📝 Хэвлэмэл шалгалт үүсгэх</div>
-            <p class="text-[11px] text-emerald-800 mt-1">Сэдэв болон хувилбараа сонгоод шалгалтын материалыг хэвлэх эсвэл PDF болгон хадгална. Зөв хариу хэвлэгдэхгүй.</p>
+            <div class="text-sm font-extrabold text-emerald-950">📝 Хэвлэмэл шалгалт үүсгэх (PDF)</div>
+            <p class="text-[11px] text-emerald-800 mt-1">1–10-р хувилбараас сонгох эсвэл даалгавар бүрийг өөр өөр хувилбараас санамсаргүй түүж (холимог) шалгалтын материал бэлтгэнэ. Зөв хариу хэвлэгдэхгүй.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын сэдэв</label><select id="t-exam-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Хувилбар</label><select id="t-exam-variant" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"><option value="1">1-р хувилбар</option><option value="2">2-р хувилбар</option><option value="3">3-р хувилбар</option><option value="4">4-р хувилбар</option><option value="5">5-р хувилбар</option><option value="6">6-р хувилбар</option><option value="7">7-р хувилбар</option><option value="8">8-р хувилбар</option><option value="9">9-р хувилбар</option><option value="10">10-р хувилбар</option><option value="random">🎲 Санамсаргүй хувилбар</option></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Хувилбар / Сонголт</label><select id="t-exam-variant" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"><option value="mixed">🎲 Санамсаргүй холимог (Асуулт бүр 1–10-аас)</option><option value="random">🎲 Санамсаргүй 1 хувилбар</option><option value="1">1-р хувилбар</option><option value="2">2-р хувилбар</option><option value="3">3-р хувилбар</option><option value="4">4-р хувилбар</option><option value="5">5-р хувилбар</option><option value="6">6-р хувилбар</option><option value="7">7-р хувилбар</option><option value="8">8-р хувилбар</option><option value="9">9-р хувилбар</option><option value="10">10-р хувилбар</option></select></div>
             <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын хугацаа (минут)</label><input id="t-exam-minutes" type="number" min="10" max="240" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" /></div>
             <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Оноо / тайлбар (сонголтоор)</label><input id="t-exam-note" type="text" placeholder="Жишээ: 40 оноо" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" /></div>
           </div>
+          <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer">
+            <input id="t-exam-show-src" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
+            Даалгавар бүрийн дээр эх хувилбарын дугаар харуулах (ж.нь: Хувилбар #3)
+          </label>
           <div class="flex flex-wrap gap-2 items-center">
-            <button type="button" id="btn-t-exam-print" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📄 Шалгалтын материал бэлтгэх</button>
+            <button type="button" id="btn-t-exam-print" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📄 Шалгалтын PDF бэлтгэх</button>
             <span id="t-exam-status" class="text-[11px] font-semibold text-slate-600">Сонгосон сэдвийн бодит даалгаврыг ачаална.</span>
           </div>
         </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Асуулт зүүн талд, сурагчийн бодолт ба тайлбар бичих зай баруун талд байна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
+        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Даалгавар бүр мөрөөр хуваагдаж, <b>зүүн талд тест даалгавар</b>, <b>баруун талд сурагчийн өөрийн үгээр тайлбар бичих шугамтай зай</b> гарна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
         <iframe id="t-exam-source-frame" title="Шалгалтын даалгавар ачаалах" class="hidden" aria-hidden="true"></iframe>
       </div>
 
@@ -2092,48 +2096,209 @@
       }
       document.querySelectorAll(".t-tab").forEach(b => b.addEventListener("click", () => selectTeacherTab(b.dataset.tTab)));
 
-      // Багшийн хэвлэмэл шалгалт: үндсэн платформын RAW_MODULES жагсаалтаас бодит сэдэв ачаална.
+      // Багшийн хэвлэмэл шалгалт: үндсэн платформын MODULES жагсаалтаас бодит сэдэв ачаална.
       const examModuleSelect = document.getElementById("t-exam-module");
       if (examModuleSelect) {
         examModuleSelect.innerHTML = MODULES.map((m, i) => `<option value="${i}">${m.code} — ${m.title}</option>`).join("");
       }
+
+      function cleanQuestionClone(el) {
+        const c = el.cloneNode(true);
+        c.querySelectorAll("script, button, input, select, textarea, nav, header, footer, .no-print, #variant-select, .answer-box, .solution, .explanation, [data-solution], [data-answer-reveal]").forEach(n => n.remove());
+        c.querySelectorAll("[class]").forEach(n => {
+          n.classList.remove("correct", "wrong", "selected", "is-correct", "is-wrong", "bg-emerald-50", "bg-emerald-100", "bg-rose-50", "bg-rose-100", "border-emerald-500", "border-rose-500");
+        });
+        return c;
+      }
+
+      function extractQuestionNodes(doc) {
+        const selectors = [
+          ".question-card", ".question-box", ".question-item", ".question",
+          ".task-card", ".task-item", ".quiz-card", ".quiz-question",
+          "[data-question]", "[data-q]"
+        ];
+        for (const sel of selectors) {
+          const found = Array.from(doc.body.querySelectorAll(sel)).filter(el => el.innerText && el.innerText.trim().length > 12);
+          if (found.length >= 2) return found;
+        }
+        const containers = ["#quiz-container", "#questions-container", "#questions", "#tasks", "#quiz", "main"];
+        for (const cSel of containers) {
+          const container = doc.body.querySelector(cSel);
+          if (container) {
+            const kids = Array.from(container.children).filter(el => !/^(SCRIPT|STYLE|BUTTON|HEADER|FOOTER|NAV)$/i.test(el.tagName) && el.innerText && el.innerText.trim().length > 20);
+            if (kids.length >= 2) return kids;
+          }
+        }
+        return [];
+      }
+
+      function waitMs(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+      function openExamPrintWindow({ title, variantLabel, mins, note, rowsHtml, fallbackHtml }) {
+        const printWin = window.open("", "_blank");
+        if (!printWin) return false;
+        const safeTitle = String(title || "").replace(/[<>]/g, "");
+        const safeNote = String(note || "").replace(/[<>]/g, "");
+        const bodyContent = rowsHtml
+          ? `<div class="exam-list">${rowsHtml}</div>`
+          : `<div class="sheet"><section class="questions">${fallbackHtml}</section><section class="work"></section></div>`;
+
+        printWin.document.open();
+        printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variantLabel}</title><style>
+          @page{size:A4 landscape;margin:9mm 10mm}
+          *{box-sizing:border-box}
+          body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;font-size:9.5pt;line-height:1.42;background:#fff}
+          .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0f172a;color:#fff;padding:8px 14px;margin-bottom:5mm;border-radius:6px}
+          .toolbar button{background:#10b981;color:#fff;border:0;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:10pt}
+          .exam-head{border-bottom:1.5px solid #334155;padding-bottom:3mm;margin-bottom:4mm}
+          h1{font-size:14pt;margin:0 0 2.5mm;letter-spacing:.2px}
+          .meta{display:flex;gap:4mm 9mm;flex-wrap:wrap;font-size:9.5pt}
+          .exam-list{display:flex;flex-direction:column;gap:4mm}
+          .exam-row{display:grid;grid-template-columns:1.12fr 0.88fr;gap:5mm;border:1px solid #cbd5e1;border-radius:5px;padding:3.5mm;break-inside:avoid;page-break-inside:avoid;align-items:stretch}
+          .q-col{min-width:0;overflow-wrap:anywhere;border-right:1px dashed #cbd5e1;padding-right:4mm}
+          .q-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2mm;padding-bottom:1.5mm;border-bottom:1px solid #e2e8f0;font-size:8.5pt;font-weight:700;color:#334155}
+          .q-src{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:4px;padding:1px 6px;font-size:8pt;color:#475569}
+          .a-col{display:flex;flex-direction:column;min-height:42mm}
+          .a-title{font-size:8.5pt;font-weight:700;color:#334155;margin-bottom:2mm}
+          .a-lines{flex:1;min-height:35mm;border:1px solid #cbd5e1;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 6.8mm,#cbd5e1 6.9mm,#cbd5e1 7.1mm)}
+          .sheet{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6mm;align-items:stretch}
+          .questions{border-right:1px solid #aaa;padding-right:5mm;min-width:0;overflow-wrap:anywhere}
+          .work{border:1px solid #999;min-height:165mm;padding:4mm}
+          .work:before{content:'Сурагчийн бодолт, тайлбар (өөрийн үгээр)';font-weight:bold;display:block;margin-bottom:3mm}
+          .work:after{content:'';display:block;height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.5mm,#ddd 7.6mm,#ddd 7.8mm)}
+          img{max-width:100%;height:auto}
+          table{max-width:100%;border-collapse:collapse;margin:2mm 0}
+          td,th{border:1px solid #94a3b8;padding:2px 4px;font-size:8.5pt}
+          .q-col button,.q-col input,.q-col select,.questions button,.questions input,.questions select{display:none!important}
+          @media print{.no-print{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+        </style></head><body>
+          <div class="toolbar no-print">
+            <span>📄 Хэвлэх цонх нээгдэхэд <b>“PDF болгон хадгалах”</b> сонголтыг дарна уу.</span>
+            <button type="button" onclick="window.print()">🖨️ PDF болгон хадгалах / Хэвлэх</button>
+          </div>
+          <div class="exam-head">
+            <h1>ХИМИ ЭЕШ — ШАЛГАЛТЫН МАТЕРИАЛ</h1>
+            <div class="meta">
+              <span><b>Сэдэв:</b> ${safeTitle}</span>
+              <span><b>Хувилбар:</b> ${variantLabel}</span>
+              <span><b>Хугацаа:</b> ${mins} минут</span>
+              <span><b>Овог, нэр:</b> ______________________</span>
+              <span><b>Анги:</b> ________</span>
+              <span><b>Огноо:</b> __________</span>
+              ${safeNote ? `<span><b>Тайлбар:</b> ${safeNote}</span>` : ""}
+            </div>
+          </div>
+          ${bodyContent}
+          <script>window.onload=()=>setTimeout(()=>window.print(),650);<\/script>
+        </body></html>`);
+        printWin.document.close();
+        return true;
+      }
+
       document.getElementById("btn-t-exam-print")?.addEventListener("click", () => {
         const mod = MODULES[Number(document.getElementById("t-exam-module").value)];
         if (!mod) return;
         const rawChoice = document.getElementById("t-exam-variant").value;
-        const variant = rawChoice === "random" ? String(1 + Math.floor(Math.random() * 10)) : rawChoice;
         const mins = Math.max(10, Math.min(240, Number(document.getElementById("t-exam-minutes").value) || 60));
         const note = document.getElementById("t-exam-note").value.trim();
+        const showSrc = document.getElementById("t-exam-show-src")?.checked !== false;
         const status = document.getElementById("t-exam-status");
         const frame = document.getElementById("t-exam-source-frame");
-        status.textContent = `${mod.title} — ${variant}-р хувилбарыг ачаалж байна...`;
-        frame.onload = () => {
+        status.textContent = rawChoice === "mixed"
+          ? `${mod.title} — 1–10 хувилбаруудаас санамсаргүй хольж бэлтгэж байна...`
+          : `${mod.title} — даалгаврыг ачаалж байна...`;
+
+        frame.onload = async () => {
           try {
             const doc = frame.contentDocument;
             if (!doc) throw new Error("Агуулгад хандах боломжгүй байна.");
             const vsel = doc.getElementById("variant-select");
+
+            if (rawChoice === "mixed" && vsel) {
+              const allVariants = {};
+              for (let v = 1; v <= 10; v++) {
+                vsel.value = String(v);
+                vsel.dispatchEvent(new Event("change", { bubbles: true }));
+                await waitMs(160);
+                allVariants[v] = extractQuestionNodes(doc).map(cleanQuestionClone);
+              }
+              const qCount = Math.max(...Object.values(allVariants).map(arr => arr.length), 0);
+              if (qCount > 0) {
+                const picks = [];
+                let rowsHtml = "";
+                for (let i = 0; i < qCount; i++) {
+                  const availableVars = Object.keys(allVariants).filter(v => allVariants[v][i]);
+                  const rv = availableVars[Math.floor(Math.random() * availableVars.length)] || "1";
+                  picks.push(`${i + 1}→#${rv}`);
+                  const qNode = allVariants[rv][i];
+                  rowsHtml += `
+                    <div class="exam-row">
+                      <div class="q-col">
+                        <div class="q-head">
+                          <span>Даалгавар ${i + 1}</span>
+                          ${showSrc ? `<span class="q-src">Хувилбар #${rv}</span>` : ""}
+                        </div>
+                        ${qNode.outerHTML}
+                      </div>
+                      <div class="a-col">
+                        <div class="a-title">Тайлбар / Бодолт (өөрийн үгээр):</div>
+                        <div class="a-lines"></div>
+                      </div>
+                    </div>`;
+                }
+                const opened = openExamPrintWindow({
+                  title: mod.title,
+                  variantLabel: "Санамсаргүй холимог (1–10)",
+                  mins, note, rowsHtml
+                });
+                if (!opened) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
+                status.textContent = `Бэлэн (${qCount} даалгавар): ${picks.slice(0, 6).join(", ")}${picks.length > 6 ? "..." : ""}`;
+                return;
+              }
+            }
+
+            const variant = (rawChoice === "random" || rawChoice === "mixed")
+              ? String(1 + Math.floor(Math.random() * 10))
+              : rawChoice;
             if (vsel) {
               vsel.value = variant;
               vsel.dispatchEvent(new Event("change", { bubbles: true }));
             }
-            // Хувилбарын сонголтын дараа тухайн хуудасны скрипт шинэчлэгдэх хугацаа өгнө.
-            setTimeout(() => {
-              try {
-                const sourceDoc = frame.contentDocument;
-                const clone = sourceDoc.body.cloneNode(true);
-                clone.querySelectorAll("script, button, nav, header, footer, .no-print, #variant-select").forEach(el => el.remove());
-                const content = clone.innerHTML;
-                const safeTitle = mod.title.replace(/[<>]/g, "");
-                const printWin = window.open("", "_blank");
-                if (!printWin) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
-                printWin.document.open();
-                printWin.document.write(`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} — ${variant}-р хувилбар</title><style>
-                  @page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#111;margin:0;font-size:10pt}h1{font-size:16pt;margin:0 0 4mm}.meta{display:flex;gap:12mm;flex-wrap:wrap;border-bottom:1px solid #777;padding:0 0 3mm;margin-bottom:4mm;font-size:10pt}.meta span{min-width:45mm}.sheet{display:grid;grid-template-columns:1fr 1fr;gap:7mm;align-items:stretch}.questions{border-right:1px solid #aaa;padding-right:5mm;min-width:0;overflow-wrap:anywhere}.work{border:1px solid #999;min-height:170mm;padding:4mm;position:relative}.work:before{content:'Сурагчийн бодолт, тайлбар';font-weight:bold;display:block;margin-bottom:4mm}.work:after{content:'';display:block;height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,#ddd 8.1mm,#ddd 8.25mm)}img{max-width:100%;height:auto}table{max-width:100%;border-collapse:collapse}td,th{border:1px solid #aaa;padding:3px} .questions>*{max-width:100%} .questions button,.questions input,.questions select{display:none!important} .questions .question,.questions [class*=question],.questions [class*=task]{break-inside:avoid} @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}} </style></head><body><h1>ХИМИ ЭЕШ — ШАЛГАЛТЫН МАТЕРИАЛ</h1><div class="meta"><span><b>Сэдэв:</b> ${safeTitle}</span><span><b>Хувилбар:</b> ${variant}</span><span><b>Хугацаа:</b> ${mins} минут</span><span><b>Нэр:</b> ____________________</span><span><b>Анги:</b> __________</span><span><b>Огноо:</b> __________</span><span><b>${note.replace(/[<>]/g, "")}</b></span></div><div class="sheet"><section class="questions">${content}</section><section class="work"></section></div><script>window.onload=()=>setTimeout(()=>window.print(),700);<\/script></body></html>`);
-                printWin.document.close();
-                status.textContent = `Бэлэн: ${variant}-р хувилбар. Хэвлэх цонхноос PDF болгон хадгална.`;
-              } catch (err) { status.textContent = "Шалгалтын хуудсыг боловсруулахад алдаа гарлаа: " + err.message; }
-            }, 1200);
-          } catch (err) { status.textContent = "Сэдвийн файлыг уншиж чадсангүй: " + err.message; }
+            await waitMs(950);
+
+            const qNodes = extractQuestionNodes(doc).map(cleanQuestionClone);
+            let rowsHtml = "";
+            let fallbackHtml = "";
+            if (qNodes.length > 0) {
+              rowsHtml = qNodes.map((qNode, i) => `
+                <div class="exam-row">
+                  <div class="q-col">
+                    <div class="q-head">
+                      <span>Даалгавар ${i + 1}</span>
+                      ${showSrc ? `<span class="q-src">Хувилбар #${variant}</span>` : ""}
+                    </div>
+                    ${qNode.outerHTML}
+                  </div>
+                  <div class="a-col">
+                    <div class="a-title">Тайлбар / Бодолт (өөрийн үгээр):</div>
+                    <div class="a-lines"></div>
+                  </div>
+                </div>`).join("");
+            } else {
+              const clone = cleanQuestionClone(doc.body);
+              fallbackHtml = clone.innerHTML;
+            }
+
+            const opened = openExamPrintWindow({
+              title: mod.title,
+              variantLabel: `${variant}-р хувилбар`,
+              mins, note, rowsHtml, fallbackHtml
+            });
+            if (!opened) { status.textContent = "Попап цонх хаалттай байна. Энэ сайтад попап нээх зөвшөөрөл өгөөд дахин оролдоно уу."; return; }
+            status.textContent = `Бэлэн: ${variant}-р хувилбар. Хэвлэх цонхноос PDF болгон хадгална.`;
+          } catch (err) {
+            status.textContent = "Шалгалтын хуудсыг боловсруулахад алдаа гарлаа: " + err.message;
+          }
         };
         frame.onerror = () => { status.textContent = "Сэдвийн файл ачаалж чадсангүй. GitHub Pages дээрх даалгаврын файлыг шалгана уу."; };
         frame.src = new URL(mod.file, window.location.href).href;
