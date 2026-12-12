@@ -1341,6 +1341,45 @@
       } catch (e) {}
     }
 
+    function saveUserProgressSnapshot(phone) {
+      if (!phone) return;
+      try {
+        localStorage.setItem("eyesh_chem_user_prog_" + phone, JSON.stringify({
+          doneIds: state.doneIds || [],
+          scores: state.scores || {},
+          variants: state.variants || {},
+          variantScores: state.variantScores || {},
+          variantDetails: state.variantDetails || {},
+          maxScores: state.maxScores || {}
+        }));
+      } catch (e) {}
+    }
+
+    function resetStateProgress(loadPhone) {
+      state.doneIds = [];
+      state.scores = {};
+      state.variants = {};
+      state.variantScores = {};
+      state.variantDetails = {};
+      state.maxScores = {};
+      state.unlockedBranches = [];
+      state.licenseStartedAt = 0;
+      state.licenseExpiresAt = 0;
+      if (loadPhone) {
+        try {
+          const snap = JSON.parse(localStorage.getItem("eyesh_chem_user_prog_" + loadPhone) || "null");
+          if (snap) {
+            state.doneIds = snap.doneIds || [];
+            state.scores = snap.scores || {};
+            state.variants = snap.variants || {};
+            state.variantScores = snap.variantScores || {};
+            state.variantDetails = snap.variantDetails || {};
+            state.maxScores = snap.maxScores || {};
+          }
+        } catch (e) {}
+      }
+    }
+
     function hasAccess(mod) {
       if (state.role === "guest") return false;
       if (mod.isFree) return true;
@@ -2495,6 +2534,16 @@
         if (window.history && window.history.replaceState && window.location.search) {
           window.history.replaceState({}, "", window.location.pathname + window.location.hash);
         }
+        const prevPhone = state.user?.phone || "";
+        if (prevPhone && prevPhone !== profile.phone) {
+          saveUserProgressSnapshot(prevPhone);
+        }
+        if (studentAuthMode === "register") {
+          try { localStorage.removeItem("eyesh_chem_user_prog_" + profile.phone); } catch (e) {}
+          resetStateProgress(null);
+        } else if (prevPhone !== profile.phone || state.role !== "student") {
+          resetStateProgress(profile.phone);
+        }
         state.user = { name: profile.name, phone: profile.phone, grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "" };
         state.role = "student";
         if (cloudBranches.length) {
@@ -3440,9 +3489,10 @@
       });
 
       document.getElementById("btn-logout").addEventListener("click", () => {
+        if (state.user?.phone) saveUserProgressSnapshot(state.user.phone);
         state.user = null;
         state.role = "guest";
-        state.unlockedBranches = [];
+        resetStateProgress(null);
         saveState(); renderStats(); renderModules();
         document.getElementById("auth-modal").classList.add("hidden");
         showToast("🚪 Системээс гарлаа.");
