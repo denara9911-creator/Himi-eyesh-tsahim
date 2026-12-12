@@ -1374,21 +1374,26 @@
     }
 
     function syncRoleUI() {
+      const inviteMode = !!window.__isInviteLinkMode;
+      const roleTabsWrap = document.getElementById("role-tabs-wrap");
+      if (roleTabsWrap) roleTabsWrap.classList.toggle("hidden", inviteMode);
+
       const adminBtn = document.getElementById("btn-admin-panel");
-      if (adminBtn) adminBtn.classList.toggle("hidden", state.role !== "admin");
+      if (adminBtn) adminBtn.classList.toggle("hidden", inviteMode || state.role !== "admin");
       const teacherBtn = document.getElementById("btn-teacher-panel");
-      if (teacherBtn) teacherBtn.classList.toggle("hidden", state.role !== "teacher" && state.role !== "admin");
+      if (teacherBtn) teacherBtn.classList.toggle("hidden", inviteMode || (state.role !== "teacher" && state.role !== "admin"));
       const authBtn = document.getElementById("btn-open-auth");
       if (authBtn) {
-        if (state.role === "admin") authBtn.textContent = "🛡️ Админ";
+        if (inviteMode) authBtn.textContent = "🔑 Нэвтрэх";
+        else if (state.role === "admin") authBtn.textContent = "🛡️ Админ";
         else if (state.role === "teacher") authBtn.textContent = "👨‍🏫 Багш";
         else if (state.user) authBtn.textContent = `🎓 ${state.user.name}`;
         else authBtn.textContent = "🔑 Нэвтрэх";
       }
       const logoutWrap = document.getElementById("auth-logout-wrap");
-      if (logoutWrap) logoutWrap.classList.toggle("hidden", !state.user && state.role === "guest");
+      if (logoutWrap) logoutWrap.classList.toggle("hidden", inviteMode || (!state.user && state.role === "guest"));
 
-      const isGuest = state.role === "guest" && !state.user;
+      const isGuest = inviteMode || (state.role === "guest" && !state.user);
       const gate = document.getElementById("guest-gate");
       const study = document.getElementById("view-study");
       const sim = document.getElementById("view-sim");
@@ -1408,7 +1413,7 @@
       const stuWelcome = document.getElementById("student-welcome");
       const teaWelcome = document.getElementById("teacher-welcome");
       const teaChatWidget = document.getElementById("teacher-chat-widget");
-      const isTeacher = state.role === "teacher";
+      const isTeacher = !inviteMode && state.role === "teacher";
 
       if (stuWelcome) stuWelcome.classList.toggle("hidden", isTeacher);
       if (teaWelcome) teaWelcome.classList.toggle("hidden", !isTeacher);
@@ -2032,9 +2037,12 @@
       const urlParams = new URLSearchParams(window.location.search);
       const urlTeacher = (urlParams.get("teacher") || urlParams.get("invite") || "").trim();
       const urlTeacherName = (urlParams.get("tname") || "").trim();
-      if (/^\d{8}$/.test(urlTeacher)) {
+      const isInviteUrl = /^\d{8}$/.test(urlTeacher);
+      window.__isInviteLinkMode = isInviteUrl;
+      if (isInviteUrl) {
         localStorage.setItem("eyesh_chem_invited_teacher", urlTeacher);
         if (urlTeacherName) localStorage.setItem("eyesh_chem_invited_teacher_name", urlTeacherName);
+        else localStorage.removeItem("eyesh_chem_invited_teacher_name");
       }
       const invitedTeacher = localStorage.getItem("eyesh_chem_invited_teacher") || "";
       const invitedTeacherName = localStorage.getItem("eyesh_chem_invited_teacher_name") || "";
@@ -2064,9 +2072,11 @@
       renderSim();
       startSimTimer();
       syncStudentTeacherContent();
-      checkMyAccess(true);
-      if (state.role === "teacher") {
-        loadTeacherDashboard();
+      if (!window.__isInviteLinkMode) {
+        checkMyAccess(true);
+        if (state.role === "teacher") {
+          loadTeacherDashboard();
+        }
       }
 
       // Багшийн нүүр хэсгийн товчууд & Шууд чат
@@ -2149,13 +2159,18 @@
       const chatInp = document.getElementById("teacher-chat-input");
       if (chatInp) chatInp.addEventListener("keydown", (e) => { if (e.key === "Enter") sendTeacherChatMessage(); });
 
-      if (state.role === "guest" && !state.user && /^\d{8}$/.test(invitedTeacher)) {
+      if ((window.__isInviteLinkMode || (state.role === "guest" && !state.user)) && /^\d{8}$/.test(invitedTeacher)) {
         document.getElementById("auth-modal").classList.remove("hidden");
         selectRoleTab("student");
         setTimeout(() => {
           setStudentSubtab("register");
           const tInp = document.getElementById("auth-student-teacher");
           if (tInp) tInp.value = invitedTeacher;
+          if (window.__isInviteLinkMode) {
+            document.getElementById("auth-student-name").value = "";
+            document.getElementById("auth-student-phone").value = "";
+            document.getElementById("auth-student-pass").value = "";
+          }
         }, 0);
       }
 
@@ -2299,7 +2314,7 @@
       });
 
       document.getElementById("btn-open-auth").addEventListener("click", () => {
-        if (state.user) {
+        if (state.user && !window.__isInviteLinkMode) {
           document.getElementById("auth-student-name").value = state.user.name || "";
           document.getElementById("auth-student-phone").value = state.user.phone || "";
         }
@@ -2476,6 +2491,10 @@
           }
         }
 
+        window.__isInviteLinkMode = false;
+        if (window.history && window.history.replaceState && window.location.search) {
+          window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+        }
         state.user = { name: profile.name, phone: profile.phone, grade: profile.grade, region: profile.region, teacherPhone: profile.teacherPhone || "" };
         state.role = "student";
         if (cloudBranches.length) {
