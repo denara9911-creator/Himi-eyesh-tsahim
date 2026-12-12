@@ -582,6 +582,218 @@
     </div>
   </main>
 
+  <!-- ҮНДСЭН ХЭСЭГ 5: АДМИНЫ БҮРЭН ДЭЛГЭЦИЙН ХЯНАЛТ & УДИРДЛАГЫН ТӨВ -->
+  <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Дээд удирдлагын самбар -->
+    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-xl border border-indigo-800/60">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[11px] font-extrabold text-amber-300 mb-2">
+            🛡️ АДМИН ХЯНАЛТЫН ТӨВ • Зөвхөн удирдлагад
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">Системийн нэгдсэн хяналт ба Урамшууллын бүртгэл</h2>
+          <p class="text-xs sm:text-sm text-indigo-200 mt-1">Багш, сурагчийн идэвх, үнэгүй ашиглалтын хувь (нэргүй), төлбөртэй сурагчдын бүртгэл болон багшийн 10% урамшуулал.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="admin-sheet-status" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-indigo-100">Тохируулаагүй</span>
+          <button type="button" id="btn-admin-fetch-sheet" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-md transition">
+            🔄 Шинэчлэх
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 KPI карт -->
+      <div id="admin-kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5">
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-[11px] text-indigo-200 font-bold">👨‍🏫 Нийт багш</div>
+          <div id="akpi-teachers" class="text-2xl font-black mt-1">-</div>
+          <div id="akpi-teachers-sub" class="text-[10px] text-emerald-300 font-semibold mt-0.5">Идэвхтэй: -</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+          <div class="text-[11px] text-indigo-200 font-bold">🎓 Нийт сурагч</div>
+          <div id="akpi-students" class="text-2xl font-black mt-1">-</div>
+          <div id="akpi-students-sub" class="text-[10px] text-sky-300 font-semibold mt-0.5">Идэвхтэй: -</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-500/15 border border-emerald-400/30 p-3.5">
+          <div class="text-[11px] text-emerald-200 font-bold">👑 Төлбөртэй сурагч</div>
+          <div id="akpi-paid" class="text-2xl font-black text-emerald-300 mt-1">-</div>
+          <div id="akpi-paid-sub" class="text-[10px] text-emerald-200 font-semibold mt-0.5">Бүртгэл ил</div>
+        </div>
+        <div class="rounded-2xl bg-amber-500/15 border border-amber-400/30 p-3.5">
+          <div class="text-[11px] text-amber-200 font-bold">🎁 Үнэгүй сурагч</div>
+          <div id="akpi-free" class="text-2xl font-black text-amber-300 mt-1">-</div>
+          <div id="akpi-free-sub" class="text-[10px] text-amber-200 font-semibold mt-0.5">Нэрс нууцлагдсан</div>
+        </div>
+        <div class="rounded-2xl bg-rose-500/15 border border-rose-400/30 p-3.5 col-span-2 sm:col-span-1">
+          <div class="text-[11px] text-rose-200 font-bold">💰 Багшийн урамшуулал</div>
+          <div id="akpi-bonus" class="text-2xl font-black text-rose-300 mt-1">-</div>
+          <div id="akpi-bonus-sub" class="text-[10px] text-rose-200 font-semibold mt-0.5">10% тооцоо</div>
+        </div>
+      </div>
+
+      <!-- Цонхнуудын ангилал (5 цонх) -->
+      <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/10">
+        <button type="button" data-admin-tab="overview" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-950 shadow-sm transition">📊 Ерөнхий статистик &amp; График</button>
+        <button type="button" data-admin-tab="teachers" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-indigo-100 hover:bg-white/20 transition">👨‍🏫 Багш &amp; Үнэгүй ашиглалт</button>
+        <button type="button" data-admin-tab="paid" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-indigo-100 hover:bg-white/20 transition">👑 Төлбөртэй сурагчид &amp; Код</button>
+        <button type="button" data-admin-tab="bonuses" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-indigo-100 hover:bg-white/20 transition">🎁 Багшийн урамшуулал</button>
+        <button type="button" data-admin-tab="comms" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-indigo-100 hover:bg-white/20 transition">💬 Чат, Санал &amp; Тохиргоо</button>
+      </div>
+    </div>
+
+    <!-- ЦОНХ 1: ЕРӨНХИЙ СТАТИСТИК & ГРАФИК -->
+    <section id="admin-tab-overview" class="admin-tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-black text-slate-900 mb-1">👑 Төлбөртэй vs 🎁 Үнэгүй сурагчдын харьцаа</h3>
+          <p class="text-[11px] text-slate-500 mb-4">Системд бүртгэлтэй нийт сурагчдын багцын хуваарилалт</p>
+          <div id="admin-chart-paid-free" class="flex items-center justify-center min-h-[170px] text-xs text-slate-400">Мэдээлэл ачаалж байна...</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-black text-slate-900 mb-1">⚡ Сурагчдын идэвхжил (Ажиглалтын түвшин)</h3>
+          <p class="text-[11px] text-slate-500 mb-4">Сорил, даалгавар ажилласан эсвэл дахин нэвтэрсэн идэвхтэй сурагчдын эзлэх хувь</p>
+          <div id="admin-chart-activity" class="flex items-center justify-center min-h-[170px] text-xs text-slate-400">Мэдээлэл ачаалж байна...</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black text-slate-900">📊 Багш бүрийн сурагчийн тоо ба Үнэгүй ашиглалтын идэвх</h3>
+            <p class="text-[11px] text-slate-500">Багш тус бүрд бүртгэлтэй төлбөртэй болон үнэгүй сурагчийн тоо, үнэгүй хэрэглэгчдийн идэвхийн хувь</p>
+          </div>
+        </div>
+        <div id="admin-chart-teachers-bar" class="space-y-2.5 text-xs text-slate-500">Ачаалж байна...</div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-2">
+        <h3 class="text-sm font-black text-slate-900">🗺️ Аймаг / Сургуулийн тархалт</h3>
+        <div id="admin-region-pills" class="flex flex-wrap gap-2 text-xs text-slate-500">Мэдээлэл байхгүй байна.</div>
+      </div>
+    </section>
+
+    <!-- ЦОНХ 2: БАГШ & ҮНЭГҮЙ АШИГЛАЛТ (ХҮҮХДИЙН НЭРСГҮЙ) -->
+    <section id="admin-tab-teachers" class="admin-tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900 font-semibold flex items-center gap-2">
+        <span>🔒</span>
+        <span><b>Нууцлалын горим:</b> Үнэгүй хувилбар ашиглаж буй сурагчдын нэрс энд харагдахгүй. Зөвхөн аль багшийн хэдэн сурагч үнэгүй ашиглаж байгаа болон ашиглалтын хувь, идэвхийн түвшин харагдана.</span>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-sm font-black text-slate-900">👨‍🏫 Багш нарын бүртгэл ба Үнэгүй хувилбарын идэвх</h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="admin-teacher-search" type="text" placeholder="Багшийн нэр, утас, сургууль..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+            <select id="admin-teacher-sort" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold bg-white focus:outline-none focus:border-indigo-500">
+              <option value="students">Нийт сурагчаар</option>
+              <option value="free_pct">Үнэгүй идэвх %-аар</option>
+              <option value="paid">Төлбөртэй тоогоор</option>
+              <option value="free_cnt">Үнэгүй тоогоор</option>
+            </select>
+          </div>
+        </div>
+        <div id="admin-teachers-table" class="overflow-x-auto text-xs text-slate-600">Ачаалж байна...</div>
+      </div>
+
+      <div id="admin-unassigned-card" class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hidden"></div>
+    </section>
+
+    <!-- ЦОНХ 3: ТӨЛБӨРТЭЙ СУРАГЧИД & КОД ҮҮСГЭХ -->
+    <section id="admin-tab-paid" class="admin-tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-900">👑 Төлбөр төлсөн сурагчдын бүртгэл</h3>
+              <p class="text-[11px] text-slate-500">Зөвхөн багц худалдан авч эрхээ нээлгэсэн сурагчид харагдана</p>
+            </div>
+            <input id="admin-paid-search" type="text" placeholder="Нэр, утас, анги, багш хайх..." class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div id="admin-paid-students-list" class="overflow-x-auto text-xs text-slate-600">Ачаалж байна...</div>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-indigo-50 rounded-3xl border border-indigo-200 p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-black text-indigo-950">🔑 Тусгай эрхийн код үүсгэх (Утасны дугаараар)</div>
+            <div class="space-y-2">
+              <input id="admin-gen-phone" type="tel" maxlength="8" placeholder="Утасны дугаар (8 орон)" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold focus:outline-none focus:border-indigo-500" />
+              <select id="admin-gen-pkg" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold focus:outline-none focus:border-indigo-500">
+                <option value="FULL">Бүтэн багц (28,000₮)</option>
+                <option value="B1">1-р бүлэг (12,000₮)</option>
+                <option value="B2">2-р бүлэг (12,000₮)</option>
+                <option value="B3">3-р бүлэг (12,000₮)</option>
+                <option value="B4">4-р бүлэг (12,000₮)</option>
+                <option value="TEACHER">👨‍🏫 Багшийн лиценз код</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-admin-gen-code" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">Код үүсгэх</button>
+              <input id="admin-gen-result" type="text" readonly placeholder="Үүссэн код" class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-black text-indigo-700" />
+              <button type="button" id="btn-admin-copy-code" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">📋</button>
+            </div>
+            <div id="admin-issued-codes-list" class="max-h-40 overflow-y-auto space-y-1 pt-1 text-[11px] text-indigo-950"></div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+            <h3 class="text-xs font-black text-emerald-900">📩 Төлбөр &amp; Багшийн эрхийн хүсэлтүүд</h3>
+            <div id="admin-requests-list" class="max-h-72 overflow-y-auto space-y-1.5 text-xs text-slate-600">Хүсэлт алга.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЦОНХ 4: БАГШИЙН УРАМШУУЛЛЫН БҮРТГЭЛ -->
+    <section id="admin-tab-bonuses" class="admin-tab-panel hidden space-y-4">
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs text-emerald-950 font-semibold flex flex-wrap items-center justify-between gap-2">
+        <span>🎁 <b>Урамшууллын журам:</b> 5 төлбөртэй сурагч хүртэл урамшуулал бодогдохгүй. 6 дахь төлбөртэй сурагчаас эхлэн сурагч тус бүрээс <b>10% (2,800₮)</b> урамшуулал олгоно.</span>
+        <select id="admin-bonus-filter" class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-emerald-900 focus:outline-none">
+          <option value="all">Бүх багш</option>
+          <option value="eligible">Урамшуулал үүссэн (&gt;0₮)</option>
+          <option value="unpaid">Аваагүй</option>
+          <option value="paid">Авсан</option>
+        </select>
+      </div>
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+        <div id="admin-bonuses-table" class="overflow-x-auto text-xs text-slate-600">Ачаалж байна...</div>
+      </div>
+    </section>
+
+    <!-- ЦОНХ 5: БАГШИЙН ЧАТ, САНАЛ ХҮСЭЛТ & ТОХИРГОО -->
+    <section id="admin-tab-comms" class="admin-tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-black text-indigo-950">💬 Багш нарын шууд чат</h3>
+          <div id="admin-chats-list" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">Зурвас алга байна.</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-black text-amber-950">⭐ Сурагч &amp; Багшийн сэтгэгдэл, санал</h3>
+          <div id="admin-feedbacks-list" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">Санал алга байна.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <h3 class="text-sm font-black text-slate-900">⚙️ Системийн холболт ба Тохиргоо</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div class="font-extrabold text-slate-800">Google Apps Script Web App URL:</div>
+            <div class="flex gap-2">
+              <input id="admin-sheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+              <button type="button" id="btn-admin-save-url" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Хадгалах</button>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+            <div class="font-extrabold text-slate-800">Системийн мэдээлэл &amp; Шалгах горим:</div>
+            <div class="text-[11px] text-slate-600">Төлбөр хүлээн авагч: <b>Төрийн банк • MN590034261100118228 • М.Дэлгэрнаран</b></div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="btn-admin-unlock-all" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">🔓 Бүх 24 сэдэв нээх</button>
+              <button type="button" id="btn-admin-lock-free" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold transition">🔒 Үнэгүй горим шалгах</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <!-- МОДАЛ 1: СЭДВИЙН ДЭЛГЭРЭНГҮЙ БА ШУУД ЭХЛҮҮЛЭХ -->
   <div id="module-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
@@ -890,82 +1102,6 @@
         <button type="button" id="btn-logout" class="text-xs font-bold text-rose-600 hover:underline">
           🚪 Системээс гарах (Эрх цэвэрлэх)
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛ 5: АДМИН УДИРДЛАГЫН САМБАР (ЗӨВХӨН АДМИНД ХАРАГДАНА) -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-slate-900">🛡️ Админ / Хөгжүүлэгчийн самбар</h3>
-        <button type="button" id="btn-close-admin" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs">
-        <div class="font-extrabold text-slate-800">Системийн төлөв:</div>
-        <div>• Төлбөр хүлээн авагч: <b>Төрийн банк • MN590034261100118228 • М.Дэлгэрнаран</b></div>
-        <div>• Үнэ: <b>12,000₮ (1 багц) / 28,000₮ (Бүтэн багц)</b></div>
-        <div>• Google Sheets холболт: <b id="admin-sheet-status">Тохируулаагүй</b></div>
-        <div>• Хамгаалалт: <b>SHA-256 Hash + LocalStorage гарын үсэг + Усан тэмдэг</b></div>
-      </div>
-
-      <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-2.5">
-        <div class="text-xs font-extrabold text-indigo-950">🔑 Сурагчид зориулсан тусгай код үүсгэх (Утасны дугаараар):</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input id="admin-gen-phone" type="tel" maxlength="8" placeholder="Сурагчийн утас (8 орон)" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold focus:outline-none focus:border-indigo-500" />
-          <select id="admin-gen-pkg" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold focus:outline-none focus:border-indigo-500">
-            <option value="FULL">Бүтэн багц (28,000₮)</option>
-            <option value="B1">1-р бүлэг (12,000₮)</option>
-            <option value="B2">2-р бүлэг (12,000₮)</option>
-            <option value="B3">3-р бүлэг (12,000₮)</option>
-            <option value="B4">4-р бүлэг (12,000₮)</option>
-            <option value="TEACHER">👨‍🏫 Багшийн лиценз код</option>
-          </select>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" id="btn-admin-gen-code" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
-            Код үүсгэх
-          </button>
-          <input id="admin-gen-result" type="text" readonly placeholder="Үүссэн код энд гарна" class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-black text-indigo-700" />
-          <button type="button" id="btn-admin-copy-code" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shrink-0">
-            📋
-          </button>
-        </div>
-        <div class="text-[10px] text-indigo-800">Энэ код зөвхөн тухайн утасны дугаар дээр л ажиллана, өөр хүүхэд/багшийн утас дээр ажиллахгүй.</div>
-        <div id="admin-issued-codes-list" class="max-h-28 overflow-y-auto space-y-1 pt-1 text-[11px] text-indigo-950"></div>
-      </div>
-
-      <div class="space-y-2">
-        <div class="text-xs font-extrabold text-slate-800">Туршилтын удирдлага (Зөвхөн админд):</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" id="btn-admin-unlock-all" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-            🔓 Бүх 24 сэдэв нээх
-          </button>
-          <button type="button" id="btn-admin-lock-free" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">
-            🔒 Үнэгүй горим шалгах
-          </button>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-extrabold text-slate-900">📋 Сурагчид ба Төлбөрийн хүсэлт (Автомат харагдана):</div>
-          <button type="button" id="btn-admin-fetch-sheet" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-extrabold transition">
-            🔄 Шинэчлэх
-          </button>
-        </div>
-        <div class="flex gap-1.5">
-          <input id="admin-sheet-url-input" type="url" placeholder="Google Apps Script Web App URL (бусад утаснаас хүлээн авах)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold focus:outline-none focus:border-indigo-500" />
-          <button type="button" id="btn-admin-save-url" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0">Хадгалах</button>
-        </div>
-        <div id="admin-sheet-list" class="max-h-52 overflow-y-auto space-y-1.5 text-[11px] text-slate-600">
-          Ачаалж байна...
-        </div>
-      </div>
-
-      <div class="text-[11px] text-slate-500 leading-relaxed bg-amber-50 border border-amber-200 rounded-xl p-3">
-        <b>Анхаар:</b> Нууц кодууд энэ HTML файл дотор ил бичигдээгүй (зөвхөн SHA-256 хаш хэлбэрээр хадгалагдсан). Сурагчид F12 дарж эх код харсан ч кодыг унших боломжгүй.
       </div>
     </div>
   </div>
@@ -1441,10 +1577,15 @@
       const roleTabsWrap = document.getElementById("role-tabs-wrap");
       if (roleTabsWrap) roleTabsWrap.classList.toggle("hidden", inviteMode);
 
+      const isAdmin = !inviteMode && state.role === "admin";
       const adminBtn = document.getElementById("btn-admin-panel");
-      if (adminBtn) adminBtn.classList.toggle("hidden", inviteMode || state.role !== "admin");
+      if (adminBtn) adminBtn.classList.toggle("hidden", !isAdmin);
       const teacherBtn = document.getElementById("btn-teacher-panel");
-      if (teacherBtn) teacherBtn.classList.toggle("hidden", inviteMode || (state.role !== "teacher" && state.role !== "admin"));
+      if (teacherBtn) teacherBtn.classList.toggle("hidden", inviteMode || state.role !== "teacher");
+      ["nav-study", "nav-sim", "nav-progress", "btn-open-paywall-top"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", isAdmin);
+      });
       const authBtn = document.getElementById("btn-open-auth");
       if (authBtn) {
         if (inviteMode) authBtn.textContent = "🔑 Нэвтрэх";
@@ -1464,15 +1605,26 @@
       const fbSec = document.getElementById("platform-feedback-section");
 
       if (gate) gate.classList.toggle("hidden", !isGuest);
-      if (fbSec) fbSec.classList.toggle("hidden", isGuest);
+      if (fbSec) fbSec.classList.toggle("hidden", isGuest || isAdmin);
       const teaView = document.getElementById("view-teacher");
+      const admView = document.getElementById("view-admin");
       if (isGuest) {
         if (study) study.classList.add("hidden");
         if (sim) sim.classList.add("hidden");
         if (prog) prog.classList.add("hidden");
         if (teaView) teaView.classList.add("hidden");
-      } else if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden") && (!teaView || teaView.classList.contains("hidden"))) {
-        study.classList.remove("hidden");
+        if (admView) admView.classList.add("hidden");
+      } else if (isAdmin) {
+        if (study) study.classList.add("hidden");
+        if (sim) sim.classList.add("hidden");
+        if (prog) prog.classList.add("hidden");
+        if (teaView) teaView.classList.add("hidden");
+        if (admView) admView.classList.remove("hidden");
+      } else {
+        if (admView) admView.classList.add("hidden");
+        if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden") && (!teaView || teaView.classList.contains("hidden"))) {
+          study.classList.remove("hidden");
+        }
       }
 
       const stuWelcome = document.getElementById("student-welcome");
@@ -1533,7 +1685,10 @@
         showToast("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
         return;
       }
-      ["study", "sim", "progress", "teacher"].forEach(v => {
+      if (state.role === "admin" && viewName !== "admin") {
+        viewName = "admin";
+      }
+      ["study", "sim", "progress", "teacher", "admin"].forEach(v => {
         const el = document.getElementById("view-" + v);
         if (el) el.classList.toggle("hidden", v !== viewName);
         const btn = document.getElementById("nav-" + v);
@@ -1556,6 +1711,10 @@
       if (viewName === "teacher") {
         window.scrollTo({ top: 0, behavior: "smooth" });
         loadTeacherDashboard(false);
+      }
+      if (viewName === "admin") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        loadAdminRequests();
       }
     }
 
@@ -2174,6 +2333,8 @@
         checkMyAccess(true);
         if (state.role === "teacher") {
           loadTeacherDashboard();
+        } else if (state.role === "admin") {
+          switchView("admin");
         }
       }
 
@@ -3970,8 +4131,8 @@
         document.getElementById("auth-modal").classList.add("hidden");
         document.getElementById("auth-admin-pin").value = "";
         showToast("🛡️ Админ эрхээр амжилттай нэвтэрлээ.");
-        document.getElementById("admin-modal").classList.remove("hidden");
-        loadAdminRequests();
+        switchView("admin");
+        selectAdminTab("overview");
       });
 
       document.getElementById("btn-logout").addEventListener("click", () => {
@@ -4060,33 +4221,242 @@
         loadAdminRequests();
       };
 
+      let __adminDashCache = null;
+
+      function selectAdminTab(tabName) {
+        document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
+        const target = document.getElementById("admin-tab-" + tabName);
+        if (target) target.classList.remove("hidden");
+        document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+          const active = btn.dataset.adminTab === tabName;
+          btn.className = active
+            ? "admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-slate-950 shadow-sm transition"
+            : "admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/10 text-indigo-100 hover:bg-white/20 transition";
+        });
+      }
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectAdminTab(btn.dataset.adminTab));
+      });
+
+      function buildAdminDonutSvg(valA, valB, colorA, colorB, labelA, labelB, centerTitle) {
+        const total = Math.max(0, Number(valA || 0) + Number(valB || 0));
+        const pctA = total ? Math.round((valA / total) * 100) : 0;
+        const pctB = total ? (100 - pctA) : 0;
+        const r = 52;
+        const circ = 2 * Math.PI * r;
+        const dashA = total ? (valA / total) * circ : 0;
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-6 w-full">
+            <svg width="144" height="144" viewBox="0 0 144 144" class="shrink-0">
+              <circle cx="72" cy="72" r="${r}" fill="none" stroke="${colorB}" stroke-width="18" />
+              ${total > 0 ? `<circle cx="72" cy="72" r="${r}" fill="none" stroke="${colorA}" stroke-width="18" stroke-dasharray="${dashA.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 72 72)" stroke-linecap="round" />` : ""}
+              <text x="72" y="68" text-anchor="middle" font-size="20" font-weight="900" fill="#0f172a">${pctA}%</text>
+              <text x="72" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${centerTitle}</text>
+            </svg>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full shrink-0" style="background:${colorA}"></span>
+                <div><div class="font-extrabold text-slate-900">${labelA}: ${valA} (${pctA}%)</div></div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full shrink-0" style="background:${colorB}"></span>
+                <div><div class="font-extrabold text-slate-900">${labelB}: ${valB} (${pctB}%)</div></div>
+              </div>
+              <div class="text-[11px] text-slate-500 font-semibold pt-1 border-t border-slate-100">Нийт: <b>${total}</b></div>
+            </div>
+          </div>`;
+      }
+
+      function renderAdminTeachersTable() {
+        const box = document.getElementById("admin-teachers-table");
+        if (!box || !__adminDashCache) return;
+        const q = (document.getElementById("admin-teacher-search")?.value || "").trim().toLowerCase();
+        const sortBy = document.getElementById("admin-teacher-sort")?.value || "students";
+        let list = (__adminDashCache.teachers || []).slice();
+        if (q) {
+          list = list.filter(t => `${t.name} ${t.phone} ${t.school}`.toLowerCase().includes(q));
+        }
+        list.sort((a, b) => {
+          if (sortBy === "free_pct") return (b.freeUsagePct || 0) - (a.freeUsagePct || 0);
+          if (sortBy === "paid") return (b.paidStudentCount || 0) - (a.paidStudentCount || 0);
+          if (sortBy === "free_cnt") return (b.freeStudentCount || 0) - (a.freeStudentCount || 0);
+          return (b.studentCount || 0) - (a.studentCount || 0);
+        });
+        if (!list.length) {
+          box.innerHTML = '<div class="py-6 text-center text-slate-400">Тохирох багш олдсонгүй.</div>';
+          return;
+        }
+        box.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-black text-slate-500 uppercase">
+                <th class="py-2.5 pr-3">Багш</th>
+                <th class="py-2.5 px-2">Сургууль / Аймаг</th>
+                <th class="py-2.5 px-2 text-center">Нийт сурагч</th>
+                <th class="py-2.5 px-2 text-center">👑 Төлбөртэй</th>
+                <th class="py-2.5 px-2 text-center">🎁 Үнэгүй тоо</th>
+                <th class="py-2.5 px-2 min-w-[160px]">Үнэгүй ашиглалтын идэвх</th>
+                <th class="py-2.5 pl-2">Сүүлд орсон</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map(t => {
+                const freeCnt = t.freeStudentCount != null ? Number(t.freeStudentCount) : Math.max(0, Number(t.studentCount || 0) - Number(t.paidStudentCount || 0));
+                const activeFree = Number(t.activeFreeCount || 0);
+                const freePct = Number(t.freeUsagePct != null ? t.freeUsagePct : (t.usagePct || 0));
+                const lvl = freePct >= 60
+                  ? { label: "🟢 Өндөр", cls: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "bg-emerald-500" }
+                  : freePct >= 25
+                    ? { label: "🟡 Дунд", cls: "bg-amber-50 text-amber-800 border-amber-200", bar: "bg-amber-500" }
+                    : { label: "🔴 Бага", cls: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-400" };
+                return `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-2.5 pr-3">
+                    <div class="font-extrabold text-slate-900">${t.name || "Багш"}</div>
+                    <div class="text-[11px] text-slate-500">${t.phone || "-"} • Нэвтрэлт: ${t.loginCount || 0}</div>
+                  </td>
+                  <td class="py-2.5 px-2 font-semibold text-slate-700">${t.school || "-"}</td>
+                  <td class="py-2.5 px-2 text-center font-black text-slate-900">${t.studentCount || 0}</td>
+                  <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold">${t.paidStudentCount || 0}</span></td>
+                  <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-extrabold">${freeCnt}</span>${freeCnt ? `<div class="text-[10px] text-slate-400 mt-0.5">${activeFree} идэвхтэй</div>` : ""}</td>
+                  <td class="py-2.5 px-2">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-black text-slate-800">${freePct}%</span>
+                      <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${lvl.cls}">${lvl.label}</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full ${lvl.bar}" style="width:${Math.min(100, freePct)}%"></div></div>
+                  </td>
+                  <td class="py-2.5 pl-2 text-[11px] text-slate-500">${t.lastLoginAt || "-"}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>`;
+      }
+
+      function renderAdminPaidStudents() {
+        const box = document.getElementById("admin-paid-students-list");
+        if (!box || !__adminDashCache) return;
+        const q = (document.getElementById("admin-paid-search")?.value || "").trim().toLowerCase();
+        let list = (__adminDashCache.paidStudentsList || []).slice();
+        if (q) {
+          list = list.filter(s => `${s.name} ${s.phone} ${s.grade} ${s.region} ${s.teacherName} ${s.teacherPhone}`.toLowerCase().includes(q));
+        }
+        if (!list.length) {
+          box.innerHTML = '<div class="py-6 text-center text-slate-400">Төлбөр төлсөн сурагч хараахан алга байна.</div>';
+          return;
+        }
+        box.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-black text-slate-500 uppercase">
+                <th class="py-2 pr-3">Сурагч</th>
+                <th class="py-2 px-2">Анги / Аймаг</th>
+                <th class="py-2 px-2">Багш</th>
+                <th class="py-2 px-2">Багц</th>
+                <th class="py-2 px-2 text-right">Төлбөр</th>
+                <th class="py-2 pl-2">Сүүлд орсон</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map(s => `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-2 pr-3"><div class="font-extrabold text-slate-900">${s.name || "-"}</div><div class="text-[11px] text-indigo-700 font-bold">${s.phone || "-"}</div></td>
+                  <td class="py-2 px-2 text-slate-700">${s.grade || "-"} • ${s.region || "-"}</td>
+                  <td class="py-2 px-2 text-slate-700">${s.teacherName ? `<b>${s.teacherName}</b> (${s.teacherPhone})` : (s.teacherPhone || "-")}</td>
+                  <td class="py-2 px-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold">${s.branches ? "Бүлэг " + s.branches : "Бүтэн"}</span></td>
+                  <td class="py-2 px-2 text-right font-black text-emerald-700">${Number(s.paidAmount || 0).toLocaleString()}₮</td>
+                  <td class="py-2 pl-2 text-[11px] text-slate-500">${s.lastLoginAt || s.createdAt || "-"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+      }
+
+      function renderAdminBonuses() {
+        const box = document.getElementById("admin-bonuses-table");
+        if (!box || !__adminDashCache) return;
+        const filt = document.getElementById("admin-bonus-filter")?.value || "all";
+        let bonusPaidMap = {};
+        try { bonusPaidMap = JSON.parse(localStorage.getItem("eyesh_chem_bonus_paid_v1") || "{}"); } catch (e) {}
+        let list = (__adminDashCache.teachers || []).map(t => {
+          const paidCnt = Number(t.paidStudentCount || 0);
+          const bonusAmt = t.bonusAmount != null ? Number(t.bonusAmount) : Math.max(0, paidCnt - 5) * 2800;
+          const isPaid = Boolean(t.bonusPaid || bonusPaidMap[t.phone]);
+          return { ...t, paidCnt, bonusAmt, isPaid };
+        });
+        if (filt === "eligible") list = list.filter(t => t.bonusAmt > 0);
+        else if (filt === "unpaid") list = list.filter(t => t.bonusAmt > 0 && !t.isPaid);
+        else if (filt === "paid") list = list.filter(t => t.isPaid);
+        list.sort((a, b) => b.bonusAmt - a.bonusAmt || b.paidCnt - a.paidCnt);
+
+        if (!list.length) {
+          box.innerHTML = '<div class="py-6 text-center text-slate-400">Энэ шүүлтээр багш олдсонгүй.</div>';
+          return;
+        }
+        box.innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-black text-slate-500 uppercase">
+                <th class="py-2.5 pr-3">Багш</th>
+                <th class="py-2.5 px-2 text-center">Төлбөртэй сурагч</th>
+                <th class="py-2.5 px-2 text-center">Босго (5+) давсан</th>
+                <th class="py-2.5 px-2 text-right">10% Урамшуулал</th>
+                <th class="py-2.5 px-2">Дансны мэдээлэл</th>
+                <th class="py-2.5 pl-2 text-right">Төлөв</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map(t => {
+                const extraCnt = Math.max(0, t.paidCnt - 5);
+                const pInfo = t.payoutInfo ? `${t.payoutInfo.bankName || ""} • ${t.payoutInfo.accountNo || ""} (${t.payoutInfo.ownerName || ""})` : '<span class="text-slate-400">Оруулаагүй</span>';
+                return `
+                <tr class="hover:bg-slate-50/80">
+                  <td class="py-2.5 pr-3"><div class="font-extrabold text-slate-900">${t.name || "-"}</div><div class="text-[11px] text-slate-500">${t.phone} ${t.school ? "• " + t.school : ""}</div></td>
+                  <td class="py-2.5 px-2 text-center font-black text-slate-800">${t.paidCnt}</td>
+                  <td class="py-2.5 px-2 text-center">${extraCnt > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold">+${extraCnt} сурагч</span>` : `<span class="text-slate-400">${t.paidCnt}/5</span>`}</td>
+                  <td class="py-2.5 px-2 text-right font-black ${t.bonusAmt > 0 ? "text-amber-700" : "text-slate-400"}">${t.bonusAmt.toLocaleString()}₮</td>
+                  <td class="py-2.5 px-2 text-[11px] font-semibold text-slate-700">${pInfo}</td>
+                  <td class="py-2.5 pl-2 text-right">
+                    <button type="button" onclick="adminToggleTeacherBonus('${t.phone}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${t.isPaid ? "bg-emerald-600 text-white" : "bg-rose-100 text-rose-700 hover:bg-rose-200"}">
+                      ${t.isPaid ? "✅ Авсан" : "⏳ Аваагүй"}
+                    </button>
+                  </td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>`;
+      }
+
       async function loadAdminRequests() {
-        const box = document.getElementById("admin-sheet-list");
         const url = getSheetUrl();
         const urlInput = document.getElementById("admin-sheet-url-input");
         if (urlInput) urlInput.value = url;
-        document.getElementById("admin-sheet-status").textContent = url ? "Холбогдсон (Google Sheets)" : "Орон нутгийн горим (Sheets холбоогүй)";
+        const stEl = document.getElementById("admin-sheet-status");
+        if (stEl) stEl.textContent = url ? "🟢 Холбогдсон (Google Sheets)" : "🟡 Орон нутгийн горим";
 
         let reqs = [];
         let teachers = [];
         let teacherChats = [];
         let feedbacks = [];
-        let kpi = { totalTeachers: 0, activeTeachers: 0, totalStudents: 0, paidStudents: 0 };
+        let paidStudentsList = [];
+        let unassignedSummary = null;
+        let kpi = { totalTeachers: 0, activeTeachers: 0, totalStudents: 0, paidStudents: 0, freeStudents: 0, activeStudents: 0, activeStudentPct: 0, totalBonusAmount: 0 };
 
         if (url) {
-          box.innerHTML = "Google Sheets-ээс багш нарын статистик татаж байна...";
           try {
             const adminToken = sessionStorage.getItem("eyesh_admin_session") || "";
-            const r = await fetch(`${url}?action=admin_dashboard&sessionToken=${encodeURIComponent(adminToken)}`);
+            const r = await fetch(`${url}?action=admin_dashboard&nocache=1&sessionToken=${encodeURIComponent(adminToken)}`);
             const data = await r.json();
             if (Array.isArray(data.requests)) reqs = data.requests;
             if (Array.isArray(data.teachers)) teachers = data.teachers;
             if (Array.isArray(data.teacherChats)) teacherChats = data.teacherChats;
-          if (Array.isArray(data.feedbacks)) feedbacks = data.feedbacks;
-            if (data.kpi) kpi = data.kpi;
+            if (Array.isArray(data.feedbacks)) feedbacks = data.feedbacks;
+            if (Array.isArray(data.paidStudentsList)) paidStudentsList = data.paidStudentsList;
+            if (data.unassignedSummary) unassignedSummary = data.unassignedSummary;
+            if (data.kpi) kpi = { ...kpi, ...data.kpi };
             renderIssuedCodesList(data.issuedCodes || []);
           } catch (err) { renderIssuedCodesList(); }
         } else { renderIssuedCodesList(); }
+
         try {
           const localChats = JSON.parse(localStorage.getItem("eyesh_chem_teacher_chats_v1") || "[]");
           if (localChats.length) {
@@ -4094,76 +4464,6 @@
             teacherChats = teacherChats.concat(localChats.filter(c => !seen.has((c.teacherPhone || "") + "|" + (c.sentAt || "") + "|" + (c.message || ""))));
           }
         } catch (e) {}
-
-        let out = `
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5">
-            <div class="bg-white border border-slate-200 rounded-xl p-2 text-center"><div class="text-[10px] text-slate-500 font-bold">Нийт багш</div><div class="text-base font-black text-slate-900">${kpi.totalTeachers}</div></div>
-            <div class="bg-white border border-emerald-200 rounded-xl p-2 text-center"><div class="text-[10px] text-emerald-700 font-bold">Идэвхтэй багш</div><div class="text-base font-black text-emerald-700">${kpi.activeTeachers}</div></div>
-            <div class="bg-white border border-indigo-200 rounded-xl p-2 text-center"><div class="text-[10px] text-indigo-700 font-bold">Нийт сурагч</div><div class="text-base font-black text-indigo-700">${kpi.totalStudents}</div></div>
-            <div class="bg-white border border-amber-200 rounded-xl p-2 text-center"><div class="text-[10px] text-amber-700 font-bold">Төлбөртэй</div><div class="text-base font-black text-amber-700">${kpi.paidStudents}</div></div>
-          </div>
-        `;
-        let bonusPaidMap = {};
-        try { bonusPaidMap = JSON.parse(localStorage.getItem("eyesh_chem_bonus_paid_v1") || "{}"); } catch (e) {}
-        const regionCounts = {};
-        teachers.forEach(t => {
-          const r = (t.school || t.region || "").trim();
-          if (r) regionCounts[r] = (regionCounts[r] || 0) + 1;
-        });
-        if (Object.keys(regionCounts).length) {
-          out += '<div class="font-extrabold text-slate-800 mb-1">🗺️ Хаанаас (Аймаг / Сургууль):</div>';
-          out += '<div class="flex flex-wrap gap-1 mb-2.5">' + Object.entries(regionCounts).map(([reg, cnt]) =>
-            `<span class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[10px] font-bold text-indigo-800">${reg}: ${cnt}</span>`
-          ).join("") + '</div>';
-        }
-        if (teachers.length) {
-          out += '<div class="font-extrabold text-slate-800 mb-1">👨‍🏫 Багш нарын ашиглалт, Сурагчийн тоо ба 10% Урамшуулал:</div>';
-          out += '<div class="space-y-1.5 mb-2.5">' + teachers.map(t => {
-            const freeCnt = Math.max(0, Number(t.studentCount || 0) - Number(t.paidStudentCount || 0));
-            const bonusAmt = Number(t.bonusAmount || 0);
-            const isPaid = Boolean(t.bonusPaid || bonusPaidMap[t.phone]);
-            const joined = t.joinedAt || t.createdAt || "-";
-            return `
-            <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <b>${t.name}</b> (${t.phone}) ${t.school ? `<span class="text-[10px] text-indigo-600 font-bold">• ${t.school}</span>` : ""}
-                <br><span class="text-[10px] text-slate-400">Эхэлж орсон: ${joined} • Сүүлд: ${t.lastLoginAt || "-"}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">🎁 ${freeCnt} үнэгүй</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">👑 ${t.paidStudentCount || 0} төлбөртэй</span>
-                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">💰 ${bonusAmt.toLocaleString()}₮</span>
-                <button type="button" onclick="adminToggleTeacherBonus('${t.phone}')" class="px-2 py-0.5 rounded ${isPaid ? "bg-emerald-600 text-white" : "bg-rose-100 text-rose-700 hover:bg-rose-200"} transition">
-                  ${isPaid ? "✅ Авсан" : "⏳ Аваагүй"}
-                </button>
-              </div>
-            </div>`;
-          }).join("") + '</div>';
-        }
-        if (reqs.length) {
-          out += '<div class="font-extrabold text-emerald-800 mb-1">📩 Төлбөр &amp; Багшийн эрхийн хүсэлтүүд:</div>';
-          reqs.slice(0, 15).forEach(q => {
-              const isDone = q.status === "Идэвхжүүлсэн";
-              out += `<div class="flex items-center justify-between gap-2 bg-white border ${isDone ? "border-slate-200 opacity-75" : "border-emerald-300"} rounded-lg px-2.5 py-1.5 mb-1">
-                <div><b>${q.name}</b> (${q.phone}) • <span class="text-indigo-700 font-bold">${q.pkgLabel}</span> ${isDone ? '<span class="text-emerald-700 font-bold">✅ Идэвхжсэн</span>' : ""}<br><span class="text-[10px] text-slate-400">${q.time}</span></div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="adminApproveRequest('${q.phone}','${q.pkgKey}','${String(q.name).replace(/'/g, "")}')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">✅ Идэвхжүүлэх</button>
-                </div>
-              </div>`;
-          });
-        }
-        if (teacherChats.length) {
-          out += '<div class="font-extrabold text-indigo-900 mt-2 mb-1">💬 Багш нарын шууд чат ба санал (Нэр, утастай):</div>';
-          out += '<div class="space-y-1.5 mb-2">' + teacherChats.slice(0, 20).map(c => `
-            <div class="bg-white border border-indigo-200 rounded-lg px-2.5 py-2">
-              <div class="flex items-center justify-between gap-2 text-[10px]">
-                <span class="font-extrabold text-slate-900">👨‍🏫 ${c.teacherName || c.name || "Багш"} • <span class="text-indigo-700">${c.teacherPhone || c.phone || "-"}</span></span>
-                <span class="text-slate-400">${c.sentAt || c.time || ""}</span>
-              </div>
-              <div class="text-[11px] text-slate-700 mt-1">${c.message || ""}</div>
-            </div>
-          `).join("") + '</div>';
-        }
         try {
           const localFbs = JSON.parse(localStorage.getItem("eyesh_chem_feedbacks_v1") || "[]");
           if (Array.isArray(localFbs) && localFbs.length) {
@@ -4174,20 +4474,144 @@
             });
           }
         } catch (e) {}
-        if (feedbacks.length) {
-          out += '<div class="font-extrabold text-amber-900 mt-2 mb-1">⭐ Сурагч &amp; Багшийн сэтгэгдэл, санал хүсэлт:</div>';
-          out += '<div class="space-y-1.5 mb-2">' + feedbacks.slice(0, 20).map(f => `
-            <div class="bg-white border border-amber-200 rounded-lg px-2.5 py-2">
-              <div class="flex items-center justify-between gap-2 text-[10px]">
-                <span class="font-extrabold text-slate-900">${f.role === "teacher" ? "👨‍🏫" : "🎓"} ${f.name || "Хэрэглэгч"} (${f.phone || "-"}) • <span class="text-amber-700">${f.rating || 5}★ • ${f.category || "Санал"}</span></span>
-                <span class="text-slate-400">${f.time || ""}</span>
-              </div>
-              <div class="text-[11px] text-slate-700 mt-1">${f.message || ""}</div>
-            </div>
-          `).join("") + '</div>';
+
+        const freeTotal = kpi.freeStudents != null ? Number(kpi.freeStudents) : Math.max(0, Number(kpi.totalStudents || 0) - Number(kpi.paidStudents || 0));
+        const totalBonus = kpi.totalBonusAmount != null ? Number(kpi.totalBonusAmount) : teachers.reduce((s, t) => s + Math.max(0, Number(t.paidStudentCount || 0) - 5) * 2800, 0);
+
+        __adminDashCache = { kpi, teachers, unassignedSummary, paidStudentsList, reqs, teacherChats, feedbacks };
+
+        // KPI Update
+        const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt("akpi-teachers", String(kpi.totalTeachers || 0));
+        setTxt("akpi-teachers-sub", `Идэвхтэй багш: ${kpi.activeTeachers || 0}`);
+        setTxt("akpi-students", String(kpi.totalStudents || 0));
+        setTxt("akpi-students-sub", `Идэвхтэй ажиглалт: ${kpi.activeStudents || 0} (${kpi.activeStudentPct || 0}%)`);
+        setTxt("akpi-paid", String(kpi.paidStudents || 0));
+        setTxt("akpi-free", String(freeTotal));
+        setTxt("akpi-bonus", totalBonus.toLocaleString() + "₮");
+
+        // Overview Charts
+        const cPaidFree = document.getElementById("admin-chart-paid-free");
+        if (cPaidFree) cPaidFree.innerHTML = buildAdminDonutSvg(Number(kpi.paidStudents || 0), freeTotal, "#10b981", "#f59e0b", "👑 Төлбөртэй", "🎁 Үнэгүй", "Төлбөртэй");
+
+        const actStu = Number(kpi.activeStudents || 0);
+        const inactStu = Math.max(0, Number(kpi.totalStudents || 0) - actStu);
+        const cAct = document.getElementById("admin-chart-activity");
+        if (cAct) cAct.innerHTML = buildAdminDonutSvg(actStu, inactStu, "#6366f1", "#cbd5e1", "⚡ Идэвхтэй", "⏸️ Идэвхгүй", "Идэвхжил");
+
+        const barBox = document.getElementById("admin-chart-teachers-bar");
+        if (barBox) {
+          if (!teachers.length) {
+            barBox.innerHTML = '<div class="text-slate-400">Одоогоор бүртгэлтэй багш алга.</div>';
+          } else {
+            const topT = teachers.slice().sort((a, b) => (b.studentCount || 0) - (a.studentCount || 0)).slice(0, 12);
+            const maxStu = Math.max(1, ...topT.map(t => Number(t.studentCount || 0)));
+            barBox.innerHTML = topT.map(t => {
+              const paid = Number(t.paidStudentCount || 0);
+              const free = t.freeStudentCount != null ? Number(t.freeStudentCount) : Math.max(0, Number(t.studentCount || 0) - paid);
+              const freePct = Number(t.freeUsagePct != null ? t.freeUsagePct : (t.usagePct || 0));
+              const wPaid = Math.round((paid / maxStu) * 100);
+              const wFree = Math.round((free / maxStu) * 100);
+              return `
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span class="font-extrabold text-slate-800">${t.name || "Багш"} <span class="text-slate-400 font-normal">(${t.school || t.phone})</span></span>
+                  <span class="font-bold text-slate-600">👑 ${paid} • 🎁 ${free} үнэгүй (идэвх: <b class="text-indigo-700">${freePct}%</b>)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
+                  ${wPaid > 0 ? `<div class="h-full bg-emerald-500" style="width:${wPaid}%" title="Төлбөртэй: ${paid}"></div>` : ""}
+                  ${wFree > 0 ? `<div class="h-full bg-amber-400" style="width:${wFree}%" title="Үнэгүй: ${free}"></div>` : ""}
+                </div>
+              </div>`;
+            }).join("");
+          }
         }
-        box.innerHTML = out || "Одоогоор багшийн бүртгэл болон хүсэлт алга байна.";
+
+        const regBox = document.getElementById("admin-region-pills");
+        if (regBox) {
+          const regionCounts = {};
+          teachers.forEach(t => {
+            const r = (t.school || t.region || "").trim();
+            if (r) regionCounts[r] = (regionCounts[r] || 0) + 1;
+          });
+          const entries = Object.entries(regionCounts);
+          regBox.innerHTML = entries.length
+            ? entries.map(([reg, cnt]) => `<span class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-800">${reg}: ${cnt} багш</span>`).join("")
+            : '<span class="text-slate-400">Аймаг/сургуулийн мэдээлэл алга байна.</span>';
+        }
+
+        // Unassigned anonymous card
+        const unBox = document.getElementById("admin-unassigned-card");
+        if (unBox) {
+          if (unassignedSummary && unassignedSummary.totalCount > 0) {
+            unBox.classList.remove("hidden");
+            unBox.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-black text-slate-900">👤 Багшид харьяалагдаагүй сурагчид (Нэргүй нэгдсэн тоо)</h4>
+                  <p class="text-[11px] text-slate-500">Багшийн урилгын холбоосгүйгээр бие даан бүртгүүлсэн сурагчдын нийлбэр</p>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                  <span class="px-3 py-1 rounded-xl bg-amber-50 text-amber-800">🎁 Үнэгүй: ${unassignedSummary.freeCount} (${unassignedSummary.activeFreeCount} идэвхтэй • ${unassignedSummary.freeUsagePct}%)</span>
+                  <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700">👑 Төлбөртэй: ${unassignedSummary.paidCount}</span>
+                </div>
+              </div>`;
+          } else {
+            unBox.classList.add("hidden");
+          }
+        }
+
+        // Requests
+        const reqBox = document.getElementById("admin-requests-list");
+        if (reqBox) {
+          reqBox.innerHTML = reqs.length
+            ? reqs.slice(0, 20).map(q => {
+                const isDone = q.status === "Идэвхжүүлсэн";
+                return `<div class="flex items-center justify-between gap-2 bg-slate-50 border ${isDone ? "border-slate-200 opacity-75" : "border-emerald-300"} rounded-xl px-3 py-2">
+                  <div><b>${q.name}</b> (${q.phone}) • <span class="text-indigo-700 font-bold">${q.pkgLabel}</span> ${isDone ? '<span class="text-emerald-700 font-bold">✅ Идэвхжсэн</span>' : ""}<br><span class="text-[10px] text-slate-400">${q.time}</span></div>
+                  <button type="button" onclick="adminApproveRequest('${q.phone}','${q.pkgKey}','${String(q.name).replace(/'/g, "")}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shrink-0">✅ Идэвхжүүлэх</button>
+                </div>`;
+              }).join("")
+            : '<div class="text-slate-400">Одоогоор хүсэлт алга байна.</div>';
+        }
+
+        // Chats & Feedbacks
+        const chatBox = document.getElementById("admin-chats-list");
+        if (chatBox) {
+          chatBox.innerHTML = teacherChats.length
+            ? teacherChats.slice(0, 25).map(c => `
+              <div class="bg-slate-50 border border-indigo-200 rounded-xl px-3 py-2.5">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-extrabold text-slate-900">👨‍🏫 ${c.teacherName || c.name || "Багш"} • <span class="text-indigo-700">${c.teacherPhone || c.phone || "-"}</span></span>
+                  <span class="text-slate-400">${c.sentAt || c.time || ""}</span>
+                </div>
+                <div class="text-xs text-slate-700 mt-1">${c.message || ""}</div>
+              </div>`).join("")
+            : '<div class="text-slate-400">Багш нараас ирсэн зурвас алга.</div>';
+        }
+        const fbBox = document.getElementById("admin-feedbacks-list");
+        if (fbBox) {
+          fbBox.innerHTML = feedbacks.length
+            ? feedbacks.slice(0, 25).map(f => `
+              <div class="bg-slate-50 border border-amber-200 rounded-xl px-3 py-2.5">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-extrabold text-slate-900">${f.role === "teacher" ? "👨‍🏫" : "🎓"} ${f.name || "Хэрэглэгч"} (${f.phone || "-"}) • <span class="text-amber-700">${f.rating || 5}★ • ${f.category || "Санал"}</span></span>
+                  <span class="text-slate-400">${f.time || ""}</span>
+                </div>
+                <div class="text-xs text-slate-700 mt-1">${f.message || ""}</div>
+              </div>`).join("")
+            : '<div class="text-slate-400">Сэтгэгдэл, санал алга байна.</div>';
+        }
+
+        renderAdminTeachersTable();
+        renderAdminPaidStudents();
+        renderAdminBonuses();
       }
+
+      document.getElementById("admin-teacher-search")?.addEventListener("input", renderAdminTeachersTable);
+      document.getElementById("admin-teacher-sort")?.addEventListener("change", renderAdminTeachersTable);
+      document.getElementById("admin-paid-search")?.addEventListener("input", renderAdminPaidStudents);
+      document.getElementById("admin-bonus-filter")?.addEventListener("change", renderAdminBonuses);
 
       document.getElementById("btn-admin-fetch-sheet").addEventListener("click", loadAdminRequests);
       document.getElementById("btn-admin-save-url").addEventListener("click", () => {
@@ -4198,10 +4622,8 @@
       });
 
       document.getElementById("btn-admin-panel").addEventListener("click", () => {
-        document.getElementById("admin-modal").classList.remove("hidden");
-        loadAdminRequests();
+        switchView("admin");
       });
-      document.getElementById("btn-close-admin").addEventListener("click", () => document.getElementById("admin-modal").classList.add("hidden"));
       document.getElementById("btn-admin-unlock-all").addEventListener("click", () => {
         state.unlockedBranches = ["1", "2", "3", "4"];
         saveState(); renderStats(); renderModules();
@@ -4246,7 +4668,7 @@
         state.role = "student";
         state.unlockedBranches = [];
         saveState(); renderStats(); renderModules();
-        document.getElementById("admin-modal").classList.add("hidden");
+        switchView("study");
         showToast("🔒 Үнэгүй туршилтын горимд шилжлээ (Шалгах горим).");
       });
     });
