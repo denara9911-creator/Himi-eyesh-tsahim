@@ -3589,6 +3589,7 @@
         let reqs = [];
         let teachers = [];
         let teacherChats = [];
+        let feedbacks = [];
         let kpi = { totalTeachers: 0, activeTeachers: 0, totalStudents: 0, paidStudents: 0 };
 
         if (url) {
@@ -3600,6 +3601,7 @@
             if (Array.isArray(data.requests)) reqs = data.requests;
             if (Array.isArray(data.teachers)) teachers = data.teachers;
             if (Array.isArray(data.teacherChats)) teacherChats = data.teacherChats;
+          if (Array.isArray(data.feedbacks)) feedbacks = data.feedbacks;
             if (data.kpi) kpi = data.kpi;
             renderIssuedCodesList(data.issuedCodes || []);
           } catch (err) { renderIssuedCodesList(); }
@@ -3678,6 +3680,28 @@
                 <span class="text-slate-400">${c.sentAt || c.time || ""}</span>
               </div>
               <div class="text-[11px] text-slate-700 mt-1">${c.message || ""}</div>
+            </div>
+          `).join("") + '</div>';
+        }
+        try {
+          const localFbs = JSON.parse(localStorage.getItem("eyesh_chem_feedbacks_v1") || "[]");
+          if (Array.isArray(localFbs) && localFbs.length) {
+            const seenFb = new Set(feedbacks.map(f => `${f.phone}|${f.time}|${f.message}`));
+            localFbs.forEach(f => {
+              const k = `${f.phone}|${f.time}|${f.message}`;
+              if (!seenFb.has(k)) feedbacks.push(f);
+            });
+          }
+        } catch (e) {}
+        if (feedbacks.length) {
+          out += '<div class="font-extrabold text-amber-900 mt-2 mb-1">⭐ Сурагч &amp; Багшийн сэтгэгдэл, санал хүсэлт:</div>';
+          out += '<div class="space-y-1.5 mb-2">' + feedbacks.slice(0, 20).map(f => `
+            <div class="bg-white border border-amber-200 rounded-lg px-2.5 py-2">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="font-extrabold text-slate-900">${f.role === "teacher" ? "👨‍🏫" : "🎓"} ${f.name || "Хэрэглэгч"} (${f.phone || "-"}) • <span class="text-amber-700">${f.rating || 5}★ • ${f.category || "Санал"}</span></span>
+                <span class="text-slate-400">${f.time || ""}</span>
+              </div>
+              <div class="text-[11px] text-slate-700 mt-1">${f.message || ""}</div>
             </div>
           `).join("") + '</div>';
         }
