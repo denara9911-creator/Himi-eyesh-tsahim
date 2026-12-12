@@ -199,39 +199,6 @@
         </div>
       </div>
 
-      <!-- ДЭЛГЭЦ ДЭЭР ШУУД ХАРАГДАХ СУРАГЧИД & СОРИЛЫН АНАЛИЗ -->
-      <div id="teacher-inline-panel" class="rounded-2xl bg-white border border-indigo-200 p-3.5 sm:p-4 space-y-3 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="tw-tab-students" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition">👥 Бүртгэлтэй сурагчид (<span id="tw-tab-stu-cnt">0</span>)</button>
-            <button type="button" id="tw-tab-quiz" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">📈 Сорилын дүн &amp; Анализ (<span id="tw-tab-quiz-cnt">0</span>)</button>
-          </div>
-          <div class="flex items-center gap-2">
-            <span id="tw-last-sync-lbl" class="text-[11px] font-semibold text-slate-500"></span>
-            <button type="button" id="btn-tw-refresh" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">🔄 Шинэчлэх</button>
-          </div>
-        </div>
-
-        <div id="tw-pane-students" class="space-y-2.5">
-          <div class="flex flex-wrap gap-2">
-            <input id="tw-filter-query" type="text" placeholder="Сурагчийн нэр эсвэл утсаар хайх..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
-            <button type="button" id="btn-tw-open-modal-progress" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">📥 CSV / Шүүлтүүр →</button>
-          </div>
-          <div id="tw-inline-students" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">
-            Сурагчдын мэдээллийг татаж байна...
-          </div>
-        </div>
-
-        <div id="tw-pane-quiz" class="hidden space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div id="tw-inline-quiz-kpi" class="text-xs font-extrabold text-indigo-800"></div>
-            <button type="button" id="btn-tw-open-modal-quiz" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">➕ Шинэ сорил бэлтгэх →</button>
-          </div>
-          <div id="tw-inline-quiz" class="max-h-80 overflow-y-auto space-y-2 text-xs text-slate-600">
-            Сорилын дүн татаж байна...
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 1 ЖИЛИЙН ЛИЦЕНЗИЙН ТӨЛӨВ / СУНГАХ МЭДЭГДЭЛ -->
@@ -359,6 +326,259 @@
         </button>
       </div>
       <div id="progress-bars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </main>
+
+  <!-- ҮНДСЭН ХЭСЭГ 4: БАГШИЙН БҮРЭН ДЭЛГЭЦИЙН УДИРДЛАГА & АНАЛИЗ -->
+  <main id="view-teacher" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">👨‍🏫 Багшийн бүрэн дэлгэцийн хяналтын самбар</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">Сурагчдын Гүйцэтгэл, График Анализ &amp; Сорилын Дүн</h2>
+          <p class="text-xs text-slate-500">Бүртгэлтэй сурагчдын төлбөрийн бүтэц, 24 сэдвийн эзэмшилт, оролдлогын тоо ба буруу ойлголттой даалгаврын нарийвчилсан анализ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-teacher-fetch" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">🔄 Шинэчлэх</button>
+          <button type="button" id="btn-teacher-export-csv" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">📥 CSV татах</button>
+          <button type="button" id="btn-close-teacher" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">← Хичээл рүү буцах</button>
+        </div>
+      </div>
+
+      <!-- 5 KPI КАРТ -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+          <div class="text-[11px] font-bold text-slate-500">Нийт бүртгэлтэй сурагч</div>
+          <div id="t-stat-total" class="text-2xl font-black text-slate-900 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5">
+          <div class="text-[11px] font-bold text-sky-700">Үнэгүй ашиглаж буй</div>
+          <div id="t-stat-free" class="text-2xl font-black text-sky-800 mt-1">0</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+          <div class="text-[11px] font-bold text-emerald-700">Төлбөртэй (Босго: 5)</div>
+          <div id="t-stat-paid" class="text-2xl font-black text-emerald-700 mt-1">0 / 5</div>
+        </div>
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5">
+          <div class="text-[11px] font-bold text-indigo-700">Ангийн дундаж оноо</div>
+          <div id="t-stat-avg" class="text-2xl font-black text-indigo-700 mt-1">0 / 69</div>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 col-span-2 sm:col-span-1">
+          <div class="text-[11px] font-bold text-amber-800">10% Урамшуулал</div>
+          <div id="t-stat-bonus" class="text-2xl font-black text-amber-700 mt-1">0₮</div>
+        </div>
+      </div>
+
+      <div id="t-status-banner" class="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-2.5 text-xs font-bold text-indigo-900">
+        5 төлбөртэй сурагч бүрдмэгц багшийн эрх үнэгүй болж, 6 дахь сурагчаас эхлэн 10% урамшуулал бодогдоно.
+      </div>
+
+      <!-- БАГШИЙН 6 ТАБ -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+        <button type="button" data-t-tab="analytics" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs">📊 График &amp; Анализ</button>
+        <button type="button" data-t-tab="progress" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition">👥 Сурагчид (<span id="t-tab-stu-cnt">0</span>)</button>
+        <button type="button" data-t-tab="quiz" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition">📈 Сорил &amp; Алдаа</button>
+        <button type="button" data-t-tab="assign" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition">📌 Даалгавар</button>
+        <button type="button" data-t-tab="exam" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition">📝 Шалгалт PDF</button>
+        <button type="button" data-t-tab="rewards" class="t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition">🎁 Эрх &amp; Урамшуулал</button>
+      </div>
+
+      <!-- ТАБ 0: ГРАФИК & НЭГДСЭН АНАЛИЗ -->
+      <div id="t-panel-analytics" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+          <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
+            <input id="t-auto-refresh" type="checkbox" class="rounded border-slate-300 text-emerald-600" />
+            ⏱️ 30 сек тутам автоматаар шинэчлэх (Сурагчийн идэвх хянах)
+          </label>
+          <span id="t-last-sync-lbl" class="text-slate-500 font-semibold"></span>
+        </div>
+        <div id="t-analytics-charts" class="space-y-5">
+          <div class="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">График болон анализын өгөгдлийг татаж байна...</div>
+        </div>
+      </div>
+
+      <!-- ТАБ 1: СУРАГЧДЫН ЯВЦ, ШҮҮЛТҮҮР -->
+      <div id="t-panel-progress" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <input id="t-filter-query" type="text" placeholder="Нэр эсвэл утас..." class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
+          <select id="t-filter-grade" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="">Бүх анги</option>
+            <option value="12-р анги">12-р анги</option>
+            <option value="11-р анги">11-р анги</option>
+            <option value="10-р анги">10-р анги</option>
+            <option value="9-р анги">9-р анги</option>
+            <option value="8-р анги">8-р анги</option>
+            <option value="Төгсөгч">Төгсөгч</option>
+          </select>
+          <select id="t-filter-module" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="">Бүх сэдэв (Агуулга)</option>
+          </select>
+          <select id="t-filter-paid" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
+            <option value="">Бүх төлөв (Үнэгүй + Төлбөртэй)</option>
+            <option value="paid">👑 Зөвхөн төлбөртэй</option>
+            <option value="free">🎁 Зөвхөн үнэгүй</option>
+          </select>
+        </div>
+        <div id="teacher-students-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-600">
+          Ачаалж байна...
+        </div>
+      </div>
+
+      <!-- ТАБ 2: ДААЛГАВАР ОНООХ -->
+      <div id="t-panel-assign" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Хэнд оноох вэ?</label>
+            <select id="t-assign-target" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+              <option value="Бүх сурагч">Бүх сурагчдад</option>
+              <option value="12-р анги">12-р ангид</option>
+              <option value="11-р анги">11-р ангид</option>
+              <option value="10-р анги">10-р ангид</option>
+              <option value="9-р анги">9-р ангид</option>
+              <option value="8-р анги">8-р ангид</option>
+              <option value="PHONE">Тодорхой сурагч (утсаар)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Сурагчийн утас (хэрэв тусгай бол)</label>
+            <input id="t-assign-phone" type="tel" maxlength="8" placeholder="Ж.нь: 99112233" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Дуусах хугацаа</label>
+            <input id="t-assign-due" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Оноох сэдвүүдээ сонгоно уу:</label>
+          <div id="t-assign-modules-grid" class="max-h-56 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 p-3 rounded-2xl border border-slate-200 bg-slate-50 text-xs"></div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="t-assign-note" type="text" placeholder="Багшийн зөвлөмж / тайлбар (ж.нь: 1.3 сэдвийн тест 50+ оноо авч ирэх)" class="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+          <button type="button" id="btn-teacher-send-task" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
+            📤 Даалгавар оноох
+          </button>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-slate-800">Оноосон даалгаврын түүх:</div>
+          <div id="t-assigned-history" class="space-y-1.5 text-xs text-slate-600"></div>
+        </div>
+      </div>
+
+      <!-- ТАБ 3: ТҮРГЭН СОРИЛ БЭЛТГЭХ & БУРУУ ОЙЛГОЛТЫН АНАЛИЗ -->
+      <div id="t-panel-quiz" class="hidden space-y-5">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-extrabold text-slate-900">📈 Сорилын дүн &amp; Буруу ойлголттой даалгаврын анализ</div>
+            <div id="t-quiz-analysis-kpi" class="text-xs font-extrabold text-indigo-700"></div>
+          </div>
+          <div id="t-quiz-question-analysis" class="space-y-3"></div>
+          <div id="t-quiz-results-list" class="space-y-2 text-xs text-slate-600"></div>
+        </div>
+
+        <details class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
+          <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-indigo-950">📝 Шинэ түргэн сорил бэлтгэж сурагчдад илгээх</summary>
+          <div class="pt-3 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="t-quiz-title" type="text" placeholder="Сорилын нэр (ж.нь: Органик хими сорил №1)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
+              <input id="t-quiz-mins" type="number" min="2" max="60" value="10" placeholder="Минут" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="t-q-text" type="text" placeholder="Асуултаа бичнэ үү..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+              <input id="t-q-a" type="text" placeholder="A хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+              <input id="t-q-b" type="text" placeholder="B хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+              <input id="t-q-c" type="text" placeholder="C хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+              <input id="t-q-d" type="text" placeholder="D хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-bold text-slate-700">Зөв хариу:</span>
+                <select id="t-q-ans" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold">
+                  <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+                </select>
+                <button type="button" id="btn-t-add-q" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">➕ Асуулт нэмэх</button>
+              </div>
+              <button type="button" id="btn-t-publish-quiz" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🚀 Сурагчдад илгээх (<span id="t-q-count">0</span>)</button>
+            </div>
+            <div id="t-q-draft-list" class="max-h-32 overflow-y-auto space-y-1 text-[11px] text-slate-700"></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- ТАБ 4: ХЭВЛЭМЭЛ ШАЛГАЛТ -->
+      <div id="t-panel-exam" class="hidden space-y-3">
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-3">
+          <div>
+            <div class="text-sm font-extrabold text-emerald-950">📝 Хэвлэмэл шалгалт үүсгэх (PDF)</div>
+            <p class="text-xs text-emerald-800 mt-1">1–10-р хувилбараас сонгох эсвэл даалгавар бүрийг өөр өөр хувилбараас санамсаргүй түүж (холимог) шалгалтын материал бэлтгэнэ. Зөв хариу хэвлэгдэхгүй.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын сэдэв</label><select id="t-exam-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Хувилбар / Сонголт</label><select id="t-exam-variant" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"><option value="mixed">🎲 Санамсаргүй холимог (Асуулт бүр 1–10-аас)</option><option value="random">🎲 Санамсаргүй 1 хувилбар</option><option value="1">1-р хувилбар</option><option value="2">2-р хувилбар</option><option value="3">3-р хувилбар</option><option value="4">4-р хувилбар</option><option value="5">5-р хувилбар</option><option value="6">6-р хувилбар</option><option value="7">7-р хувилбар</option><option value="8">8-р хувилбар</option><option value="9">9-р хувилбар</option><option value="10">10-р хувилбар</option></select></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын хугацаа (минут)</label><input id="t-exam-minutes" type="number" min="10" max="240" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Оноо / тайлбар (сонголтоор)</label><input id="t-exam-note" type="text" placeholder="Жишээ: 40 оноо" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" /></div>
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input id="t-exam-show-src" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
+            Даалгавар бүрийн дээр эх хувилбарын дугаар харуулах (ж.нь: Хувилбар #3)
+          </label>
+          <div class="flex flex-wrap gap-2 items-center">
+            <button type="button" id="btn-t-exam-print" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📄 Шалгалтын PDF бэлтгэх</button>
+            <span id="t-exam-status" class="text-xs font-semibold text-slate-600">Сонгосон сэдвийн бодит даалгаврыг ачаална.</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Даалгавар бүр мөрөөр хуваагдаж, <b>зүүн талд тест даалгавар (өөрийнх нь хэвээр)</b>, <b>баруун талд сурагчийн тайлбар бичих хоосон дөрвөлжин зай</b> гарна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
+        <iframe id="t-exam-source-frame" title="Шалгалтын даалгавар ачаалах" class="hidden" aria-hidden="true"></iframe>
+      </div>
+
+      <!-- ТАБ 5: БАГШИЙН ЭРХ, УРИЛГЫН ХОЛБООС & 10% УРАМШУУЛАЛ -->
+      <div id="t-panel-rewards" class="hidden space-y-4">
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-2">
+          <div class="text-xs font-extrabold text-indigo-950">🔗 Сурагч урих багшийн тусгай холбоос</div>
+          <p class="text-xs text-slate-600">Энэ холбоосыг сурагчдадаа хуваалцаарай. Холбоосоор орж бүртгүүлсэн сурагч бүр таны нэр дээр автоматаар бүртгэгдэнэ.</p>
+          <div class="flex gap-2">
+            <input id="t-invite-link-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-indigo-700" />
+            <button type="button" id="btn-t-copy-invite" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 Хуулах</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-emerald-950">🎁 Багшийн 1 жилийн эрх ба 10% Урамшуулал</div>
+            <span id="t-bonus-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">⏳ Аваагүй</span>
+          </div>
+          <div id="t-rewards-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Төлсөн сурагч</div><div id="t-rw-paid-cnt" class="text-base font-black text-emerald-700">0 / 5</div></div>
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">5-аас илүү сурагч</div><div id="t-rw-extra-cnt" class="text-base font-black text-indigo-700">0</div></div>
+            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Нийт төлбөр (5+)</div><div id="t-rw-extra-sum" class="text-base font-black text-slate-900">0₮</div></div>
+            <div class="bg-white rounded-xl border border-amber-200 p-2.5"><div class="text-[10px] text-amber-800 font-bold">10% Урамшуулал</div><div id="t-rw-bonus-sum" class="text-base font-black text-amber-700">0₮</div></div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white border border-emerald-200 overflow-hidden">
+            <div id="t-rw-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="t-rw-license-note" class="text-xs text-emerald-900 font-semibold">Эхний 5 төлбөртэй сурагчаар багшийн 1 жилийн эрх үнэгүй идэвхжинэ.</div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-slate-900">🏦 Урамшуулал хүлээн авах дансны мэдээлэл</div>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Автомат гүйлгээнд бэлтгэгдсэн</span>
+          </div>
+          <p class="text-xs text-slate-500">Цаашид сурагч таны холбоосоор орж төлбөрөө баталгаажуулахад 10% урамшууллыг автоматаар шилжүүлэхэд ашиглагдах данс.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="t-payout-bank" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
+              <option value="Хаан банк">Хаан банк</option>
+              <option value="Голомт банк">Голомт банк</option>
+              <option value="Төрийн банк">Төрийн банк</option>
+              <option value="ХХБ (TDB)">ХХБ (TDB)</option>
+              <option value="Хас банк">Хас банк</option>
+              <option value="М банк">М банк</option>
+            </select>
+            <input id="t-payout-account" type="text" placeholder="Дансны дугаар / IBAN" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+            <input id="t-payout-owner" type="text" placeholder="Хүлээн авагчийн нэр" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
+          </div>
+          <button type="button" id="btn-t-save-payout" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">💾 Дансны мэдээлэл хадгалах</button>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -670,239 +890,6 @@
         <button type="button" id="btn-logout" class="text-xs font-bold text-rose-600 hover:underline">
           🚪 Системээс гарах (Эрх цэвэрлэх)
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛ 4.5: БАГШИЙН БҮРЭН УДИРДЛАГЫН САМБАР -->
-  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-        <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">👨‍🏫 Багшийн удирдлага ба Анализын төв</h3>
-          <p class="text-[11px] text-slate-500">Сурагчдын явц шүүх, CSV татах, даалгавар оноох, түргэн сорил бэлтгэж дүгнэлт хийх</p>
-        </div>
-        <button type="button" id="btn-close-teacher" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
-      </div>
-
-      <!-- 4 KPI КАРТ -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3">
-          <div class="text-[11px] font-bold text-slate-500">Нийт сурагч</div>
-          <div id="t-stat-total" class="text-xl font-black text-slate-900 mt-0.5">0</div>
-        </div>
-        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
-          <div class="text-[11px] font-bold text-emerald-700">Төлбөртэй (Босго: 5)</div>
-          <div id="t-stat-paid" class="text-xl font-black text-emerald-700 mt-0.5">0 / 5</div>
-        </div>
-        <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-3">
-          <div class="text-[11px] font-bold text-indigo-700">Нийт дундаж оноо</div>
-          <div id="t-stat-avg" class="text-xl font-black text-indigo-700 mt-0.5">0 / 69</div>
-        </div>
-        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
-          <div class="text-[11px] font-bold text-amber-800">10% Урамшуулал</div>
-          <div id="t-stat-bonus" class="text-xl font-black text-amber-700 mt-0.5">0₮</div>
-        </div>
-      </div>
-
-      <div id="t-status-banner" class="rounded-xl bg-indigo-50 border border-indigo-200 px-3.5 py-2 text-xs font-bold text-indigo-900">
-        5 төлбөртэй сурагч бүрдмэгц багшийн эрх үнэгүй болж, 6 дахь сурагчаас эхлэн 10% урамшуулал бодогдоно.
-      </div>
-
-      <!-- БАГШИЙН 5 ТАБ -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-slate-100 p-1 rounded-2xl">
-        <button type="button" data-t-tab="progress" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs">📊 Явц &amp; CSV</button>
-        <button type="button" data-t-tab="assign" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📌 Даалгавар</button>
-        <button type="button" data-t-tab="quiz" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">⏱️ Сорил</button>
-        <button type="button" data-t-tab="exam" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">📝 Шалгалт</button>
-        <button type="button" data-t-tab="rewards" class="t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition">🎁 Эрх &amp; Урамшуулал</button>
-      </div>
-
-      <!-- ТАБ 1: СУРАГЧДЫН ЯВЦ, ШҮҮЛТҮҮР, CSV ТАТАХ -->
-      <div id="t-panel-progress" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-          <input id="t-filter-query" type="text" placeholder="Нэр эсвэл утас..." class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-indigo-500" />
-          <select id="t-filter-grade" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
-            <option value="">Бүх анги</option>
-            <option value="12-р анги">12-р анги</option>
-            <option value="11-р анги">11-р анги</option>
-            <option value="10-р анги">10-р анги</option>
-            <option value="9-р анги">9-р анги</option>
-            <option value="8-р анги">8-р анги</option>
-            <option value="Төгсөгч">Төгсөгч</option>
-          </select>
-          <select id="t-filter-module" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-indigo-500">
-            <option value="">Бүх сэдэв (Агуулга)</option>
-          </select>
-          <div class="flex gap-1.5 items-center">
-            <button type="button" id="btn-teacher-fetch" class="flex-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-              🔄 Шинэчлэх
-            </button>
-            <button type="button" id="btn-teacher-export-csv" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition shrink-0" title="Excel / CSV татах">
-              📥 CSV
-            </button>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
-          <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer">
-            <input id="t-auto-refresh" type="checkbox" class="rounded border-slate-300 text-emerald-600" />
-            ⏱️ 30 сек тутам автоматаар шинэчлэх (Сурагчийн идэвх хянах)
-          </label>
-          <span id="t-last-sync-lbl" class="text-slate-500 font-semibold"></span>
-        </div>
-        <div id="teacher-students-list" class="max-h-72 overflow-y-auto space-y-2 text-xs text-slate-600">
-          Ачаалж байна...
-        </div>
-      </div>
-
-      <!-- ТАБ 2: ДААЛГАВАР ОНООХ -->
-      <div id="t-panel-assign" class="hidden space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Хэнд оноох вэ?</label>
-            <select id="t-assign-target" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
-              <option value="Бүх сурагч">Бүх сурагчдад</option>
-              <option value="12-р анги">12-р ангид</option>
-              <option value="11-р анги">11-р ангид</option>
-              <option value="10-р анги">10-р ангид</option>
-              <option value="9-р анги">9-р ангид</option>
-              <option value="8-р анги">8-р ангид</option>
-              <option value="PHONE">Тодорхой сурагч (утсаар)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Сурагчийн утас (хэрэв тусгай бол)</label>
-            <input id="t-assign-phone" type="tel" maxlength="8" placeholder="Ж.нь: 99112233" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Дуусах хугацаа</label>
-            <input id="t-assign-due" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Оноох сэдвүүдээ сонгоно уу:</label>
-          <div id="t-assign-modules-grid" class="max-h-36 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-[11px]"></div>
-        </div>
-        <div class="flex gap-2">
-          <input id="t-assign-note" type="text" placeholder="Багшийн зөвлөмж / тайлбар (ж.нь: 1.3 сэдвийн тест 50+ оноо авч ирэх)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
-          <button type="button" id="btn-teacher-send-task" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shrink-0">
-            📤 Даалгавар оноох
-          </button>
-        </div>
-        <div id="t-assigned-history" class="max-h-28 overflow-y-auto space-y-1 text-[11px] text-slate-600"></div>
-      </div>
-
-      <!-- ТАБ 4: ХЭВЛЭМЭЛ ШАЛГАЛТ -->
-      <div id="t-panel-exam" class="hidden space-y-3">
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-3">
-          <div>
-            <div class="text-sm font-extrabold text-emerald-950">📝 Хэвлэмэл шалгалт үүсгэх (PDF)</div>
-            <p class="text-[11px] text-emerald-800 mt-1">1–10-р хувилбараас сонгох эсвэл даалгавар бүрийг өөр өөр хувилбараас санамсаргүй түүж (холимог) шалгалтын материал бэлтгэнэ. Зөв хариу хэвлэгдэхгүй.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын сэдэв</label><select id="t-exam-module" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"></select></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Хувилбар / Сонголт</label><select id="t-exam-variant" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold"><option value="mixed">🎲 Санамсаргүй холимог (Асуулт бүр 1–10-аас)</option><option value="random">🎲 Санамсаргүй 1 хувилбар</option><option value="1">1-р хувилбар</option><option value="2">2-р хувилбар</option><option value="3">3-р хувилбар</option><option value="4">4-р хувилбар</option><option value="5">5-р хувилбар</option><option value="6">6-р хувилбар</option><option value="7">7-р хувилбар</option><option value="8">8-р хувилбар</option><option value="9">9-р хувилбар</option><option value="10">10-р хувилбар</option></select></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Шалгалтын хугацаа (минут)</label><input id="t-exam-minutes" type="number" min="10" max="240" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold" /></div>
-            <div><label class="block text-[11px] font-bold text-slate-700 mb-1">Оноо / тайлбар (сонголтоор)</label><input id="t-exam-note" type="text" placeholder="Жишээ: 40 оноо" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" /></div>
-          </div>
-          <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700 cursor-pointer">
-            <input id="t-exam-show-src" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
-            Даалгавар бүрийн дээр эх хувилбарын дугаар харуулах (ж.нь: Хувилбар #3)
-          </label>
-          <div class="flex flex-wrap gap-2 items-center">
-            <button type="button" id="btn-t-exam-print" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📄 Шалгалтын PDF бэлтгэх</button>
-            <span id="t-exam-status" class="text-[11px] font-semibold text-slate-600">Сонгосон сэдвийн бодит даалгаврыг ачаална.</span>
-          </div>
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-white p-3 text-[11px] text-slate-600 leading-relaxed">PDF-ийн загвар: А4 хэвтээ байрлалтай. Даалгавар бүр мөрөөр хуваагдаж, <b>зүүн талд тест даалгавар (өөрийнх нь хэвээр)</b>, <b>баруун талд сурагчийн тайлбар бичих хоосон дөрвөлжин зай</b> гарна. Хэвлэх цонх нээгдэхэд “PDF болгон хадгалах” сонголтыг сонгоно.</div>
-        <iframe id="t-exam-source-frame" title="Шалгалтын даалгавар ачаалах" class="hidden" aria-hidden="true"></iframe>
-      </div>
-
-      <!-- ТАБ 3: ТҮРГЭН СОРИЛ БЭЛТГЭХ & АНАЛИЗ -->
-      <div id="t-panel-quiz" class="hidden space-y-3">
-        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-2.5">
-          <div class="text-xs font-extrabold text-indigo-950">📝 Шинэ түргэн сорил бэлтгэх</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input id="t-quiz-title" type="text" placeholder="Сорилын нэр (ж.нь: Органик хими сорил №1)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
-            <input id="t-quiz-mins" type="number" min="2" max="60" value="10" placeholder="Минут" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="t-q-text" type="text" placeholder="Асуултаа бичнэ үү..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
-            <input id="t-q-a" type="text" placeholder="A хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
-            <input id="t-q-b" type="text" placeholder="B хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
-            <input id="t-q-c" type="text" placeholder="C хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
-            <input id="t-q-d" type="text" placeholder="D хувилбар" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs">
-              <span class="font-bold text-slate-700">Зөв хариу:</span>
-              <select id="t-q-ans" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold">
-                <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
-              </select>
-              <button type="button" id="btn-t-add-q" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">➕ Асуулт нэмэх</button>
-            </div>
-            <button type="button" id="btn-t-publish-quiz" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🚀 Сурагчдад илгээх (<span id="t-q-count">0</span>)</button>
-          </div>
-          <div id="t-q-draft-list" class="max-h-24 overflow-y-auto space-y-1 text-[11px] text-slate-700"></div>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div class="text-xs font-extrabold text-slate-900">📈 Сурагчдын сорилын дүн &amp; Анализ</div>
-            <div id="t-quiz-analysis-kpi" class="text-[11px] font-bold text-indigo-700"></div>
-          </div>
-          <div id="t-quiz-results-list" class="max-h-36 overflow-y-auto space-y-1 text-[11px] text-slate-600"></div>
-        </div>
-      </div>
-
-      <!-- ТАБ 5: БАГШИЙН ЭРХ, УРИЛГЫН ХОЛБООС & 10% УРАМШУУЛАЛ -->
-      <div id="t-panel-rewards" class="hidden space-y-3">
-        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-2">
-          <div class="text-xs font-extrabold text-indigo-950">🔗 Сурагч урих багшийн тусгай холбоос</div>
-          <p class="text-[11px] text-slate-600">Энэ холбоосыг сурагчдадаа хуваалцаарай. Холбоосоор орж бүртгүүлсэн сурагч бүр таны нэр дээр автоматаар бүртгэгдэнэ.</p>
-          <div class="flex gap-2">
-            <input id="t-invite-link-input" type="text" readonly class="flex-1 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold text-indigo-700" />
-            <button type="button" id="btn-t-copy-invite" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shrink-0">📋 Хуулах</button>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-extrabold text-emerald-950">🎁 Багшийн 1 жилийн эрх ба 10% Урамшуулал</div>
-            <span id="t-bonus-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700">⏳ Аваагүй</span>
-          </div>
-          <div id="t-rewards-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Төлсөн сурагч</div><div id="t-rw-paid-cnt" class="text-base font-black text-emerald-700">0 / 5</div></div>
-            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">5-аас илүү сурагч</div><div id="t-rw-extra-cnt" class="text-base font-black text-indigo-700">0</div></div>
-            <div class="bg-white rounded-xl border border-emerald-100 p-2.5"><div class="text-[10px] text-slate-500 font-bold">Нийт төлбөр (5+)</div><div id="t-rw-extra-sum" class="text-base font-black text-slate-900">0₮</div></div>
-            <div class="bg-white rounded-xl border border-amber-200 p-2.5"><div class="text-[10px] text-amber-800 font-bold">10% Урамшуулал</div><div id="t-rw-bonus-sum" class="text-base font-black text-amber-700">0₮</div></div>
-          </div>
-          <div class="w-full h-2 rounded-full bg-white border border-emerald-200 overflow-hidden">
-            <div id="t-rw-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
-          </div>
-          <div id="t-rw-license-note" class="text-[11px] text-emerald-900 font-semibold">Эхний 5 төлбөртэй сурагчаар багшийн 1 жилийн эрх үнэгүй идэвхжинэ.</div>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-xs font-extrabold text-slate-900">🏦 Урамшуулал хүлээн авах дансны мэдээлэл</div>
-            <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold">Автомат гүйлгээнд бэлтгэгдсэн</span>
-          </div>
-          <p class="text-[11px] text-slate-500">Цаашид сурагч таны холбоосоор орж төлбөрөө баталгаажуулахад 10% урамшууллыг автоматаар шилжүүлэхэд ашиглагдах данс.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <select id="t-payout-bank" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
-              <option value="Хаан банк">Хаан банк</option>
-              <option value="Голомт банк">Голомт банк</option>
-              <option value="Төрийн банк">Төрийн банк</option>
-              <option value="ХХБ (TDB)">ХХБ (TDB)</option>
-              <option value="Хас банк">Хас банк</option>
-              <option value="М банк">М банк</option>
-            </select>
-            <input id="t-payout-account" type="text" placeholder="Дансны дугаар / IBAN" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
-            <input id="t-payout-owner" type="text" placeholder="Хүлээн авагчийн нэр" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
-          </div>
-          <button type="button" id="btn-t-save-payout" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition">💾 Дансны мэдээлэл хадгалах</button>
-        </div>
       </div>
     </div>
   </div>
@@ -1478,11 +1465,13 @@
 
       if (gate) gate.classList.toggle("hidden", !isGuest);
       if (fbSec) fbSec.classList.toggle("hidden", isGuest);
+      const teaView = document.getElementById("view-teacher");
       if (isGuest) {
         if (study) study.classList.add("hidden");
         if (sim) sim.classList.add("hidden");
         if (prog) prog.classList.add("hidden");
-      } else if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden")) {
+        if (teaView) teaView.classList.add("hidden");
+      } else if (study && sim && prog && study.classList.contains("hidden") && sim.classList.contains("hidden") && prog.classList.contains("hidden") && (!teaView || teaView.classList.contains("hidden"))) {
         study.classList.remove("hidden");
       }
 
@@ -1544,18 +1533,30 @@
         showToast("Эхлээд бүртгүүлж эсвэл нэвтэрнэ үү.");
         return;
       }
-      ["study", "sim", "progress"].forEach(v => {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      ["study", "sim", "progress", "teacher"].forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewName);
         const btn = document.getElementById("nav-" + v);
-        if (v === viewName) {
-          btn.classList.add("tab-btn-active");
-          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
-        } else {
-          btn.classList.remove("tab-btn-active");
-          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        if (btn) {
+          if (v === viewName) {
+            btn.classList.add("tab-btn-active");
+            btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+          } else {
+            btn.classList.remove("tab-btn-active");
+            btn.classList.add("text-slate-600", "hover:bg-slate-100");
+          }
         }
       });
+      const tNavBtn = document.getElementById("btn-teacher-panel");
+      if (tNavBtn) {
+        tNavBtn.classList.toggle("ring-2", viewName === "teacher");
+        tNavBtn.classList.toggle("ring-emerald-300", viewName === "teacher");
+      }
       if (viewName === "progress") renderProgressView();
+      if (viewName === "teacher") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        loadTeacherDashboard(false);
+      }
     }
 
     function renderStats() {
@@ -2179,8 +2180,8 @@
       // Багшийн нүүр хэсгийн товчууд & Шууд чат
       const twPanelBtn = document.getElementById("btn-tw-open-panel");
       if (twPanelBtn) twPanelBtn.addEventListener("click", () => {
-        document.getElementById("teacher-modal").classList.remove("hidden");
-        loadTeacherDashboard();
+        switchView("teacher");
+        selectTeacherTab("analytics");
       });
       const twInvBtn = document.getElementById("btn-tw-copy-invite");
       if (twInvBtn) twInvBtn.addEventListener("click", async () => {
@@ -2732,10 +2733,10 @@
         document.querySelectorAll(".t-tab").forEach(b => {
           const on = b.dataset.tTab === tabName;
           b.className = on
-            ? "t-tab px-2 py-2 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs"
-            : "t-tab px-2 py-2 rounded-xl text-xs font-extrabold text-slate-600 transition";
+            ? "t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold transition bg-white text-indigo-700 shadow-xs"
+            : "t-tab px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 transition";
         });
-        ["progress", "assign", "quiz", "exam", "rewards"].forEach(p => {
+        ["analytics", "progress", "assign", "quiz", "exam", "rewards"].forEach(p => {
           const el = document.getElementById("t-panel-" + p);
           if (el) el.classList.toggle("hidden", p !== tabName);
         });
@@ -2990,106 +2991,287 @@
       });
 
       function getFilteredTeacherStudents(overrideQuery) {
-        const modalQ = (document.getElementById("t-filter-query")?.value || "").trim().toLowerCase();
-        const inlineQ = (document.getElementById("tw-filter-query")?.value || "").trim().toLowerCase();
-        const q = overrideQuery !== undefined ? overrideQuery : (modalQ || inlineQ);
+        const q = (overrideQuery !== undefined ? overrideQuery : (document.getElementById("t-filter-query")?.value || "")).trim().toLowerCase();
         const grade = document.getElementById("t-filter-grade")?.value || "";
         const modCode = document.getElementById("t-filter-module")?.value || "";
+        const paidFilter = document.getElementById("t-filter-paid")?.value || "";
         return (cachedTeacherData.students || []).filter(s => {
           if (q && !String(s.name).toLowerCase().includes(q) && !String(s.phone).includes(q)) return false;
           if (grade && s.grade !== grade) return false;
           if (modCode && !(s.scoresObj && s.scoresObj[modCode] !== undefined)) return false;
+          if (paidFilter === "paid" && !(s.paidAmount > 0)) return false;
+          if (paidFilter === "free" && (s.paidAmount > 0)) return false;
           return true;
         });
       }
 
-      function buildTeacherStudentsHtml(list, modAn, totalRegistered) {
-        const analysisHtml = modAn.length ? `
-          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3 mb-2 space-y-1.5">
-            <div class="text-[11px] font-extrabold text-indigo-950">📊 Сэдэв бүрийн ангийн нэгдсэн анализ (Дундаж оноо ба 10 хувилбарын гүйцэтгэл)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              ${modAn.map(m => `
-                <div class="bg-white border border-indigo-100 rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[11px]">
-                  <span class="font-bold text-slate-800 truncate pr-2">${m.code.split("•")[0].trim()} • ${m.title}</span>
-                  <span class="shrink-0 font-extrabold text-indigo-700">${m.avgScore}/69 • ${m.avgVariantsPct}% (${m.studentCount} сур.)</span>
+      function renderTeacherAnalyticsCharts(data) {
+        const box = document.getElementById("t-analytics-charts");
+        if (!box) return;
+        const students = data.students || [];
+        const total = Number(data.totalStudents || students.length || 0);
+        const paid = Number(data.paidStudents || students.filter(s => s.paidAmount > 0).length || 0);
+        const free = Math.max(0, total - paid);
+        const activeStu = students.filter(s => (s.modCount || 0) > 0).length;
+        const inactiveStu = Math.max(0, total - activeStu);
+        const modAn = data.moduleAnalysis || [];
+
+        if (!total) {
+          box.innerHTML = `<div class="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center space-y-2">
+            <div class="text-sm font-extrabold text-amber-950">Одоогоор таны дугаар (${state.user?.phone || "-"}) дээр бүртгэлтэй сурагч хараахан алга байна.</div>
+            <p class="text-xs text-amber-800">Сурагчид таны тусгай урилгын холбоосоор орж бүртгүүлмэгц бүх график болон анализ энд автоматаар гарч ирнэ.</p>
+          </div>`;
+          return;
+        }
+
+        // Donut SVG helper
+        const makeDonutSvg = (valA, valB, colorA, colorB, centerLabel, centerSub) => {
+          const sum = valA + valB;
+          const pctA = sum > 0 ? Math.round((valA / sum) * 100) : 0;
+          const r = 40, c = 2 * Math.PI * r;
+          const dashA = sum > 0 ? (valA / sum) * c : 0;
+          return `<svg viewBox="0 0 110 110" class="w-28 h-28 shrink-0">
+            <circle cx="55" cy="55" r="${r}" fill="none" stroke="${sum > 0 ? colorB : '#e2e8f0'}" stroke-width="14"></circle>
+            ${dashA > 0 ? `<circle cx="55" cy="55" r="${r}" fill="none" stroke="${colorA}" stroke-width="14" stroke-dasharray="${dashA.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 55 55)" stroke-linecap="round"></circle>` : ''}
+            <text x="55" y="53" text-anchor="middle" class="fill-slate-900 text-[15px] font-black">${pctA}%</text>
+            <text x="55" y="67" text-anchor="middle" class="fill-slate-500 text-[8px] font-bold">${centerSub}</text>
+          </svg>`;
+        };
+
+        // 4 Бүлгийн гүйцэтгэл
+        const branchMeta = [
+          { id: "1", name: "1. Ерөнхий хими", color: "#4f46e5" },
+          { id: "2", name: "2. Физик хими", color: "#0284c7" },
+          { id: "3", name: "3. Органик биш", color: "#059669" },
+          { id: "4", name: "4. Органик хими", color: "#d97706" }
+        ];
+        const branchStats = branchMeta.map(b => {
+          const bMods = MODULES.filter(m => m.branch === b.id);
+          const matchingAn = modAn.filter(a => bMods.some(m => a.code === m.code || a.code.startsWith(m.code.split(" • ")[0])));
+          const avgSc = matchingAn.length ? Math.round(matchingAn.reduce((s, x) => s + Number(x.avgScore || 0), 0) / matchingAn.length) : 0;
+          const pct = Math.round((avgSc / 69) * 100);
+          return { ...b, avgSc, pct, testedCount: matchingAn.length, totalMods: bMods.length };
+        });
+
+        // Оролдлогын тоо vs Онооны хамаарал (Attempt tiers)
+        const tiers = [
+          { label: "Огт оролдоогүй (0)", list: students.filter(s => (s.totalAttempts || 0) === 0), color: "#94a3b8" },
+          { label: "1–5 оролдлого", list: students.filter(s => (s.totalAttempts || 0) >= 1 && (s.totalAttempts || 0) <= 5), color: "#f59e0b" },
+          { label: "6–15 оролдлого", list: students.filter(s => (s.totalAttempts || 0) >= 6 && (s.totalAttempts || 0) <= 15), color: "#3b82f6" },
+          { label: "16+ оролдлого", list: students.filter(s => (s.totalAttempts || 0) >= 16), color: "#10b981" }
+        ].map(t => {
+          const avg = t.list.length ? Math.round(t.list.reduce((a, b) => a + Number(b.avgScore || 0), 0) / t.list.length) : 0;
+          return { ...t, count: t.list.length, avg };
+        });
+
+        // Бүрэн эзэмшсэн vs Сул сэдвүүд
+        const sortedAn = [...modAn].sort((a, b) => Number(b.avgScore || 0) - Number(a.avgScore || 0));
+        const strongMods = sortedAn.filter(m => Math.round((Number(m.avgScore || 0) / 69) * 100) >= 70).slice(0, 5);
+        const weakModsList = [...sortedAn].reverse().filter(m => Math.round((Number(m.avgScore || 0) / 69) * 100) < 60).slice(0, 5);
+
+        // 24 сэдвийн SVG баганан диаграмм
+        const modBars = MODULES.map(m => {
+          const shortCode = m.code.split("•")[0].trim();
+          const hit = modAn.find(a => a.code === m.code || a.code.startsWith(shortCode + " "));
+          const avg = hit ? Number(hit.avgScore || 0) : 0;
+          const pct = hit ? Math.round((avg / 69) * 100) : 0;
+          const stuCnt = hit ? Number(hit.studentCount || 0) : 0;
+          const fill = !hit ? "#e2e8f0" : pct >= 75 ? "#10b981" : pct >= 55 ? "#f59e0b" : "#ef4444";
+          return { shortCode, title: m.title, avg, pct, stuCnt, fill, hit: Boolean(hit) };
+        });
+
+        const svgW = 720, svgH = 175, barGap = 4, barW = Math.floor((svgW - 40) / 24) - barGap;
+        const barsSvg = `
+          <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-44">
+            <line x1="28" y1="20" x2="${svgW - 5}" y2="20" stroke="#e2e8f0" stroke-dasharray="3 3" />
+            <line x1="28" y1="55" x2="${svgW - 5}" y2="55" stroke="#10b981" stroke-opacity="0.35" stroke-dasharray="3 3" />
+            <line x1="28" y1="130" x2="${svgW - 5}" y2="130" stroke="#cbd5e1" />
+            <text x="2" y="24" class="fill-slate-400 text-[9px] font-bold">100%</text>
+            <text x="2" y="58" class="fill-emerald-600 text-[9px] font-bold">75%</text>
+            <text x="8" y="133" class="fill-slate-400 text-[9px] font-bold">0%</text>
+            ${modBars.map((b, idx) => {
+              const x = 32 + idx * (barW + barGap);
+              const h = b.hit ? Math.max(6, Math.round((b.pct / 100) * 110)) : 4;
+              const y = 130 - h;
+              return `<g>
+                <title>${b.shortCode} ${b.title}: ${b.avg}/69 (${b.pct}%) • ${b.stuCnt} сурагч</title>
+                <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${b.fill}"></rect>
+                ${b.hit ? `<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" class="fill-slate-700 text-[8px] font-extrabold">${b.pct}%</text>` : ''}
+                <text x="${x + barW / 2}" y="145" text-anchor="middle" class="fill-slate-600 text-[8px] font-bold">${b.shortCode}</text>
+              </g>`;
+            }).join("")}
+          </svg>
+        `;
+
+        box.innerHTML = `
+          <!-- МӨР 1: СУРАГЧДЫН БҮТЭЦ БА 4 БҮЛГИЙН ГҮЙЦЭТГЭЛ -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div class="text-xs font-extrabold text-slate-900">👥 Бүртгэлтэй сурагчдын бүтэц ба Идэвх</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center gap-3">
+                  ${makeDonutSvg(paid, free, "#10b981", "#0ea5e9", `${paid}/${total}`, "Төлбөртэй")}
+                  <div class="space-y-1 text-[11px]">
+                    <div class="font-extrabold text-slate-900">Нийт: ${total} сурагч</div>
+                    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span>Төлбөртэй: <b>${paid}</b></span></div>
+                    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><span>Үнэгүй: <b>${free}</b></span></div>
+                  </div>
                 </div>
-              `).join("")}
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center gap-3">
+                  ${makeDonutSvg(activeStu, inactiveStu, "#4f46e5", "#e2e8f0", `${activeStu}/${total}`, "Идэвхтэй")}
+                  <div class="space-y-1 text-[11px]">
+                    <div class="font-extrabold text-slate-900">Даалгаврын идэвх</div>
+                    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span><span>Ажилласан: <b>${activeStu}</b></span></div>
+                    <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span>Эхлээгүй: <b>${inactiveStu}</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div class="text-xs font-extrabold text-slate-900">🧪 4 Үндсэн бүлгийн эзэмшилтийн гүйцэтгэл</div>
+              <div class="space-y-2.5 bg-white rounded-xl border border-slate-200 p-3">
+                ${branchStats.map(b => `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-bold text-slate-800">${b.name} <span class="text-slate-400 font-normal">(${b.testedCount}/${b.totalMods} сэдэв)</span></span>
+                      <span class="font-extrabold" style="color:${b.color}">${b.avgSc}/69 (${b.pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full transition-all" style="width:${b.pct}%;background:${b.color}"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
             </div>
           </div>
-        ` : "";
-        if (!list.length) {
-          if (!totalRegistered) {
-            return analysisHtml + `<div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-2">
-              <div class="text-xs font-extrabold text-amber-900">Одоогоор таны дугаар (${state.user?.phone || "-"}) дээр бүртгэлтэй сурагч хараахан алга байна.</div>
-              <div class="text-[11px] text-amber-800">Сурагчид бүртгүүлэхдээ таны 8 оронтой утасны дугаарыг оруулах эсвэл дээрх <b>“🔗 Урилга хуулах”</b> холбоосоор орж бүртгүүлмэгц энд автоматаар харагдана.</div>
-            </div>`;
-          }
-          return analysisHtml + '<div class="text-slate-500 p-4 text-center bg-slate-50 rounded-xl">Шүүлтүүрт тохирох сурагч олдсонгүй.</div>';
-        }
-        return analysisHtml + list.map(s => {
-          const pct = Math.round(((s.modCount || 0) / MODULES.length) * 100);
-          const weakHtml = (s.weakMods && s.weakMods.length)
-            ? `<div class="text-[11px] text-rose-700 font-bold">⚠️ Давтах шаардлагатай (&lt;40 оноо): ${s.weakMods.join(", ")}</div>`
-            : "";
-          return `
-            <div class="rounded-2xl border ${s.paidAmount > 0 ? "border-emerald-200 bg-emerald-50/40" : "border-slate-200 bg-slate-50/70"} p-3 space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-slate-900">${s.name} • <span class="text-indigo-700">${s.phone}</span> <span class="text-[11px] font-semibold text-slate-500">(${s.grade || "-"} • ${s.region || "-"})</span></div>
-                <div class="flex items-center gap-1.5">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${s.paidAmount > 0 ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"}">
-                    ${s.paidAmount > 0 ? `👑 ${s.paidAmount.toLocaleString()}₮` : "🎁 Үнэгүй"}
-                  </span>
-                  <button type="button" onclick="quickAssignToStudent('${s.phone}')" class="px-2 py-0.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold">📌 Даалгавар</button>
-                  <button type="button" onclick="teacherResetStudentPass('${s.phone}','${String(s.name || "").replace(/'/g, "")}')" class="px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold" title="Сурагчийн нууц үг сэргээх">🔑 Нууц үг</button>
+
+          <!-- МӨР 2: ОРОЛДЛОГЫН ТОО VS ОНОО + САЙН/СУЛ СЭДВҮҮД -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-slate-900">🔄 Оролдлогын тоо ба Дундаж онооны хамаарал</div>
+                <span class="text-[10px] font-bold text-slate-500">Хувилбарын оролдлогоор</span>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-3 space-y-2.5">
+                ${tiers.map(t => {
+                  const pct = Math.round((t.avg / 69) * 100);
+                  return `<div class="space-y-1">
+                    <div class="flex items-center justify-between text-[11px]">
+                      <span class="font-bold text-slate-700">${t.label} <span class="text-slate-400 font-semibold">(${t.count} сурагч)</span></span>
+                      <span class="font-extrabold text-slate-900">${t.avg}/69 (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full rounded-full" style="width:${pct}%;background:${t.color}"></div>
+                    </div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div class="text-xs font-extrabold text-slate-900">🎯 Бүрэн эзэмшсэн ба Чадахгүй байгаа сэдвүүд</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl border border-emerald-200 p-3 space-y-1.5">
+                  <div class="text-[11px] font-extrabold text-emerald-800">✅ Сайн эзэмшсэн (≥70%)</div>
+                  ${strongMods.length ? strongMods.map(m => `
+                    <div class="flex justify-between text-[11px] bg-emerald-50 rounded-lg px-2 py-1">
+                      <span class="font-semibold text-slate-800 truncate pr-1">${m.code.split("•")[0].trim()} ${m.title}</span>
+                      <b class="text-emerald-700 shrink-0">${m.avgScore}/69</b>
+                    </div>
+                  `).join("") : '<div class="text-[11px] text-slate-400">Одоогоор 70%+ сэдэв алга.</div>'}
+                </div>
+                <div class="bg-white rounded-xl border border-rose-200 p-3 space-y-1.5">
+                  <div class="text-[11px] font-extrabold text-rose-800">⚠️ Чадахгүй / Давтах (&lt;60%)</div>
+                  ${weakModsList.length ? weakModsList.map(m => `
+                    <div class="flex justify-between text-[11px] bg-rose-50 rounded-lg px-2 py-1">
+                      <span class="font-semibold text-slate-800 truncate pr-1">${m.code.split("•")[0].trim()} ${m.title}</span>
+                      <b class="text-rose-700 shrink-0">${m.avgScore}/69</b>
+                    </div>
+                  `).join("") : '<div class="text-[11px] text-slate-400">Сул сэдэв илрээгүй байна.</div>'}
                 </div>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${pct}%"></div></div>
-              <div class="text-[11px] text-slate-700">
-                <b>Явц:</b> ${s.modCount}/24 сэдэв (${pct}%) • <b>Дундаж:</b> ${s.avgScore || 0}/69 • <b>Хувилбар:</b> ${s.avgVariants || 0}/10
-                ${s.totalSpentSec ? ` • <b>Нийт хугацаа:</b> ${formatDurationSec(s.totalSpentSec)}` : ""}
-                ${s.lastActiveAt ? ` • <span class="text-emerald-700 font-bold">🟢 Сүүлд: ${s.lastActiveAt}</span>` : ""}
+            </div>
+          </div>
+
+          <!-- МӨР 3: 24 СЭДВИЙН НЭГДСЭН БАГАНАН ДИАГРАММ -->
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-indigo-950">📊 24 Сэдвийн ангийн нэгдсэн гүйцэтгэлийн диаграмм</div>
+              <div class="flex flex-wrap gap-3 text-[10px] font-bold text-slate-600">
+                <span>🟢 ≥75% Бүрэн эзэмшсэн</span>
+                <span>🟡 55–74% Дунд</span>
+                <span>🔴 &lt;55% Давтах</span>
+                <span>⚪ Оролдоогүй</span>
               </div>
-              <div class="text-[11px] text-slate-600"><b>Сэдэв/Хувилбар оноо:</b> ${s.modSummary || "Бөглөөгүй"}</div>
-              ${weakHtml}
-              <details class="mt-2 rounded-xl border border-indigo-100 bg-white">
-                <summary class="cursor-pointer select-none px-3 py-2 text-[11px] font-extrabold text-indigo-700">📈 Дэлгэрэнгүй ахиц, сэдэв тус бүрийн оноо харах</summary>
-                <div class="px-3 pb-3 pt-1 space-y-2">
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="rounded-lg bg-indigo-50 p-2"><div class="text-[10px] text-indigo-700">Ажилласан сэдэв</div><div class="text-lg font-black text-indigo-900">${s.modCount || 0}/24</div></div>
-                    <div class="rounded-lg bg-emerald-50 p-2"><div class="text-[10px] text-emerald-700">Дундаж оноо</div><div class="text-lg font-black text-emerald-900">${s.avgScore || 0}/69</div></div>
+            </div>
+            <div class="bg-white rounded-xl border border-indigo-100 p-3 overflow-x-auto">
+              ${barsSvg}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildTeacherStudentsHtml(list, modAn, totalRegistered) {
+        if (!list.length) {
+          if (!totalRegistered) {
+            return `<div class="col-span-full rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center space-y-2">
+              <div class="text-sm font-extrabold text-amber-900">Одоогоор таны дугаар (${state.user?.phone || "-"}) дээр бүртгэлтэй сурагч хараахан алга байна.</div>
+              <div class="text-xs text-amber-800">Сурагчид бүртгүүлэхдээ таны 8 оронтой утасны дугаарыг оруулах эсвэл “🔗 Урилга хуулах” холбоосоор орж бүртгүүлмэгц энд автоматаар харагдана.</div>
+            </div>`;
+          }
+          return '<div class="col-span-full text-slate-500 p-6 text-center bg-slate-50 rounded-2xl border border-slate-200">Шүүлтүүрт тохирох сурагч олдсонгүй.</div>';
+        }
+        return list.map(s => {
+          const pct = Math.round(((s.modCount || 0) / MODULES.length) * 100);
+          const mastered = s.masteredMods || [];
+          const weak = s.weakMods || [];
+          const varScoresMap = s.variantScoresObj || {};
+          return `
+            <div class="rounded-2xl border ${s.paidAmount > 0 ? "border-emerald-200 bg-emerald-50/30" : "border-slate-200 bg-white"} p-4 space-y-2.5 shadow-2xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">${s.name} • <span class="text-indigo-700">${s.phone}</span></div>
+                  <div class="text-[11px] text-slate-500 font-semibold">${s.grade || "-"} • ${s.region || "-"}${s.lastActiveAt ? ` • <span class="text-emerald-700">🟢 Сүүлд: ${s.lastActiveAt}</span>` : ""}</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${s.paidAmount > 0 ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}">
+                    ${s.paidAmount > 0 ? `👑 Төлбөртэй (${s.paidAmount.toLocaleString()}₮)` : "🎁 Үнэгүй"}
+                  </span>
+                  <button type="button" onclick="quickAssignToStudent('${s.phone}')" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold">📌 Даалгавар</button>
+                  <button type="button" onclick="teacherResetStudentPass('${s.phone}','${String(s.name || "").replace(/'/g, "")}')" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold" title="Сурагчийн нууц үг сэргээх">🔑 Нууц үг</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-2"><div class="text-[10px] text-slate-500 font-bold">Үзсэн сэдэв</div><div class="text-sm font-black text-slate-900">${s.modCount || 0}/24 (${pct}%)</div></div>
+                <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2"><div class="text-[10px] text-indigo-700 font-bold">Дундаж оноо</div><div class="text-sm font-black text-indigo-800">${s.avgScore || 0}/69</div></div>
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-2"><div class="text-[10px] text-amber-800 font-bold">Нийт оролдлого</div><div class="text-sm font-black text-amber-800">${s.totalAttempts || 0} хув.</div></div>
+              </div>
+
+              ${mastered.length ? `<div class="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5"><b>✅ Бүрэн эзэмшсэн:</b> ${mastered.join(", ")}</div>` : ""}
+              ${weak.length ? `<div class="text-[11px] text-rose-800 bg-rose-50 border border-rose-200 rounded-xl px-2.5 py-1.5"><b>⚠️ Чадахгүй / Давтах:</b> ${weak.join(", ")}</div>` : ""}
+
+              <details class="rounded-xl border border-indigo-100 bg-slate-50/70">
+                <summary class="cursor-pointer select-none px-3 py-2 text-[11px] font-extrabold text-indigo-700">📈 24 сэдвийн график ба Хувилбар бүрийн оролдлого харах</summary>
+                <div class="px-3 pb-3 pt-2 space-y-2.5">
+                  <div class="space-y-1.5">
+                    ${MODULES.map(m => {
+                      const scoreKey = Object.keys(s.scoresObj || {}).find(k => k === m.code || k.startsWith(m.code.split(' • ')[0] + ' •'));
+                      const attempted = scoreKey !== undefined;
+                      const value = attempted ? Number(s.scoresObj[scoreKey] || 0) : 0;
+                      const maxValue = attempted ? Number((s.maxScoresObj || {})[scoreKey] || 69) : 69;
+                      const percent = attempted && maxValue > 0 ? Math.max(0, Math.min(100, Math.round(value / maxValue * 100))) : 0;
+                      const barColor = !attempted ? 'bg-slate-200' : percent >= 75 ? 'bg-emerald-500' : percent >= 55 ? 'bg-amber-400' : 'bg-rose-500';
+                      const vMap = attempted ? (varScoresMap[scoreKey] || {}) : {};
+                      const vEntries = Object.keys(vMap).sort((a,b) => Number(a)-Number(b)).map(vk => `#${vk}:${vMap[vk]}`).join(" · ");
+                      return `<div class="bg-white rounded-lg border border-slate-100 p-2 space-y-1">
+                        <div class="flex justify-between gap-2 text-[10px]"><span class="truncate font-bold text-slate-800">${m.code.split(' • ')[0]} · ${m.title}</span><span class="shrink-0 ${attempted ? 'font-extrabold text-indigo-700' : 'text-slate-400'}">${attempted ? `${value}/${maxValue} (${percent}%)` : 'Хийгээгүй'}</span></div>
+                        <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full ${barColor}" style="width:${percent}%"></div></div>
+                        ${vEntries ? `<div class="text-[9px] text-slate-500"><b>Оролдлогууд:</b> ${vEntries}</div>` : ''}
+                      </div>`;
+                    }).join('')}
                   </div>
-                  <div class="rounded-xl border border-indigo-100 bg-slate-50 p-3 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="text-[11px] font-extrabold text-slate-800">📊 24 сэдвийн эзэмшилтийн зураглал</div>
-                      <div class="text-[10px] font-bold text-indigo-700">Оноонд суурилсан</div>
-                    </div>
-                    <div class="space-y-2">
-                      ${MODULES.map(m => {
-                        const scoreKey = Object.keys(s.scoresObj || {}).find(k => k === m.code || k.startsWith(m.code.split(' • ')[0] + ' •'));
-                        const attempted = scoreKey !== undefined;
-                        const value = attempted ? Number(s.scoresObj[scoreKey] || 0) : 0;
-                        const maxValue = attempted ? Number((s.maxScoresObj || {})[scoreKey] || 69) : 69;
-                        const percent = attempted && maxValue > 0 ? Math.max(0, Math.min(100, Math.round(value / maxValue * 100))) : 0;
-                        const barColor = !attempted ? 'bg-slate-200' : percent >= 70 ? 'bg-emerald-500' : percent >= 50 ? 'bg-amber-400' : 'bg-rose-500';
-                        return `<div class="grid grid-cols-[minmax(0,1fr)_42px] gap-2 items-center">
-                          <div class="min-w-0 space-y-1">
-                            <div class="flex justify-between gap-2 text-[10px]"><span class="truncate font-semibold text-slate-700">${m.code.split(' • ')[0]} · ${m.title}</span><span class="shrink-0 ${attempted ? 'font-extrabold text-slate-700' : 'text-slate-400'}">${attempted ? percent + '%' : '—'}</span></div>
-                            <div class="h-2 rounded-full bg-white border border-slate-200 overflow-hidden"><div class="h-full rounded-full ${barColor}" style="width:${percent}%"></div></div>
-                          </div>
-                          <div class="text-right text-[9px] ${attempted ? 'font-bold text-slate-600' : 'text-slate-400'}">${attempted ? value + '/' + maxValue : 'Хийгээгүй'}</div>
-                        </div>`;
-                      }).join('')}
-                    </div>
-                    <div class="flex flex-wrap gap-3 text-[9px] text-slate-500"><span>🟢 70–100% сайн</span><span>🟡 50–69% ахиулах</span><span>🔴 0–49% давтах</span><span>— ажиллаагүй</span></div>
-                  </div>
-                  ${Object.keys(s.scoresObj || {}).length ? Object.keys(s.scoresObj).map(code => {
-                    const val = Number(s.scoresObj[code] || 0);
-                    const max = Number((s.maxScoresObj || {})[code] || 69);
-                    const scorePct = max ? Math.max(0, Math.min(100, Math.round(val / max * 100))) : 0;
-                    const title = (s.titlesObj || {})[code] || code;
-                    return `<div class="rounded-lg border border-slate-100 p-2 space-y-1"><div class="flex items-center justify-between gap-2 text-[10px]"><span class="font-bold text-slate-800">${title}</span><b class="shrink-0 text-indigo-700">${val}/${max} (${scorePct}%)</b></div><div class="h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${scorePct >= 70 ? 'bg-emerald-500' : scorePct >= 50 ? 'bg-amber-400' : 'bg-rose-500'}" style="width:${scorePct}%"></div></div><div class="text-[10px] text-slate-500">Хувилбар: ${(s.variantsObj || {})[code] || '0/10'}</div></div>`;
-                  }).join("") : '<div class="py-3 text-center text-[11px] text-slate-500">Одоогоор ажилласан сэдвийн дүн алга.</div>'}
-                  ${(s.weakMods || []).length ? `<div class="rounded-lg bg-rose-50 p-2 text-[10px] font-bold text-rose-700">Давтах шаардлагатай: ${s.weakMods.join(', ')}</div>` : ''}
                 </div>
               </details>
             </div>
@@ -3099,47 +3281,58 @@
 
       function renderTeacherStudentsList() {
         const box = document.getElementById("teacher-students-list");
-        const inlineBox = document.getElementById("tw-inline-students");
         const totalRegistered = (cachedTeacherData.students || []).length;
         const modAn = cachedTeacherData.moduleAnalysis || [];
         const modalList = getFilteredTeacherStudents();
         if (box) box.innerHTML = buildTeacherStudentsHtml(modalList, modAn, totalRegistered);
-
-        if (inlineBox) {
-          const inlineQ = (document.getElementById("tw-filter-query")?.value || "").trim().toLowerCase();
-          const inlineList = (cachedTeacherData.students || []).filter(s =>
-            !inlineQ || String(s.name).toLowerCase().includes(inlineQ) || String(s.phone).includes(inlineQ)
-          );
-          inlineBox.innerHTML = buildTeacherStudentsHtml(inlineList, modAn, totalRegistered);
-        }
-        const stuCntEl = document.getElementById("tw-tab-stu-cnt");
+        const stuCntEl = document.getElementById("t-tab-stu-cnt");
         if (stuCntEl) stuCntEl.textContent = String(totalRegistered);
       }
 
-      function renderTeacherQuizAnalysis(qRes) {
+      function renderTeacherQuizAnalysis(qRes, qAnalysis) {
         const qBox = document.getElementById("t-quiz-results-list");
         const kpiEl = document.getElementById("t-quiz-analysis-kpi");
-        const inBox = document.getElementById("tw-inline-quiz");
-        const inKpi = document.getElementById("tw-inline-quiz-kpi");
-        const qCntEl = document.getElementById("tw-tab-quiz-cnt");
-        if (qCntEl) qCntEl.textContent = String((qRes || []).length);
+        const qaBox = document.getElementById("t-quiz-question-analysis");
+
+        if (qaBox) {
+          if (Array.isArray(qAnalysis) && qAnalysis.length) {
+            qaBox.innerHTML = qAnalysis.map(qa => `
+              <div class="rounded-2xl border border-amber-200 bg-white p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900">🔍 "${qa.title}" — Даалгавар тус бүрийн буруу ойлголтын анализ</div>
+                  <span class="text-[11px] font-bold text-indigo-700">${qa.submissionCount} сурагчийн хариултаар</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${(qa.questions || []).map(q => {
+                    const barClr = q.accuracyPct >= 75 ? "bg-emerald-500" : q.accuracyPct >= 50 ? "bg-amber-400" : "bg-rose-500";
+                    return `<div class="rounded-xl border ${q.accuracyPct < 60 ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/50'} p-3 space-y-1.5">
+                      <div class="flex items-start justify-between gap-2 text-xs">
+                        <span class="font-bold text-slate-900">${q.qIndex}. ${q.questionText}</span>
+                        <span class="shrink-0 font-black ${q.accuracyPct >= 75 ? 'text-emerald-700' : q.accuracyPct >= 50 ? 'text-amber-700' : 'text-rose-700'}">${q.accuracyPct}% зөв</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${barClr}" style="width:${q.accuracyPct}%"></div></div>
+                      <div class="text-[11px] text-slate-600">✅ Зөв: <b>${q.correctOptText}</b> (${q.correctCount}/${q.totalAnswers})</div>
+                      ${q.wrongCount > 0 && q.topWrongOptText ? `<div class="text-[11px] text-rose-700 font-bold">⚠️ Түгээмэл буруу ойлголт: “${q.topWrongOptText}” (${q.topWrongCount} сурагч сонгосон)</div>` : ''}
+                    </div>`;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("");
+          } else {
+            qaBox.innerHTML = "";
+          }
+        }
 
         if (!qRes || !qRes.length) {
           if (kpiEl) kpiEl.textContent = "";
-          if (inKpi) inKpi.textContent = "";
-          const emptyMsg = '<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-600">Одоогоор сурагчдын сорилын дүн ирээгүй байна. Багшийн самбарын “⏱️ Сорил” хэсгээс сорил илгээсний дараа сурагчдын дүн ба анализ энд харагдана.</div>';
-          if (qBox) qBox.innerHTML = emptyMsg;
-          if (inBox) inBox.innerHTML = emptyMsg;
+          if (qBox) qBox.innerHTML = '<div class="rounded-xl border border-slate-200 bg-white p-4 text-center text-xs text-slate-600">Одоогоор сурагчдын сорилын дүн ирээгүй байна. Доорх “📝 Шинэ түргэн сорил бэлтгэх” хэсгээс сорил илгээсний дараа сурагчдын дүн ба буруу ойлголтын анализ энд харагдана.</div>';
           return;
         }
 
         const avgPct = Math.round(qRes.reduce((a, b) => a + (b.total ? (b.score / b.total) * 100 : 0), 0) / qRes.length);
         const passCnt = qRes.filter(x => x.total && (x.score / x.total) >= 0.6).length;
-        const kpiText = `Нийт: ${qRes.length} оролдлого • Дундаж: ${avgPct}% • Тэнцсэн (60%+): ${passCnt}/${qRes.length}`;
-        if (kpiEl) kpiEl.textContent = kpiText;
-        if (inKpi) inKpi.textContent = kpiText;
+        if (kpiEl) kpiEl.textContent = `Нийт: ${qRes.length} оролдлого • Дундаж: ${avgPct}% • Тэнцсэн (60%+): ${passCnt}/${qRes.length}`;
 
-        // Сорилын нэр бүрээр бүлэглэсэн анализ
         const byTitle = {};
         qRes.forEach(x => {
           const t = String(x.title || "Түргэн сорил");
@@ -3152,16 +3345,16 @@
           const tAvg = Math.round(items.reduce((a, b) => a + (b.total ? (b.score / b.total) * 100 : 0), 0) / items.length);
           const tPass = items.filter(x => x.total && (x.score / x.total) >= 0.6).length;
           return `
-            <div class="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-3 space-y-2">
+            <div class="rounded-2xl border border-indigo-200 bg-white p-3.5 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="text-xs font-extrabold text-indigo-950">📝 ${title}</div>
                 <div class="text-[11px] font-bold text-indigo-700">${items.length} сурагч • Дундаж: ${tAvg}% • Тэнцсэн: ${tPass}/${items.length}</div>
               </div>
-              <div class="space-y-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 ${items.map(x => {
                   const p = x.total ? Math.round((x.score / x.total) * 100) : 0;
                   const badgeCls = p >= 70 ? "bg-emerald-100 text-emerald-800" : p >= 60 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800";
-                  return `<div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  return `<div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <span><b>${x.name}</b> <span class="text-slate-500">(${x.phone})</span>${x.time ? ` • <span class="text-[10px] text-slate-400">${x.time}</span>` : ""}</span>
                     <span class="px-2 py-0.5 rounded-full font-extrabold ${badgeCls}">${x.score}/${x.total} (${p}%)</span>
                   </div>`;
@@ -3172,7 +3365,6 @@
         }).join("");
 
         if (qBox) qBox.innerHTML = groupedHtml;
-        if (inBox) inBox.innerHTML = groupedHtml;
       }
 
       window.quickAssignToStudent = function(phone) {
@@ -3252,7 +3444,10 @@
           const students = data.students || [];
           const totalAvg = students.length ? Math.round(students.reduce((a, b) => a + (b.avgScore || 0), 0) / students.length) : 0;
 
+          const freeStuCnt = data.freeStudents !== undefined ? data.freeStudents : Math.max(0, (data.totalStudents || 0) - (data.paidStudents || 0));
           document.getElementById("t-stat-total").textContent = data.totalStudents || 0;
+          const freeEl = document.getElementById("t-stat-free");
+          if (freeEl) freeEl.textContent = freeStuCnt;
           document.getElementById("t-stat-paid").textContent = `${data.paidStudents || 0} / 5`;
           document.getElementById("t-stat-avg").textContent = `${totalAvg} / 69`;
           document.getElementById("t-stat-bonus").textContent = `${(data.bonusAmount || 0).toLocaleString()}₮`;
@@ -3342,6 +3537,7 @@
             banner.className = "rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2 text-xs font-bold text-amber-900";
           }
 
+          renderTeacherAnalyticsCharts(data);
           renderTeacherStudentsList();
 
           // Оноосон даалгаврын түүх
@@ -3352,7 +3548,7 @@
             : "Одоогоор оноосон даалгавар алга.";
 
           // Сорилын дүн ба Анализ (Модал + Нүүр дэлгэц хоёуланг шинэчлэх)
-          renderTeacherQuizAnalysis(data.quizResults || []);
+          renderTeacherQuizAnalysis(data.quizResults || [], data.quizQuestionAnalysis || []);
         } catch (e) {
           const errHtml = '<div class="text-rose-600 font-bold p-3 bg-rose-50 rounded-xl">Мэдээлэл татахад алдаа гарлаа. Apps Script-ээ New version болгож Deploy хийсэн эсэхээ шалгана уу.</div>';
           if (box) box.innerHTML = errHtml;
@@ -3364,6 +3560,7 @@
       document.getElementById("t-filter-query").addEventListener("input", renderTeacherStudentsList);
       document.getElementById("t-filter-grade").addEventListener("change", renderTeacherStudentsList);
       document.getElementById("t-filter-module").addEventListener("change", renderTeacherStudentsList);
+      document.getElementById("t-filter-paid")?.addEventListener("change", renderTeacherStudentsList);
 
       document.getElementById("btn-teacher-export-csv").addEventListener("click", () => {
         const list = getFilteredTeacherStudents();
@@ -3468,44 +3665,15 @@
         showToast(`📝 "${activeTeacherQuiz.title}" сорил ачааллаа!`);
       });
 
-      function selectTwInlineTab(tab) {
-        const isStu = tab === "students";
-        const sBtn = document.getElementById("tw-tab-students");
-        const qBtn = document.getElementById("tw-tab-quiz");
-        const sPane = document.getElementById("tw-pane-students");
-        const qPane = document.getElementById("tw-pane-quiz");
-        if (sPane) sPane.classList.toggle("hidden", !isStu);
-        if (qPane) qPane.classList.toggle("hidden", isStu);
-        if (sBtn) sBtn.className = isStu
-          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition"
-          : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-        if (qBtn) qBtn.className = !isStu
-          ? "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition"
-          : "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-      }
-      document.getElementById("tw-tab-students")?.addEventListener("click", () => selectTwInlineTab("students"));
-      document.getElementById("tw-tab-quiz")?.addEventListener("click", () => selectTwInlineTab("quiz"));
-      document.getElementById("tw-filter-query")?.addEventListener("input", renderTeacherStudentsList);
-      document.getElementById("btn-tw-refresh")?.addEventListener("click", () => loadTeacherDashboard(true));
       document.getElementById("btn-tw-jump-quiz")?.addEventListener("click", () => {
-        switchView("study");
-        selectTwInlineTab("quiz");
-        document.getElementById("teacher-inline-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      document.getElementById("btn-tw-open-modal-progress")?.addEventListener("click", () => {
-        document.getElementById("teacher-modal").classList.remove("hidden");
-        selectTeacherTab("progress");
-      });
-      document.getElementById("btn-tw-open-modal-quiz")?.addEventListener("click", () => {
-        document.getElementById("teacher-modal").classList.remove("hidden");
+        switchView("teacher");
         selectTeacherTab("quiz");
       });
-
       document.getElementById("btn-teacher-panel").addEventListener("click", () => {
-        document.getElementById("teacher-modal").classList.remove("hidden");
-        loadTeacherDashboard(true);
+        switchView("teacher");
+        selectTeacherTab("analytics");
       });
-      document.getElementById("btn-close-teacher").addEventListener("click", () => document.getElementById("teacher-modal").classList.add("hidden"));
+      document.getElementById("btn-close-teacher").addEventListener("click", () => switchView("study"));
       document.getElementById("btn-teacher-fetch").addEventListener("click", () => loadTeacherDashboard(true));
       const copyInvBtn = document.getElementById("btn-t-copy-invite");
       if (copyInvBtn) {
@@ -3568,7 +3736,7 @@
           if (tAutoRefreshTimer) { clearInterval(tAutoRefreshTimer); tAutoRefreshTimer = null; }
           if (tAutoChk.checked) {
             tAutoRefreshTimer = setInterval(() => {
-              if (!document.getElementById("teacher-modal").classList.contains("hidden")) loadTeacherDashboard();
+              if (!document.getElementById("view-teacher")?.classList.contains("hidden")) loadTeacherDashboard(true);
             }, 30000);
           }
         });
@@ -3591,8 +3759,8 @@
             state.teacherVerified = Boolean(saved.verified);
             saveState(); renderStats(); renderModules();
             document.getElementById("auth-modal").classList.add("hidden");
-            document.getElementById("teacher-modal").classList.remove("hidden");
-            loadTeacherDashboard();
+            switchView("teacher");
+            selectTeacherTab("analytics");
             showToast(`📱 Бүртгэлтэй төхөөрөмжөөр шууд нэвтэрлээ, ${saved.name}!`);
           } else {
             const newPass = prompt(`${phone} дугаарын шинэ нууц үгээ оруулна уу (багадаа 4 тэмдэгт):`);
@@ -3734,7 +3902,7 @@
         state.teacherVerified = Boolean(profile.verified);
         saveState(); renderStats(); renderModules();
         document.getElementById("auth-modal").classList.add("hidden");
-        document.getElementById("teacher-modal").classList.remove("hidden");
+        switchView("teacher"); selectTeacherTab("analytics");
         if (fastTeacherLogin) {
           loadTeacherDashboard();
           verifyTeacherInBackground(phone, passHash, getSheetUrl());
