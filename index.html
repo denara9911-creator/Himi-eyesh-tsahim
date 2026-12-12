@@ -1390,13 +1390,14 @@
         } else if (expectedRole === "teacher") {
           qs = new URLSearchParams({ action: "teacher_login", phone, name: nameOverride || "", code: cleanCode });
         } else {
-          qs = new URLSearchParams({ action: "activate_code", phone, code: cleanCode });
+          qs = new URLSearchParams({ action: "activate_code", phone, code: cleanCode, sessionToken: getSessionToken() });
         }
         const resp = await fetch(`${url}?${qs.toString()}`);
         const entry = await resp.json();
         if (!entry || !entry.ok) return null;
 
         state.role = entry.role;
+        if (entry.sessionToken) setSessionToken(expectedRole, entry.sessionToken);
         const merged = new Set([...(state.unlockedBranches || []), ...(entry.branches || [])]);
         state.unlockedBranches = Array.from(merged);
         saveState();
@@ -1512,6 +1513,12 @@
     function getSheetUrl() {
       return SHEET_WEBAPP_URL || localStorage.getItem("eyesh_chem_sheet_url") || "";
     }
+    function getSessionToken() {
+      return sessionStorage.getItem("eyesh_" + (state.role || "guest") + "_session") || "";
+    }
+    function setSessionToken(role, token) {
+      if (token) sessionStorage.setItem("eyesh_" + role + "_session", token);
+    }
     function saveLocalLog(entry) {
       try {
         const logs = JSON.parse(localStorage.getItem(LOCAL_LOG_KEY) || '{"requests":[],"students":[]}');
@@ -1530,6 +1537,7 @@
     function sendSheetEvent(eventType, extra) {
       const payload = {
         event: eventType,
+        sessionToken: getSessionToken(),
         studentName: state.user?.name || "Зочин",
         phone: state.user?.phone || "-",
         deviceId: getDeviceId(),
@@ -1580,6 +1588,7 @@
     function sendScoreToSheet(mod, score, variantsDone, variantsTotal, variantScores, lastVariant, spentSec, variantDetails) {
       pendingScorePayload = {
         event: "score",
+        sessionToken: getSessionToken(),
         studentName: state.user?.name || "Зочин",
         phone: state.user?.phone || "-",
         grade: state.user?.grade || "",
@@ -1874,12 +1883,8 @@
             return;
           }
 
+          // Эхлээд сурагчийн бүртгэлийг серверт үүсгэнэ. Кодыг нэвтэрсний дараа идэвхжүүлнэ.
           let preBranches = [];
-          if (code) {
-            const testRes = await activateLicenseCode(code, "student", phone);
-            if (!testRes) { showToast("❌ Оруулсан идэвхжүүлэх код буруу байна."); return; }
-            preBranches = testRes.branches;
-          }
 
           if (sheetUrl) {
             btn.disabled = true; btn.textContent = "Бүртгэж байна...";
@@ -1895,7 +1900,12 @@
                 showToast("❌ " + (data.error || "Бүртгэхэд алдаа гарлаа."));
                 return;
               }
-            } catch (e) {}
+              setSessionToken("student", data.sessionToken);
+            } catch (e) {
+              btn.disabled = false; btn.textContent = prevBtnText;
+              showToast("❌ Сервертэй холбогдож чадсангүй. Бүртгэл хадгалагдаагүй тул интернетээ шалгаад дахин оролдоно уу.");
+              return;
+            }
             btn.disabled = false; btn.textContent = prevBtnText;
           }
           profile = { name, phone, grade, region, teacherPhone, passHash };
@@ -1916,10 +1926,13 @@
                 return;
               }
               profile = { ...data.profile, passHash };
+              setSessionToken("student", data.sessionToken);
               cloudBranches = data.profile.branches || [];
               if (remember) saveAccountRecord(profile);
             } catch (e) {
               btn.disabled = false; btn.textContent = prevBtnText;
+              showToast("❌ Сервертэй холбогдож чадсангүй. Интернетээ шалгаад дахин нэвтэрнэ үү.");
+              return;
             }
           }
 
@@ -2050,6 +2063,23 @@
               </div>
               <div class="text-[11px] text-slate-600"><b>Сэдэв/Хувилбар оноо:</b> ${s.modSummary || "Бөглөөгүй"}</div>
               ${weakHtml}
+              <details class="mt-2 rounded-xl border border-indigo-100 bg-white">
+                <summary class="cursor-pointer select-none px-3 py-2 text-[11px] font-extrabold text-indigo-700">📈 Дэлгэрэнгүй ахиц, сэдэв тус бүрийн оноо харах</summary>
+                <div class="px-3 pb-3 pt-1 space-y-2">
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="rounded-lg bg-indigo-50 p-2"><div class="text-[10px] text-indigo-700">Ажилласан сэдэв</div><div class="text-lg font-black text-indigo-900">${s.modCount || 0}/24</div></div>
+                    <div class="rounded-lg bg-emerald-50 p-2"><div class="text-[10px] text-emerald-700">Дундаж оноо</div><div class="text-lg font-black text-emerald-900">${s.avgScore || 0}/69</div></div>
+                  </div>
+                  ${Object.keys(s.scoresObj || {}).length ? Object.keys(s.scoresObj).map(code => {
+                    const val = Number(s.scoresObj[code] || 0);
+                    const max = Number((s.maxScoresObj || {})[code] || 69);
+                    const scorePct = max ? Math.max(0, Math.min(100, Math.round(val / max * 100))) : 0;
+                    const title = (s.titlesObj || {})[code] || code;
+                    return `<div class="rounded-lg border border-slate-100 p-2 space-y-1"><div class="flex items-center justify-between gap-2 text-[10px]"><span class="font-bold text-slate-800">${title}</span><b class="shrink-0 text-indigo-700">${val}/${max} (${scorePct}%)</b></div><div class="h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full ${scorePct >= 70 ? 'bg-emerald-500' : scorePct >= 50 ? 'bg-amber-400' : 'bg-rose-500'}" style="width:${scorePct}%"></div></div><div class="text-[10px] text-slate-500">Хувилбар: ${(s.variantsObj || {})[code] || '0/10'}</div></div>`;
+                  }).join("") : '<div class="py-3 text-center text-[11px] text-slate-500">Одоогоор ажилласан сэдвийн дүн алга.</div>'}
+                  ${(s.weakMods || []).length ? `<div class="rounded-lg bg-rose-50 p-2 text-[10px] font-bold text-rose-700">Давтах шаардлагатай: ${s.weakMods.join(', ')}</div>` : ''}
+                </div>
+              </details>
             </div>
           `;
         }).join("");
@@ -2075,7 +2105,7 @@
         }
         box.innerHTML = "Сурагчдын мэдээллийг татаж байна...";
         try {
-          const qs = new URLSearchParams({ action: "teacher_dashboard", teacherPhone: tPhone });
+          const qs = new URLSearchParams({ action: "teacher_dashboard", teacherPhone: tPhone, sessionToken: getSessionToken() });
           const r = await fetch(`${url}?${qs.toString()}`);
           const data = await r.json();
           cachedTeacherData = data;
@@ -2208,7 +2238,7 @@
         const tPhone = state.user && state.user.teacherPhone;
         if (!url || !tPhone || state.role !== "student") return;
         try {
-          const r = await fetch(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}`);
+          const r = await fetch(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}&sessionToken=${encodeURIComponent(getSessionToken())}`);
           const data = await r.json();
           const tasks = (data.tasks || []).filter(t =>
             t.target === "Бүх сурагч" || t.target === state.user.grade || t.target === state.user.phone
@@ -2314,10 +2344,20 @@
           profile = { name, school, phone, passHash, trialStartedAt: Date.now(), verified: false };
           if (code) {
             const res = await activateLicenseCode(code, "teacher", phone, name);
-            if (res) profile.verified = true;
+            if (!res) { showToast("❌ Багшийн лицензийн код буруу байна."); return; }
+            profile.verified = true;
+          }
+          const teacherUrl = getSheetUrl();
+          if (teacherUrl) {
+            try {
+              const qs = new URLSearchParams({ action: "teacher_register", name, phone, school, passHash });
+              const resp = await fetch(`${teacherUrl}?${qs.toString()}`);
+              const data = await resp.json();
+              if (!data.ok) { showToast("❌ " + (data.error || "Багшийн бүртгэл амжилтгүй.")); return; }
+              setSessionToken("teacher", data.sessionToken);
+            } catch (e) { showToast("❌ Серверт багшийн бүртгэл хадгалагдсангүй. Интернетээ шалгана уу."); return; }
           }
           saveTeacherAcc(profile);
-          sendSheetEvent("teacher_register", { studentName: name, phone, school, passHash, trialDays: TEACHER_TRIAL_DAYS });
           showToast(`👨‍🏫 Амжилттай! ${name} багшид 14 хоногийн бүтэн эрх нээгдлээ.`);
         } else {
           if (code) {
@@ -2328,16 +2368,26 @@
             saveTeacherAcc(profile);
           } else {
             const saved = all[phone];
-            if (!saved) {
-              showToast("Энэ төхөөрөмжид багшийн бүртгэл олдсонгүй. 'Багшаар бүртгүүлэх' хэсгээр орно уу.");
-              setTeacherSubtab("register");
-              return;
+            const teacherUrl = getSheetUrl();
+            if (teacherUrl) {
+              try {
+                const qs = new URLSearchParams({ action: "teacher_auth", phone, passHash });
+                const resp = await fetch(`${teacherUrl}?${qs.toString()}`);
+                const data = await resp.json();
+                if (!data.ok) { showToast("❌ " + (data.error || "Багш нэвтэрч чадсангүй.")); return; }
+                setSessionToken("teacher", data.sessionToken);
+                profile = saved || { name: data.name || "Багш", school: "-", phone, passHash, trialStartedAt: Date.now(), verified: false };
+                saveTeacherAcc(profile);
+              } catch (e) { showToast("❌ Сервертэй холбогдож чадсангүй. Дахин оролдоно уу."); return; }
+            } else {
+              if (!saved) {
+                showToast("Энэ төхөөрөмжид багшийн бүртгэл олдсонгүй. Интернеттэй үед эхлээд бүртгүүлнэ үү.");
+                setTeacherSubtab("register");
+                return;
+              }
+              if (saved.passHash !== passHash) { showToast("❌ Нууц үг буруу байна."); return; }
+              profile = saved;
             }
-            if (saved.passHash !== passHash) {
-              showToast("❌ Нууц үг буруу байна.");
-              return;
-            }
-            profile = saved;
           }
           showToast(`👨‍🏫 Тавтай морил, ${profile.name}!`);
         }
@@ -2444,7 +2494,7 @@
         document.getElementById("admin-gen-pkg").value = pkgKey;
         showToast("⏳ Идэвхжүүлж байна...");
         try {
-          const qs = new URLSearchParams({ action: "admin_approve", phone, name: name || "", pkgKey });
+          const qs = new URLSearchParams({ action: "admin_approve", phone, name: name || "", pkgKey, sessionToken: sessionStorage.getItem("eyesh_admin_session") || "" });
           const r = await fetch(`${url}?${qs.toString()}`);
           const data = await r.json();
           if (data && data.ok) {
@@ -2463,7 +2513,7 @@
         const url = getSheetUrl();
         if (!url || !state.user || !/^\d{8}$/.test(state.user.phone || "") || state.role !== "student") return;
         try {
-          const r = await fetch(`${url}?action=check_my_access&phone=${encodeURIComponent(state.user.phone)}`);
+          const r = await fetch(`${url}?action=check_my_access&phone=${encodeURIComponent(state.user.phone)}&sessionToken=${encodeURIComponent(getSessionToken())}`);
           const data = await r.json();
           if (Array.isArray(data.branches) && data.branches.length) {
             const before = (state.unlockedBranches || []).length;
@@ -2495,7 +2545,8 @@
         if (url) {
           box.innerHTML = "Google Sheets-ээс багш нарын статистик татаж байна...";
           try {
-            const r = await fetch(`${url}?action=admin_dashboard`);
+            const adminToken = sessionStorage.getItem("eyesh_admin_session") || "";
+            const r = await fetch(`${url}?action=admin_dashboard&sessionToken=${encodeURIComponent(adminToken)}`);
             const data = await r.json();
             if (Array.isArray(data.requests)) reqs = data.requests;
             if (Array.isArray(data.teachers)) teachers = data.teachers;
@@ -2570,7 +2621,7 @@
         if (!url) { showToast("Google Sheets URL алга байна."); return; }
         showToast("⏳ Сервер дээр код үүсгэж байна...");
         try {
-          const qs = new URLSearchParams({ action: "admin_gen_code", phone: p, pkgKey: pkg });
+          const qs = new URLSearchParams({ action: "admin_gen_code", phone: p, pkgKey: pkg, sessionToken: sessionStorage.getItem("eyesh_admin_session") || "" });
           const r = await fetch(`${url}?${qs.toString()}`);
           const data = await r.json();
           if (!data || !data.ok) { showToast("❌ " + (data?.error || "Код үүсгэж чадсангүй.")); return; }
