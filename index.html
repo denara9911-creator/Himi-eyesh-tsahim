@@ -1710,11 +1710,11 @@
       if (viewName === "progress") renderProgressView();
       if (viewName === "teacher") {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        loadTeacherDashboard(false);
+        if (typeof window.loadTeacherDashboard === "function") window.loadTeacherDashboard(false);
       }
       if (viewName === "admin") {
         window.scrollTo({ top: 0, behavior: "smooth" });
-        loadAdminRequests();
+        if (typeof window.loadAdminRequests === "function") window.loadAdminRequests();
       }
     }
 
@@ -2331,11 +2331,6 @@
       warmUpServer();
       if (!window.__isInviteLinkMode) {
         checkMyAccess(true);
-        if (state.role === "teacher") {
-          loadTeacherDashboard();
-        } else if (state.role === "admin") {
-          switchView("admin");
-        }
       }
 
       // Багшийн нүүр хэсгийн товчууд & Шууд чат
@@ -4444,8 +4439,11 @@
         if (url) {
           try {
             const adminToken = sessionStorage.getItem("eyesh_admin_session") || "";
-            const r = await fetch(`${url}?action=admin_dashboard&nocache=1&sessionToken=${encodeURIComponent(adminToken)}`);
-            const data = await r.json();
+            const data = await fetchJsonWithTimeout(`${url}?action=admin_dashboard&nocache=1&sessionToken=${encodeURIComponent(adminToken)}`, {}, 15000);
+            if (!data || data.ok === false) {
+              if (stEl) stEl.textContent = "🔴 Серверийн алдаа";
+              showToast("⚠️ " + (data?.error || "Серверээс мэдээлэл татаж чадсангүй."));
+            }
             if (Array.isArray(data.requests)) reqs = data.requests;
             if (Array.isArray(data.teachers)) teachers = data.teachers;
             if (Array.isArray(data.teacherChats)) teacherChats = data.teacherChats;
@@ -4454,7 +4452,11 @@
             if (data.unassignedSummary) unassignedSummary = data.unassignedSummary;
             if (data.kpi) kpi = { ...kpi, ...data.kpi };
             renderIssuedCodesList(data.issuedCodes || []);
-          } catch (err) { renderIssuedCodesList(); }
+          } catch (err) {
+            if (stEl) stEl.textContent = "🔴 Холболт амжилтгүй";
+            showToast("⚠️ Google Sheets-ээс мэдээлэл татахад алдаа гарлаа.");
+            renderIssuedCodesList();
+          }
         } else { renderIssuedCodesList(); }
 
         try {
@@ -4671,6 +4673,18 @@
         switchView("study");
         showToast("🔒 Үнэгүй туршилтын горимд шилжлээ (Шалгах горим).");
       });
+
+      window.loadTeacherDashboard = loadTeacherDashboard;
+      window.loadAdminRequests = loadAdminRequests;
+      window.selectAdminTab = selectAdminTab;
+
+      if (!window.__isInviteLinkMode) {
+        if (state.role === "teacher") {
+          loadTeacherDashboard();
+        } else if (state.role === "admin") {
+          switchView("admin");
+        }
+      }
     });
   </script>
 
