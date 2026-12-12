@@ -2202,6 +2202,9 @@
           img{max-width:100%;height:auto}
           table{max-width:100%;border-collapse:collapse;margin:2mm 0}
           td,th{border:1px solid #94a3b8;padding:2px 4px;font-size:8.5pt}
+          .q-col>div{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:3mm 3.5mm}
+          .q-col svg{max-width:100%;height:auto;background:#0f172a;border-radius:8px;padding:4px}
+          .q-col input[type="text"]{border:1px solid #94a3b8;border-radius:6px;padding:3px 8px;background:#fff;min-height:7mm}
           @media print{body{padding:0}.no-print{display:none!important}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
         </style></head><body>
           <div class="toolbar no-print">
@@ -2328,7 +2331,14 @@
           }
         };
         frame.onerror = () => { status.textContent = "Сэдвийн файл ачаалж чадсангүй. GitHub Pages дээрх даалгаврын файлыг шалгана уу."; };
-        frame.src = new URL(mod.file, window.location.href).href;
+        const targetUrl = new URL(mod.file, window.location.href).href;
+        const origOnload = frame.onload;
+        frame.onload = null;
+        frame.src = "about:blank";
+        setTimeout(() => {
+          frame.onload = origOnload;
+          frame.src = targetUrl;
+        }, 25);
       });
 
       function getFilteredTeacherStudents() {
