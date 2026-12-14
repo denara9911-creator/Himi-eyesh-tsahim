@@ -2819,11 +2819,14 @@
         localStorage.setItem("eyesh_chem_invited_teacher", urlTeacher);
         if (urlTeacherName) localStorage.setItem("eyesh_chem_invited_teacher_name", urlTeacherName);
         else localStorage.removeItem("eyesh_chem_invited_teacher_name");
+      } else {
+        localStorage.removeItem("eyesh_chem_invited_teacher");
+        localStorage.removeItem("eyesh_chem_invited_teacher_name");
       }
-      const invitedTeacher = localStorage.getItem("eyesh_chem_invited_teacher") || "";
-      const invitedTeacherName = localStorage.getItem("eyesh_chem_invited_teacher_name") || "";
+      const invitedTeacher = isInviteUrl ? urlTeacher : "";
+      const invitedTeacherName = isInviteUrl ? urlTeacherName : "";
       const teacherDisplay = invitedTeacherName ? `${invitedTeacherName} (${invitedTeacher})` : invitedTeacher;
-      if (/^\d{8}$/.test(invitedTeacher)) {
+      if (isInviteUrl) {
         const tInp = document.getElementById("auth-student-teacher");
         if (tInp) {
           tInp.value = invitedTeacher;
@@ -2932,7 +2935,7 @@
       const chatInp = document.getElementById("teacher-chat-input");
       if (chatInp) chatInp.addEventListener("keydown", (e) => { if (e.key === "Enter") sendTeacherChatMessage(); });
 
-      if ((window.__isInviteLinkMode || (state.role === "guest" && !state.user)) && /^\d{8}$/.test(invitedTeacher)) {
+      if (window.__isInviteLinkMode && /^\d{8}$/.test(invitedTeacher)) {
         document.getElementById("auth-modal").classList.remove("hidden");
         selectRoleTab("student");
         setTimeout(() => {
