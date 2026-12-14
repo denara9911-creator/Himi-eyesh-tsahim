@@ -83,10 +83,13 @@
         <button type="button" id="btn-open-auth" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
           🔑 Нэвтрэх
         </button>
-        <div id="teacher-topbar-badge" class="hidden flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 border border-indigo-200 max-w-full">
-          <span id="teacher-topbar-name" class="text-xs font-extrabold text-indigo-950 whitespace-nowrap">👨‍🏫 Багш</span>
-          <input id="teacher-topbar-invite-input" type="text" readonly title="Сурагч урих багшийн холбоос" class="w-32 sm:w-44 px-2 py-1 rounded-lg border border-indigo-200 bg-white text-[11px] font-bold text-indigo-700 focus:outline-none select-all" />
-          <button type="button" id="btn-teacher-topbar-copy" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold whitespace-nowrap transition">📋 Хуулах</button>
+        <div id="teacher-topbar-badge" class="hidden flex flex-col items-start gap-0.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 max-w-full">
+          <div class="flex items-center gap-1.5 w-full">
+            <span id="teacher-topbar-name" class="text-xs font-extrabold text-indigo-950 whitespace-nowrap">👨‍🏫 Багш</span>
+            <input id="teacher-topbar-invite-input" type="text" readonly title="Сурагч урих багшийн холбоос" class="w-32 sm:w-44 px-2 py-1 rounded-lg border border-indigo-200 bg-white text-[11px] font-bold text-indigo-700 focus:outline-none select-all" />
+            <button type="button" id="btn-teacher-topbar-copy" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold whitespace-nowrap transition">📋 Хуулах</button>
+          </div>
+          <div class="text-[10px] font-semibold text-indigo-800 leading-tight">Энэ линкийг хуулж сурагчдадаа илгээснээр таны сурагч таны ангид шууд бүртгэгдэнэ.</div>
         </div>
       </nav>
     </div>
@@ -302,10 +305,15 @@
         </div>
       </div>
       <div id="sim-teacher-quiz-banner" class="hidden rounded-2xl bg-indigo-50 border border-indigo-200 p-3.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="text-xs font-extrabold text-indigo-950" id="sim-teacher-quiz-title">👨‍🏫 Багшийн бэлдсэн түргэн сорил бэлэн байна!</div>
-        <button type="button" id="btn-load-teacher-quiz" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
-          📝 Багшийн сорилыг ажиллах
-        </button>
+        <div class="text-xs font-extrabold text-indigo-950" id="sim-teacher-quiz-title">👨‍🏫 Багшийн бэлдсэн түргэн сорил ачааллаа!</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-load-teacher-quiz" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+            📝 Багшийн сорилыг ажиллах
+          </button>
+          <button type="button" id="btn-load-default-quiz" class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold transition">
+            📚 Жишиг сорил үзэх
+          </button>
+        </div>
       </div>
       <div id="sim-questions-list" class="space-y-4"></div>
       <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
@@ -488,11 +496,20 @@
           <div id="t-quiz-results-list" class="space-y-2 text-xs text-slate-600"></div>
         </div>
 
-        <details class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
-          <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-indigo-950">📝 Шинэ түргэн сорил бэлтгэж сурагчдад илгээх</summary>
+        <details open class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-3">
+          <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-indigo-950">📝 Шинэ түргэн сорил бэлтгэж зөвхөн өөрийн сурагчдад илгээх</summary>
           <div class="pt-3 space-y-2.5">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="text-[11px] text-indigo-900 font-semibold">Таны үүсгэсэн сорил зөвхөн таны ангид бүртгэлтэй сурагчдын “Түргэн сорил” цонхонд харагдаж, дүн ба анализ нь шууд тань дээр ирнэ.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
               <input id="t-quiz-title" type="text" placeholder="Сорилын нэр (ж.нь: Органик хими сорил №1)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
+              <select id="t-quiz-target" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold">
+                <option value="Бүх сурагч">Бүх сурагч</option>
+                <option value="12-р анги">12-р анги</option>
+                <option value="11-р анги">11-р анги</option>
+                <option value="10-р анги">10-р анги</option>
+                <option value="9-р анги">9-р анги</option>
+                <option value="8-р анги">8-р анги</option>
+              </select>
               <input id="t-quiz-mins" type="number" min="2" max="60" value="10" placeholder="Минут" class="px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -515,6 +532,14 @@
             <div id="t-q-draft-list" class="max-h-32 overflow-y-auto space-y-1 text-[11px] text-slate-700"></div>
           </div>
         </details>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900">📚 Миний үүсгэсэн түргэн сорилууд</div>
+            <span id="t-my-quizzes-count" class="text-[11px] font-bold text-indigo-700">0 сорил</span>
+          </div>
+          <div id="t-my-quizzes-list" class="space-y-2 text-xs text-slate-600">Одоогоор үүсгэсэн сорил алга.</div>
+        </div>
       </div>
 
       <!-- ТАБ 4: ХЭВЛЭМЭЛ ШАЛГАЛТ -->
@@ -1474,6 +1499,8 @@
       { branch: "4. Органик хими", q: "Альдегид ба кетоныг ялгахад хэрэглэдэг боловч хоёулантай нь шар/улбар тунадас өгдөгГҮЙ урвалж аль нь вэ?", opts: ["2,4-ДНФГ", "Толленсийн урвалж [Ag(NH₃)₂]⁺", "NaCl уусмал", "Хүйтэн ус"], ans: 1 },
       { branch: "4. Органик хими", q: "Хлор агуулсан (1 Cl) нэгдлийн масс спектрт M⁺ ба (M+2) оргилын харьцаа хэд байдаг вэ?", opts: ["1 : 1", "3 : 1", "9 : 6 : 1", "2 : 1"], ans: 1 }
     ];
+
+    const DEFAULT_SIM_QUESTIONS = SIM_QUESTIONS.map(q => ({ ...q, opts: [...q.opts] }));
 
     const STORAGE_KEY = "eyesh_chem_platform_v3";
     let state = {
@@ -3085,20 +3112,42 @@
       document.getElementById("btn-sim-submit").addEventListener("click", () => {
         state.simSubmitted = true;
         renderSim();
-        if (activeTeacherQuiz && state.user && state.user.teacherPhone) {
+        if (activeTeacherQuiz && usingTeacherQuiz && state.user && state.user.teacherPhone) {
           const correct = SIM_QUESTIONS.filter((q, i) => state.simAnswers[i] === q.ans).length;
+          const resEntry = {
+            teacherPhone: state.user.teacherPhone,
+            name: state.user.name || "Сурагч",
+            phone: state.user.phone || "-",
+            title: activeTeacherQuiz.title,
+            quizTitle: activeTeacherQuiz.title,
+            score: correct,
+            total: SIM_QUESTIONS.length,
+            answers: { ...state.simAnswers },
+            time: new Date().toLocaleString("mn-MN", { hour12: false })
+          };
+          try {
+            const allRes = JSON.parse(localStorage.getItem("eyesh_chem_local_quiz_results_v1") || "[]");
+            allRes.unshift(resEntry);
+            localStorage.setItem("eyesh_chem_local_quiz_results_v1", JSON.stringify(allRes.slice(0, 300)));
+          } catch (e) {}
           sendSheetEvent("quiz_result", {
             teacherPhone: state.user.teacherPhone,
+            studentName: state.user.name || "Сурагч",
+            studentPhone: state.user.phone || "-",
             quizTitle: activeTeacherQuiz.title,
             score: correct,
             total: SIM_QUESTIONS.length,
             answers: state.simAnswers
           });
+          showToast("✅ Сорилын дүн таны багш руу илгээгдлээ!");
         }
       });
       document.getElementById("btn-sim-restart").addEventListener("click", () => {
-        state.simAnswers = {}; state.simSubmitted = false; simSeconds = 600;
-        document.getElementById("sim-timer").textContent = "10:00"; renderSim();
+        state.simAnswers = {}; state.simSubmitted = false;
+        const mins = (usingTeacherQuiz && activeTeacherQuiz && activeTeacherQuiz.minutes) ? Number(activeTeacherQuiz.minutes) : 10;
+        simSeconds = mins * 60;
+        document.getElementById("sim-timer").textContent = `${String(mins).padStart(2, "0")}:00`;
+        renderSim();
       });
       document.getElementById("btn-reset-progress").addEventListener("click", () => {
         state.doneIds = []; state.scores = {}; state.variants = {}; state.variantScores = {}; state.variantDetails = {}; state.maxScores = {};
@@ -4243,8 +4292,19 @@
             ? tasks.map(t => `<div class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1"><b>${t.target}:</b> ${t.modulesText} ${t.dueDate ? `(${t.dueDate})` : ""}</div>`).join("")
             : "Одоогоор оноосон даалгавар алга.";
 
-          // Сорилын дүн ба Анализ (Модал + Нүүр дэлгэц хоёуланг шинэчлэх)
-          renderTeacherQuizAnalysis(data.quizResults || [], data.quizQuestionAnalysis || []);
+          // Сорилын дүн ба Анализ (Сервер + Орон нутгийн үр дүн нэгтгэх)
+          let mergedQuizResults = Array.isArray(data.quizResults) ? data.quizResults.slice() : [];
+          try {
+            const localQRes = JSON.parse(localStorage.getItem("eyesh_chem_local_quiz_results_v1") || "[]");
+            const mineQRes = localQRes.filter(r => String(r.teacherPhone || "") === String(tPhone || ""));
+            const seenQ = new Set(mergedQuizResults.map(r => `${r.phone}|${r.title || r.quizTitle}|${r.score}/${r.total}|${r.time || ""}`));
+            mineQRes.forEach(r => {
+              const k = `${r.phone}|${r.title || r.quizTitle}|${r.score}/${r.total}|${r.time || ""}`;
+              if (!seenQ.has(k)) mergedQuizResults.push(r);
+            });
+          } catch (e) {}
+          renderTeacherQuizAnalysis(mergedQuizResults, data.quizQuestionAnalysis || []);
+          renderTeacherMyQuizzes();
         } catch (e) {
           const errHtml = '<div class="text-rose-600 font-bold p-3 bg-rose-50 rounded-xl">Мэдээлэл татахад алдаа гарлаа. Apps Script-ээ New version болгож Deploy хийсэн эсэхээ шалгана уу.</div>';
           if (box) box.innerHTML = errHtml;
@@ -4310,55 +4370,206 @@
         ["t-q-text", "t-q-a", "t-q-b", "t-q-c", "t-q-d"].forEach(id => { document.getElementById(id).value = ""; });
       });
 
+      let usingTeacherQuiz = false;
+
+      function loadTeacherQuizzesMap() {
+        try {
+          const obj = JSON.parse(localStorage.getItem("eyesh_chem_teacher_quizzes_v1") || "{}");
+          return (obj && typeof obj === "object") ? obj : {};
+        } catch (e) { return {}; }
+      }
+      function saveTeacherQuizzesMap(map) {
+        try { localStorage.setItem("eyesh_chem_teacher_quizzes_v1", JSON.stringify(map || {})); } catch (e) {}
+      }
+
+      function renderTeacherMyQuizzes() {
+        const listBox = document.getElementById("t-my-quizzes-list");
+        const cntEl = document.getElementById("t-my-quizzes-count");
+        if (!listBox) return;
+        const tPhone = state.user?.phone || "";
+        const map = loadTeacherQuizzesMap();
+        const mine = Array.isArray(map[tPhone]) ? map[tPhone] : [];
+        if (cntEl) cntEl.textContent = `${mine.length} сорил`;
+        if (!mine.length) {
+          listBox.innerHTML = '<div class="text-slate-400">Одоогоор үүсгэсэн сорил алга. Дээрх хэсгээс асуулт нэмээд сурагчдадаа илгээнэ үү.</div>';
+          return;
+        }
+        let localRes = [];
+        try { localRes = JSON.parse(localStorage.getItem("eyesh_chem_local_quiz_results_v1") || "[]"); } catch (e) {}
+        const srvRes = (cachedTeacherData && Array.isArray(cachedTeacherData.quizResults)) ? cachedTeacherData.quizResults : [];
+        const allRes = srvRes.concat(localRes.filter(r => String(r.teacherPhone || "") === String(tPhone)));
+
+        listBox.innerHTML = mine.map((qz, idx) => {
+          const attempts = allRes.filter(r => String(r.title || r.quizTitle || "") === String(qz.title || "")).length;
+          return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${qz.active ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-slate-50"} px-3 py-2">
+            <div>
+              <div class="font-extrabold text-slate-900">${escTaHtml(qz.title)} ${qz.active ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px]">Идэвхтэй</span>' : ""}</div>
+              <div class="text-[11px] text-slate-500">${(qz.questions || []).length} асуулт • ${qz.minutes || 10} мин • Зорилтот: <b>${escTaHtml(qz.target || "Бүх сурагч")}</b> • Ажилласан: <b>${attempts}</b></div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${!qz.active ? `<button type="button" onclick="activateTeacherQuiz(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Идэвхжүүлэх</button>` : ""}
+              <button type="button" onclick="deleteTeacherQuiz(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">Устгах</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
+
+      window.activateTeacherQuiz = function(idx) {
+        const tPhone = state.user?.phone || "";
+        const map = loadTeacherQuizzesMap();
+        const mine = Array.isArray(map[tPhone]) ? map[tPhone] : [];
+        if (!mine[idx]) return;
+        mine.forEach((q, i) => { q.active = (i === idx); });
+        map[tPhone] = mine;
+        saveTeacherQuizzesMap(map);
+        const qz = mine[idx];
+        sendSheetEvent("publish_quiz", {
+          teacherPhone: tPhone,
+          title: qz.title, minutes: qz.minutes, target: qz.target || "Бүх сурагч", questions: qz.questions
+        });
+        renderTeacherMyQuizzes();
+        showToast(`✅ "${qz.title}" сорил сурагчдад идэвхэжлээ!`);
+      };
+
+      window.deleteTeacherQuiz = function(idx) {
+        const tPhone = state.user?.phone || "";
+        const map = loadTeacherQuizzesMap();
+        const mine = Array.isArray(map[tPhone]) ? map[tPhone] : [];
+        mine.splice(idx, 1);
+        if (mine.length && !mine.some(q => q.active)) mine[0].active = true;
+        map[tPhone] = mine;
+        saveTeacherQuizzesMap(map);
+        renderTeacherMyQuizzes();
+        showToast("🗑️ Сорил устгагдлаа.");
+      };
+
       document.getElementById("btn-t-publish-quiz").addEventListener("click", () => {
         const title = document.getElementById("t-quiz-title").value.trim() || "Багшийн түргэн сорил";
         const minutes = Number(document.getElementById("t-quiz-mins").value || 10);
+        const target = document.getElementById("t-quiz-target")?.value || "Бүх сурагч";
         if (!teacherQuizDraft.length) { showToast("Дор хаяж 1 асуулт нэмнэ үү."); return; }
+        const tPhone = state.user?.phone || "";
+        const quizObj = {
+          id: "qz_" + Date.now(),
+          teacherPhone: tPhone,
+          title,
+          minutes,
+          target,
+          active: true,
+          createdAt: new Date().toISOString(),
+          questions: teacherQuizDraft.map(q => ({ ...q, opts: [...q.opts] }))
+        };
+        const map = loadTeacherQuizzesMap();
+        const mine = Array.isArray(map[tPhone]) ? map[tPhone] : [];
+        mine.forEach(q => { q.active = false; });
+        mine.unshift(quizObj);
+        map[tPhone] = mine.slice(0, 30);
+        saveTeacherQuizzesMap(map);
+
         sendSheetEvent("publish_quiz", {
-          teacherPhone: state.user?.phone || "",
-          title, minutes, questions: teacherQuizDraft
+          teacherPhone: tPhone,
+          title, minutes, target, questions: teacherQuizDraft
         });
-        showToast(`🚀 "${title}" (${teacherQuizDraft.length} асуулт) сурагчдад илгээгдлээ!`);
+        showToast(`🚀 "${title}" (${teacherQuizDraft.length} асуулт) зөвхөн таны сурагчдад илгээгдлээ!`);
         teacherQuizDraft = [];
         document.getElementById("t-q-count").textContent = "0";
         document.getElementById("t-q-draft-list").innerHTML = "";
+        document.getElementById("t-quiz-title").value = "";
+        renderTeacherMyQuizzes();
       });
 
-      // Сурагч нэвтэрсэн үед багшийн оноосон даалгавар ба сорилыг татах
+      function applyTeacherQuizToSim(quiz) {
+        if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) return;
+        activeTeacherQuiz = quiz;
+        usingTeacherQuiz = true;
+        SIM_QUESTIONS.length = 0;
+        quiz.questions.forEach(q => SIM_QUESTIONS.push({ ...q, opts: [...(q.opts || [])] }));
+        state.simAnswers = {};
+        state.simSubmitted = false;
+        const mins = Number(quiz.minutes || 10);
+        simSeconds = mins * 60;
+        const timerEl = document.getElementById("sim-timer");
+        if (timerEl) timerEl.textContent = `${String(mins).padStart(2, "0")}:00`;
+        const banner = document.getElementById("sim-teacher-quiz-banner");
+        const titleEl = document.getElementById("sim-teacher-quiz-title");
+        const loadBtn = document.getElementById("btn-load-teacher-quiz");
+        const defBtn = document.getElementById("btn-load-default-quiz");
+        if (banner) banner.classList.remove("hidden");
+        if (titleEl) titleEl.textContent = `👨‍🏫 Таны багшийн сорил: ${quiz.title} (${quiz.questions.length} асуулт)`;
+        if (loadBtn) loadBtn.classList.add("hidden");
+        if (defBtn) defBtn.classList.remove("hidden");
+        renderSim();
+      }
+
+      function restoreDefaultQuizToSim() {
+        usingTeacherQuiz = false;
+        SIM_QUESTIONS.length = 0;
+        DEFAULT_SIM_QUESTIONS.forEach(q => SIM_QUESTIONS.push({ ...q, opts: [...q.opts] }));
+        state.simAnswers = {};
+        state.simSubmitted = false;
+        simSeconds = 600;
+        const timerEl = document.getElementById("sim-timer");
+        if (timerEl) timerEl.textContent = "10:00";
+        const loadBtn = document.getElementById("btn-load-teacher-quiz");
+        const defBtn = document.getElementById("btn-load-default-quiz");
+        if (activeTeacherQuiz && loadBtn) loadBtn.classList.remove("hidden");
+        if (defBtn) defBtn.classList.add("hidden");
+        renderSim();
+      }
+
+      // Сурагч нэвтэрсэн үед зөвхөн өөрийн багшийн оноосон даалгавар ба сорилыг татах
       async function syncStudentTeacherContent() {
         const url = getSheetUrl();
         const tPhone = state.user && state.user.teacherPhone;
-        if (!url || !tPhone || state.role !== "student") return;
-        try {
-          const data = await fetchJsonWithTimeout(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}&sessionToken=${encodeURIComponent(getSessionToken())}`, {}, 9000);
-          const tasks = (data.tasks || []).filter(t =>
-            t.target === "Бүх сурагч" || t.target === state.user.grade || t.target === state.user.phone
-          );
-          const banner = document.getElementById("student-assigned-banner");
-          if (tasks.length && banner) {
-            banner.classList.remove("hidden");
-            document.getElementById("student-assigned-teacher-lbl").textContent = `Багш: ${tPhone}`;
-            document.getElementById("student-assigned-list").innerHTML = tasks.slice(0, 5).map(t =>
-              `<div class="bg-white border border-emerald-200 rounded-xl px-3 py-2"><b>${t.modulesText}</b> ${t.dueDate ? `<span class="text-rose-600 font-bold">(Дуусах: ${t.dueDate})</span>` : ""}${t.note ? `<div class="text-[11px] text-slate-600 mt-0.5">${t.note}</div>` : ""}</div>`
-            ).join("");
-          }
-          if (data.latestQuiz && data.latestQuiz.questions && data.latestQuiz.questions.length) {
-            activeTeacherQuiz = data.latestQuiz;
-            document.getElementById("sim-teacher-quiz-banner").classList.remove("hidden");
-            document.getElementById("sim-teacher-quiz-title").textContent = `👨‍🏫 Багшийн сорил: ${activeTeacherQuiz.title} (${activeTeacherQuiz.questions.length} асуулт)`;
-          }
-        } catch (e) {}
+        if (!tPhone || !/^\d{8}$/.test(tPhone) || tPhone === "00000000" || state.role !== "student") {
+          activeTeacherQuiz = null;
+          if (usingTeacherQuiz) restoreDefaultQuizToSim();
+          const b = document.getElementById("sim-teacher-quiz-banner");
+          if (b) b.classList.add("hidden");
+          return;
+        }
+        let serverQuiz = null;
+        if (url) {
+          try {
+            const data = await fetchJsonWithTimeout(`${url}?action=student_sync&teacherPhone=${encodeURIComponent(tPhone)}&sessionToken=${encodeURIComponent(getSessionToken())}`, {}, 9000);
+            const tasks = (data.tasks || []).filter(t =>
+              t.target === "Бүх сурагч" || t.target === state.user.grade || t.target === state.user.phone
+            );
+            const banner = document.getElementById("student-assigned-banner");
+            if (tasks.length && banner) {
+              banner.classList.remove("hidden");
+              document.getElementById("student-assigned-teacher-lbl").textContent = `Багш: ${tPhone}`;
+              document.getElementById("student-assigned-list").innerHTML = tasks.slice(0, 5).map(t =>
+                `<div class="bg-white border border-emerald-200 rounded-xl px-3 py-2"><b>${t.modulesText}</b> ${t.dueDate ? `<span class="text-rose-600 font-bold">(Дуусах: ${t.dueDate})</span>` : ""}${t.note ? `<div class="text-[11px] text-slate-600 mt-0.5">${t.note}</div>` : ""}</div>`
+              ).join("");
+            }
+            if (data.latestQuiz && data.latestQuiz.questions && data.latestQuiz.questions.length) {
+              serverQuiz = data.latestQuiz;
+            }
+          } catch (e) {}
+        }
+        if (!serverQuiz) {
+          const map = loadTeacherQuizzesMap();
+          const mine = Array.isArray(map[tPhone]) ? map[tPhone] : [];
+          const grade = state.user?.grade || "";
+          serverQuiz = mine.find(q => q.active && (!q.target || q.target === "Бүх сурагч" || q.target === grade))
+            || mine.find(q => !q.target || q.target === "Бүх сурагч" || q.target === grade)
+            || null;
+        }
+        if (serverQuiz && serverQuiz.questions && serverQuiz.questions.length) {
+          applyTeacherQuizToSim(serverQuiz);
+        }
       }
 
       document.getElementById("btn-load-teacher-quiz").addEventListener("click", () => {
         if (!activeTeacherQuiz) return;
-        SIM_QUESTIONS.length = 0;
-        activeTeacherQuiz.questions.forEach(q => SIM_QUESTIONS.push(q));
-        state.simAnswers = {};
-        state.simSubmitted = false;
-        simSeconds = (activeTeacherQuiz.minutes || 10) * 60;
-        renderSim();
+        applyTeacherQuizToSim(activeTeacherQuiz);
         showToast(`📝 "${activeTeacherQuiz.title}" сорил ачааллаа!`);
+      });
+      document.getElementById("btn-load-default-quiz")?.addEventListener("click", () => {
+        restoreDefaultQuizToSim();
+        showToast("📚 4 бүлгийн жишиг сорил ачааллаа.");
       });
 
       document.getElementById("btn-tw-jump-quiz")?.addEventListener("click", () => {
@@ -4804,6 +5015,10 @@
         const q = (document.getElementById("admin-teacher-search")?.value || "").trim().toLowerCase();
         const sortBy = document.getElementById("admin-teacher-sort")?.value || "students";
         let list = (__adminDashCache.teachers || []).slice();
+        let localQuizMap = {};
+        let localQuizRes = [];
+        try { localQuizMap = JSON.parse(localStorage.getItem("eyesh_chem_teacher_quizzes_v1") || "{}"); } catch (e) {}
+        try { localQuizRes = JSON.parse(localStorage.getItem("eyesh_chem_local_quiz_results_v1") || "[]"); } catch (e) {}
         if (q) {
           list = list.filter(t => `${t.name} ${t.phone} ${t.school}`.toLowerCase().includes(q));
         }
@@ -4827,6 +5042,7 @@
                 <th class="py-2.5 px-2 text-center">👑 Төлбөртэй</th>
                 <th class="py-2.5 px-2 text-center">🎁 Үнэгүй тоо</th>
                 <th class="py-2.5 px-2 min-w-[160px]">Үнэгүй ашиглалтын идэвх</th>
+                <th class="py-2.5 px-2 text-center">📝 Түргэн сорил</th>
                 <th class="py-2.5 pl-2">Сүүлд орсон</th>
               </tr>
             </thead>
@@ -4835,6 +5051,10 @@
                 const freeCnt = t.freeStudentCount != null ? Number(t.freeStudentCount) : Math.max(0, Number(t.studentCount || 0) - Number(t.paidStudentCount || 0));
                 const activeFree = Number(t.activeFreeCount || 0);
                 const freePct = Number(t.freeUsagePct != null ? t.freeUsagePct : (t.usagePct || 0));
+                const localCreated = Array.isArray(localQuizMap[t.phone]) ? localQuizMap[t.phone].length : 0;
+                const localAttempts = localQuizRes.filter(r => String(r.teacherPhone || "") === String(t.phone || "")).length;
+                const quizCreated = Math.max(Number(t.quizCreatedCount ?? t.quizCount ?? 0), localCreated);
+                const quizAttempts = Math.max(Number(t.quizAttemptCount ?? t.quizStudentCount ?? 0), localAttempts);
                 const lvl = freePct >= 60
                   ? { label: "🟢 Өндөр", cls: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "bg-emerald-500" }
                   : freePct >= 25
@@ -4856,6 +5076,10 @@
                       <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${lvl.cls}">${lvl.label}</span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full ${lvl.bar}" style="width:${Math.min(100, freePct)}%"></div></div>
+                  </td>
+                  <td class="py-2.5 px-2 text-center">
+                    <div class="text-[11px] font-extrabold text-indigo-800">Үүсгэсэн: ${quizCreated}</div>
+                    <div class="text-[10px] font-semibold text-slate-500">Ажилласан: ${quizAttempts}</div>
                   </td>
                   <td class="py-2.5 pl-2 text-[11px] text-slate-500">${t.lastLoginAt || "-"}</td>
                 </tr>`;
