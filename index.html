@@ -63,16 +63,16 @@
 
       <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button type="button" id="nav-study" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold transition tab-btn-active">
-          📚 Агуулга &amp; Тест
+          📝 ЭЕШ жишиг тест
         </button>
         <button type="button" id="nav-theory" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-          🔬 Онол &amp; Лаб
+          🔬 Онол - Виртуал лаб
+        </button>
+        <button type="button" id="nav-progress" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+          📊 Анализ &amp; Дүн
         </button>
         <button type="button" id="nav-sim" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
           ⏱️ Түргэн сорил
-        </button>
-        <button type="button" id="nav-progress" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-          📊 Дүн &amp; Үнэлгээ
         </button>
         <button type="button" id="btn-teacher-panel" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
           👨‍🏫 Багшийн хяналт
@@ -312,8 +312,8 @@
     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📊 Дүн &amp; Үнэлгээ — 4 бүлгийн ахиц</h2>
-          <p class="text-xs text-slate-500">Модуль бүрийн оноо (69 онооноос) болон дуусгасан сэдвүүд автоматаар хадгалагдана.</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📊 Анализ &amp; Дүн — 4 бүлгийн ахиц</h2>
+          <p class="text-xs text-slate-500">Бүх өгөгдөл таны төхөөрөмжид шууд хадгалагдаж, 3 минут тутам болон системээс гарах үед багш руу илгээгдэнэ.</p>
         </div>
         <button type="button" id="btn-reset-progress" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
           🗑️ Ахиц тэглэх
@@ -324,8 +324,8 @@
     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 24 сэдвийн 10 хувилбарын дэлгэрэнгүй онооны нэгтгэл</h3>
-          <p class="text-xs text-slate-500">Дөрвөлжин бүрт #1–#10 хувилбарын оноо ба даалгавар тус бүрийн дугаар (🟢 Зөв, 🔴 Буруу, ⚪ Хийгээгүй) харагдана.</p>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 24 сэдвийн Анализ хүснэгт (Хажуу тийш: #1–#10 хувилбар • Доош: Бүх даалгавар)</h3>
+          <p class="text-xs text-slate-500">Хүснэгт бүрт #1–#10 хувилбарын оноо болон даалгавар тус бүрийн гүйцэтгэл (🟢 Зөв, 🔴 Буруу, · Хийгээгүй) харагдана.</p>
         </div>
       </div>
       <div id="progress-variants-table" class="space-y-3"></div>
@@ -390,7 +390,7 @@
       <div id="t-panel-analytics" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
           <label class="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
-            <input id="t-auto-refresh" type="checkbox" class="rounded border-slate-300 text-emerald-600" />
+            <input id="t-auto-refresh" type="checkbox" checked class="rounded border-slate-300 text-emerald-600" />
             ⏱️ 3 минут тутам автоматаар шинэчлэх (Ачаалалгүй горим)
           </label>
           <span id="t-last-sync-lbl" class="text-slate-500 font-semibold"></span>
@@ -2301,28 +2301,65 @@
           const bestSc = doneScores.length ? Math.max(...doneScores) : 0;
           const avgSc = doneScores.length ? Math.round(doneScores.reduce((a, b) => a + b, 0) / doneScores.length) : 0;
           let totSec = 0;
-          const boxes = Array.from({ length: 10 }, (_, idx) => {
+          const varHeaders = Array.from({ length: 10 }, (_, idx) => {
             const vk = String(idx + 1);
             const vd = vdMap[vk];
             const sc = Number(vd ? vd.score : (vMap[vk] || 0));
-            const qObj = vqMod[vk] || {};
-            const qCnt = Object.keys(qObj).length;
+            const qCnt = Object.keys(vqMod[vk] || {}).length;
             if (vd?.spentSec) totSec += Number(vd.spentSec);
-            const isDone = sc > 0 || qCnt > 0;
-            const cls = !isDone ? "bg-slate-50 border-slate-200 text-slate-400"
-              : (sc > 0
-                ? (sc / modMax >= 0.75 ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                  : (sc / modMax >= 0.55 ? "bg-amber-50 border-amber-300 text-amber-900" : "bg-rose-50 border-rose-300 text-rose-900"))
-                : "bg-indigo-50/60 border-indigo-200 text-indigo-900");
-            const qChips = buildQuestionChipsHtml(qObj, knownQs);
-            return `<div class="rounded-lg border px-1.5 py-1 text-center ${cls}">
-              <div class="text-[9px] font-bold">#${vk}</div>
+            const cls = sc > 0
+              ? (sc / modMax >= 0.75 ? "text-emerald-700 bg-emerald-50" : (sc / modMax >= 0.55 ? "text-amber-700 bg-amber-50" : "text-rose-700 bg-rose-50"))
+              : (qCnt > 0 ? "text-indigo-700 bg-indigo-50" : "text-slate-400 bg-slate-50");
+            return `<th class="px-1.5 py-1.5 text-center border-b border-slate-200 ${cls}">
+              <div class="text-[10px] font-extrabold">#${vk}</div>
               <div class="text-[11px] font-black">${sc > 0 ? sc : (qCnt ? `${qCnt}д` : "-")}</div>
-              ${qChips}
-            </div>`;
+            </th>`;
           }).join("");
-          const masteryPills = buildQuestionMasteryPills(vqMod);
-          return `<div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2">
+
+          const qRows = knownQs.length ? knownQs.map(qk => {
+            let right = 0, total = 0;
+            const cells = Array.from({ length: 10 }, (_, idx) => {
+              const vk = String(idx + 1);
+              const val = vqMod?.[vk]?.[qk];
+              if (val === true) { right++; total++; return `<td class="px-1 py-1 text-center border-b border-slate-100 text-xs" title="#${vk} • №${qk}: Зөв">🟢</td>`; }
+              if (val === false) { total++; return `<td class="px-1 py-1 text-center border-b border-slate-100 text-xs" title="#${vk} • №${qk}: Буруу">🔴</td>`; }
+              return `<td class="px-1 py-1 text-center border-b border-slate-100 text-slate-300 text-xs" title="#${vk} • №${qk}: Хийгээгүй">·</td>`;
+            }).join("");
+            const pct = total ? Math.round((right / total) * 100) : 0;
+            const pctCls = total === 0 ? "text-slate-400" : (pct >= 75 ? "text-emerald-700 font-extrabold" : (pct >= 50 ? "text-amber-700 font-extrabold" : "text-rose-700 font-extrabold"));
+            return `<tr class="hover:bg-slate-50/80">
+              <td class="px-2.5 py-1 text-[11px] font-extrabold text-slate-700 border-b border-slate-100 whitespace-nowrap sticky left-0 bg-white">№${qk}</td>
+              ${cells}
+              <td class="px-2 py-1 text-center text-[10px] border-b border-slate-100 whitespace-nowrap ${pctCls}">${total ? `${right}/${total} (${pct}%)` : "-"}</td>
+            </tr>`;
+          }).join("") : "";
+
+          const matrixHtml = knownQs.length
+            ? `<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50">
+                      <th class="px-2.5 py-1.5 text-[10px] font-extrabold text-slate-600 border-b border-slate-200 sticky left-0 bg-slate-50">Даалгавар</th>
+                      ${varHeaders}
+                      <th class="px-2 py-1.5 text-center text-[10px] font-extrabold text-slate-600 border-b border-slate-200">Нийт</th>
+                    </tr>
+                  </thead>
+                  <tbody>${qRows}</tbody>
+                </table>
+              </div>`
+            : `<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50">
+                      <th class="px-2.5 py-1.5 text-[10px] font-extrabold text-slate-600 border-b border-slate-200">Хувилбар</th>
+                      ${varHeaders}
+                    </tr>
+                  </thead>
+                </table>
+                <div class="px-3 py-2 text-[11px] text-slate-400 font-semibold">Энэ сэдвийн даалгаврыг ажилламагц доор нь №1-ээс эхлэн бүх даалгавар мөрөөр харагдана.</div>
+              </div>`;
+
+          return `<div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-extrabold text-slate-900">${m.code} · ${m.title}</div>
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
@@ -2332,8 +2369,7 @@
                 ${totSec ? `<span class="text-slate-500">⏱ ${formatDurationSec(totSec)}</span>` : ""}
               </div>
             </div>
-            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">${boxes}</div>
-            ${masteryPills}
+            ${matrixHtml}
           </div>`;
         }).join("");
       }
@@ -4686,16 +4722,21 @@
       document.getElementById("subtab-t-login").addEventListener("click", () => setTeacherSubtab("login"));
 
       let tAutoRefreshTimer = null;
+      function syncTeacherAutoRefresh() {
+        if (tAutoRefreshTimer) { clearInterval(tAutoRefreshTimer); tAutoRefreshTimer = null; }
+        const tAutoChk = document.getElementById("t-auto-refresh");
+        if (tAutoChk && tAutoChk.checked) {
+          tAutoRefreshTimer = setInterval(() => {
+            if (state.role === "teacher" && !document.getElementById("view-teacher")?.classList.contains("hidden")) {
+              loadTeacherDashboard(true);
+            }
+          }, 180000);
+        }
+      }
       const tAutoChk = document.getElementById("t-auto-refresh");
       if (tAutoChk) {
-        tAutoChk.addEventListener("change", () => {
-          if (tAutoRefreshTimer) { clearInterval(tAutoRefreshTimer); tAutoRefreshTimer = null; }
-          if (tAutoChk.checked) {
-            tAutoRefreshTimer = setInterval(() => {
-              if (!document.getElementById("view-teacher")?.classList.contains("hidden")) loadTeacherDashboard(true);
-            }, 180000);
-          }
-        });
+        tAutoChk.addEventListener("change", syncTeacherAutoRefresh);
+        syncTeacherAutoRefresh();
       }
 
       const tForgotBtn = document.getElementById("btn-teacher-forgot-pass");
@@ -4936,6 +4977,7 @@
 
       document.getElementById("btn-logout").addEventListener("click", () => {
         if (state.user?.phone) saveUserProgressSnapshot(state.user.phone);
+        flushPendingEyeshScore(true);
         state.user = null;
         state.role = "guest";
         resetStateProgress(null);
